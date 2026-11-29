@@ -411,16 +411,21 @@
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-command-line-interface">1.1 Introduction to the Command-Line Interface</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unix-linux-and-the-shell">Unix, Linux, and the Shell</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#short-and-long-options">Short and Long Options</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-shell-builtins">Getting Help with Shell Builtins</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#online-manual-pages-and-documentation">Online Manual Pages and Documentation</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a1-1-2-working-with-the-terminal">A1-1.2 Working with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-terminal">1.2 Working with the Terminal</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-history">Command History</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-arrow-keys">Using the Arrow Keys</a></li>
@@ -435,24 +440,25 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-environment-variables">Viewing Environment Variables</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-environment-variables">Creating Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-environment-variables-are-established">How Environment Variables Are Established</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-path-variable">Understanding the PATH Variable</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-location-of-a-program">Identifying the Location of a Program</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#path-variable"><code class="docutils literal notranslate"><span class="pre">PATH</span></code> Variable</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-the-path-variable">Interpreting the PATH Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-windows-subsystem-for-linux">PATH and Windows Subsystem for Linux</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-location-of-an-executable-program">Identifying the Location of an Executable Program</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-conda-environments">PATH and Conda Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-versus-the-current-working-directory">PATH Versus the Current Working Directory</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a1-1-3-managing-file-ownership-and-permissions">A1-1.3 Managing File Ownership and Permissions</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-file-ownership-and-permissions">1.3 Managing File Ownership and Permissions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-file-ownership">Understanding File Ownership</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-read-write-and-execute-permissions">Understanding Read, Write, and Execute Permissions</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-execute-permission-is-important">Why Execute Permission Is Important</a></li>
-</ul>
-</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-read-write-and-execute-permissions">Understanding Read, Write, and Execute Permissions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-file-permissions">Viewing File Permissions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permissions-for-an-executable-script">Permissions for an Executable Script</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permissions-for-a-directory">Permissions for a Directory</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-the-permissions-of-a-specific-file">Viewing the Permissions of a Specific File</a></li>
 </ul>
 </li>
@@ -660,7 +666,7 @@
 <h3>Unix, Linux, and the Shell<a class="headerlink" href="#unix-linux-and-the-shell" title="Link to this heading">#</a></h3>
 <p>Unix is an operating system that originated in the late 1960s and has influenced the development of many modern operating systems. Linux and macOS provide Unix-like computing environments that share many commands, utilities, and approaches to interacting with a computer.</p>
 <p>The <strong>command-line interface (CLI)</strong> allows us to interact with a computer by entering text-based commands rather than using graphical elements such as icons, menus, and buttons.</p>
-<p><img alt="image.png" src="../../../_images/attachment-e7b49ff5ba25ff1e.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-f694afdefc17f221.png" /></p>
 <p>When working with a command-line interface, it is useful to distinguish between three components:</p>
 <ul class="simple">
 <li><p><strong>Operating system:</strong> The software that manages the computer’s hardware, memory, file system, processes, and other computational resources.</p></li>
@@ -688,7 +694,7 @@
 <p>where:</p>
 <ul class="simple">
 <li><p><strong>Command</strong> identifies the operation to be performed.</p></li>
-<li><p><strong>Options</strong> modify the behavior of the command.</p></li>
+<li><p><strong>Options</strong> modify the behavior of the command and may require additional information in the form of arguments.</p></li>
 <li><p><strong>Arguments</strong> provide information about what the command should operate on or otherwise supply input to the command.</p></li>
 </ul>
 <p>The square brackets in the example above indicate components that may be optional. They are not characters that we normally type when entering a command.</p>
@@ -696,7 +702,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>my_work
 </pre></div>
 </div>
-<p><img alt="image.png" src="../../../_images/attachment-55da86751175e6cf.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-6f84e56a9a710ee8.png" /></p>
 <p>In this example:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">ls</span></code> is the command that lists directory contents.</p></li>
@@ -724,30 +730,162 @@ This produces a detailed listing that includes hidden files and directories.</p>
 </pre></div>
 </div>
 <p>The options and arguments available depend on the individual command. Fortunately, we do not need to memorize all of them, because Unix-like computing environments provide several mechanisms for obtaining help.</p>
+<section id="short-and-long-options">
+<h4>Short and Long Options<a class="headerlink" href="#short-and-long-options" title="Link to this heading">#</a></h4>
+<p>Many Linux commands support two forms of options: <strong>short options</strong> and <strong>long options</strong>. Options that enable or disable particular functionality are also commonly referred to as switches or flags.hort options typically consist of a single hyphen (<code class="docutils literal notranslate"><span class="pre">-</span></code>) followed by a single character, while long options typically consist of two hyphens (<code class="docutils literal notranslate"><span class="pre">--</span></code>) followed by a descriptive word or phrase.</p>
+<p>For example, the following two commands are equivalent:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
+ls<span class="w"> </span>--all
+</pre></div>
+</div>
+<p>Both commands list directory contents, including hidden files and directories.</p>
+<p>The following table illustrates some equivalent short and long options for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Short Option</p></th>
+<th class="head"><p>Long Option</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-a</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--all</span></code></p></td>
+<td><p>Include hidden files and directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--human-readable</span></code></p></td>
+<td><p>Display file sizes in human-readable units when sizes are displayed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--reverse</span></code></p></td>
+<td><p>Reverse the sorting order</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-R</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--recursive</span></code></p></td>
+<td><p>Recursively list directory contents</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Short options require less typing, while long options are often easier to understand when reading a command.</p>
+<p>As we saw earlier, many short options can be combined. Long options must generally be specified separately, although we can mix short and long options within the same command.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-lah
+</pre></div>
+</div>
+<p>is equivalent to:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>--all<span class="w"> </span>--human-readable
+</pre></div>
+</div>
+<p>Not every short option has a corresponding long option, and not every long option has a corresponding short option. For example, the <code class="docutils literal notranslate"><span class="pre">-l</span></code> option of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command does not have a corresponding long option.</p>
+<p>These are common conventions rather than universal rules. Additional information is available in the <strong><a class="reference external" href="https://www.gnu.org/software/coreutils/manual/html_node/Common-options.html">GNU Coreutils Manual</a></strong>.</p>
+<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
+<details>
+<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
+🍎 macOS
+</summary>
+<p>Many of the command-line utilities provided with macOS are derived from BSD rather than GNU. Although many short options are shared between Linux and macOS, the default macOS utilities may not support the corresponding GNU long options. Consult the local manual page to determine which options are available on your computer.</p>
+</details>
+</div>
+<p>The options and arguments available depend on the individual command. Fortunately, we do not need to memorize all of them, because Unix-like computing environments provide several mechanisms for obtaining help.</p>
+</section>
 </section>
 <section id="getting-help-with-commands">
 <h3>Getting Help with Commands<a class="headerlink" href="#getting-help-with-commands" title="Link to this heading">#</a></h3>
-<p>An important command-line skill is knowing how to obtain information about a command. Experienced users frequently consult documentation rather than memorize every available option.</p>
+<p>An important command-line skill is knowing how to obtain information about a command. There are several ways to obtain help with Linux commands. The appropriate approach may depend on whether the command is built directly into the shell or is a separate executable program.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command Type</p></th>
+<th class="head"><p>How to Obtain Help</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bash shell builtin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">help</span> <span class="pre">command</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">help</span> <span class="pre">cd</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>External program supporting the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">--help</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">--help</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Command with an associated manual page</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">command</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">ls</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These approaches are not mutually exclusive. For example, we can obtain information about the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command using either <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">--help</span></code> or <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">ls</span></code>.</p>
+<section id="identifying-the-type-of-command">
+<h4>Identifying the Type of Command<a class="headerlink" href="#identifying-the-type-of-command" title="Link to this heading">#</a></h4>
+<p>We can use the <code class="docutils literal notranslate"><span class="pre">type</span></code> command to determine how the shell interprets a command. For example, <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">cd</span></code> returns <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">shell</span> <span class="pre">builtin</span></code>. This tells us that <code class="docutils literal notranslate"><span class="pre">cd</span></code> is a command built directly into the shell rather than a separate executable program.</p>
+<p>If we execute: <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">ls</span></code> we may obtain the response <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">is</span> <span class="pre">aliased</span> <span class="pre">to</span> <span class="pre">'ls</span> <span class="pre">--color=auto'</span></code> An alias is an alternative name or shortcut for a command or command expression, where the argument enables color coding when displaying directory contents in the terminal. We can obtain more information by using the <code class="docutils literal notranslate"><span class="pre">-a</span></code> option:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>ls
+</pre></div>
+</div>
+<p>Which might return</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ls is aliased to &#39;ls --color=auto&#39;
+ls is /usr/bin/ls
+</pre></div>
+</div>
+<p>This identifies both the alias and the locations where the executable program can be accessed.
+Knowing how the shell interprets a command can help us determine which mechanism to use when obtaining help.</p>
+</section>
+<section id="getting-help-with-shell-builtins">
+<h4>Getting Help with Shell Builtins<a class="headerlink" href="#getting-help-with-shell-builtins" title="Link to this heading">#</a></h4>
+<p>Some commands are built directly into the shell rather than being separate executable programs. In Bash, we can obtain information about shell builtins using the <code class="docutils literal notranslate"><span class="pre">help</span></code> command.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">cd</span>
+</pre></div>
+</div>
+<p>provides information about the Bash implementation of the <code class="docutils literal notranslate"><span class="pre">cd</span></code> command, including its syntax, options, and arguments.</p>
+<p>We can also obtain a listing of Bash builtins by entering:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span>
+</pre></div>
+</div>
+<p>Interestingly, the <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">help</span></code> commands are themselves Bash builtins. We can therefore obtain information about these commands using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">type</span>
+</pre></div>
+</div>
+<p>or:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">help</span>
+</pre></div>
+</div>
+<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
+<details>
+<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
+🍎 macOS
+</summary>
+<p>The <code>type</code> command is also available in Zsh, the default shell on modern versions of macOS. However, the Bash <code>help</code> builtin is not normally available in Zsh. Documentation for Zsh builtins can be accessed using:</p>
+<pre><code>man zshbuiltins</code></pre>
+</details>
+</div>
+</section>
+<section id="the-help-option">
+<h4>The –help Option<a class="headerlink" href="#the-help-option" title="Link to this heading">#</a></h4>
+<p>Many command-line programs, particularly GNU utilities commonly found in Linux distributions, provide a summary of their functionality through the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>displays information about the syntax of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command and its available options and arguments. The <code class="docutils literal notranslate"><span class="pre">--help</span></code> option is particularly useful when we want to quickly identify the available options for a command or remind ourselves how to use a command. Unlike a manual page, this information is normally printed directly to the terminal.</p>
+<p>Although <code class="docutils literal notranslate"><span class="pre">--help</span></code> is a widely used convention, not every command supports this option.</p>
+<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
+<details>
+<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
+🍎 macOS
+</summary>
+<p>Many of the command-line utilities provided with macOS are derived from BSD rather than GNU and may not support the <code>--help</code> option. If this option is not available, consult the corresponding manual page using the <code>man</code> command.</p>
+</details>
+</div>
+</section>
 <section id="manual-pages">
 <h4>Manual Pages<a class="headerlink" href="#manual-pages" title="Link to this heading">#</a></h4>
-<p>Many Unix commands have associated documentation called <strong>manual pages</strong>, commonly referred to as <em>man pages</em>. These can be accessed using the <code class="docutils literal notranslate"><span class="pre">man</span></code> command.</p>
-<p>For example:</p>
+<p>Many Linux commands have associated documentation called <strong>manual pages</strong>, commonly referred to as <em>man pages</em>. These can be accessed using the <code class="docutils literal notranslate"><span class="pre">man</span></code> command, the following command opens the manual page for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>ls
 </pre></div>
 </div>
-<p>opens the manual page for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command.</p>
-<p>Manual pages are also available online. For example, you can view
-the <strong><a class="reference external" href="https://man7.org/linux/man-pages/man1/ls.1.html">ls manual page</a></strong>
-directly in your web browser.</p>
-<p>Two useful online repositories of Linux manual pages are:</p>
-<ul class="simple">
-<li><p><strong><a class="reference external" href="https://man7.org/linux/man-pages/index.html">Linux man-pages</a></strong></p></li>
-<li><p><strong><a class="reference external" href="https://manpages.ubuntu.com/">Ubuntu Manpage Repository</a></strong></p></li>
-</ul>
-<p>Although online documentation is convenient, the <code class="docutils literal notranslate"><span class="pre">man</span></code> command
-allows us to consult the documentation associated with the software
-installed on our own computer. Available options may differ between
-software versions and operating systems.</p>
 <p>Manual pages typically include information about:</p>
 <ul class="simple">
 <li><p>The purpose of the command.</p></li>
@@ -756,36 +894,54 @@ software versions and operating systems.</p>
 <li><p>Additional information about its behavior.</p></li>
 <li><p>Related commands and resources.</p></li>
 </ul>
+<p>Unlike the output generated by <code class="docutils literal notranslate"><span class="pre">--help</span></code>, manual pages are typically displayed using an interactive program that allows us to navigate and search through the documentation.</p>
+<p>Some commonly available keyboard controls are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Up or Down Arrow</p></td>
+<td><p>Scroll one line</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spacebar</p></td>
+<td><p>Advance one screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
+<td><p>Go back one screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Search for text</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
+<td><p>Advance to the next search result</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p>Quit the manual page</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="the-help-option">
-<h4>The –help Option<a class="headerlink" href="#the-help-option" title="Link to this heading">#</a></h4>
-<p>Many command-line programs, particularly GNU utilities commonly found in Linux distributions, provide a summary of their functionality through the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option.</p>
-<p>For example, in Ubuntu:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>--help
-</pre></div>
-</div>
-<p>displays information about the command’s available options and arguments.</p>
-<p>Unlike a manual page, this information is normally printed directly to the terminal.</p>
-<p>Not all commands support the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option. In particular, some of the Unix utilities provided with macOS do not support it, in which case the corresponding manual page can be consulted.</p>
-</section>
-<section id="getting-help-with-shell-builtins">
-<h4>Getting Help with Shell Builtins<a class="headerlink" href="#getting-help-with-shell-builtins" title="Link to this heading">#</a></h4>
-<p>Some commands are built directly into the shell rather than being separate executable programs.</p>
-<p>In Bash, we can obtain information about shell builtins using the <code class="docutils literal notranslate"><span class="pre">help</span></code> command. For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">cd</span>
-</pre></div>
-</div>
-<p>provides information about the Bash implementation of the <code class="docutils literal notranslate"><span class="pre">cd</span></code> command.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">help</span></code> command is specific to Bash and is not generally available in Zsh. Documentation for Zsh builtins can be accessed using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>zshbuiltins
-</pre></div>
-</div>
+<section id="online-manual-pages-and-documentation">
+<h4>Online Manual Pages and Documentation<a class="headerlink" href="#online-manual-pages-and-documentation" title="Link to this heading">#</a></h4>
+<p>Manual pages are also available online. For example, you can view the <strong><a class="reference external" href="https://man7.org/linux/man-pages/man1/ls.1.html">ls manual page</a></strong> directly in your web browser.</p>
+<p>Several useful online documentation resources are:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://man7.org/linux/man-pages/index.html">Linux man-pages</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://manpages.ubuntu.com/">Ubuntu Manpage Repository</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://manpages.debian.org/">Debian Manpages</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://www.gnu.org/software/coreutils/manual/html_node/index.html">GNU Coreutils Manual</a></strong></p></li>
+</ul>
+<p>Although online documentation is convenient, the <code class="docutils literal notranslate"><span class="pre">man</span></code> command allows us to consult locally installed documentation, which normally corresponds to the software installed on our own computer. Available options may differ between software versions and operating systems.</p>
 <p>As we encounter new commands throughout this course, you are encouraged to consult their documentation and experiment with different options. Learning how to obtain information about a command is often more valuable than memorizing the command itself.</p>
 </section>
 </section>
 </section>
-<section id="a1-1-2-working-with-the-terminal">
-<h2>A1-1.2 Working with the Terminal<a class="headerlink" href="#a1-1-2-working-with-the-terminal" title="Link to this heading">#</a></h2>
+<section id="working-with-the-terminal">
+<h2>1.2 Working with the Terminal<a class="headerlink" href="#working-with-the-terminal" title="Link to this heading">#</a></h2>
 <p>The terminal provides an interactive environment in which we can enter commands, execute programs, and view their output. Although entering commands may initially seem less convenient than using a graphical interface, shells provide several features that allow us to work efficiently without repeatedly typing long commands or file paths.</p>
 <section id="understanding-the-command-prompt">
 <h3>Understanding the Command Prompt<a class="headerlink" href="#understanding-the-command-prompt" title="Link to this heading">#</a></h3>
@@ -859,8 +1015,7 @@ software versions and operating systems.</p>
 </tbody>
 </table>
 </div>
-<p>After retrieving a previous command, we can either press Enter to execute it again or modify the command before executing it.</p>
-<p>This is particularly useful when working with commands that contain long file paths, multiple options, or software package names.</p>
+<p>After retrieving a previous command, we can either press Enter to execute it again or modify the command before executing it. This is particularly useful when working with commands that contain long file paths, multiple options, or software package names.</p>
 </section>
 <section id="viewing-the-command-history">
 <h4>Viewing the Command History<a class="headerlink" href="#viewing-the-command-history" title="Link to this heading">#</a></h4>
@@ -877,8 +1032,7 @@ software versions and operating systems.</p>
   1046  history
 </pre></div>
 </div>
-<p>Each command in this example is associated with a history number.</p>
-<p>In Bash and Zsh, we can execute a command associated with a particular history number by entering an exclamation mark followed by that number.</p>
+<p>Each command in this example is associated with a history number. We can execute a command associated with a particular history number by entering an exclamation mark followed by that number.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>!1044
 </pre></div>
 </div>
@@ -886,24 +1040,53 @@ software versions and operating systems.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>The history numbers on your computer will differ from those in this example. Always verify the command associated with a history number before executing it, particularly when working with commands that delete files or modify installed software.</p>
+<p><strong>Warning:</strong> always verify the command associated with a history number as it executes the moment you hit enter, this is particularly important when working with commands that delete files or modify installed software.</p>
 </section>
 <section id="searching-the-command-history">
 <h4>Searching the Command History<a class="headerlink" href="#searching-the-command-history" title="Link to this heading">#</a></h4>
-<p>As we accumulate more commands in our history, it becomes useful to search for previously entered commands.</p>
-<p>In Bash and in commonly configured Zsh environments, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code> initiates a reverse search through the command history.</p>
-<p>For example, after pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code>, we could begin typing:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>conda install
+<p>As we accumulate more commands in our history, it becomes useful to search for previously entered commands. This is particularly useful when working with long commands containing multiple options, arguments, and file paths. In Bash, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code> initiates a <strong>reverse incremental search</strong> through the command history. As we type characters, the shell searches backward through previously entered commands and displays the most recent matching command.</p>
+<p>For example, the author of this book uses a Python program called <code class="docutils literal notranslate"><span class="pre">build_book.py</span></code> to generate the table of contents for the book you are currently reading. Rather than repeatedly typing the entire command, we can retrieve it from the command history. After pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code>, we begin typing the characters <code class="docutils literal notranslate"><span class="pre">pyt</span></code>.</p>
+<p><img alt="image.png" src="../../../_images/attachment-39f1b1db05bf0aec.png" /></p>
+<p>Notice that the shell has already located the following command after we have entered only three characters:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>build_book.py<span class="w"> </span>py4sci2027
 </pre></div>
 </div>
-<p>The shell searches backward through the command history for a matching command. Pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code> again searches for an earlier match.</p>
-<p>This is particularly useful when we remember part of a command but do not remember its complete syntax.</p>
+<p>If this is not the command we are looking for, we can either continue typing additional characters to narrow the search or press <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code> again to search for an earlier match. Once we have located the desired command, we can press <code class="docutils literal notranslate"><span class="pre">Tab</span></code> to return the command to the command line without executing it.</p>
+<p><img alt="image.png" src="../../../_images/attachment-88bacdbc97ef411d.png" /></p>
+<p>We can now review the command, modify its options or arguments if necessary, and press Enter to execute it.</p>
+<p><strong>Caution: Retrieving a command from history does not restore the computational environment or working directory in which it was previously executed in.</strong> In the above example, the packages required to build the Jupyter Book are installed in a Conda environment called <code class="docutils literal notranslate"><span class="pre">jb</span></code>. Before executing this command, we need to activate that environment and navigate to the directory containing the Python script.</p>
+<p>Some useful keyboard controls when performing a reverse history search in Bash are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code></p></td>
+<td><p>Initiate a reverse search or locate an earlier match</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Tab</span></code></p></td>
+<td><p>Accept the matching command for editing</p></td>
+</tr>
+<tr class="row-even"><td><p>Right Arrow</p></td>
+<td><p>Accept the matching command for editing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Execute the matching command</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">G</span></code></p></td>
+<td><p>Cancel the reverse search</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Reverse history searches are particularly useful when we remember only a portion of a previously executed command or when we want to retrieve a complicated command without having to reconstruct its syntax.</p>
 </section>
 </section>
 <section id="tab-completion">
 <h3>Tab Completion<a class="headerlink" href="#tab-completion" title="Link to this heading">#</a></h3>
-<p>One of the most useful features of modern shells is <strong>Tab completion</strong>, which allows us to complete partially entered commands, file names, and directory paths by pressing the Tab key.</p>
-<p>Suppose our home directory contains a directory called <code class="docutils literal notranslate"><span class="pre">my_work</span></code>. Rather than typing the entire directory name, we could begin typing:</p>
+<p>One of the most useful features of modern shells is <strong>Tab completion</strong>, which allows us to complete partially entered commands, file names, and directory paths by pressing the Tab key. Suppose our home directory contains a directory called <code class="docutils literal notranslate"><span class="pre">my_work</span></code>. Rather than typing the entire directory name, we could begin typing:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/my_w
 </pre></div>
 </div>
@@ -913,7 +1096,7 @@ software versions and operating systems.</p>
 </pre></div>
 </div>
 <p>If multiple files or directories match the characters we have entered, the shell may complete the common portion of their names or display the available possibilities.</p>
-<p>In Bash, pressing Tab a second time will commonly display the matching possibilities. In Zsh, the behavior depends on the shell’s completion configuration.</p>
+<p>In Bash, pressing Tab a second time will commonly display the matching possibilities.</p>
 <p>Tab completion is particularly useful when:</p>
 <ul class="simple">
 <li><p>Navigating deeply nested directory structures.</p></li>
@@ -922,7 +1105,7 @@ software versions and operating systems.</p>
 <li><p>Avoiding spelling and capitalization errors.</p></li>
 <li><p>Discovering available commands and, where supported, their options and arguments.</p></li>
 </ul>
-<p>Students are encouraged to develop the habit of using Tab completion rather than manually typing entire file paths. In addition to saving time, it reduces the likelihood of entering an incorrect path.</p>
+<p><strong>Students are encouraged to develop the habit of using Tab completion rather than manually typing entire file paths.</strong> In addition to saving time, it reduces the likelihood of entering an incorrect path.</p>
 </section>
 <section id="keyboard-shortcuts">
 <h3>Keyboard Shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Link to this heading">#</a></h3>
@@ -970,14 +1153,12 @@ software versions and operating systems.</p>
 </div>
 <section id="interrupting-a-running-program">
 <h4>Interrupting a Running Program<a class="headerlink" href="#interrupting-a-running-program" title="Link to this heading">#</a></h4>
-<p>One particularly important keyboard shortcut is <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code>.</p>
-<p>When a program is running in the foreground of a terminal, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> normally sends an interrupt signal to that program. Many programs respond by terminating, although some handle the interrupt differently.</p>
+<p>One particularly important keyboard shortcut is <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code>. When a program is running in the foreground of a terminal, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> normally sends an interrupt signal to that program. Many programs respond by terminating, although some handle the interrupt differently.</p>
 <p>For example, when we start JupyterLab from a terminal using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
-<p>the terminal is occupied by the running JupyterLab server. Pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> in that terminal initiates the process of shutting down the server, which may require confirmation.</p>
-<p>It is important to distinguish between interrupting a program using <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> and suspending a program using <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Z</span></code>. Suspending a program does not terminate it. We will discuss these concepts further in the section on managing programs and processes.</p>
+<p>the terminal is occupied by the running JupyterLab server. Pressing <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> in that terminal initiates the process of shutting down the server, which may require confirmation. It is important to distinguish between interrupting a program using <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code> and suspending a program using <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">Z</span></code>. Suspending a program does not terminate it. We will discuss these concepts further in the section on managing programs and processes.</p>
 </section>
 <section id="copying-and-pasting-in-a-terminal">
 <h4>Copying and Pasting in a Terminal<a class="headerlink" href="#copying-and-pasting-in-a-terminal" title="Link to this heading">#</a></h4>
@@ -1010,33 +1191,13 @@ software versions and operating systems.</p>
 </section>
 <section id="environment-variables">
 <h3>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h3>
-<p>An <strong>environment variable</strong> is a named value that provides configuration information to a running process. Environment variables allow programs to obtain information about their computing environment without requiring that information to be explicitly included in the program’s code.</p>
-<p>For example, environment variables can provide information about:</p>
-<ul class="simple">
-<li><p>The user’s home directory.</p></li>
-<li><p>The configured login shell.</p></li>
-<li><p>The user’s identity.</p></li>
-<li><p>The directories in which the shell searches for executable programs.</p></li>
-<li><p>The currently active Conda environment.</p></li>
-<li><p>Configuration settings used by scientific software.</p></li>
-</ul>
-<p>We can display the value of an environment variable using the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command followed by a dollar sign and the name of the variable.</p>
+<p>A <strong>variable</strong> is a name associated with a value, allowing us to reference that value by its name. The value associated with a variable can be a string, which is a sequence of characters representing text, such as a username, a file path, or the name of a software package. When a program runs on a computer, it runs within a particular computational environment. Part of this environment consists of named values that provide configuration information to the running process. These are called <strong>environment variables</strong>, and their values are stored as strings.</p>
+<p>By convention, environment variable names are written in uppercase letters, such as <code class="docutils literal notranslate"><span class="pre">HOME</span></code>, <code class="docutils literal notranslate"><span class="pre">SHELL</span></code>, and <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Although uppercase letters are not required, this convention helps us recognize commonly used environment variables. Variable names in Linux shells are case-sensitive. We can display the value of an environment variable using the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command followed by a dollar sign (<code class="docutils literal notranslate"><span class="pre">$</span></code>) and the name of the variable. The dollar sign instructs the shell to substitute the value associated with the named variable before executing the command. The following commands display the path to the user’s home directory and the path to the user’s configured login shell.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$SHELL</span>
 </pre></div>
 </div>
-<p>On an Ubuntu computer, this might return:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/bob
-</pre></div>
-</div>
-<p>On a macOS computer, it might return:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/bob
-</pre></div>
-</div>
-<p>The dollar sign (<code class="docutils literal notranslate"><span class="pre">$</span></code>) instructs the shell to substitute the value associated with the named variable.</p>
-<p>We can also display information about our configured login shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$SHELL</span>
-</pre></div>
-</div>
+<p><img alt="image.png" src="../../../_images/attachment-f2abb4b5ca3e2500.png" /></p>
 <p>Some commonly encountered environment variables are listed below.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1069,162 +1230,141 @@ software versions and operating systems.</p>
 </tbody>
 </table>
 </div>
-<section id="viewing-environment-variables">
-<h4>Viewing Environment Variables<a class="headerlink" href="#viewing-environment-variables" title="Link to this heading">#</a></h4>
-<p>We can display exported environment variables using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>printenv
-</pre></div>
-</div>
-<p>Because there may be many environment variables, it is often more useful to request a particular variable.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>printenv<span class="w"> </span>HOME
-</pre></div>
-</div>
-<p>Unlike <code class="docutils literal notranslate"><span class="pre">echo</span></code>, the <code class="docutils literal notranslate"><span class="pre">printenv</span></code> command accepts the name of an environment variable without a preceding dollar sign.</p>
-<p>Environment variables may contain sensitive information, including authentication credentials and API keys. Consequently, we should not indiscriminately share the complete output of <code class="docutils literal notranslate"><span class="pre">printenv</span></code> with other people or AI services.</p>
-</section>
-<section id="creating-environment-variables">
-<h4>Creating Environment Variables<a class="headerlink" href="#creating-environment-variables" title="Link to this heading">#</a></h4>
-<p>We can create a shell variable by assigning a value to a name.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">COURSE</span><span class="o">=</span>Py4Sci
-</pre></div>
-</div>
-<p>Note that there are no spaces on either side of the equal sign.</p>
-<p>We can display its value using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$COURSE</span>
-</pre></div>
-</div>
-<p>This returns:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Py4Sci
-</pre></div>
-</div>
-<p>However, a shell variable is not automatically available to programs launched from that shell. To make it available to subsequently launched child processes, we can export it as an environment variable.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">COURSE</span><span class="o">=</span>Py4Sci
-</pre></div>
-</div>
-<p>We can verify this using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>printenv<span class="w"> </span>COURSE
-</pre></div>
-</div>
-<p>We can also remove the variable using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">unset</span><span class="w"> </span>COURSE
-</pre></div>
-</div>
-<p>Environment variables created in this manner are normally temporary and are not automatically available in new terminal sessions.</p>
-<p>Persistent environment variables can be established through shell configuration files, such as <code class="docutils literal notranslate"><span class="pre">.bashrc</span></code> in Bash or <code class="docutils literal notranslate"><span class="pre">.zshrc</span></code> in Zsh. These files are commonly located in the user’s home directory.</p>
+<section id="how-environment-variables-are-established">
+<h4>How Environment Variables Are Established<a class="headerlink" href="#how-environment-variables-are-established" title="Link to this heading">#</a></h4>
+<p>Many of the environment variables we encounter are established automatically when we log into our computer, start a shell, or activate a computational environment. For example, the <code class="docutils literal notranslate"><span class="pre">HOME</span></code> environment variable provides the path to our home directory, allowing programs to locate that directory without knowing our username or how the file system is organized. We can also create our own environment variables to provide configuration information to programs. This can be useful when specifying the location of experimental data, configuring scientific software, or providing authentication information to programs that access online resources. We will explore these applications as they become relevant to our scientific computing activities.</p>
+<p>It is important to recognize that an environment variable and a Conda environment are two different things. A Conda environment is a collection of software packages and their dependencies, while environment variables provide information to running processes. When we activate a Conda environment, Conda modifies certain environment variables to configure the shell to use the software installed within that environment.</p>
 </section>
 </section>
-<section id="understanding-the-path-variable">
-<h3>Understanding the PATH Variable<a class="headerlink" href="#understanding-the-path-variable" title="Link to this heading">#</a></h3>
-<p>One of the most important environment variables when working with computational software is <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
-<p>When we enter a command such as:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python
-</pre></div>
-</div>
-<p>we normally do not specify the complete file path to the Python executable. Instead, the shell uses <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to locate the executable, assuming the command is not resolved as an alias, shell function, or builtin.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable contains a list of directories separated by colons (<code class="docutils literal notranslate"><span class="pre">:</span></code>).</p>
-<p>We can display its contents using:</p>
+<section id="path-variable">
+<h3><code class="docutils literal notranslate"><span class="pre">PATH</span></code> Variable<a class="headerlink" href="#path-variable" title="Link to this heading">#</a></h3>
+<p>One of the most important environment variables when working with computational software is <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. This variable contains a string consisting of a series of directory paths separated by colons (<code class="docutils literal notranslate"><span class="pre">:</span></code>). These directories identify locations where the shell searches for executable programs. When we enter a command such as <code class="docutils literal notranslate"><span class="pre">python</span></code>, we do not normally specify the complete file path to the Python executable. Instead, if the command is not a shell builtin, alias, or function, the shell uses the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable to locate the executable program.</p>
+<p>We can display the value of <code class="docutils literal notranslate"><span class="pre">PATH</span></code> using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
 </pre></div>
 </div>
-<p>A simplified example might look like:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/bob/miniconda3/envs/myenv/bin:/usr/local/bin:/usr/bin:/bin
+<p>Depending on the software installed on our computer, the resulting string can be quite long and difficult to read. To make it easier to interpret, we can display each directory on a separate line using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;:&#39;</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
 </pre></div>
 </div>
-<p>In this example, the directories are searched in the following order:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">/home/bob/miniconda3/envs/myenv/bin</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/usr/bin</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/bin</span></code></p></li>
-</ol>
-<p>When searching these directories, the shell normally executes the first matching executable it finds.</p>
-<p>If no matching command can be located, the shell may return a message such as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Command &#39;python&#39; not found
+<p>In this command, we use a pipe (<code class="docutils literal notranslate"><span class="pre">|</span></code>) to pass the output of the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command to the <code class="docutils literal notranslate"><span class="pre">tr</span></code> (translate) command, which replaces each colon with a newline character (<code class="docutils literal notranslate"><span class="pre">\n</span></code>). This changes how the information is displayed without modifying the value of the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable. We will discuss pipes in greater detail later in this appendix.</p>
+<p><img alt="image.png" src="../../../_images/attachment-6c8cc3ad2f928e19.png" /></p>
+<section id="interpreting-the-path-variable">
+<h4>Interpreting the PATH Variable<a class="headerlink" href="#interpreting-the-path-variable" title="Link to this heading">#</a></h4>
+<p>The above image shows the directories contained in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable on a Windows computer running Ubuntu through Windows Subsystem for Linux (WSL). Notice that the directories are listed in a particular order. When the shell searches for an executable program using <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, it searches these directories in order and normally executes the first matching executable it finds. Some of the directories in the above example are described in the following table.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Typical Contents or Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/.local/bin</span></code></p></td>
+<td><p>Executable programs installed for the individual user</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/miniconda3/condabin</span></code></p></td>
+<td><p>Provides access to Conda</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code></p></td>
+<td><p>Locally installed executable programs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin</span></code></p></td>
+<td><p>Executable programs installed as part of the Linux system or through its package manager</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/sbin</span></code></p></td>
+<td><p>System administration programs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/lib/wsl/lib</span></code></p></td>
+<td><p>WSL-related libraries and utilities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/mnt/c/WINDOWS/system32</span></code></p></td>
+<td><p>Windows system programs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/snap/bin</span></code></p></td>
+<td><p>Provides access to software installed through the Snap package management system</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The directories contained in <code class="docutils literal notranslate"><span class="pre">PATH</span></code> will vary between computers and may change as we install software or activate computational environments.</p>
+</section>
+<section id="path-and-windows-subsystem-for-linux">
+<h4>PATH and Windows Subsystem for Linux<a class="headerlink" href="#path-and-windows-subsystem-for-linux" title="Link to this heading">#</a></h4>
+<p>One particularly interesting feature of the above example is that the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable contains directories associated with both Linux and Windows. When using WSL, we are working within a Linux computing environment that can interact with the underlying Windows operating system. The Windows C: drive is normally accessible from Linux through the directory <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>. By default, WSL also incorporates directories from the Windows PATH into the Linux <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable. This allows us to access certain Windows programs directly from a Linux shell.</p>
+<p>For example, we can open Windows File Explorer in our current Linux working directory using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>explorer.exe<span class="w"> </span>.
 </pre></div>
 </div>
-<p>This does not necessarily mean that Python is not installed on the computer. It may mean that the directory containing the Python executable is not included in the current <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
-<section id="identifying-the-location-of-a-program">
-<h4>Identifying the Location of a Program<a class="headerlink" href="#identifying-the-location-of-a-program" title="Link to this heading">#</a></h4>
-<p>We can use the <code class="docutils literal notranslate"><span class="pre">which</span></code> command to identify the location of many executable programs.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>python
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">explorer.exe</span></code> is a Windows executable program, while the period (<code class="docutils literal notranslate"><span class="pre">.</span></code>) represents our current working directory. This ability to work across the two operating systems is referred to as <strong>interoperability</strong>. Students working with native Linux installations, such as Ubuntu or Raspberry Pi OS, will not normally see these Windows directories in their <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable. Additional information is available in the Microsoft documentation on <strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/interop">Windows and Linux Integration</a></strong>.</p>
+</section>
+<section id="identifying-the-location-of-an-executable-program">
+<h4>Identifying the Location of an Executable Program<a class="headerlink" href="#identifying-the-location-of-an-executable-program" title="Link to this heading">#</a></h4>
+<p>Rather than manually examining all the directories contained in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, we can use the <code class="docutils literal notranslate"><span class="pre">which</span></code> command to identify the location of an executable program.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>python3
 </pre></div>
 </div>
-<p>With a Conda environment called <code class="docutils literal notranslate"><span class="pre">myenv</span></code> activated, the output might be:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/bob/miniconda3/envs/myenv/bin/python
+<p>might return:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/bin/python3
 </pre></div>
 </div>
-<p>We can also use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python
+<p>This identifies the location of a Python executable available to the shell.</p>
+<p>We can also use the <code class="docutils literal notranslate"><span class="pre">type</span></code> command, which we introduced earlier when discussing how to obtain help with commands.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>python3
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span></code> command uses the shell’s command resolution mechanism and can also identify commands that are not external executable programs.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span><span class="nb">cd</span>
-</pre></div>
-</div>
-<p>may return:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cd
-</pre></div>
-</div>
-<p>because <code class="docutils literal notranslate"><span class="pre">cd</span></code> is a shell builtin rather than a separate executable program.</p>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">which</span></code>, the <code class="docutils literal notranslate"><span class="pre">type</span></code> command can also identify shell builtins, aliases, and shell functions. These commands are particularly useful when multiple versions of a program are installed on the same computer.</p>
 </section>
 <section id="path-and-conda-environments">
 <h4>PATH and Conda Environments<a class="headerlink" href="#path-and-conda-environments" title="Link to this heading">#</a></h4>
-<p>A computer may contain multiple installations of Python, each associated with a different computing environment.</p>
-<p>When we activate a Conda environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
-</pre></div>
-</div>
-<p>Conda modifies the shell’s environment, including the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable, so that executable programs associated with the activated environment are normally located before corresponding programs installed elsewhere on the computer.</p>
-<p>We can investigate this behavior by executing the following commands before and after activating a Conda environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
-<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python
-python<span class="w"> </span>--version
-</pre></div>
-</div>
-<p>When we deactivate the environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>deactivate
-</pre></div>
-</div>
-<p>Conda reverses the changes associated with that activation.</p>
+<p>A computer may contain multiple installations of Python, each associated with a different computational environment. When we activate a Conda environment, Conda modifies several environment variables, including <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, so that the executable programs associated with the activated environment are normally located before corresponding programs installed elsewhere on the computer.
+For example, after activating a Conda environment called <code class="docutils literal notranslate"><span class="pre">myenv</span></code> we see that the directory containing the executable programs associated with <code class="docutils literal notranslate"><span class="pre">myenv</span></code> has been added at the top of the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> executable search path (compare image below to the one above).</p>
+<p><img alt="image.png" src="../../../_images/attachment-5e0e7b19c39e403f.png" /></p>
+<p>In the following screen shot we ran <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">python3</span></code> before and after a conda env was activated</p>
+<p><img alt="image.png" src="../../../_images/attachment-7293743fd7d1d7ea.png" /></p>
 <p>This is one of the mechanisms that allows us to maintain multiple Python environments on a single computer, each potentially containing different versions of Python and different software packages.</p>
-<p>Understanding the relationship between <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, executable programs, and Conda environments is particularly useful when troubleshooting software installation problems or determining which version of a program is being executed.</p>
+</section>
+<section id="path-versus-the-current-working-directory">
+<h4>PATH Versus the Current Working Directory<a class="headerlink" href="#path-versus-the-current-working-directory" title="Link to this heading">#</a></h4>
+<p>It is important to distinguish between the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable and the current working directory.</p>
+<p>Consider the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>analysis.py
+</pre></div>
+</div>
+<p>Two different mechanisms are involved:</p>
+<ul class="simple">
+<li><p>The shell uses <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to locate the Python executable.</p></li>
+<li><p>Python uses the current working directory to locate the file <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code>.</p></li>
+</ul>
+<p>Similarly, when a Python program reads an experimental data file or creates a file containing computational results, it normally uses absolute or relative file paths rather than the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable. Understanding this distinction is particularly important when working with Conda environments, Jupyter notebooks, and scientific data files.</p>
 </section>
 </section>
 </section>
-<section id="a1-1-3-managing-file-ownership-and-permissions">
-<h2>A1-1.3 Managing File Ownership and Permissions<a class="headerlink" href="#a1-1-3-managing-file-ownership-and-permissions" title="Link to this heading">#</a></h2>
-<p>Unix-like operating systems are designed to support multiple users and processes sharing computational resources. Consequently, the operating system needs mechanisms to control who can access files and directories, what operations they can perform, and who can modify system resources.</p>
-<p>Although we may be the only person using our personal computer, file ownership and permissions are still important. They help protect operating system files, prevent unauthorized access to information, and reduce the likelihood of accidentally modifying files required by other programs.</p>
-<p>Unlike many of the file management operations discussed elsewhere in this appendix, managing file ownership and permissions is not readily accomplished through the standard JupyterLab File Browser. The terminal provides commands that allow us to inspect and modify these properties.</p>
+<section id="managing-file-ownership-and-permissions">
+<h2>1.3 Managing File Ownership and Permissions<a class="headerlink" href="#managing-file-ownership-and-permissions" title="Link to this heading">#</a></h2>
+<p>Operating systems are designed to support multiple users and processes sharing computational resources. Consequently, the operating system needs mechanisms to control who can access files and directories, what operations they can perform, and who can modify system resources. Unlike many of the file management operations discussed elsewhere in this appendix, managing file ownership and permissions is not readily accomplished through the standard JupyterLab File Browser. The terminal provides commands that allow us to inspect and modify these properties.</p>
 <section id="understanding-file-ownership">
 <h3>Understanding File Ownership<a class="headerlink" href="#understanding-file-ownership" title="Link to this heading">#</a></h3>
-<p>In Unix-like operating systems, every file and directory has an associated owner and group. These are used by the operating system when determining whether a user or process is permitted to access or modify a file.</p>
-<p>There are three categories of users associated with traditional Unix file permissions:</p>
+<p>In Linux, every file and directory has an associated owner and group. These are used by the operating system when determining whether a user or process is permitted to access or modify a file.</p>
+<p>There are three categories of users associated with traditional file permissions:</p>
 <ul class="simple">
 <li><p><strong>Owner (user):</strong> The user account that owns the file or directory.</p></li>
 <li><p><strong>Group:</strong> Users belonging to the group associated with the file or directory.</p></li>
 <li><p><strong>Others:</strong> Users who are neither the owner nor members of the associated group.</p></li>
 </ul>
 <p>When we create a file, our user account normally becomes its owner. Files installed as part of the operating system, however, are frequently owned by a special administrative account called <code class="docutils literal notranslate"><span class="pre">root</span></code>.</p>
-<p>We can determine our current username using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>whoami
-</pre></div>
-</div>
-<p>For example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bob
-</pre></div>
-</div>
-<p>We can identify the groups to which our user account belongs using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>groups
-</pre></div>
-</div>
-<p>Additional information about our user identity and group memberships can be obtained using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>id
-</pre></div>
-</div>
-<p>Unix-like operating systems internally associate users and groups with numerical identifiers known as user IDs (UIDs) and group IDs (GIDs).</p>
-<p>Although we will primarily work with files that we own, understanding ownership becomes important when installing software, sharing computational resources, and working on multi-user systems.</p>
+<p>We can determine our current username using <code class="docutils literal notranslate"><span class="pre">whoami</span></code>, which returns your username. We can identify the groups to which our user account belongs using <code class="docutils literal notranslate"><span class="pre">groups</span></code>.</p>
+<p><img alt="image.png" src="../../../_images/attachment-89805663896af304.png" /></p>
+<p>In the above example, the user <code class="docutils literal notranslate"><span class="pre">bob</span></code> belongs to the following groups:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bob</span></code> — The user’s personal group, created when the user account was established.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">adm</span></code> — Provides access to certain system logs used for monitoring and troubleshooting.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cdrom</span></code> — Provides access to optical disc drives.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sudo</span></code> — Allows authorized users to execute commands with administrative privileges.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dip</span></code> — Traditionally provides access to certain dial-up networking utilities.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plugdev</span></code> — Provides access to certain removable and peripheral devices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">users</span></code> — A general-purpose group for regular users.</p></li>
+</ul>
+<p>The groups associated with a user account depend on the operating system and how it has been configured. Membership in a group can grant access to files, devices, and system resources associated with that group.</p>
 </section>
 <section id="understanding-read-write-and-execute-permissions">
 <h3>Understanding Read, Write, and Execute Permissions<a class="headerlink" href="#understanding-read-write-and-execute-permissions" title="Link to this heading">#</a></h3>
@@ -1252,8 +1392,7 @@ python<span class="w"> </span>--version
 </tbody>
 </table>
 </div>
-<p>These permissions are assigned independently to the owner, group, and others.</p>
-<p>The meaning of each permission depends on whether it is associated with a file or a directory.</p>
+<p>These permissions are assigned independently to the owner, group, and others. The meaning of each permission depends on whether it is associated with a file or a directory.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Permission</p></th>
@@ -1277,42 +1416,21 @@ python<span class="w"> </span>--version
 </tbody>
 </table>
 </div>
-<p>Note that execute permission has a different meaning for directories than it does for files. A directory is not an executable program. Execute permission on a directory allows us to traverse it and access resources within it.</p>
-<p>It is also important to recognize that deleting a file is an operation on the directory containing that file. Consequently, the ability to delete a file normally depends on the permissions of its parent directory rather than the write permission of the file itself.</p>
-<section id="why-execute-permission-is-important">
-<h4>Why Execute Permission Is Important<a class="headerlink" href="#why-execute-permission-is-important" title="Link to this heading">#</a></h4>
-<p>When working with Python, we frequently execute scripts using a command such as:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>analysis.py
-</pre></div>
-</div>
-<p>In this case, the Python interpreter is the executable program, and <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code> is a file that the interpreter reads. The Python script itself does not need execute permission.</p>
-<p>Alternatively, we can configure a Python script to be executed directly:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./analysis.py
-</pre></div>
-</div>
-<p>This requires the script to have execute permission and, for an ordinary Python text script, an appropriate interpreter directive at the beginning of the file.</p>
-<p>We will return to this concept when discussing shell scripting and automation.</p>
-</section>
+<p>Note that execute permission has a different meaning for directories than it does for files. A directory is not an executable program. Execute permission on a directory allows us to traverse it and access resources within it. It is also important to recognize that deleting a file is an operation on the directory containing that file. Consequently, the ability to delete a file normally depends on the permissions of its parent directory rather than the write permission of the file itself.</p>
 </section>
 <section id="viewing-file-permissions">
 <h3>Viewing File Permissions<a class="headerlink" href="#viewing-file-permissions" title="Link to this heading">#</a></h3>
-<p>We can view file ownership and permissions using the long listing option of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l
-</pre></div>
-</div>
-<p>To include hidden files and directories, we can use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
-</pre></div>
-</div>
-<p>Consider the following example of a directory containing files associated with a scientific computing project.</p>
+<p>We can view file ownership and permissions using the long listing (<code class="docutils literal notranslate"><span class="pre">-l</span></code>) option of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command.</p>
+<p>Consider the following example of a directory containing files and directories associated with a scientific computing project.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-rw-r--r-- 1 bob bob  2048 Nov 29 09:15 measurements.csv
--rwxr-xr-x 1 bob bob   512 Nov 29 09:20 analysis.py
+-rw-r--r-- 1 bob bob   512 Nov 29 09:20 analysis.py
+-rwxr-xr-x 1 bob bob   256 Nov 29 09:22 run_analysis.sh
 drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </pre></div>
 </div>
-<p>The first column describes the file type and permissions. The third and fourth columns identify the owner and associated group, respectively.</p>
-<p>Consider the permissions associated with <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-rwxr-xr-x
+<p>The first column describes the file type and permissions. The third and fourth columns identify the owner and associated group, respectively.
+Consider the permissions associated with <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-rw-r--r--
 </pre></div>
 </div>
 <p>These ten characters can be divided into four components:</p>
@@ -1326,9 +1444,9 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">rwx</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rw-</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r--</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r--</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1353,29 +1471,113 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </tbody>
 </table>
 </div>
-<p>The remaining nine characters represent three sets of permissions, each consisting of three characters.</p>
+<p>The remaining nine characters represent three sets of permissions, each consisting of three characters. Within each set, the characters represent read (<code class="docutils literal notranslate"><span class="pre">r</span></code>), write (<code class="docutils literal notranslate"><span class="pre">w</span></code>), and execute (<code class="docutils literal notranslate"><span class="pre">x</span></code>) permissions, respectively. A hyphen indicates that the corresponding permission has not been granted.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code>:</p>
 <ul class="simple">
-<li><p>The owner can read, write, and execute the file.</p></li>
-<li><p>Members of the associated group can read and execute the file, but cannot modify its contents.</p></li>
-<li><p>Other users can read and execute the file, but cannot modify its contents.</p></li>
+<li><p>The owner can read and modify the file.</p></li>
+<li><p>Members of the associated group can read the file but cannot modify it.</p></li>
+<li><p>Other users can read the file but cannot modify it.</p></li>
+<li><p>No execute permissions have been granted.</p></li>
 </ul>
-<p>A hyphen in a permission position indicates that the corresponding permission has not been granted.</p>
-<p>Consider the permissions associated with <code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code>:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-rw-r--r--
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code> and <code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code> have identical permissions. Although one contains Python instructions and the other contains scientific data, both are regular files that can be read by a program. When we run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">analysis.py</span></code>, the Python interpreter reads and processes the programming instructions contained in the file. Similarly, when we open <code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code> using Excel or Google Sheets, or read it into Python using Pandas, the software reads and processes the scientific data contained in the file. In both cases, it is the software processing the file that requires execute permission, while the file being read requires read permission.</p>
+<section id="permissions-for-an-executable-script">
+<h4>Permissions for an Executable Script<a class="headerlink" href="#permissions-for-an-executable-script" title="Link to this heading">#</a></h4>
+<p>Now consider the permissions associated with <code class="docutils literal notranslate"><span class="pre">run_analysis.sh</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-rwxr-xr-x
 </pre></div>
 </div>
-<p>In this example, the owner can read and modify the file, while members of the associated group and other users can only read it. No execute permissions have been granted, which is appropriate for a typical data file.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File Type</p></th>
+<th class="head"><p>Owner</p></th>
+<th class="head"><p>Group</p></th>
+<th class="head"><p>Others</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rwx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The owner can read, modify, and execute the script.</p></li>
+<li><p>Members of the associated group can read and execute the script but cannot modify it.</p></li>
+<li><p>Other users can read and execute the script but cannot modify it.</p></li>
+</ul>
+<p>The execute permissions allow this script to be run directly from the terminal, assuming it contains an appropriate interpreter directive (shebang).</p>
+</section>
+<section id="permissions-for-a-directory">
+<h4>Permissions for a Directory<a class="headerlink" href="#permissions-for-a-directory" title="Link to this heading">#</a></h4>
+<p>Finally, consider the permissions associated with the <code class="docutils literal notranslate"><span class="pre">results</span></code> directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>drwxr-xr-x
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File Type</p></th>
+<th class="head"><p>Owner</p></th>
+<th class="head"><p>Group</p></th>
+<th class="head"><p>Others</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rwx</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r-x</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The owner can list the directory contents, traverse the directory, and create, delete, or rename entries within it.</p></li>
+<li><p>Members of the associated group can list the directory contents and traverse the directory but cannot create, delete, or rename entries within it.</p></li>
+<li><p>Other users have the same permissions as members of the associated group.</p></li>
+</ul>
+<p>Remember that execute permission on a directory allows us to traverse the directory and access its entries, subject to their individual permissions. It does not grant execute permission to the files contained within that directory.</p>
+<p>The following table summarizes the four examples.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File or Directory</p></th>
+<th class="head"><p>Permissions</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-rw-r--r--</span></code></p></td>
+<td><p>Scientific data file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">analysis.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-rw-r--r--</span></code></p></td>
+<td><p>Script read and interpreted by Python</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">run_analysis.sh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-rwxr-xr-x</span></code></p></td>
+<td><p>Shell script configured for direct execution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">results</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">drwxr-xr-x</span></code></p></td>
+<td><p>Directory for storing computational results</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="viewing-the-permissions-of-a-specific-file">
 <h4>Viewing the Permissions of a Specific File<a class="headerlink" href="#viewing-the-permissions-of-a-specific-file" title="Link to this heading">#</a></h4>
 <p>Rather than listing the contents of an entire directory, we can examine a particular file:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>measurements.csv
 </pre></div>
 </div>
-<p>To examine the permissions of a directory itself, rather than listing its contents, we use the <code class="docutils literal notranslate"><span class="pre">-d</span></code> option:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-ld<span class="w"> </span>results
-</pre></div>
-</div>
+<p>To examine the permissions of a directory itself, we use the <code class="docutils literal notranslate"><span class="pre">-d</span></code> option:</p>
+<p><img alt="image.png" src="../../../_images/attachment-793d5e610c15252f.png" /></p>
 <p>This is particularly useful when troubleshooting problems accessing directories.</p>
 </section>
 </section>
@@ -1389,8 +1591,7 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </ul>
 <section id="symbolic-notation">
 <h4>Symbolic Notation<a class="headerlink" href="#symbolic-notation" title="Link to this heading">#</a></h4>
-<p>Symbolic notation allows us to add, remove, or explicitly assign particular permissions.</p>
-<p>We identify the category of users using the following symbols:</p>
+<p>Symbolic notation allows us to add, remove, or explicitly assign particular permissions. We identify the category of users using the following symbols:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Symbol</p></th>
@@ -1595,8 +1796,7 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </tbody>
 </table>
 </div>
-<p>Unlike symbolic notation, which can modify individual permissions without affecting others, these three-digit numerical settings specify all nine basic permission bits.</p>
-<p>We should avoid granting more permissions than are necessary. For example, although <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">777</span></code> is sometimes suggested as a quick solution to a permission problem, it can introduce unnecessary security risks without addressing the underlying cause of the problem.</p>
+<p>Unlike symbolic notation, which can modify individual permissions without affecting others, these three-digit numerical settings specify all nine basic permission bits. We should avoid granting more permissions than are necessary. For example, although <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">777</span></code> is sometimes suggested as a quick solution to a permission problem, it can introduce unnecessary security risks without addressing the underlying cause of the problem.</p>
 </section>
 <section id="changing-file-ownership">
 <h4>Changing File Ownership<a class="headerlink" href="#changing-file-ownership" title="Link to this heading">#</a></h4>
@@ -1626,8 +1826,7 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 <li><p>Changing file ownership.</p></li>
 <li><p>Accessing protected system resources.</p></li>
 </ul>
-<p>For security reasons, we normally work using a regular user account rather than continuously operating as <code class="docutils literal notranslate"><span class="pre">root</span></code>.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command allows an authorized user to execute a command with the privileges of another user, typically <code class="docutils literal notranslate"><span class="pre">root</span></code>.</p>
+<p>For security reasons, we normally work using a regular user account rather than continuously operating as <code class="docutils literal notranslate"><span class="pre">root</span></code>. The <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command allows an authorized user to execute a command with the privileges of another user, typically <code class="docutils literal notranslate"><span class="pre">root</span></code>.</p>
 <p>The general syntax is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sudo command [options] [arguments]
 </pre></div>
@@ -1637,8 +1836,7 @@ drwxr-xr-x 2 bob bob  4096 Nov 29 09:25 results
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">update</span></code> command retrieves updated information about available software packages from configured software repositories. Because it modifies system-level package information, administrative privileges are normally required.</p>
-<p>When executing a command using <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, the system may prompt us to enter our password. Depending on the system configuration, successful authentication may remain valid for a limited period, allowing subsequent <code class="docutils literal notranslate"><span class="pre">sudo</span></code> commands to execute without requiring us to re-enter our password.</p>
-<p>When entering a password in the terminal, we may not see any characters, asterisks, or other indication that the password is being typed. This is normal behavior. Enter the password and press Enter.</p>
+<p>When executing a command using <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, the system may prompt us to enter our password. Depending on the system configuration, successful authentication may remain valid for a limited period, allowing subsequent <code class="docutils literal notranslate"><span class="pre">sudo</span></code> commands to execute without requiring us to re-enter our password. When entering a password in the terminal, we may not see any characters, asterisks, or other indication that the password is being typed. This is normal behavior. Enter the password and press Enter.</p>
 <section id="understanding-when-sudo-is-needed">
 <h4>Understanding When sudo Is Needed<a class="headerlink" href="#understanding-when-sudo-is-needed" title="Link to this heading">#</a></h4>
 <p>Not every software installation requires administrative privileges. Whether <code class="docutils literal notranslate"><span class="pre">sudo</span></code> is necessary depends on which resources are being modified and whether our user account has permission to modify them.</p>
@@ -3546,16 +3744,21 @@ humidity_2027-02-03.csv
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-command-line-interface">1.1 Introduction to the Command-Line Interface</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unix-linux-and-the-shell">Unix, Linux, and the Shell</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#short-and-long-options">Short and Long Options</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-shell-builtins">Getting Help with Shell Builtins</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#online-manual-pages-and-documentation">Online Manual Pages and Documentation</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a1-1-2-working-with-the-terminal">A1-1.2 Working with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-terminal">1.2 Working with the Terminal</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-history">Command History</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-arrow-keys">Using the Arrow Keys</a></li>
@@ -3570,24 +3773,25 @@ humidity_2027-02-03.csv
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">Environment Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-environment-variables">Viewing Environment Variables</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-environment-variables">Creating Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-environment-variables-are-established">How Environment Variables Are Established</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-path-variable">Understanding the PATH Variable</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-location-of-a-program">Identifying the Location of a Program</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#path-variable"><code class="docutils literal notranslate"><span class="pre">PATH</span></code> Variable</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-the-path-variable">Interpreting the PATH Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-windows-subsystem-for-linux">PATH and Windows Subsystem for Linux</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-location-of-an-executable-program">Identifying the Location of an Executable Program</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-conda-environments">PATH and Conda Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-versus-the-current-working-directory">PATH Versus the Current Working Directory</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a1-1-3-managing-file-ownership-and-permissions">A1-1.3 Managing File Ownership and Permissions</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-file-ownership-and-permissions">1.3 Managing File Ownership and Permissions</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-file-ownership">Understanding File Ownership</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-read-write-and-execute-permissions">Understanding Read, Write, and Execute Permissions</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-execute-permission-is-important">Why Execute Permission Is Important</a></li>
-</ul>
-</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-read-write-and-execute-permissions">Understanding Read, Write, and Execute Permissions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-file-permissions">Viewing File Permissions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permissions-for-an-executable-script">Permissions for an Executable Script</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permissions-for-a-directory">Permissions for a Directory</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-the-permissions-of-a-specific-file">Viewing the Permissions of a Specific File</a></li>
 </ul>
 </li>
