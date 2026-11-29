@@ -13,3 +13,8 @@ parts:
       - file: content/modules/module1-setup/01-05_Jupyter_Notebooks
       - file: content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects
       - file: content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization
+  - caption: Appendices
+    chapters:
+    - file: content/appendices/module1-setup/README
+      sections:
+      - file: content/appendices/module1-setup/A01-01_Unix_Commands
