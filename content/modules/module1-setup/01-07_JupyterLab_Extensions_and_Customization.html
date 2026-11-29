@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -60,6 +60,8 @@
     <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -414,45 +416,96 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-extension-manager">The JupyterLab Extension Manager</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-extensions-from-the-terminal">Installing Extensions from the Terminal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-conda-environments">Extensions and Conda Environments</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-updating-and-removing-extensions">Managing, Updating, and Removing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-updating-and-removing-extensions">Managing, Updating, and Removing Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-installed-extensions">Viewing Installed Extensions</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrating-git-and-github-into-jupyterlab">1.7.3 Integrating Git and GitHub into JupyterLab</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-git-extension">The JupyterLab Git Extension</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-git-extension">Installing the Git Extension</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-git-interface">Exploring the Git Interface</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-local-and-remote-repositories">Managing Local and Remote Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-local-and-remote-repositories">Managing Local and Remote Repositories</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-the-course-repository">Updating the Course Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-your-own-repositories">Managing Your Own Repositories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#authenticating-with-github">Authenticating with GitHub</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-changes-to-jupyter-notebooks">Examining Changes to Jupyter Notebooks</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-github-extension">The JupyterLab GitHub Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-github-extension">The JupyterLab GitHub Extension</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-github-extension-optional">Installing the GitHub Extension (Optional)</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrating-artificial-intelligence-into-jupyterlab">1.7.4 Integrating Artificial Intelligence into JupyterLab</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#external-and-integrated-ai-assistants">External and Integrated AI Assistants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models-providers-and-interfaces">AI Models, Providers, and Interfaces</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-assisted-programming">AI-Assisted Programming</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence-and-other-ai-extensions">Notebook Intelligence and Other AI Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models-providers-and-interfaces">AI Models, Providers, and Interfaces</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models">AI Models</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-providers">AI Providers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-interfaces">AI Interfaces</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-assisted-programming">AI-Assisted Programming</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communicating-with-ai">Communicating with AI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ai-to-learn-python">Using AI to Learn Python</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code-and-scientific-results">Evaluating AI-Generated Code and Scientific Results</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence-and-other-ai-extensions">Notebook Intelligence and Other AI Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence">Notebook Intelligence</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-ai">Jupyter AI</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-and-configuring-notebook-intelligence">1.7.5 Installing and Configuring Notebook Intelligence</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-notebook-intelligence">Installing Notebook Intelligence</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-github-copilot">Connecting to GitHub Copilot</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-ai-models-and-providers">Selecting AI Models and Providers</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-notebook-intelligence-interface">Exploring the Notebook Intelligence Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-github-copilot">Connecting to GitHub Copilot</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#activating-github-copilot">Activating GitHub Copilot</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#authenticating-notebook-intelligence-with-github">Authenticating Notebook Intelligence with GitHub</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-ai-models-and-providers">Selecting AI Models and Providers</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">AI Providers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chat-models-and-inline-completion-models">Chat Models and Inline Completion Models</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-notebook-intelligence-interface">Exploring the Notebook Intelligence Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ai-chat-panel">The AI Chat Panel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-chat">Inline Chat</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-code-completion">Inline Code Completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-agents">AI Agents</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-your-ai-assisted-computing-environment">Testing Your AI-Assisted Computing Environment</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-ai-in-jupyterlab">1.7.6 Working with AI in JupyterLab</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-ai-chat-interface">Using the AI Chat Interface</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-and-explaining-python-code">Generating and Explaining Python Code</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-code-completion">Inline Code Completion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-and-debugging-code">Modifying and Debugging Code</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code">Evaluating AI-Generated Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-ai-chat-interface">Using the AI Chat Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-a-conversation">Developing a Conversation</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-scientific-computing-environment">1.7.7 Your Scientific Computing Environment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-your-computing-infrastructure">Understanding Your Computing Infrastructure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-and-extending-your-environment">Maintaining and Extending Your Environment</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead">Looking Ahead</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-and-explaining-python-code">Generating and Explaining Python Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-code">Generating Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#explaining-code">Explaining Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-documentation">Generating Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Inline Code Completion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-and-debugging-code">Modifying and Debugging Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-existing-code">Modifying Existing Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-code">Debugging Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-different-types-of-problems">Understanding Different Types of Problems</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code">Evaluating AI-Generated Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-computational-results">Testing Computational Results</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility-and-ai-assisted-computing">Reproducibility and AI-Assisted Computing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-an-ai-assisted-scientific-computing-workflow">Developing an AI-Assisted Scientific Computing Workflow</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -470,119 +523,1384 @@
 <h1>1.7 JupyterLab Extensions and Customization<a class="headerlink" href="#jupyterlab-extensions-and-customization" title="Link to this heading">#</a></h1>
 <section id="customizing-your-scientific-computing-environment">
 <h2>1.7.1 Customizing Your Scientific Computing Environment<a class="headerlink" href="#customizing-your-scientific-computing-environment" title="Link to this heading">#</a></h2>
+<p>Throughout this module, we have been developing a scientific computing environment on our personal computers. We have installed Miniconda, created Conda environments, learned to work with JupyterLab and Jupyter notebooks, and explored how Git and GitHub can be used to manage and share scientific computing projects.</p>
+<p>One of the advantages of developing our own computing environment is that we can customize it to meet our individual needs. As we become more experienced and undertake different types of scientific computing projects, we may find that we want to change how our software behaves or add functionality that was not part of our original installation.</p>
 <section id="jupyterlab-as-an-extensible-application">
 <h3>JupyterLab as an Extensible Application<a class="headerlink" href="#jupyterlab-as-an-extensible-application" title="Link to this heading">#</a></h3>
+<p>JupyterLab is an <strong>extensible application</strong>, meaning that its functionality can be expanded through the installation of additional software components called <strong>extensions</strong>. Some extensions provide entirely new capabilities, while others enhance or modify existing features of JupyterLab.</p>
+<p>Examples of functionality that JupyterLab extensions can provide include:</p>
+<ul class="simple">
+<li><p>Integration with version control systems such as Git.</p></li>
+<li><p>Integration with online services such as GitHub.</p></li>
+<li><p>AI-assisted code generation and analysis.</p></li>
+<li><p>Specialized data visualization tools.</p></li>
+<li><p>Interactive tools for exploring scientific data.</p></li>
+<li><p>Additional file viewers and editors.</p></li>
+<li><p>Themes and other modifications to the user interface.</p></li>
+</ul>
+<p>One of the advantages of an extensible application is that we do not need to install every tool we might eventually use. We can start with a basic installation and add functionality as our needs evolve.</p>
 </section>
 <section id="customizing-the-jupyterlab-interface">
 <h3>Customizing the JupyterLab Interface<a class="headerlink" href="#customizing-the-jupyterlab-interface" title="Link to this heading">#</a></h3>
+<p>Before installing additional extensions, it is worth exploring some of the customization options that are already available in JupyterLab.</p>
+<p>JupyterLab provides a flexible interface that allows us to arrange notebooks, text editors, terminals, file browsers, and other tools within our workspace. For example, we can:</p>
+<ul class="simple">
+<li><p>Display multiple notebooks side by side.</p></li>
+<li><p>Move tabs to different areas of the workspace.</p></li>
+<li><p>Collapse or expand the left and right sidebars.</p></li>
+<li><p>Change the appearance of JupyterLab using different themes.</p></li>
+<li><p>Adjust font sizes and other display preferences.</p></li>
+</ul>
+<p>These features can be particularly useful when working on scientific computing projects. For example, we might want to display a notebook alongside a data file, compare two versions of a notebook, or work with a notebook while simultaneously monitoring a terminal.</p>
 </section>
 <section id="settings-and-keyboard-shortcuts">
 <h3>Settings and Keyboard Shortcuts<a class="headerlink" href="#settings-and-keyboard-shortcuts" title="Link to this heading">#</a></h3>
+<p>JupyterLab provides a number of options for controlling the appearance and behavior of the application through the <strong>Settings</strong> menu.</p>
+<p>The <strong>Settings Editor</strong> provides access to settings associated with different components of JupyterLab. These include settings for notebooks, text editors, the file browser, terminals, and installed extensions.</p>
+<p>JupyterLab also provides numerous keyboard shortcuts that allow us to perform common tasks without navigating through menus. We have already encountered some of these while working with notebooks, such as using <code class="docutils literal notranslate"><span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">Enter</span></code> to execute a cell.</p>
+<p>We can view and customize keyboard shortcuts through the Settings Editor. As you become more familiar with JupyterLab, you may find that learning a few additional keyboard shortcuts can significantly improve your workflow.</p>
+<p>You are encouraged to explore these settings as you work through this course and develop a computing environment that works well for you.</p>
 </section>
 <section id="jupyterlab-extensions-and-python-packages">
 <h3>JupyterLab Extensions and Python Packages<a class="headerlink" href="#jupyterlab-extensions-and-python-packages" title="Link to this heading">#</a></h3>
+<p>In previous sections, we installed Python packages such as NumPy, Matplotlib, and Requests to provide additional functionality to our Python programs. Although many JupyterLab extensions are also distributed as Python packages and can be installed using Conda or pip, they serve a somewhat different purpose.</p>
+<p>A Python package such as NumPy provides functionality that we can access from within our Python code. A JupyterLab extension typically provides functionality to the JupyterLab application itself.</p>
+<p>This distinction is particularly important because we have created two separate Conda environments for this course.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Conda Environment</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Examples of Installed Software</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jlab</span></code></p></td>
+<td><p>Runs the JupyterLab application and its server</p></td>
+<td><p>JupyterLab and JupyterLab extensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">myenv</span></code></p></td>
+<td><p>Provides the Python kernel used by our notebooks</p></td>
+<td><p>NumPy, Matplotlib, Requests, and IPykernel</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When we install a Python package that we want to import into a notebook, we generally install it in the environment associated with that notebook’s kernel (<code class="docutils literal notranslate"><span class="pre">myenv</span></code>).</p>
+<p>When we install an extension that provides additional functionality to the JupyterLab application, we generally install it in the environment from which we run JupyterLab (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>).</p>
+<p>Some extensions may also require supporting packages to be installed in the kernel environment. We should therefore consult the installation instructions for each extension to determine where its components need to be installed.</p>
+<p>In the following sections, we will explore several JupyterLab extensions that will be useful in this course, including extensions that support version control, integration with GitHub, and the use of artificial intelligence in scientific computing.</p>
 </section>
 </section>
 <section id="working-with-jupyterlab-extensions">
 <h2>1.7.2 Working with JupyterLab Extensions<a class="headerlink" href="#working-with-jupyterlab-extensions" title="Link to this heading">#</a></h2>
+<p>Now that we have explored some of the built-in customization options of JupyterLab, we will look at how we can extend its functionality by installing additional software. Much like the Python packages we have installed in our Conda environments, JupyterLab extensions are developed and maintained by members of a larger software development community.</p>
+<p>As we work on different scientific computing projects, we may encounter extensions that provide tools particularly useful to our work.</p>
 <section id="discovering-jupyterlab-extensions">
 <h3>Discovering JupyterLab Extensions<a class="headerlink" href="#discovering-jupyterlab-extensions" title="Link to this heading">#</a></h3>
+<p>There are several ways to discover JupyterLab extensions:</p>
+<ul class="simple">
+<li><p>The Extension Manager within JupyterLab.</p></li>
+<li><p><a class="reference external" href="https://pypi.org/">PyPI (Python Package Index)</a>.</p></li>
+<li><p><a class="reference external" href="https://conda-forge.org/">conda-forge</a>.</p></li>
+<li><p><a class="reference external" href="https://github.com/">GitHub</a>.</p></li>
+<li><p>Online documentation, tutorials, and scientific computing communities.</p></li>
+</ul>
+<p>Many extensions are open-source projects hosted on GitHub. In the previous section of this module, we learned how to explore GitHub repositories. When considering whether to install an extension, we can often learn a great deal about it by examining its GitHub repository, including its README file, documentation, release history, and reported issues.</p>
+<p>Before installing an extension, we should consider:</p>
+<ul class="simple">
+<li><p>What functionality does it provide?</p></li>
+<li><p>Is it compatible with our version of JupyterLab?</p></li>
+<li><p>Is it actively maintained?</p></li>
+<li><p>What additional software or services does it require?</p></li>
+<li><p>Do we trust the developers and the source of the software?</p></li>
+</ul>
+<p>Keep in mind that installing an extension allows additional software to execute within our computing environment. We should exercise the same care when installing extensions as we do when installing other software on our computers.</p>
 </section>
 <section id="the-jupyterlab-extension-manager">
 <h3>The JupyterLab Extension Manager<a class="headerlink" href="#the-jupyterlab-extension-manager" title="Link to this heading">#</a></h3>
+<p>JupyterLab provides a graphical interface for discovering and managing extensions called the <strong>Extension Manager</strong>. It can be accessed by clicking the puzzle piece icon in the left sidebar of JupyterLab.</p>
+<p>The Extension Manager allows us to:</p>
+<ul class="simple">
+<li><p>Search for available extensions.</p></li>
+<li><p>View installed extensions.</p></li>
+<li><p>Install and uninstall extensions.</p></li>
+<li><p>Enable and disable extensions.</p></li>
+<li><p>Identify available updates.</p></li>
+</ul>
+<p>When you first access the Extension Manager, you may encounter a warning concerning the installation of third-party software. This is because extensions can execute code within your computing environment, and you should only install extensions from sources you trust.</p>
+<p>Beginning with JupyterLab 4, the default Extension Manager uses PyPI as its source of available extensions and <code class="docutils literal notranslate"><span class="pre">pip</span></code> as its package installer. Although we are working within a Conda environment, installing an extension through the default Extension Manager is therefore a pip-based installation.</p>
+<p>The Extension Manager does not guarantee that an extension is compatible with our installed version of JupyterLab. We should consult the documentation associated with an extension before installing it.</p>
+<p>For additional information, see the <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/extensions.html">JupyterLab Extensions documentation</a>.</p>
 </section>
 <section id="installing-extensions-from-the-terminal">
 <h3>Installing Extensions from the Terminal<a class="headerlink" href="#installing-extensions-from-the-terminal" title="Link to this heading">#</a></h3>
+<p>We can also install JupyterLab extensions directly from a terminal. This is similar to the process we used when installing Python packages earlier in this module.</p>
+<p>Most modern JupyterLab extensions are distributed as <strong>prebuilt extensions</strong>. These contain the components needed by JupyterLab in a form that does not require us to build the extension ourselves. They can often be installed using either Conda or pip.</p>
+<p>To install an extension available through conda-forge, we could use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+conda<span class="w"> </span>install<span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>package-name
+</pre></div>
+</div>
+<p>Alternatively, if the extension is distributed through PyPI, we could use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>package-name
+</pre></div>
+</div>
+<p>In these examples, <code class="docutils literal notranslate"><span class="pre">package-name</span></code> is a placeholder that would be replaced with the actual name of the package we wish to install.</p>
+<p>As we discussed when installing Python packages, the same software may be available through both conda-forge and PyPI. In this course, we generally prefer conda-forge when a suitable package is available and use pip when necessary.</p>
+<p>You may encounter older tutorials that use commands such as:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>labextension<span class="w"> </span>install<span class="w"> </span>extension-name
+</pre></div>
+</div>
+<p>These instructions are associated with installing <strong>source extensions</strong>, which can require Node.js and rebuilding components of the JupyterLab application. We will primarily work with prebuilt extensions in this course and will follow the current installation instructions provided by their developers.</p>
+<p>After installing an extension, we may need to shut down and restart JupyterLab for the new functionality to become available.</p>
 </section>
 <section id="extensions-and-conda-environments">
 <h3>Extensions and Conda Environments<a class="headerlink" href="#extensions-and-conda-environments" title="Link to this heading">#</a></h3>
+<p>When we installed Miniconda and JupyterLab earlier in this module, we created two separate Conda environments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">jlab</span></code>, which provides the software needed to run JupyterLab.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">myenv</span></code>, which provides the Python kernel and scientific computing packages used by our notebooks.</p></li>
+</ul>
+<p>Because JupyterLab extensions generally extend the functionality of the JupyterLab application rather than that of the Python kernel, we will typically install them in our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment.</p>
+<p>Recall that we can install a package into a Conda environment without activating that environment by specifying its name using the <code class="docutils literal notranslate"><span class="pre">-n</span></code> option.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>package-name
+</pre></div>
+</div>
+<p>When using the graphical Extension Manager, packages are normally installed into the Python environment running the JupyterLab server, which in our case is <code class="docutils literal notranslate"><span class="pre">jlab</span></code>.</p>
+<p>Some extensions require additional Python packages to be installed in the environment running the notebook kernel. In these cases, we may need to install software into both <code class="docutils literal notranslate"><span class="pre">jlab</span></code> and <code class="docutils literal notranslate"><span class="pre">myenv</span></code>.</p>
+<p>It is important to understand which component of our computing environment a package is intended to support before installing it.</p>
 </section>
 <section id="managing-updating-and-removing-extensions">
 <h3>Managing, Updating, and Removing Extensions<a class="headerlink" href="#managing-updating-and-removing-extensions" title="Link to this heading">#</a></h3>
+<p>As our scientific computing environment evolves, we may want to update extensions, temporarily disable them, or remove them entirely.</p>
+<section id="viewing-installed-extensions">
+<h4>Viewing Installed Extensions<a class="headerlink" href="#viewing-installed-extensions" title="Link to this heading">#</a></h4>
+<p>In addition to viewing installed extensions through the Extension Manager, we can list them from</p>
+</section>
 </section>
 </section>
 <section id="integrating-git-and-github-into-jupyterlab">
 <h2>1.7.3 Integrating Git and GitHub into JupyterLab<a class="headerlink" href="#integrating-git-and-github-into-jupyterlab" title="Link to this heading">#</a></h2>
+<p>In Section 1.6, we learned how to use Git from the terminal to manage local repositories and interact with remote repositories hosted on GitHub. Because much of our scientific computing work in this course will take place within JupyterLab, it would be convenient to perform many of these operations without leaving the JupyterLab interface.</p>
+<p>In this section, we will explore two extensions that integrate Git and GitHub functionality into JupyterLab.</p>
 <section id="the-jupyterlab-git-extension">
 <h3>The JupyterLab Git Extension<a class="headerlink" href="#the-jupyterlab-git-extension" title="Link to this heading">#</a></h3>
+<p>The <a class="reference external" href="https://github.com/jupyterlab/jupyterlab-git">JupyterLab Git extension</a> provides a graphical interface for working with Git repositories from within JupyterLab.</p>
+<p>Using this extension, we can perform many of the Git operations we learned in the previous section, including:</p>
+<ul class="simple">
+<li><p>Initializing local repositories.</p></li>
+<li><p>Cloning remote repositories.</p></li>
+<li><p>Examining the status of a repository.</p></li>
+<li><p>Examining changes made to individual files.</p></li>
+<li><p>Staging and committing changes.</p></li>
+<li><p>Viewing commit history.</p></li>
+<li><p>Pulling changes from a remote repository.</p></li>
+<li><p>Pushing changes to a remote repository.</p></li>
+<li><p>Creating and switching between branches.</p></li>
+</ul>
+<p>It is important to understand that this extension does not replace Git. It provides a graphical interface through which we interact with Git. Whether we perform an operation using the terminal or the JupyterLab Git extension, we are interacting with the same underlying repository.</p>
+<p>We can move between these two interfaces as we work. For example, we might make a commit using the JupyterLab Git extension and then use the terminal to examine the commit history.</p>
 </section>
 <section id="installing-the-git-extension">
 <h3>Installing the Git Extension<a class="headerlink" href="#installing-the-git-extension" title="Link to this heading">#</a></h3>
+<p>Because the Git extension provides functionality to the JupyterLab application, we will install it in our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment rather than our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment.</p>
+<p>First, save your work and shut down the JupyterLab server.</p>
+<p>From your Ubuntu terminal (Windows users) or Terminal application (macOS users), execute the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+conda<span class="w"> </span>install<span class="w"> </span>--override-channels<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab-git
+</pre></div>
+</div>
+<p>Once the installation is complete, we can verify that the extension has been installed using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>labextension<span class="w"> </span>list
+</pre></div>
+</div>
+<p>We can also examine the server-side extensions installed in our environment using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>server<span class="w"> </span>extension<span class="w"> </span>list
+</pre></div>
+</div>
+<p>The JupyterLab Git extension has both a <strong>frontend component</strong>, which provides the graphical interface in our browser, and a <strong>server-side component</strong>, which interacts with Git and the files on our computer.</p>
+<p>Now restart JupyterLab from your home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<p>You should see a new Git icon in the left sidebar and a Git menu in the menu bar.</p>
 </section>
 <section id="exploring-the-git-interface">
 <h3>Exploring the Git Interface<a class="headerlink" href="#exploring-the-git-interface" title="Link to this heading">#</a></h3>
+<p>Open the Git panel by clicking the Git icon in the left sidebar. The information displayed in this panel depends on the directory we are currently viewing in the JupyterLab File Browser.</p>
+<p>If we navigate to a directory that is part of a Git repository, the Git panel will display information about that repository. If we navigate to a directory that is not part of a Git repository, we may be presented with options for initializing or cloning a repository.</p>
+<p>Navigate to the <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> directory containing your local copy of the course repository.</p>
+<p>Explore the Git panel and locate the following features:</p>
+<ul class="simple">
+<li><p>The current Git branch.</p></li>
+<li><p>Controls for pulling and pushing changes.</p></li>
+<li><p>Untracked files.</p></li>
+<li><p>Changed files that have not been staged.</p></li>
+<li><p>Staged files.</p></li>
+<li><p>The commit message field.</p></li>
+<li><p>The repository’s commit history.</p></li>
+</ul>
+<p>These features correspond to Git concepts and commands that we introduced in Section 1.6.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Git Operation</p></th>
+<th class="head"><p>Terminal Command</p></th>
+<th class="head"><p>JupyterLab Git Interface</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Examine repository status</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
+<td><p>Git panel</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initialize a repository</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code></p></td>
+<td><p>Initialize repository</p></td>
+</tr>
+<tr class="row-even"><td><p>Clone a repository</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code></p></td>
+<td><p>Clone repository</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stage changes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code></p></td>
+<td><p>Stage file controls</p></td>
+</tr>
+<tr class="row-even"><td><p>Commit changes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code></p></td>
+<td><p>Commit message and commit button</p></td>
+</tr>
+<tr class="row-odd"><td><p>Examine commit history</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code></p></td>
+<td><p>History panel</p></td>
+</tr>
+<tr class="row-even"><td><p>Examine file differences</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p>File comparison tools</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pull remote changes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code></p></td>
+<td><p>Pull button</p></td>
+</tr>
+<tr class="row-even"><td><p>Push local commits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code></p></td>
+<td><p>Push button</p></td>
+</tr>
+<tr class="row-odd"><td><p>Switch branches</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">switch</span></code></p></td>
+<td><p>Branch selection controls</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although the graphical interface may make some of these operations easier to perform, the underlying concepts of Git remain the same.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Two Interfaces to the Same Repository</h4>
+<ol>
+<li>Navigate to your <code>py4sci</code> directory using 
+the JupyterLab File Browser.</li>
+<li>Open the Git panel and identify the current branch 
+and the status of the repository.</li>
+<li>Examine the repository's commit history.</li>
+<li>Open a terminal and execute the following commands:</li>
+</ol>
+<pre><code>cd ~/py4sci
+git status
+git log --oneline -5</code></pre>
+<p>Compare the information displayed in the terminal 
+with that displayed in the JupyterLab Git panel. Are 
+we interacting with two different repositories?</p>
+<div class="alert alert-block alert-success">
+<details>
+<summary>Show Answer</summary>
+<p>No. Both interfaces are interacting with the same 
+local Git repository. The JupyterLab Git extension 
+provides a graphical interface to Git, while the 
+terminal provides a command-line interface.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="managing-local-and-remote-repositories">
 <h3>Managing Local and Remote Repositories<a class="headerlink" href="#managing-local-and-remote-repositories" title="Link to this heading">#</a></h3>
+<p>Recall that we have established two separate directories in our home directory for this course:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~
+├── py4sci/
+└── my_work/
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> directory contains a local clone of the course repository hosted on GitHub. The <code class="docutils literal notranslate"><span class="pre">my_work</span></code> directory contains our personal work.</p>
+<p>The JupyterLab Git extension can interact with any Git repository that we can access through the JupyterLab File Browser.</p>
+<section id="updating-the-course-repository">
+<h4>Updating the Course Repository<a class="headerlink" href="#updating-the-course-repository" title="Link to this heading">#</a></h4>
+<p>When new course materials become available, we can update our local copy of the course repository by navigating to <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> in the File Browser and clicking the Pull button in the Git panel.</p>
+<p>This performs the same operation as executing the following commands from a terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/py4sci
+git<span class="w"> </span>pull
+</pre></div>
+</div>
+<p>Remember that we should not make changes to the notebooks in our local copy of the course repository. Instead, we should copy the materials we wish to work on into our <code class="docutils literal notranslate"><span class="pre">my_work</span></code> directory.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Updating the Course Repository</h4>
+<ol>
+<li>Navigate to your <code>py4sci</code> directory in 
+the JupyterLab File Browser.</li>
+<li>Open the Git panel and click the Pull button.</li>
+<li>Open a terminal and execute:</li>
+</ol>
+<pre><code>cd ~/py4sci
+git pull</code></pre>
+<p>What do you expect Git to report when you execute 
+the second pull operation?</p>
+<div class="alert alert-block alert-success">
+<details>
+<summary>Show Answer</summary>
+<p>Git should normally report that the repository is 
+already up to date, because we have just pulled any 
+available changes using the JupyterLab Git extension. 
+Both operations update the same local repository.</p>
+</details>
+</div>
+</div>
+</section>
+<section id="managing-your-own-repositories">
+<h4>Managing Your Own Repositories<a class="headerlink" href="#managing-your-own-repositories" title="Link to this heading">#</a></h4>
+<p>We can also use the JupyterLab Git extension to manage our personal scientific computing projects.</p>
+<p>If a directory is part of a local Git repository, we can use the Git panel to stage and commit changes as we work. If that repository is connected to a remote repository on GitHub, we can also pull and push changes through the Git panel.</p>
+<p>We should remember that saving a file, committing a change, and pushing a commit are three different operations.</p>
+<ul class="simple">
+<li><p><strong>Saving</strong> writes changes to a file in our working directory.</p></li>
+<li><p><strong>Committing</strong> records staged changes in the history of our local repository.</p></li>
+<li><p><strong>Pushing</strong> transfers local commits to a remote repository.</p></li>
+</ul>
+<p>These operations have the same meaning whether we perform them through a graphical interface or a terminal.</p>
+</section>
+<section id="authenticating-with-github">
+<h4>Authenticating with GitHub<a class="headerlink" href="#authenticating-with-github" title="Link to this heading">#</a></h4>
+<p>When interacting with remote repositories, we may need to authenticate with GitHub. If we have already configured Git authentication as described in Section 1.6, the Git extension can generally make use of that configuration.</p>
+<p>Depending on how authentication has been configured, the extension may prompt us for additional credentials.</p>
+<p>We do not need to install the JupyterLab GitHub extension to push or pull changes from a GitHub repository using the JupyterLab Git extension.</p>
+</section>
 </section>
 <section id="examining-changes-to-jupyter-notebooks">
 <h3>Examining Changes to Jupyter Notebooks<a class="headerlink" href="#examining-changes-to-jupyter-notebooks" title="Link to this heading">#</a></h3>
+<p>One particularly useful feature of the JupyterLab Git extension is its ability to display differences between versions of Jupyter notebooks.</p>
+<p>In Section 1.5, we learned that Jupyter notebooks can contain code cells, Markdown cells, and the output generated by executing code. A notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>) file stores this information, along with additional metadata, using a structured text format called <strong>JSON (JavaScript Object Notation)</strong>.</p>
+<p>When we use the standard <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command to examine changes to a notebook, Git normally treats the notebook as a text file. Consequently, we may see changes to the underlying JSON structure rather than a representation of the notebook that is easy for us to interpret.</p>
+<p>The JupyterLab Git extension provides notebook-aware comparison tools based on <a class="reference external" href="https://nbdime.readthedocs.io/en/latest/">nbdime</a>, a software project developed specifically for comparing and merging Jupyter notebooks.</p>
+<p>These tools allow us to examine changes to:</p>
+<ul class="simple">
+<li><p>Code cells.</p></li>
+<li><p>Markdown cells.</p></li>
+<li><p>Cell outputs.</p></li>
+<li><p>Cell additions and deletions.</p></li>
+<li><p>Notebook metadata.</p></li>
+</ul>
+<p>This is particularly useful in scientific computing, where changes to a notebook may involve not only changes to our code but also changes to our computational results, graphs, and interpretation of those results.</p>
+<p>Before committing changes to a notebook, it is often useful to examine the differences between the current version and the version previously recorded in Git.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Comparing Versions of a Notebook</h4>
+<p>For this activity, use a notebook in a personal 
+Git repository, not the course repository.</p>
+<ol>
+<li>Open a notebook that has previously been committed 
+to your local repository.</li>
+<li>Modify a Markdown cell.</li>
+<li>Modify and execute a code cell.</li>
+<li>Save the notebook.</li>
+<li>Locate the changed notebook in the Git panel and 
+open the file comparison view.</li>
+<li>Examine the differences between the two versions 
+of the notebook.</li>
+<li>Open a terminal, navigate to the repository, and 
+execute <code>git diff</code> to compare the results 
+with those displayed by the graphical interface.</li>
+</ol>
+<p>Which interface makes it easier to identify changes 
+to the notebook's code, narrative, and computational 
+output?</p>
+</div>
 </section>
 <section id="the-jupyterlab-github-extension">
 <h3>The JupyterLab GitHub Extension<a class="headerlink" href="#the-jupyterlab-github-extension" title="Link to this heading">#</a></h3>
+<p>The <a class="reference external" href="https://github.com/jupyterlab/jupyterlab-github">JupyterLab GitHub extension</a> serves a different purpose from the JupyterLab Git extension.</p>
+<p>While the Git extension allows us to manage local repositories and synchronize them with remote repositories, the GitHub extension allows us to browse repositories hosted on GitHub directly from within JupyterLab.</p>
+<p>Using the GitHub extension, we can:</p>
+<ul class="simple">
+<li><p>Explore repositories belonging to GitHub users and organizations.</p></li>
+<li><p>Navigate the directory structures of remote repositories.</p></li>
+<li><p>Open files hosted in those repositories.</p></li>
+<li><p>Open and execute Jupyter notebooks hosted on GitHub without cloning the entire repository.</p></li>
+</ul>
+<p>This can be particularly useful when exploring scientific computing resources that other researchers and educators have made available on GitHub.</p>
+<p>However, the GitHub extension is not a complete replacement for the GitHub website, nor does it provide the same repository management functionality as the Git extension.</p>
+<p>The following table summarizes the distinction between these two extensions.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Functionality</p></th>
+<th class="head"><p>JupyterLab Git</p></th>
+<th class="head"><p>JupyterLab GitHub</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Browse local Git repositories</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stage and commit changes</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Push and pull changes</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Examine local repository history</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Compare notebook versions</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Browse remote GitHub repositories without cloning</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Open notebooks directly from GitHub</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="installing-the-github-extension-optional">
+<h4>Installing the GitHub Extension (Optional)<a class="headerlink" href="#installing-the-github-extension-optional" title="Link to this heading">#</a></h4>
+<p>If you wish to explore this extension, you can install it in your <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment using the following commands after shutting down JupyterLab:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>jupyterlab-github
+</pre></div>
+</div>
+<p>After restarting JupyterLab, you should see an additional GitHub file browser in the left sidebar.</p>
+<p>GitHub places limits on the number of requests that can be made to its services without authentication. If you intend to use this extension extensively or access private repositories, you should consult the extension’s documentation for instructions on configuring authentication.</p>
+<p>When executing notebooks obtained from GitHub, remember that you are executing code written by someone else on your computer. Always examine the code and make sure you trust its source before executing it.</p>
+<p>For most of our work in this course, we will use the JupyterLab Git extension to manage our repositories and the GitHub website to explore remote repositories. The JupyterLab GitHub extension provides an additional option for accessing scientific computing resources directly from within JupyterLab.</p>
+</section>
 </section>
 </section>
 <section id="integrating-artificial-intelligence-into-jupyterlab">
 <h2>1.7.4 Integrating Artificial Intelligence into JupyterLab<a class="headerlink" href="#integrating-artificial-intelligence-into-jupyterlab" title="Link to this heading">#</a></h2>
+<p>The emergence of generative artificial intelligence (AI) is changing the way scientists develop computer programs, analyze data, and learn to use new computational tools. We can now interact with software that generates computer code, explains unfamiliar programming concepts, assists in identifying errors, and helps us develop computational approaches to scientific problems.</p>
+<p>Throughout this course, we will be using AI to assist us in learning Python and applying it to scientific problems. Our objective is not simply to use AI to generate computer programs, but to develop the knowledge and skills needed to work effectively with AI as part of our scientific computing environment.</p>
 <section id="external-and-integrated-ai-assistants">
 <h3>External and Integrated AI Assistants<a class="headerlink" href="#external-and-integrated-ai-assistants" title="Link to this heading">#</a></h3>
+<p>There are several ways in which we can incorporate AI into our scientific computing workflow.</p>
+<p>Many of you may already have experience working with AI assistants through web-based applications such as:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://chatgpt.com/">ChatGPT</a> from OpenAI.</p></li>
+<li><p><a class="reference external" href="https://claude.ai/">Claude</a> from Anthropic.</p></li>
+<li><p><a class="reference external" href="https://gemini.google.com/">Gemini</a> from Google.</p></li>
+<li><p><a class="reference external" href="https://copilot.microsoft.com/">Microsoft Copilot</a>.</p></li>
+</ul>
+<p>We can use these applications alongside JupyterLab by opening them in separate browser tabs or windows. We can ask questions, generate code, and transfer information between the AI application and our Jupyter notebooks.</p>
+<p>Although this can be a very effective way to work, we often need to provide the AI assistant with information about our computing environment, the code we have already developed, and any errors we encounter.</p>
+<p>An alternative approach is to integrate an AI assistant directly into our scientific computing application.</p>
+<p>An integrated AI assistant may have access to information within our computing workspace, including:</p>
+<ul class="simple">
+<li><p>The contents of the notebook we are working on.</p></li>
+<li><p>Code and Markdown cells.</p></li>
+<li><p>Output generated by executing code.</p></li>
+<li><p>Error messages generated by Python.</p></li>
+<li><p>Other files within our project.</p></li>
+</ul>
+<p>The information made available to the AI assistant is part of what we refer to as its <strong>context</strong>. The context available to an integrated AI assistant depends on the capabilities of the software and how it has been configured.</p>
+<p>By integrating AI into JupyterLab, we can potentially reduce the amount of information we need to manually transfer between applications and develop a more interactive scientific computing workflow.</p>
+<p>These two approaches are not mutually exclusive. We may find it useful to work with both external and integrated AI assistants, depending on the nature of the problem we are trying to solve.</p>
 </section>
 <section id="ai-models-providers-and-interfaces">
 <h3>AI Models, Providers, and Interfaces<a class="headerlink" href="#ai-models-providers-and-interfaces" title="Link to this heading">#</a></h3>
+<p>Before integrating AI into JupyterLab, it is useful to distinguish between an AI model, an AI service provider, and the interface through which we interact with the AI.</p>
+<section id="ai-models">
+<h4>AI Models<a class="headerlink" href="#ai-models" title="Link to this heading">#</a></h4>
+<p>A <strong>large language model (LLM)</strong> is a type of artificial intelligence model trained on large collections of data to process and generate language, including computer code.</p>
+<p>Examples of large language model families include:</p>
+<ul class="simple">
+<li><p>GPT, developed by OpenAI.</p></li>
+<li><p>Claude, developed by Anthropic.</p></li>
+<li><p>Gemini, developed by Google.</p></li>
+<li><p>Llama, developed by Meta.</p></li>
+<li><p>DeepSeek, developed by DeepSeek.</p></li>
+<li><p>Qwen, developed by Alibaba.</p></li>
+</ul>
+<p>There are many different AI models, and even within a particular model family there may be multiple models with different capabilities, computational requirements, and costs.</p>
+<p>Some models are particularly well suited to programming, while others may be better suited to reasoning, analyzing documents, interpreting images, or performing other tasks.</p>
+</section>
+<section id="ai-providers">
+<h4>AI Providers<a class="headerlink" href="#ai-providers" title="Link to this heading">#</a></h4>
+<p>An AI service provider makes one or more AI models available for us to use.</p>
+<p>Some organizations develop their own models and provide access to those models through online services. Other providers make models developed by multiple organizations available through a common service.</p>
+<p>For example, GitHub Copilot is an AI-assisted programming service that can provide access to models developed by different organizations.</p>
+<p>Access to an AI service may require:</p>
+<ul class="simple">
+<li><p>Creating a user account.</p></li>
+<li><p>Authenticating with an existing account.</p></li>
+<li><p>Obtaining an API key.</p></li>
+<li><p>Purchasing a subscription or paying according to usage.</p></li>
+</ul>
+<p>There are also ways to run certain AI models locally on our own computers, although the computational resources required depend on the model.</p>
+</section>
+<section id="ai-interfaces">
+<h4>AI Interfaces<a class="headerlink" href="#ai-interfaces" title="Link to this heading">#</a></h4>
+<p>An AI interface is the software through which we interact with an AI model or service.</p>
+<p>An interface may take the form of:</p>
+<ul class="simple">
+<li><p>A web-based chat application.</p></li>
+<li><p>A mobile or desktop application.</p></li>
+<li><p>An extension to a programming environment such as JupyterLab.</p></li>
+<li><p>A command-line application.</p></li>
+<li><p>An Application Programming Interface (API) that we access from our Python code.</p></li>
+</ul>
+<p>The same underlying AI model may be accessible through several different interfaces. Likewise, a single interface may allow us to select from several different models.</p>
+<p>The following table illustrates some of these relationships.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>AI Model Family</p></th>
+<th class="head"><p>Model Developer</p></th>
+<th class="head"><p>Example Service or Application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GPT</p></td>
+<td><p>OpenAI</p></td>
+<td><p>ChatGPT, OpenAI API</p></td>
+</tr>
+<tr class="row-odd"><td><p>Claude</p></td>
+<td><p>Anthropic</p></td>
+<td><p>Claude, Anthropic API</p></td>
+</tr>
+<tr class="row-even"><td><p>Gemini</p></td>
+<td><p>Google</p></td>
+<td><p>Gemini, Gemini API</p></td>
+</tr>
+<tr class="row-odd"><td><p>Multiple model families</p></td>
+<td><p>Various organizations</p></td>
+<td><p>GitHub Copilot</p></td>
+</tr>
+<tr class="row-even"><td><p>Locally hosted models</p></td>
+<td><p>Various organizations</p></td>
+<td><p>Ollama</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When we install an AI extension into JupyterLab, we are not necessarily installing an AI model on our computer. We are typically installing software that enables JupyterLab to communicate with an AI model running elsewhere, although some extensions also support locally hosted models.</p>
+<p>This distinction will become increasingly important as we explore how Python programs can interact with online computational resources through APIs.</p>
+</section>
 </section>
 <section id="ai-assisted-programming">
 <h3>AI-Assisted Programming<a class="headerlink" href="#ai-assisted-programming" title="Link to this heading">#</a></h3>
+<p>AI can assist us at many different stages in the development of a computer program. We can use AI not only to generate code, but also to help us understand, evaluate, and improve code.</p>
+<p>Some examples of how we might use AI in scientific computing include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Learning Python</p></td>
+<td><p>Explain how a Python <code class="docutils literal notranslate"><span class="pre">for</span></code> loop works.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Generating code</p></td>
+<td><p>Write a program that reads data from a CSV file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Debugging</p></td>
+<td><p>Explain why a Python program generates an error.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exploring packages</p></td>
+<td><p>Identify NumPy functions that can calculate statistical properties of a dataset.</p></td>
+</tr>
+<tr class="row-even"><td><p>Visualizing data</p></td>
+<td><p>Generate Matplotlib code to plot experimental measurements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Documenting code</p></td>
+<td><p>Generate a Markdown cell explaining what a code cell does.</p></td>
+</tr>
+<tr class="row-even"><td><p>Accessing scientific data</p></td>
+<td><p>Develop Python code that retrieves chemical information from PubChem.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Analyzing experimental data</p></td>
+<td><p>Suggest computational approaches for determining a reaction rate constant.</p></td>
+</tr>
+<tr class="row-even"><td><p>Evaluating code</p></td>
+<td><p>Identify assumptions and potential sources of error in a data analysis program.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="communicating-with-ai">
+<h4>Communicating with AI<a class="headerlink" href="#communicating-with-ai" title="Link to this heading">#</a></h4>
+<p>The instructions and information we provide to an AI assistant are referred to as a <strong>prompt</strong>.</p>
+<p>The quality and usefulness of an AI-generated response often depend on the information we provide in our prompt. Consider the following two prompts:</p>
+<blockquote>
+<div><p>Write Python code to plot some data.</p>
+</div></blockquote>
+<p>and:</p>
+<blockquote>
+<div><p>Write Python code for a Jupyter notebook that uses NumPy and Matplotlib to plot the concentration of a reactant undergoing a first-order reaction. Use an initial concentration of 1.0 mol/L and a rate constant of 0.25 s⁻¹. Generate time values from 0 to 20 seconds and label both axes with the appropriate units. Explain the purpose of each line of code.</p>
+</div></blockquote>
+<p>The second prompt provides considerably more context. It identifies the computing environment, the Python packages we wish to use, the scientific problem, the relevant parameters, and the desired output.</p>
+<p>As we develop our knowledge of Python and scientific computing, we will become better able to communicate our objectives to AI assistants, evaluate their responses, and refine our prompts.</p>
+</section>
+<section id="using-ai-to-learn-python">
+<h4>Using AI to Learn Python<a class="headerlink" href="#using-ai-to-learn-python" title="Link to this heading">#</a></h4>
+<p>There is an important distinction between using AI to complete a programming task and using AI to learn how to complete a programming task.</p>
+<p>When we encounter a programming concept that we do not understand, we can ask AI to explain that concept, provide examples, or help us develop a solution one step at a time.</p>
+<p>For example, rather than asking AI to write an entire program, we might ask it to:</p>
+<ul class="simple">
+<li><p>Explain a particular line of code.</p></li>
+<li><p>Provide a hint without revealing the complete solution.</p></li>
+<li><p>Explain the difference between two approaches to solving a problem.</p></li>
+<li><p>Generate a simple example that illustrates a programming concept.</p></li>
+<li><p>Create an exercise that allows us to practice a newly acquired skill.</p></li>
+</ul>
+<p>One of our objectives in this course is to develop the foundational knowledge of Python that will enable us to use AI effectively. The more we understand about Python, our computing environment, and the scientific problems we are investigating, the better prepared we will be to work with AI.</p>
+</section>
+<section id="evaluating-ai-generated-code-and-scientific-results">
+<h4>Evaluating AI-Generated Code and Scientific Results<a class="headerlink" href="#evaluating-ai-generated-code-and-scientific-results" title="Link to this heading">#</a></h4>
+<p>AI-generated code is not necessarily correct. An AI assistant may generate code that contains errors, uses nonexistent functions, makes inappropriate assumptions, or produces scientifically invalid results.</p>
+<p>A program that executes without generating an error does not necessarily produce a correct answer.</p>
+<p>When using AI to assist with scientific computing, we need to evaluate both the computational and scientific aspects of the results. We should consider questions such as:</p>
+<ul class="simple">
+<li><p>Does the code perform the task we intended?</p></li>
+<li><p>Are the mathematical equations appropriate?</p></li>
+<li><p>Are the units consistent?</p></li>
+<li><p>Are the assumptions scientifically reasonable?</p></li>
+<li><p>Does the program produce the expected results when tested with known values?</p></li>
+<li><p>Can another scientist reproduce our results?</p></li>
+</ul>
+<p>We are also responsible for understanding what information we make available to an AI service. Passwords, API keys, confidential information, and sensitive or unpublished research data should not be shared with external AI services without appropriate authorization.</p>
+<p>AI is a tool that can assist us in conducting scientific work, but we remain responsible for the validity of that work.</p>
+</section>
 </section>
 <section id="notebook-intelligence-and-other-ai-extensions">
 <h3>Notebook Intelligence and Other AI Extensions<a class="headerlink" href="#notebook-intelligence-and-other-ai-extensions" title="Link to this heading">#</a></h3>
+<p>Several software projects have been developed to integrate artificial intelligence into the Jupyter ecosystem. Two of these are Notebook Intelligence and Jupyter AI.</p>
+<section id="notebook-intelligence">
+<h4>Notebook Intelligence<a class="headerlink" href="#notebook-intelligence" title="Link to this heading">#</a></h4>
+<p><a class="reference external" href="https://github.com/plmbr/notebook-intelligence">Notebook Intelligence (NBI)</a> is an open-source project that provides an AI-assisted computing interface within JupyterLab.</p>
+<p>Notebook Intelligence was initially developed to integrate GitHub Copilot into JupyterLab but has subsequently expanded to support additional ways of accessing AI models, including locally hosted models and other AI services.</p>
+<p>Depending on its configuration, Notebook Intelligence can provide capabilities such as:</p>
+<ul class="simple">
+<li><p>Conversational interactions with an AI assistant.</p></li>
+<li><p>Code generation and completion.</p></li>
+<li><p>Modification of existing code.</p></li>
+<li><p>Notebook-aware AI interactions.</p></li>
+<li><p>AI agents that can perform operations within a notebook.</p></li>
+</ul>
+<p>Notebook Intelligence is an independent open-source project rather than an official Project Jupyter subproject.</p>
+<p>Additional information can be found at:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://nbi.plmbr.dev/">Notebook Intelligence documentation</a></p></li>
+<li><p><a class="reference external" href="https://github.com/plmbr/notebook-intelligence">Notebook Intelligence GitHub repository</a></p></li>
+<li><p><a class="reference external" href="https://blog.jupyter.org/posts/2025/introducing-notebook-intelligence/">Introducing Notebook Intelligence — Jupyter Blog</a></p></li>
+</ul>
+</section>
+<section id="jupyter-ai">
+<h4>Jupyter AI<a class="headerlink" href="#jupyter-ai" title="Link to this heading">#</a></h4>
+<p><a class="reference external" href="https://github.com/jupyterlab/jupyter-ai">Jupyter AI</a> is an open-source project within the Jupyter ecosystem that integrates generative AI models and agents into computational notebook environments.</p>
+<p>Like Notebook Intelligence, Jupyter AI provides mechanisms for connecting Jupyter to different AI services and incorporating AI into our computational workflows.</p>
+<p>Additional information can be found at:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://jupyter.org/ai">AI in Jupyter — Project Jupyter</a></p></li>
+<li><p><a class="reference external" href="https://jupyter-ai.readthedocs.io/">Jupyter AI documentation</a></p></li>
+<li><p><a class="reference external" href="https://github.com/jupyterlab/jupyter-ai">Jupyter AI GitHub repository</a></p></li>
+</ul>
+<p>The capabilities of these extensions continue to evolve, and new tools for integrating AI into scientific computing environments are being developed.</p>
+<p>In this course, we will initially work with Notebook Intelligence to explore how artificial intelligence can be integrated into our JupyterLab computing environment. However, many of the concepts and skills we develop will also be applicable to other AI-assisted computing environments.</p>
+<p>Our objective is to develop skills that extend beyond any particular AI model, service provider, or software application.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Using AI to Learn Python</h4>
+<p>Open an AI assistant in a separate browser tab.
+Submit the following three prompts and compare the
+responses.</p>
+<ol>
+<li>Write Python code that calculates the average
+of a list of numbers.</li>
+<li>Write Python code that calculates the average
+of a list of numbers without importing any
+additional packages. Explain each line of code
+to someone who is learning Python.</li>
+<li>I am learning Python. Teach me how to calculate
+the average of a list of numbers. Guide me through
+the process without initially giving me the
+complete solution.</li>
+</ol>
+<p>Consider the following questions:</p>
+<ul>
+<li>How did changing the prompt affect the response?</li>
+<li>Which response would be most useful if your
+objective was to complete a programming task?</li>
+<li>Which response would be most useful if your
+objective was to learn Python?</li>
+</ul>
+<p>Try executing the generated code in a Jupyter
+notebook using your <code>myenv</code> kernel.
+Test the code with a list of numbers for which
+you already know the average.</p>
+</div></section>
 </section>
 </section>
 <section id="installing-and-configuring-notebook-intelligence">
 <h2>1.7.5 Installing and Configuring Notebook Intelligence<a class="headerlink" href="#installing-and-configuring-notebook-intelligence" title="Link to this heading">#</a></h2>
+<p>In the previous section, we explored different ways of incorporating artificial intelligence into our scientific computing environment. We will now install Notebook Intelligence (NBI), an extension that allows us to interact with AI models directly from within JupyterLab.</p>
+<p>There are two distinct steps involved in establishing our AI-assisted computing environment:</p>
+<ol class="arabic simple">
+<li><p>Installing the software that integrates AI functionality into JupyterLab.</p></li>
+<li><p>Configuring that software to communicate with an AI service provider.</p></li>
+</ol>
+<p>We will initially use GitHub Copilot as our AI service provider, although Notebook Intelligence can be configured to work with other AI services and locally hosted models.</p>
 <section id="installing-notebook-intelligence">
 <h3>Installing Notebook Intelligence<a class="headerlink" href="#installing-notebook-intelligence" title="Link to this heading">#</a></h3>
+<p>As with the JupyterLab Git extension, Notebook Intelligence provides additional functionality to the JupyterLab application and will therefore be installed in our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment.</p>
+<p>Notebook Intelligence is distributed through PyPI, and we will use <code class="docutils literal notranslate"><span class="pre">pip</span></code> to install it.</p>
+<p>First, save your work and shut down the JupyterLab server. From your Ubuntu terminal (Windows users) or Terminal application (macOS users), execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>notebook-intelligence
+</pre></div>
+</div>
+<p>Once the installation is complete, we can verify that the Python package has been installed by executing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>notebook-intelligence
+</pre></div>
+</div>
+<p>We can also verify that JupyterLab recognizes the extension:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>labextension<span class="w"> </span>list
+</pre></div>
+</div>
+<p>Look for an extension named <code class="docutils literal notranslate"><span class="pre">&#64;plmbr/notebook-intelligence</span></code> in the output.</p>
+<p>Notebook Intelligence also has a server-side component, which we can identify using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>server<span class="w"> </span>extension<span class="w"> </span>list
+</pre></div>
+</div>
+<p>Now restart JupyterLab from your home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<p>You should see an additional icon in the left sidebar that provides access to the Notebook Intelligence interface.</p>
+<p>At this point, we have installed the software that allows JupyterLab to communicate with an AI service, but we still need to configure access to that service.</p>
+<p>For additional information, see the <a class="reference external" href="https://nbi.plmbr.dev/install/">Notebook Intelligence installation documentation</a>.</p>
 </section>
 <section id="connecting-to-github-copilot">
 <h3>Connecting to GitHub Copilot<a class="headerlink" href="#connecting-to-github-copilot" title="Link to this heading">#</a></h3>
+<p>GitHub Copilot is an AI-assisted programming service that we can access through our GitHub accounts. In Section 1.6, we created GitHub accounts and explored the educational resources available through GitHub Education.</p>
+<p>We will now use these accounts to establish access to an AI service from within JupyterLab.</p>
+<section id="activating-github-copilot">
+<h4>Activating GitHub Copilot<a class="headerlink" href="#activating-github-copilot" title="Link to this heading">#</a></h4>
+<p>Having a GitHub account does not necessarily mean that we have activated GitHub Copilot.</p>
+<p>Log in to GitHub using your web browser and navigate to:</p>
+<p><a class="github reference external" href="https://github.com/settings/education/benefits">settings/education</a></p>
+<p>If you have been verified as a student through GitHub Education, follow the instructions for activating your GitHub Copilot Student benefits.</p>
+<p>GitHub also provides a free Copilot plan for users who have not been verified through GitHub Education, although the available features and usage allowances may differ.</p>
+<p>Additional information can be found at:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">GitHub Copilot for Students</a></p></li>
+<li><p><a class="reference external" href="https://docs.github.com/en/copilot/get-started/plans">GitHub Copilot Plans</a></p></li>
+<li><p><a class="reference external" href="https://education.github.com/pack">GitHub Student Developer Pack</a></p></li>
+</ul>
+<p>You should not need to purchase an individual AI subscription to participate in the required activities in this course. If you encounter difficulties activating your educational benefits, contact your instructor.</p>
+</section>
+<section id="authenticating-notebook-intelligence-with-github">
+<h4>Authenticating Notebook Intelligence with GitHub<a class="headerlink" href="#authenticating-notebook-intelligence-with-github" title="Link to this heading">#</a></h4>
+<p>Once you have activated GitHub Copilot, return to JupyterLab and open the Notebook Intelligence panel in the left sidebar.</p>
+<p>Locate the option to sign in with GitHub and follow the authentication instructions. This process may involve:</p>
+<ol class="arabic simple">
+<li><p>Obtaining a temporary authentication code from Notebook Intelligence.</p></li>
+<li><p>Opening a GitHub authentication page in your web browser.</p></li>
+<li><p>Entering the temporary code.</p></li>
+<li><p>Authorizing Notebook Intelligence to access GitHub Copilot through your GitHub account.</p></li>
+<li><p>Returning to JupyterLab.</p></li>
+</ol>
+<p>This type of authentication is known as a <strong>device authorization flow</strong>. It allows one application to obtain authorized access to an online service without requiring us to provide that application with our GitHub password.</p>
+<p>Once authentication is complete, Notebook Intelligence should be able to communicate with GitHub Copilot, provided that your account and Copilot plan support the requested functionality.</p>
+<p>Notice that we are using our GitHub account for two different purposes in this course:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Service</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GitHub repositories</p></td>
+<td><p>Storing, managing, and sharing scientific computing projects</p></td>
+</tr>
+<tr class="row-odd"><td><p>GitHub Copilot</p></td>
+<td><p>Accessing AI-assisted programming services</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Authentication for Git operations and authentication for GitHub Copilot are separate processes, even though both may make use of the same GitHub account.</p>
+</section>
 </section>
 <section id="selecting-ai-models-and-providers">
 <h3>Selecting AI Models and Providers<a class="headerlink" href="#selecting-ai-models-and-providers" title="Link to this heading">#</a></h3>
+<p>In Section 1.7.4, we distinguished between AI models, AI service providers, and the interfaces through which we interact with them.</p>
+<p>Notebook Intelligence is an example of an interface that can communicate with multiple AI providers.</p>
+<p>Open the Notebook Intelligence Settings dialog using the gear icon in the Notebook Intelligence chat panel. Explore the options available for configuring AI providers and models.</p>
+<section id="id1">
+<h4>AI Providers<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<p>Notebook Intelligence supports several different approaches to accessing AI models.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Provider or Service</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Access Requirements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GitHub Copilot</p></td>
+<td><p>Provides AI-assisted programming services through GitHub</p></td>
+<td><p>GitHub account and Copilot access</p></td>
+</tr>
+<tr class="row-odd"><td><p>Claude Code</p></td>
+<td><p>Provides access to Anthropic’s AI models and coding-agent functionality</p></td>
+<td><p>Claude Code installation and appropriate service access</p></td>
+</tr>
+<tr class="row-even"><td><p>Ollama</p></td>
+<td><p>Allows us to run supported AI models locally on our computers</p></td>
+<td><p>Ollama installation and sufficient computing resources</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenAI-compatible endpoints</p></td>
+<td><p>Allow us to connect to services that implement a compatible API</p></td>
+<td><p>Service URL, model identifier, and appropriate authentication</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For our initial activities, we will configure Notebook Intelligence to use GitHub Copilot. We are not required to install or configure the other providers at this time.</p>
+</section>
+<section id="chat-models-and-inline-completion-models">
+<h4>Chat Models and Inline Completion Models<a class="headerlink" href="#chat-models-and-inline-completion-models" title="Link to this heading">#</a></h4>
+<p>Notebook Intelligence distinguishes between two ways of interacting with AI during the development of computer programs.</p>
+<p><strong>Chat models</strong> are used when we interact conversationally with an AI assistant. We might ask the AI to explain a programming concept, generate a program, analyze an error message, or suggest an approach to a scientific computing problem.</p>
+<p><strong>Inline completion models</strong> provide suggestions as we type code into a code cell or editor. These interactions are typically shorter and occur more frequently than conversational interactions.</p>
+<p>Notebook Intelligence allows these two types of interactions to be configured separately.</p>
+<p>For example, we might use a model designed for more complex reasoning when discussing a scientific problem and a faster model when generating suggestions as we type Python code.</p>
+<p>Depending on our AI service provider and account, we may be able to select specific models or the provider may automatically select a model for us.</p>
+<p>The AI models available to different users may not be the same. AI service providers also change their available models and access policies over time.</p>
+<p>For this course, our objective is to learn how to work effectively with AI, rather than to become dependent on a particular AI model.</p>
+<p>Additional information is available in the <a class="reference external" href="https://nbi.plmbr.dev/providers/">Notebook Intelligence provider documentation</a>.</p>
+</section>
 </section>
 <section id="exploring-the-notebook-intelligence-interface">
 <h3>Exploring the Notebook Intelligence Interface<a class="headerlink" href="#exploring-the-notebook-intelligence-interface" title="Link to this heading">#</a></h3>
+<p>Now that we have installed Notebook Intelligence and configured access to an AI provider, we will briefly explore the interface.</p>
+<p>Notebook Intelligence provides several ways of interacting with AI from within JupyterLab.</p>
+<section id="the-ai-chat-panel">
+<h4>The AI Chat Panel<a class="headerlink" href="#the-ai-chat-panel" title="Link to this heading">#</a></h4>
+<p>The AI chat panel provides a conversational interface similar to the web-based AI applications we discussed in the previous section.</p>
+<p>We can enter questions, receive responses, and ask follow-up questions without leaving JupyterLab. Depending on the available features, we may also be able to provide information from notebooks and other files within our computing workspace as context for our conversations.</p>
+</section>
+<section id="inline-chat">
+<h4>Inline Chat<a class="headerlink" href="#inline-chat" title="Link to this heading">#</a></h4>
+<p>Inline chat allows us to interact with AI from within a code cell or editor rather than through a separate chat panel.</p>
+<p>Try clicking inside a code cell and using the following keyboard shortcut:</p>
+<ul class="simple">
+<li><p>Windows and Linux: <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">I</span></code></p></li>
+<li><p>macOS: <code class="docutils literal notranslate"><span class="pre">Cmd</span> <span class="pre">+</span> <span class="pre">I</span></code></p></li>
+</ul>
+<p>This should open the inline chat interface, through which we can provide instructions related to our code.</p>
+</section>
+<section id="inline-code-completion">
+<h4>Inline Code Completion<a class="headerlink" href="#inline-code-completion" title="Link to this heading">#</a></h4>
+<p>Inline code completion provides suggestions as we type Python code. These suggestions may include completing a statement, generating additional lines of code, or suggesting an implementation based on a comment we have written.</p>
+<p>We can review these suggestions and decide whether to accept, modify, or ignore them.</p>
+</section>
+<section id="ai-agents">
+<h4>AI Agents<a class="headerlink" href="#ai-agents" title="Link to this heading">#</a></h4>
+<p>You may also encounter features associated with AI agents. Unlike a conventional chat interface that primarily responds to our questions, an AI agent may be able to perform operations within our computing environment, such as modifying files, creating notebook cells, or executing code.</p>
+<p>The availability of these features depends on the AI provider and the configuration of Notebook Intelligence.</p>
+<p>We will initially focus on conversational AI and code assistance. We should understand the operations an AI agent is capable of performing before granting it permission to modify or execute code within our computing environment.</p>
+</section>
 </section>
 <section id="testing-your-ai-assisted-computing-environment">
 <h3>Testing Your AI-Assisted Computing Environment<a class="headerlink" href="#testing-your-ai-assisted-computing-environment" title="Link to this heading">#</a></h3>
+<p>We are now ready to test whether the different components of our AI-assisted computing environment are working together.</p>
+<p>Navigate to your personal notebook directory:</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/my_work/notebooks/module1/</span></code></p>
+<p>Create a new Jupyter notebook named:</p>
+<p><code class="docutils literal notranslate"><span class="pre">AI_assisted_computing.ipynb</span></code></p>
+<p>Select the <code class="docutils literal notranslate"><span class="pre">myenv</span></code> kernel.</p>
+<p>Remember that Notebook Intelligence is installed in our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment, while the Python code in our notebook will execute in our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment.</p>
+<p>Open the Notebook Intelligence chat panel and enter the following prompt:</p>
+<blockquote>
+<div><p>I am learning Python for scientific computing. Write a short Python program that calculates the molar concentration of a solution containing 0.025 moles of a solute in 0.500 liters of solution. Do not import any additional Python packages. Explain each line of code.</p>
+</div></blockquote>
+<p>Examine the response and transfer the generated Python code into a code cell in your notebook.</p>
+<p>Before executing the code, determine what you expect the result to be.</p>
+<p>Execute the code and compare the result with your expected value.</p>
+<p>If you successfully received an AI-generated response and executed the resulting Python code, you have established a functional AI-assisted scientific computing environment.</p>
+<p>Several different software components contributed to this process:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JupyterLab</p></td>
+<td><p>Provides our scientific computing interface</p></td>
+</tr>
+<tr class="row-odd"><td><p>Notebook Intelligence</p></td>
+<td><p>Integrates AI functionality into JupyterLab</p></td>
+</tr>
+<tr class="row-even"><td><p>GitHub Copilot</p></td>
+<td><p>Provides access to an AI service</p></td>
+</tr>
+<tr class="row-odd"><td><p>AI model</p></td>
+<td><p>Generates a response to our prompt</p></td>
+</tr>
+<tr class="row-even"><td><p>Python kernel (<code class="docutils literal notranslate"><span class="pre">myenv</span></code>)</p></td>
+<td><p>Executes the Python code in our notebook</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It is important to recognize that generating Python code and executing Python code are two distinct computational processes. In this example, the AI model generated the code using an external computational service, while the Python kernel executed that code on our own computer.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Understanding Your AI-Assisted Computing Environment</h4>
+<p>Consider the process you just completed and answer
+the following questions.</p>
+<ol>
+<li>In which Conda environment did we install
+Notebook Intelligence?</li>
+<li>In which Conda environment did we execute the
+Python code generated by the AI?</li>
+<li>Did we install the large language model on our
+computer when we installed Notebook Intelligence?</li>
+<li>Would we still be able to execute the Python code
+if we lost our internet connection?</li>
+<li>What concentration should the program have
+calculated?</li>
+</ol>
+<div class="alert alert-block alert-success">
+<details>
+<summary>Show Answer</summary>
+<ol>
+<li>Notebook Intelligence was installed in our
+<code>jlab</code> environment.</li>
+<li>The Python code was executed by the kernel
+associated with our <code>myenv</code> environment.</li>
+<li>No. Notebook Intelligence provides an interface
+through which we communicate with an AI model
+made available through GitHub Copilot.</li>
+<li>Yes. Once the code has been transferred to our
+notebook, we can execute it locally without an
+internet connection. However, we would not be
+able to obtain additional responses from GitHub
+Copilot without connecting to its online service.</li>
+<li>0.050 mol/L, or 0.050 M.</li>
+</ol>
+</details>
+</div>
+</div>
+In the next section, we will explore how we can use this environment to learn Python, develop computer programs, debug code, and investigate scientific problems.
 </section>
 </section>
 <section id="working-with-ai-in-jupyterlab">
 <h2>1.7.6 Working with AI in JupyterLab<a class="headerlink" href="#working-with-ai-in-jupyterlab" title="Link to this heading">#</a></h2>
+<p>Now that we have integrated artificial intelligence into our JupyterLab computing environment, we will explore several ways in which AI can assist us in developing computer programs and learning Python.</p>
+<p>One of the advantages of integrating AI into JupyterLab is that we can interact with an AI assistant while working within our notebooks. Rather than moving information back and forth between applications, we can incorporate AI into the process of writing, executing, documenting, and evaluating Python code.</p>
+<p>Although we will initially be using Notebook Intelligence, many of the approaches introduced in this section are applicable to other AI-assisted computing environments.</p>
 <section id="using-the-ai-chat-interface">
 <h3>Using the AI Chat Interface<a class="headerlink" href="#using-the-ai-chat-interface" title="Link to this heading">#</a></h3>
+<p>The AI chat interface allows us to engage in a conversation with an AI assistant while working in JupyterLab. As with external AI applications, we can ask questions, provide instructions, and ask follow-up questions based on previous responses.</p>
+<p>An important advantage of an integrated AI assistant is its ability to use information from our computing workspace as context for a conversation.</p>
+<p>Depending on the AI extension and its configuration, we may be able to provide the AI assistant with:</p>
+<ul class="simple">
+<li><p>The contents of a notebook.</p></li>
+<li><p>Individual code or Markdown cells.</p></li>
+<li><p>Selected portions of Python code.</p></li>
+<li><p>Output generated by executing code.</p></li>
+<li><p>Python error messages.</p></li>
+<li><p>Other files associated with a scientific computing project.</p></li>
+</ul>
+<p>Providing relevant context can help the AI assistant generate responses that are more appropriate to the work we are doing.</p>
+<p>However, we should not assume that the AI assistant automatically knows everything about our computing environment. For example, it may not know which Conda environment our kernel is using, which Python packages are installed, or which variables are currently stored in kernel memory.</p>
+<p>We may need to explicitly provide some of this information when communicating with the AI assistant.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Providing Context to an AI Assistant</h4>
+<p>Open the AI chat interface in JupyterLab and submit
+the following prompt:</p>
+<blockquote>
+What Python packages are installed in my notebook's
+Conda environment?
+</blockquote>
+<p>Examine the response. Does the AI assistant actually
+know which packages are installed, or is it making
+assumptions about your computing environment?</p>
+<p>Now ask the AI assistant to explain how you could
+determine which Python packages are installed in the
+environment associated with your notebook's kernel.</p>
+<p>Follow its instructions and evaluate the results.</p>
+<div class="alert alert-block alert-success">
+<details>
+<summary>Show Answer</summary>
+<p>The AI assistant may not have direct access to the
+packages installed in our kernel environment. This
+depends on the capabilities and configuration of the
+AI assistant.</p>
+<p>We can identify the Python interpreter associated
+with our kernel by executing:</p>
+<pre><code>import sys
+print(sys.executable)</code></pre>
+<p>We can also use the following command in a notebook
+code cell to list installed Python packages:</p>
+<pre><code>%pip list</code></pre>
+<p>Alternatively, from a terminal we can execute:</p>
+<pre><code>conda list -n myenv</code></pre>
+<p>These commands obtain information from our actual
+computing environment rather than relying on assumptions
+made by the AI assistant.</p>
+</details>
+</div>
+</div>
+<section id="developing-a-conversation">
+<h4>Developing a Conversation<a class="headerlink" href="#developing-a-conversation" title="Link to this heading">#</a></h4>
+<p>When working with AI, we do not need to provide all our instructions in a single prompt. We can develop a conversation in which we progressively refine a computational problem or explore a programming concept.</p>
+<p>For example, we might begin with a question such as:</p>
+<blockquote>
+<div><p>What is a Python list, and how might a scientist use one?</p>
+</div></blockquote>
+<p>After examining the response, we could ask:</p>
+<blockquote>
+<div><p>How could I use a Python list to store temperature measurements collected at five-minute intervals?</p>
+</div></blockquote>
+<p>We could then continue with:</p>
+<blockquote>
+<div><p>How could I calculate the average of those temperature measurements without importing any additional Python packages?</p>
+</div></blockquote>
+<p>Each question builds upon the previous discussion.</p>
+<p>This conversational approach can be particularly useful when learning Python because it allows us to explore unfamiliar concepts at our own pace and ask questions as they arise.</p>
+</section>
 </section>
 <section id="generating-and-explaining-python-code">
 <h3>Generating and Explaining Python Code<a class="headerlink" href="#generating-and-explaining-python-code" title="Link to this heading">#</a></h3>
+<p>In Section 1.5, we developed Python code that used NumPy and Matplotlib to plot an exponential decay function.</p>
+<p>We will now revisit this problem and explore how an AI assistant can help us understand and modify the code.</p>
+<p>Consider the following Python code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="mf">44.56</span>
+<span class="n">m</span> <span class="o">=</span> <span class="mf">1.356</span>
+
+<span class="n">x_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">y_values</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">m</span> <span class="o">*</span> <span class="n">x_values</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_values</span><span class="p">,</span> <span class="n">y_values</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">fr</span><span class="s2">&quot;$y = </span><span class="si">{</span><span class="n">A</span><span class="si">}</span><span class="s2">e^</span><span class="se">{{</span><span class="s2">-</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">x</span><span class="se">}}</span><span class="s2">$&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>There are several different ways we might use AI when working with this code.</p>
+<section id="generating-code">
+<h4>Generating Code<a class="headerlink" href="#generating-code" title="Link to this heading">#</a></h4>
+<p>We could describe the mathematical function we wish to plot and ask the AI assistant to generate Python code that produces the plot.</p>
+<p>For example:</p>
+<blockquote>
+<div><p>Generate Python code for a Jupyter notebook that uses NumPy and Matplotlib to plot the function y = A exp(-mx), where A = 44.56 and m = 1.356, for x values ranging from 0.4 to 12.</p>
+</div></blockquote>
+<p>The resulting code may differ from the code we previously developed, even though it performs the same mathematical operation.</p>
+<p>There is often more than one way to write a computer program that accomplishes a particular task.</p>
 </section>
-<section id="inline-code-completion">
-<h3>Inline Code Completion<a class="headerlink" href="#inline-code-completion" title="Link to this heading">#</a></h3>
+<section id="explaining-code">
+<h4>Explaining Code<a class="headerlink" href="#explaining-code" title="Link to this heading">#</a></h4>
+<p>We can also provide existing code to an AI assistant and ask it to explain how the code works.</p>
+<p>For example:</p>
+<blockquote>
+<div><p>Explain this Python code to someone who is learning scientific computing. In particular, explain the purpose of <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> and how NumPy calculates the corresponding y values.</p>
+</div></blockquote>
+<p>If part of the explanation is unclear, we can ask additional questions.</p>
+<blockquote>
+<div><p>Why do we not need a Python loop to calculate the individual y values?</p>
+</div></blockquote>
+<p>This may lead us into a discussion of NumPy arrays and vectorized operations, concepts we will explore in greater depth later in the course.</p>
+<p>We do not need to understand every new concept immediately. AI can help us explore concepts as we encounter them, while the subsequent modules and appendices provide more systematic treatments of these topics.</p>
+</section>
+<section id="generating-documentation">
+<h4>Generating Documentation<a class="headerlink" href="#generating-documentation" title="Link to this heading">#</a></h4>
+<p>We can also ask AI to help us document our computational work.</p>
+<p>For example:</p>
+<blockquote>
+<div><p>Generate a Markdown cell that explains the mathematical function plotted by this code. Include the equation using LaTeX and explain the roles of the parameters A and m.</p>
+</div></blockquote>
+<p>We should review the generated narrative before including it in our notebook.</p>
+<p>An important part of scientific computing is communicating what we have done, why we have done it, and what our results mean. AI can assist us in developing this documentation, but we remain responsible for its accuracy.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Exploring Alternative Implementations</h4>
+<p>Ask your AI assistant to generate Python code that
+plots the exponential decay function described in
+this section.</p>
+<ol>
+<li>Compare the generated code with the original code.</li>
+<li>Identify any differences between the two programs.</li>
+<li>Execute both programs.</li>
+<li>Compare the resulting plots.</li>
+<li>Ask the AI assistant to explain any differences
+you do not understand.</li>
+</ol>
+<p>Do the two programs need to contain identical
+Python code to produce equivalent results?</p>
+<p>If another student is using a different AI model,
+compare your generated programs.</p>
+</div>
+</section>
+</section>
+<section id="id2">
+<h3>Inline Code Completion<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>In addition to interacting with AI through a conversational interface, we can use AI to generate suggestions while we are typing Python code.</p>
+<p>This functionality is known as <strong>inline code completion</strong>.</p>
+<p>Traditional code completion tools often provide suggestions based on the syntax of a programming language, variable names, and the functions and methods available within installed Python packages.</p>
+<p>AI-assisted code completion can generate more extensive suggestions by considering the surrounding code, comments, and other available context.</p>
+<p>For example, suppose we begin a Python code cell with the following comment:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate a NumPy array of 100 values ranging from 0 to 10</span>
+</pre></div>
+</div>
+<p>An AI-assisted code completion tool may suggest code similar to:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We could then enter another comment:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the square of each value in the array</span>
+</pre></div>
+</div>
+<p>The AI assistant may suggest:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">y_values</span> <span class="o">=</span> <span class="n">x_values</span> <span class="o">**</span> <span class="mi">2</span>
+</pre></div>
+</div>
+<p>In this way, we can use comments not only to document our code but also to communicate our intentions to an AI-assisted programming tool.</p>
+<p>Inline suggestions typically appear as temporary text within the editor. We can accept, modify, or ignore these suggestions.</p>
+<p>It is important to examine a suggestion before accepting it. The AI assistant may make assumptions about what we are trying to accomplish, and those assumptions may not be correct.</p>
+<p>When learning Python, we may also find it useful to temporarily disable AI-assisted code completion so that we can practice writing code independently.</p>
+<p>The ability to write Python code ourselves helps us develop the knowledge needed to evaluate and modify code generated by AI.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Programming with Comments</h4>
+<p>Make sure AI-assisted inline code completion is
+enabled. Create a new code cell and enter the
+following comment:</p>
+<pre><code># Create a list of five temperature measurements in Celsius</code></pre>
+<p>Examine the suggested code, if any, and decide
+whether to accept it.</p>
+<p>Continue by entering the following comments,
+one at a time:</p>
+<pre><code># Calculate the average temperature
+
+# Convert the average temperature to Kelvin
+
+# Display the average temperature in both units</code></pre>
+<p>Examine each suggestion before accepting it.
+Execute the resulting code and evaluate the results.</p>
+<p>How did the comments communicate your intentions
+to the AI assistant?</p>
+</div>
 </section>
 <section id="modifying-and-debugging-code">
 <h3>Modifying and Debugging Code<a class="headerlink" href="#modifying-and-debugging-code" title="Link to this heading">#</a></h3>
+<p>When developing computer programs, we often spend more time modifying existing code than writing entirely new programs.</p>
+<p>AI can assist us in both extending the functionality of existing programs and identifying problems with our code.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Improving the PubChem Program</h4>
+<p>Execute the PubChem molecular weight program using
+the following inputs:</p>
+<ul>
+<li>ethanol</li>
+<li>acetic acid</li>
+<li>asprinnn</li>
+</ul>
+<p>What happens when PubChem cannot identify the
+chemical compound?</p>
+<p>Ask your AI assistant to modify the program so
+that it provides an appropriate message when it
+cannot retrieve the requested information.</p>
+<p>Ask the AI assistant to explain the changes it
+made to the program.</p>
+<p>Test the modified program using both valid and
+invalid chemical names.</p>
+</div>
+<section id="modifying-existing-code">
+<h4>Modifying Existing Code<a class="headerlink" href="#modifying-existing-code" title="Link to this heading">#</a></h4>
+<p>In Section 1.5, we used the Python <code class="docutils literal notranslate"><span class="pre">requests</span></code> package to retrieve the molecular weight of a chemical compound from PubChem.</p>
+<p>Our initial code was similar to the following:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">molecule</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the name of a molecule: &quot;</span><span class="p">)</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/</span><span class="si">{</span><span class="n">molecule</span><span class="si">}</span><span class="s2">/property/MolecularWeight/txt&quot;</span>
+
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;The molar mass of </span><span class="si">{</span><span class="n">molecule</span><span class="si">}</span><span class="s2"> is </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2"> g/mol&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Suppose we now want to modify the program so that it also retrieves the molecular formula of the compound.</p>
+<p>Rather than asking AI to write an entirely new program, we can provide our existing code and ask it to make a specific modification.</p>
+<p>For example:</p>
+<blockquote>
+<div><p>Modify this Python program so that it also retrieves and displays the molecular formula of the compound. Continue using the requests package and PubChem PUG REST. Retain as much of the original code as possible and explain the changes you made.</p>
+</div></blockquote>
+<p>By specifying that we want to retain the original structure of the program, we can make it easier to identify and understand the changes.</p>
+<p>Depending on the capabilities of our AI extension, we may be able to review and apply the proposed modifications directly within our notebook.</p>
+</section>
+<section id="debugging-code">
+<h4>Debugging Code<a class="headerlink" href="#debugging-code" title="Link to this heading">#</a></h4>
+<p>Debugging is the process of identifying and correcting problems in a computer program.</p>
+<p>When Python encounters a problem while executing code, it may generate an error message and a traceback. These provide information that can help us identify the source of the problem.</p>
+<p>AI assistants can help us interpret this information.</p>
+<p>Consider the following code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">x_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">y_values</span> <span class="o">=</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x_values</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When we execute this code, Python generates a <code class="docutils literal notranslate"><span class="pre">NameError</span></code> because the name <code class="docutils literal notranslate"><span class="pre">exp</span></code> has not been defined.</p>
+<p>We could ask an AI assistant:</p>
+<blockquote>
+<div><p>Explain why this code generates a NameError. Show me how to correct the error and explain why the correction works.</p>
+</div></blockquote>
+<p>Alternatively, we might ask:</p>
+<blockquote>
+<div><p>Help me identify the cause of this error without immediately giving me the corrected code.</p>
+</div></blockquote>
+<p>The second approach allows us to use AI as a tutor rather than simply as a tool for repairing a program.</p>
+</section>
+<section id="understanding-different-types-of-problems">
+<h4>Understanding Different Types of Problems<a class="headerlink" href="#understanding-different-types-of-problems" title="Link to this heading">#</a></h4>
+<p>Not all problems in a computer program generate Python error messages.</p>
+<p>We may encounter:</p>
+<ul class="simple">
+<li><p><strong>Syntax errors:</strong> The code does not follow the grammatical rules of Python.</p></li>
+<li><p><strong>Runtime errors:</strong> Python encounters a problem while executing syntactically valid code.</p></li>
+<li><p><strong>Logic errors:</strong> The program executes but does not perform the intended operation.</p></li>
+<li><p><strong>Scientific errors:</strong> The program uses an inappropriate scientific model, mathematical relationship, assumption, or set of units.</p></li>
+</ul>
+<p>AI may help us identify all of these types of problems, but identifying logic and scientific errors often requires knowledge of the problem we are trying to solve.</p>
+</section>
 </section>
 <section id="evaluating-ai-generated-code">
 <h3>Evaluating AI-Generated Code<a class="headerlink" href="#evaluating-ai-generated-code" title="Link to this heading">#</a></h3>
+<p>One of the most important skills in AI-assisted scientific computing is the ability to evaluate AI-generated code.</p>
+<p>The fact that an AI assistant generates a program that executes without errors does not establish that the program is correct.</p>
+<p>Consider a first-order chemical reaction, for which the concentration of a reactant as a function of time is described by:</p>
+<div class="math notranslate nohighlight">
+\[
+[A]_t = [A]_0 e^{-kt}
+\]</div>
+<p>Suppose we encounter the following Python code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A0</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">k</span> <span class="o">=</span> <span class="mf">0.25</span>
+<span class="n">t</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">A0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Python executes this code without generating an error. However, the expression used to calculate the concentration is scientifically incorrect because the negative sign is missing from the exponent.</p>
+<p>The program describes exponential growth rather than exponential decay.</p>
+<p>We could potentially identify this problem without examining the code because we know that the concentration of a reactant undergoing a first-order decay process should decrease with time.</p>
+<p>This illustrates the importance of combining our understanding of Python with our understanding of science.</p>
+<section id="testing-computational-results">
+<h4>Testing Computational Results<a class="headerlink" href="#testing-computational-results" title="Link to this heading">#</a></h4>
+<p>There are several approaches we can use to evaluate a scientific computing program:</p>
+<ul class="simple">
+<li><p>Compare the computational result with a calculation performed independently.</p></li>
+<li><p>Test the program using input values for which the expected results are known.</p></li>
+<li><p>Examine the behavior of the program under limiting conditions.</p></li>
+<li><p>Check the consistency of units.</p></li>
+<li><p>Compare the results with experimental measurements or established reference data.</p></li>
+<li><p>Consult the documentation associated with unfamiliar Python functions and packages.</p></li>
+</ul>
+<p>For the first-order reaction described above, we could test the program at several different time values.</p>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, we expect:</p>
+<div class="math notranslate nohighlight">
+\[
+[A]_t = [A]_0
+\]</div>
+<p>For positive values of time and a positive rate constant, we expect the concentration to decrease.</p>
+<p>As time becomes very large, we expect the concentration to approach zero.</p>
+<p>These expectations provide us with a means of evaluating the behavior of the program independently of the AI assistant that may have generated it.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-radius:5px; padding:15px; margin:20px 0;">
+<h4>Activity: Evaluating Scientific Code</h4>
+<p>Consider the following Python code:</p>
+<pre><code>import numpy as np
+
+A0 = 1.0
+k = 0.25
+t = 10
+
+A = A0 * np.exp(k * t)
+
+print(A)</code></pre>
+<ol>
+<li>Execute the code.</li>
+<li>Determine whether the result is scientifically
+reasonable.</li>
+<li>Identify the error without using AI, if possible.</li>
+<li>Ask your AI assistant to evaluate the code in
+the context of a first-order chemical reaction.</li>
+<li>Correct the code and test it using several
+different time values.</li>
+</ol>
+<div class="alert alert-block alert-success">
+<details>
+<summary>Show Answer</summary>
+<p>The exponent should be negative for a first-order
+decay process.</p>
+<pre><code>A = A0 * np.exp(-k * t)</code></pre>
+<p>At zero time the concentration should equal the
+initial concentration. As time increases, the
+concentration should decrease toward zero.</p>
+<p>The original code is syntactically valid and
+executes without generating an error, but it does
+not correctly represent the scientific process.</p>
+</details>
+</div>
+</div>
 </section>
+<section id="reproducibility-and-ai-assisted-computing">
+<h4>Reproducibility and AI-Assisted Computing<a class="headerlink" href="#reproducibility-and-ai-assisted-computing" title="Link to this heading">#</a></h4>
+<p>When we use AI to generate or modify Python code, we should distinguish between reproducing the AI interaction and reproducing the computational results.</p>
+<p>Submitting the same prompt to an AI model on different occasions may produce different responses. Different AI models may also generate different implementations of the same computational procedure.</p>
+<p>Once we have incorporated Python code into a notebook, however, we can preserve that code and the computational procedures used to generate our scientific results.</p>
+<p>The practices we have introduced throughout this module, including documenting our work, managing Conda environments, saving notebooks, and using version control, become particularly important when AI is involved in the development of our programs.</p>
+<p>We should also document significant uses of AI when appropriate, particularly when developing computational procedures that will be shared with other scientists.</p>
 </section>
-<section id="your-scientific-computing-environment">
-<h2>1.7.7 Your Scientific Computing Environment<a class="headerlink" href="#your-scientific-computing-environment" title="Link to this heading">#</a></h2>
-<section id="understanding-your-computing-infrastructure">
-<h3>Understanding Your Computing Infrastructure<a class="headerlink" href="#understanding-your-computing-infrastructure" title="Link to this heading">#</a></h3>
+<section id="developing-an-ai-assisted-scientific-computing-workflow">
+<h4>Developing an AI-Assisted Scientific Computing Workflow<a class="headerlink" href="#developing-an-ai-assisted-scientific-computing-workflow" title="Link to this heading">#</a></h4>
+<p>As we progress through this course, we will develop a workflow that combines our knowledge of science, Python, computational tools, and artificial intelligence.</p>
+<p>A typical workflow might involve:</p>
+<ol class="arabic simple">
+<li><p>Defining a scientific problem.</p></li>
+<li><p>Identifying the data, mathematical relationships, and computational resources needed to investigate the problem.</p></li>
+<li><p>Developing Python code, with AI assistance when appropriate.</p></li>
+<li><p>Examining and executing the code.</p></li>
+<li><p>Evaluating the computational and scientific validity of the results.</p></li>
+<li><p>Modifying and improving the program.</p></li>
+<li><p>Documenting and preserving our work.</p></li>
+</ol>
+<p>These steps are often iterative. The results of a calculation may lead us to reconsider our initial assumptions, modify our code, collect additional data, or formulate new scientific questions.</p>
+<p>Throughout this process, we can use AI as a computational assistant, a programming tutor, and a resource for exploring new ideas.</p>
+<p>Our objective is not to replace our knowledge of science or programming with artificial intelligence, but to develop the knowledge and skills that allow us to use artificial intelligence effectively in scientific investigations.</p>
 </section>
-<section id="maintaining-and-extending-your-environment">
-<h3>Maintaining and Extending Your Environment<a class="headerlink" href="#maintaining-and-extending-your-environment" title="Link to this heading">#</a></h3>
-</section>
-<section id="looking-ahead">
-<h3>Looking Ahead<a class="headerlink" href="#looking-ahead" title="Link to this heading">#</a></h3>
 </section>
 </section>
 </section>
@@ -656,45 +1974,96 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-extension-manager">The JupyterLab Extension Manager</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-extensions-from-the-terminal">Installing Extensions from the Terminal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-conda-environments">Extensions and Conda Environments</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-updating-and-removing-extensions">Managing, Updating, and Removing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-updating-and-removing-extensions">Managing, Updating, and Removing Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-installed-extensions">Viewing Installed Extensions</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrating-git-and-github-into-jupyterlab">1.7.3 Integrating Git and GitHub into JupyterLab</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-git-extension">The JupyterLab Git Extension</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-git-extension">Installing the Git Extension</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-git-interface">Exploring the Git Interface</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-local-and-remote-repositories">Managing Local and Remote Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-local-and-remote-repositories">Managing Local and Remote Repositories</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-the-course-repository">Updating the Course Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-your-own-repositories">Managing Your Own Repositories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#authenticating-with-github">Authenticating with GitHub</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-changes-to-jupyter-notebooks">Examining Changes to Jupyter Notebooks</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-github-extension">The JupyterLab GitHub Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyterlab-github-extension">The JupyterLab GitHub Extension</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-github-extension-optional">Installing the GitHub Extension (Optional)</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#integrating-artificial-intelligence-into-jupyterlab">1.7.4 Integrating Artificial Intelligence into JupyterLab</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#external-and-integrated-ai-assistants">External and Integrated AI Assistants</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models-providers-and-interfaces">AI Models, Providers, and Interfaces</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-assisted-programming">AI-Assisted Programming</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence-and-other-ai-extensions">Notebook Intelligence and Other AI Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models-providers-and-interfaces">AI Models, Providers, and Interfaces</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-models">AI Models</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-providers">AI Providers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-interfaces">AI Interfaces</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-assisted-programming">AI-Assisted Programming</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communicating-with-ai">Communicating with AI</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ai-to-learn-python">Using AI to Learn Python</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code-and-scientific-results">Evaluating AI-Generated Code and Scientific Results</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence-and-other-ai-extensions">Notebook Intelligence and Other AI Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#notebook-intelligence">Notebook Intelligence</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-ai">Jupyter AI</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-and-configuring-notebook-intelligence">1.7.5 Installing and Configuring Notebook Intelligence</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-notebook-intelligence">Installing Notebook Intelligence</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-github-copilot">Connecting to GitHub Copilot</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-ai-models-and-providers">Selecting AI Models and Providers</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-notebook-intelligence-interface">Exploring the Notebook Intelligence Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-to-github-copilot">Connecting to GitHub Copilot</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#activating-github-copilot">Activating GitHub Copilot</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#authenticating-notebook-intelligence-with-github">Authenticating Notebook Intelligence with GitHub</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-ai-models-and-providers">Selecting AI Models and Providers</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">AI Providers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#chat-models-and-inline-completion-models">Chat Models and Inline Completion Models</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-the-notebook-intelligence-interface">Exploring the Notebook Intelligence Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-ai-chat-panel">The AI Chat Panel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-chat">Inline Chat</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-code-completion">Inline Code Completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-agents">AI Agents</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-your-ai-assisted-computing-environment">Testing Your AI-Assisted Computing Environment</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-ai-in-jupyterlab">1.7.6 Working with AI in JupyterLab</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-ai-chat-interface">Using the AI Chat Interface</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-and-explaining-python-code">Generating and Explaining Python Code</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inline-code-completion">Inline Code Completion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-and-debugging-code">Modifying and Debugging Code</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code">Evaluating AI-Generated Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-ai-chat-interface">Using the AI Chat Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-a-conversation">Developing a Conversation</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-scientific-computing-environment">1.7.7 Your Scientific Computing Environment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-your-computing-infrastructure">Understanding Your Computing Infrastructure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-and-extending-your-environment">Maintaining and Extending Your Environment</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead">Looking Ahead</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-and-explaining-python-code">Generating and Explaining Python Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-code">Generating Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#explaining-code">Explaining Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-documentation">Generating Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Inline Code Completion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-and-debugging-code">Modifying and Debugging Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-existing-code">Modifying Existing Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-code">Debugging Code</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-different-types-of-problems">Understanding Different Types of Problems</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-ai-generated-code">Evaluating AI-Generated Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-computational-results">Testing Computational Results</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducibility-and-ai-assisted-computing">Reproducibility and AI-Assisted Computing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-an-ai-assisted-scientific-computing-workflow">Developing an AI-Assisted Scientific Computing Workflow</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
