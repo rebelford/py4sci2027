@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Module 1: Setting Up Your Computer &#8212; 2027 Python for Scientists</title>
+    <title>Appendix 1: Setting Up Your Computer &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -63,7 +63,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/README';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Appendix 1.1 Linux Commands" href="A01-01_Unix_Commands.html" />
+    <link rel="next" title="Appendix 1.1 Linux Commands" href="A01-01_Linux_Commands.html" />
     <link rel="prev" title="1.7 JupyterLab Extensions and Customization" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -183,8 +183,8 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Module 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="A01-01_Unix_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 </ul>
 </details></li>
 </ul>
@@ -356,7 +356,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -367,11 +369,20 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Module 1: Setting Up Your Computer</h1>
+    <h1>Appendix 1: Setting Up Your Computer</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-commands">1.1 Linux Commands</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -381,8 +392,18 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="module-1-setting-up-your-computer">
-<h1>Module 1: Setting Up Your Computer<a class="headerlink" href="#module-1-setting-up-your-computer" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-setting-up-your-computer">
+<h1>Appendix 1: Setting Up Your Computer<a class="headerlink" href="#appendix-1-setting-up-your-computer" title="Link to this heading">#</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
+<p>The appendices in Python for Scientists are designed to support and extend the material presented in the core modules. While the modules provide a structured progression through the course, the appendices provide more detailed explanations of computing concepts, descriptions of computational tools, reference material, and examples that students can explore as needed. Throughout the course, material in the core modules will frequently reference specific sections of the appendices.</p>
+<p>Unlike the core modules, the appendices are not intended to be worked through sequentially. Some sections provide additional background on material introduced in the modules, while others introduce capabilities that we may not need until later in the semester. Students are encouraged to return to the appendices as their computational needs evolve and to use them as a reference when developing their own scientific computing projects.</p>
+</section>
+<section id="linux-commands">
+<h2>1.1 Linux Commands<a class="headerlink" href="#linux-commands" title="Link to this heading">#</a></h2>
+<p>In Module 1, we introduce a relatively small set of Linux commands that allow us to configure our computers, install software, manage Python environments, and work with computational projects. This appendix provides a more extensive exploration of the Linux computing environment, including commands for managing files and directories, working with processes, processing data, accessing network resources, and working with compressed files and archives. It serves both as a reference for finding commands and as a resource for exploring the capabilities of the Linux environment.</p>
+<p>The purpose of this appendix extends beyond learning how to execute commands in a terminal. Much of the work we perform using software such as Conda and Python involves interacting with resources and services provided by the underlying operating system. Although these programs do not necessarily execute the Linux commands themselves, they often access the same underlying operating system functionality. Understanding these operations can help us understand what is happening behind the scenes when we execute scientific Python programs, even if we never write a Bash script. Throughout this appendix, we will explore these capabilities through examples and small demonstrations, many of which relate directly to operations we will subsequently perform programmatically in Python.</p>
+</section>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -427,7 +448,7 @@
       </div>
     </a>
     <a class="right-next"
-       href="A01-01_Unix_Commands.html"
+       href="A01-01_Linux_Commands.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
@@ -441,6 +462,24 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-commands">1.1 Linux Commands</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
