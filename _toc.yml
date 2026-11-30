@@ -17,4 +17,4 @@ parts:
     chapters:
     - file: content/appendices/module1-setup/README
       sections:
-      - file: content/appendices/module1-setup/A01-01_Unix_Commands
+      - file: content/appendices/module1-setup/A01-01_Linux_Commands
