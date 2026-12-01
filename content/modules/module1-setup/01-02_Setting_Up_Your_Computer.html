@@ -16,40 +16,37 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
-  <!--
-    this give us a css class that will be invisible only if js is disabled
-  -->
-  <noscript>
-    <style>
-      .pst-js-only { display: none !important; }
-
-    </style>
-  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
-  <!-- So that users can add custom icons -->
-  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
     <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -67,7 +64,6 @@
     <link rel="prev" title="1 Understanding Your Computer" href="01-01_Understanding_your_Computer_.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="" />
   </head>
   
   
@@ -83,8 +79,19 @@
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
-  <dialog id="pst-search-dialog">
-    
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -92,6 +99,7 @@
   <input type="search"
          class="form-control"
          name="q"
+         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -99,8 +107,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form>
-  </dialog>
+</form></div>
+  </div>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -116,8 +124,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -147,17 +154,21 @@
     
     
     <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
-    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="2027 Python for Scientists - Home"/>`);</script>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
- <i class="fa-solid fa-magnifying-glass"></i>
- <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-</button></div>
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -195,14 +206,9 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
-      <div class="sidebar-primary-item">
-<div id="ethical-ad-placement"
-      class="flat"
-      data-ea-publisher="readthedocs"
-      data-ea-type="readthedocs-sidebar"
-      data-ea-manual="true">
-</div></div>
   </div>
+  
+  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -363,7 +369,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  class="btn btn-sm btn-fullscreen-button"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -377,17 +383,25 @@
 
 
 
-<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
-  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
-  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
-  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
-</button>
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
 
 
-<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-</button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -556,7 +570,7 @@
 <li><p>When entering your password, <strong>no characters will appear on the screen</strong>. This is normal in Linux.</p></li>
 </ul>
 <p>Your Linux username and password are separate from your Windows credentials. Ubuntu will automatically use your Linux user account when you open a terminal, but you will need your Linux password when performing certain administrative tasks, such as installing system software using the <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command.</p>
-<p>If you forget your username or need to change or reset your password, consult <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html?utm_source=chatgpt.com#administrative-privileges-and-sudo">Identifying Your Username and the following password sections</a></strong> in the Linux appendix.</p>
+<p>If you forget your username or need to change or reset your password, consult <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html?utm_source=chatgpt.com#administrative-privileges-and-sudo">1.3.5 Administrative Privileges and sudo</a></strong> in the Linux appendix.</p>
 <p>Once setup is complete, you should see a Linux command prompt similar to:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>student@computer:~$
 </pre></div>
@@ -574,9 +588,7 @@
 <span class="o">*</span> <span class="n">Ubuntu</span>    <span class="n">Running</span>         <span class="mi">2</span>
 </pre></div>
 </div>
-<p>The important part is that Ubuntu appears in the list and its version is <strong>2</strong>. The state may be <code class="docutils literal notranslate"><span class="pre">Running</span></code> or <code class="docutils literal notranslate"><span class="pre">Stopped</span></code>, depending on whether Ubuntu is currently open.</p>
-<p>You can now close PowerShell and return to your Ubuntu terminal.</p>
-<p>In Section 1.2.4, after our macOS users have opened their terminals, we will begin exploring the Unix-style file system and learning basic command-line operations.</p>
+<p>The important part is that Ubuntu appears in the list and its version is <strong>2</strong>. The state may be <code class="docutils literal notranslate"><span class="pre">Running</span></code> or <code class="docutils literal notranslate"><span class="pre">Stopped</span></code>, depending on whether Ubuntu is currently open. You can now close PowerShell and return to your Ubuntu terminal.</p>
 </section>
 <section id="troubleshooting">
 <h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h3>
@@ -586,8 +598,7 @@
 </section>
 <section id="macos-users-opening-terminal">
 <h2>1.2.3 macOS Users: Opening Terminal<a class="headerlink" href="#macos-users-opening-terminal" title="Link to this heading">#</a></h2>
-<p>Unlike Windows, macOS is already a Unix-based operating system. This means Mac users do not need to install Ubuntu or the Windows Subsystem for Linux (WSL). Instead, we will use the <strong>Terminal</strong> application included with macOS.</p>
-<p>Terminal provides a command-line interface that allows you to interact directly with your operating system, navigate directories, manage files, and execute programs.</p>
+<p>Unlike Windows, macOS is already a Unix-based operating system. This means Mac users do not need to install Ubuntu or the Windows Subsystem for Linux (WSL). Instead, we will use the <strong>Terminal</strong>  command-line interface included with macOS.</p>
 <section id="id1">
 <h3>Computer Requirements<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>Most modern Mac computers are suitable for this course. We recommend the following:</p>
@@ -631,14 +642,11 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>student@MacBook ~ %
 </pre></div>
 </div>
-<p>The exact appearance will depend on your computer’s configuration.</p>
-<p>The prompt indicates that Terminal is ready to accept commands.</p>
+<p>The exact appearance will depend on your computer’s configuration. The prompt indicates that Terminal is ready to accept commands.</p>
 </section>
 <section id="step-2-identify-your-shell">
 <h3>Step 2: Identify Your Shell<a class="headerlink" href="#step-2-identify-your-shell" title="Link to this heading">#</a></h3>
-<p>A <strong>shell</strong> is a program that interprets commands entered into a terminal.</p>
-<p>Modern versions of macOS use a shell called <strong>Zsh (Z shell)</strong> by default, while Ubuntu generally uses <strong>Bash (Bourne Again Shell)</strong>.</p>
-<p>To identify your default shell, enter the following command:</p>
+<p>A <strong>shell</strong> is a program that interprets commands entered into a terminal. Modern versions of macOS use a shell called <strong>Zsh (Z shell)</strong> by default, while Ubuntu generally uses <strong>Bash (Bourne Again Shell)</strong>. To identify your default shell, enter the following command:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$SHELL</span>
 </pre></div>
 </div>
@@ -654,8 +662,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 </pre></div>
 </div>
-<p>This stands for <strong>print working directory</strong> and displays your current location in the file system.</p>
-<p>You should see something similar to:</p>
+<p>This stands for <strong>print working directory</strong> and displays your current location in the file system. You should see something similar to:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/student
 </pre></div>
 </div>
@@ -668,8 +675,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Darwin
 </pre></div>
 </div>
-<p>Darwin is the Unix-based foundation of macOS.</p>
-<p>You do not need to install Python, Miniconda, Git, or JupyterLab at this point. We will introduce those tools in subsequent sections.</p>
+<p>Darwin is the Unix-based foundation of macOS. You do not need to install Python, Miniconda, Git, or JupyterLab at this point. We will introduce those tools in subsequent sections.</p>
 <p>For additional information, see Apple’s <a class="reference external" href="https://support.apple.com/guide/terminal/welcome/mac">Terminal User Guide</a>.</p>
 </section>
 </section>
@@ -679,22 +685,21 @@
 <p>Although we will do most of our Python programming in JupyterLab, it is important to become comfortable entering commands in a terminal. You do not need to become a Linux expert, but you should understand how to control your computing environment.</p>
 <section id="the-command-prompt">
 <h3>The Command Prompt<a class="headerlink" href="#the-command-prompt" title="Link to this heading">#</a></h3>
-<p>When you open your terminal, you will see a <strong>command prompt</strong> indicating that the shell is ready to accept a command.</p>
-<p>For example, an Ubuntu prompt might look like:</p>
+<p>When you open your terminal, you will see a <strong>command prompt</strong> indicating that the shell is ready to accept a command. For example, an Ubuntu command prompt might look like:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>student@computer:~$
 </pre></div>
 </div>
-<p>The prompt typically contains information about your username, computer, and current directory.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">$</span></code> indicates that you are working as a regular user. Your prompt may look different depending on your operating system and shell.</p>
-<p>When you type a command and press <strong>Enter</strong>, the shell executes it. Once the command finishes, a new prompt generally appears, indicating that the terminal is ready for another command.</p>
+<p>The command prompt typically provides information about your username, computer (hostname), and current working directory. Its appearance may vary depending on your operating system, shell, and configuration. For a more detailed explanation, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#understanding-the-command-prompt">1.2.1 Understanding the Command Prompt</a></strong> in the Linux appendix.</p>
+<p>To execute a command, type the command after the prompt and press <strong>Enter</strong>. Do not type the prompt itself.</p>
 <p>Try entering:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello, Python for Science!&quot;</span>
 </pre></div>
 </div>
-<p>The command <code class="docutils literal notranslate"><span class="pre">echo</span></code> displays text in the terminal. You should see:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">echo</span></code> command displays text in the terminal. You should see:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Hello, Python for Science!
 </pre></div>
 </div>
+<p>Once the command finishes executing, a new command prompt appears, indicating that the shell is ready to accept another command.</p>
 </section>
 <section id="recalling-and-editing-commands">
 <h3>Recalling and Editing Commands<a class="headerlink" href="#recalling-and-editing-commands" title="Link to this heading">#</a></h3>
@@ -740,7 +745,7 @@
 <p>Now press the <strong>Up Arrow</strong>. The command you just entered should reappear. You can edit it or press Enter to execute it again.</p>
 <section id="reusing-commands-with-terminal-history">
 <h4>Reusing Commands with Terminal History<a class="headerlink" href="#reusing-commands-with-terminal-history" title="Link to this heading">#</a></h4>
-<p>As you work in the terminal, you will often find yourself repeating commands. Rather than typing the same commands over and over, the shell maintains a <em>command history</em> that allows you to retrieve and reuse commands you previously entered.</p>
+<p>As you work in the terminal, you will often find yourself repeating commands. Rather than typing the same commands over and over, the shell maintains a <em>command history</em> that allows you to retrieve and reuse commands you previously entered. See the <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#command-history">1.2.2 Command History</a></strong> Linux appendix for further information.</p>
 <p>You can access this history in several ways:</p>
 <ul class="simple">
 <li><p><strong>Up Arrow (↑):</strong> Displays the previous command. Press it repeatedly to move backward through earlier commands. The Down Arrow (↓) moves forward through the history.</p></li>
@@ -771,8 +776,8 @@ Next, enter:</p>
 </section>
 <section id="using-tab-completion">
 <h3>Using Tab Completion<a class="headerlink" href="#using-tab-completion" title="Link to this heading">#</a></h3>
-<p>The <strong>Tab</strong> key can automatically complete commands, file names, and directory names. It can also help you discover available commands when you are unsure of their exact names.</p>
-<p>For example, type the following without pressing Enter:</p>
+<p>The <strong>Tab</strong> key can automatically complete commands, file names, and directory names. See <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#tab-completion">1.2.3 Tab Completion</a> in the Linux Appendix for further information.</p>
+<p>It can also help you discover available commands when you are unsure of their exact names. For example, type the following without pressing Enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>py
 </pre></div>
 </div>
@@ -797,9 +802,7 @@ Next, enter:</p>
 </section>
 <section id="your-home-directory">
 <h3>Your Home Directory<a class="headerlink" href="#your-home-directory" title="Link to this heading">#</a></h3>
-<p>Linux organizes files and directories into a hierarchical structure called a <strong>directory tree</strong>. At the top is the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>), with other directories located beneath it.</p>
-<p>Every user has a <strong>home directory</strong>, where personal files and projects are stored.</p>
-<p>Linux uses the tilde (<code class="docutils literal notranslate"><span class="pre">~</span></code>) as a shortcut for your home directory.</p>
+<p>Linux organizes files and directories into a hierarchical structure called a <strong>directory tree</strong>. At the top is the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>), with other directories located beneath it. Every user has a <strong>home directory</strong>, where personal files and projects are stored. Linux uses the tilde (<code class="docutils literal notranslate"><span class="pre">~</span></code>) as a shortcut for your home directory.</p>
 <p>To see your current working directory, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 </pre></div>
@@ -813,8 +816,7 @@ Next, enter:</p>
 </section>
 <section id="when-something-goes-wrong">
 <h3>When Something Goes Wrong<a class="headerlink" href="#when-something-goes-wrong" title="Link to this heading">#</a></h3>
-<p>Occasionally, you may enter a command incorrectly or encounter an error message. This is a normal part of working with a terminal.</p>
-<p>If a command is running and you need to interrupt it, press:</p>
+<p>Occasionally, you may enter a command incorrectly or encounter an error message. This is a normal part of working with a terminal. If a command is running and you need to interrupt it, press:</p>
 <p><strong>Ctrl + C</strong></p>
 <p>If you simply want to clear the terminal screen, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>clear
@@ -822,8 +824,6 @@ Next, enter:</p>
 </div>
 <p>Clearing the screen does not delete files or undo previously executed commands.</p>
 <p><strong>Important:</strong> Do not enter commands you do not understand, particularly commands involving <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, which can grant administrative privileges. If you encounter an unfamiliar error, read the message before attempting to fix it.</p>
-<p><strong>Next: Installing Miniconda</strong></p>
-<p>In Section 1.3, we will install Miniconda, a package and environment management system. We will use it to create isolated Python environments, install JupyterLab, and manage the scientific packages needed for this course.</p>
 </section>
 <section id="terminal-best-practices">
 <h3>Terminal Best Practices<a class="headerlink" href="#terminal-best-practices" title="Link to this heading">#</a></h3>
@@ -841,32 +841,25 @@ Next, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">history</span>
 </pre></div>
 </div>
-<p>In Ubuntu’s Bash shell, command history is normally stored in a hidden file called <code class="docutils literal notranslate"><span class="pre">.bash_history</span></code> in your home directory.</p>
-<p>When you close a terminal normally, Bash generally saves its history. You do not need to type <code class="docutils literal notranslate"><span class="pre">exit</span></code> every time, although doing so is a reliable way to close a shell session.</p>
-<p>If multiple terminals are open, each maintains its own command history. Commands entered in one terminal may not immediately appear in another terminal’s history.</p>
+<p>In Ubuntu’s Bash shell, command history is normally stored in a hidden file called <code class="docutils literal notranslate"><span class="pre">.bash_history</span></code> in your home directory. When you close a terminal normally, Bash generally saves its history. You do not need to type <code class="docutils literal notranslate"><span class="pre">exit</span></code> every time, although doing so is a reliable way to close a shell session. If multiple terminals are open, each maintains its own command history. Commands entered in one terminal may not immediately appear in another terminal’s history.</p>
 <p><strong>3. Each terminal has its own working directory and active environment.</strong></p>
-<p>When you change directories or activate a Conda environment in one terminal, other terminals are not automatically affected.</p>
-<p>Later in this course, we will use commands such as:</p>
+<p>When you change directories or activate a Conda environment in one terminal, other terminals are not automatically affected. Later in this course, we will use commands such as:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jbenv
 </pre></div>
 </div>
-<p>This activates a Python environment in the current terminal session only.</p>
+<p>This activates a Python environment in the current terminal session only, and you can concurrently  be running different environments in different terminals</p>
 <p><strong>4. Be aware of programs that continue running.</strong></p>
-<p>Some commands finish immediately and return you to the command prompt. Others launch programs that continue running.</p>
-<p>For example, when we launch JupyterLab using:</p>
+<p>Some commands finish immediately and return you to the command prompt. Others launch programs that continue running. For example, when we launch JupyterLab using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
-<p>the terminal will remain occupied while the JupyterLab server is running. This is normal.</p>
-<p>You can open another terminal to execute additional commands.</p>
+<p>the terminal will remain occupied while the JupyterLab server is running. This is normal. You can open another terminal to execute additional commands.</p>
 <p>When you are finished using JupyterLab, you can stop its server by returning to the terminal where it is running and pressing <strong>Ctrl+C</strong>, then confirming shutdown if prompted.</p>
 <p><strong>5. Close terminal sessions when you finish working.</strong></p>
 <p>To close a shell session, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">exit</span>
 </pre></div>
 </div>
-<p>You can also close the terminal window. Before doing so, make sure you are not interrupting an installation or another program that is still running.</p>
-<p>These simple practices will help you manage your Python computing environment without needing to become an expert in Unix administration.</p>
 </section>
 </section>
 <section id="your-first-linux-commands">
@@ -962,16 +955,14 @@ Next, enter:</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+  <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">1.2.1 Preparing Your Computer</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning Objectives</a></li>
@@ -1081,8 +1072,8 @@ By Robert Belford
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
 
   <footer class="bd-footer">
   </footer>
