@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -178,6 +178,13 @@
 <li class="toctree-l2"><a class="reference internal" href="01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 </ul>
 </details></li>
 </ul>
@@ -417,7 +424,10 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-directories-and-file-paths">1.3. Files, Directories, and File Paths</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-directory-hierarchy">1.3.1 The Directory Hierarchy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-directory-hierarchy">1.3.1 The Directory Hierarchy</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#file-system-root-and-project-root-directories">File System Root and Project Root Directories</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#absolute-and-relative-paths">1.3.2 Absolute and Relative Paths</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-home-directory-and-working-directory">1.3.3 The Home Directory and Working Directory</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-file-paths-matter-in-scientific-computing">1.3.4 Why File Paths Matter in Scientific Computing</a></li>
@@ -440,7 +450,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-use-a-command-line-interface">1.6.3 Why Use a Command-Line Interface?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-scientists-use-unix-like-environments">1.7. Why Scientists Use Unix-Like Environments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-scientists-use-linux">1.7. Why Scientists Use Linux</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introducing-python-and-its-computing-environments">1.8. Introducing Python and Its Computing Environments</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-python">1.8.1 What Is Python?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-packages">1.8.2 Python Packages</a></li>
@@ -463,9 +473,18 @@
   <section class="tex2jax_ignore mathjax_ignore" id="understanding-your-computer">
 <h1>1 Understanding Your Computer<a class="headerlink" href="#understanding-your-computer" title="Link to this heading">#</a></h1>
 <p>When you use a computer to analyze experimental data, generate a graph, run a scientific simulation, or collect measurements from a remote sensor, several different components work together. Your computer has physical hardware, including a processor, memory, and storage devices. It also has software that allows you to interact with that hardware and perform useful tasks.</p>
-<p>Most of us interact with computers through graphical interfaces, opening applications, clicking icons, and navigating folders. However, scientific computing often requires us to work more directly with the computer through a terminal, where we can enter commands, execute programs, and automate repetitive tasks.</p>
-<p>Before installing Python and the software we will use in this course, it is helpful to understand how computers organize files, execute programs, and manage their resources. We will also explore the differences among Windows, macOS, and Linux, and why many scientific computing tools were developed for Unix-like operating systems.</p>
-<p>Although students in this course may use different operating systems, our goal is to establish a common computing environment that allows everyone to work with the same Python packages, notebooks, and scientific datasets.</p>
+<p>Most of us interact with computers through graphical interfaces, opening applications, clicking icons, and navigating folders. However, scientific computing often requires us to work more directly with the operating system through a terminal, where we can enter commands, execute programs, combine computational tools, and automate repetitive tasks.</p>
+<p>Before installing Python and the software we will use in this course, it is helpful to understand how computers organize files, execute programs, and manage their resources. We will also explore the differences among Windows, macOS, and Linux. Linux is an open-source, Unix-like operating system that shares many of the design principles and command-line conventions of the original Unix operating system. Linux is widely used in scientific research, from personal computers and laboratory instruments to research servers and high-performance computing systems. Many of the computational tools we will use in this course were developed within this computing environment.</p>
+<p>Although students in this course may use different operating systems, our goal is to establish a common computing environment that allows everyone to work with the same Python packages, notebooks, and scientific datasets. Windows users will establish a Linux environment using the Windows Subsystem for Linux (WSL), while macOS users can take advantage of the Unix-based computing environment already available on their computers.</p>
+<p>Throughout this course, our instructional material will follow Linux commands and computing practices, most of which are also applicable to macOS. When commands, procedures, or other aspects of the computing environment differ significantly between Linux and macOS, additional information will be provided in expandable boxes like the one below. Click on the heading to expand or collapse the box.</p>
+<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
+<details>
+<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
+🍎 macOS
+</summary>
+<p>Alternative commands, instructions, and explanations specific to macOS will be provided in boxes like this throughout the course.</p>
+</details>
+</div>
 <section id="learning-objectives">
 <h2>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h2>
 <p>After completing this notebook, you should be able to:</p>
@@ -476,7 +495,8 @@
 <li><p>Distinguish between persistent storage and random-access memory (RAM).</p></li>
 <li><p>Explain the difference between a program and a running process.</p></li>
 <li><p>Distinguish between a graphical user interface, a terminal, and a shell.</p></li>
-<li><p>Explain why Unix-like computing environments are commonly used in scientific research.</p></li>
+<li><p>Explain what Linux is and why it is widely used in scientific computing and research.</p></li>
+<li><p>Explain why scientific computing projects may use separate Python environments.</p></li>
 </ol>
 </section>
 <section id="what-is-an-operating-system">
@@ -522,7 +542,7 @@
 <section id="apple-macos">
 <h3>1.2.2 Apple macOS<a class="headerlink" href="#apple-macos" title="Link to this heading">#</a></h3>
 <p>macOS is the operating system used on Apple Macintosh computers. Like Windows, it provides a graphical interface for managing files, launching applications, and interacting with the computer.</p>
-<p>An important distinction is that macOS is built on a Unix-based foundation. This means it already includes many of the command-line tools commonly used in scientific computing. Mac users can access these tools through the <strong>Terminal</strong> application without installing a separate Linux operating system.</p>
+<p>An important distinction is that macOS is built on a Unix-based foundation. This means it already includes many of the command-line tools commonly used in scientific computing. Mac users can access these tools through the <strong>Terminal</strong> application without installing a separate Linux operating system. These tutorials will be following Linux commands and when Mac users need alternate instructions that information we will provide a box like the one below.</p>
 </section>
 <section id="linux">
 <h3>1.2.3 Linux<a class="headerlink" href="#linux" title="Link to this heading">#</a></h3>
@@ -571,17 +591,16 @@
 </table>
 </div>
 <p>One important difference among these systems is how they organize files and interpret commands. For example, Windows traditionally uses backslashes (<code class="docutils literal notranslate"><span class="pre">\</span></code>) to separate directories in file paths, whereas macOS and Linux use forward slashes (<code class="docutils literal notranslate"><span class="pre">/</span></code>).</p>
-<p>In the next notebook, we will establish a common Unix-like computing environment. Windows users will install Ubuntu through WSL 2, while macOS users will work with their existing Terminal application. This will allow us to use many of the same commands and tools throughout the course, regardless of the computer students own.</p>
+<p>In the next notebook, we will set up our command-line computing environment and learn some of the basic Linux commands upon which much of the instructional material in this course is based. Windows users will install Ubuntu, a Linux distribution, through the Windows Subsystem for Linux (WSL 2), while macOS users will work with the command-line tools already available through their Terminal application. Although the underlying operating systems may differ, this approach will allow us to use a common set of commands, software tools, and computational practices throughout the course.</p>
 </section>
 </section>
 <section id="files-directories-and-file-paths">
 <h2>1.3. Files, Directories, and File Paths<a class="headerlink" href="#files-directories-and-file-paths" title="Link to this heading">#</a></h2>
 <p>Computers organize information using a <strong>file system</strong>, which manages how data is stored, named, and retrieved. Whether you are working with experimental measurements, Python programs, or scientific images, the information is typically stored in files organized into directories.</p>
 <p>A <strong>file</strong> is a named collection of data, such as a text document, a table of measurements, an image, or a Python program. A <strong>directory</strong> (often called a folder) is a container that can hold files and other directories. Directories provide a hierarchical structure that allows us to organize related information.</p>
-<p>Windows, macOS, and Linux all use hierarchical file systems, but they differ in how file locations are represented. Because we will use Ubuntu through WSL 2 on Windows and a Unix-based environment on macOS, we will focus on <strong>Unix-style file paths</strong> throughout this course.</p>
 <section id="the-directory-hierarchy">
 <h3>1.3.1 The Directory Hierarchy<a class="headerlink" href="#the-directory-hierarchy" title="Link to this heading">#</a></h3>
-<p>In Unix-like operating systems, the file system is organized as a tree of directories beginning at the <strong>root directory</strong>, represented by a forward slash (<code class="docutils literal notranslate"><span class="pre">/</span></code>).</p>
+<p>In Linux, the file system is organized as a tree of directories beginning at the <strong>root directory</strong>, represented by a forward slash (<code class="docutils literal notranslate"><span class="pre">/</span></code>).</p>
 <p>For example, a student’s files might be organized as follows:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/
 └── home/
@@ -603,12 +622,31 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, and <code class="docutils literal notranslate"><span class="pre">scripts</span></code> are subdirectories used to organize different types of files.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">temperatures.csv</span></code> is a file containing data, <code class="docutils literal notranslate"><span class="pre">analysis.ipynb</span></code> is a Jupyter notebook, and <code class="docutils literal notranslate"><span class="pre">analyze.py</span></code> is a Python script.</p></li>
 </ul>
-<p>On macOS, a student’s home directory typically begins with <code class="docutils literal notranslate"><span class="pre">/Users/</span></code> rather than <code class="docutils literal notranslate"><span class="pre">/home/</span></code>, but the same hierarchical organization and path conventions apply.</p>
+<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
+<details>
+<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
+🍎 macOS
+</summary>
+<p>On macOS, a student's home directory typically begins with <code>/Users/</code> rather than <code>/home/</code>, but the same hierarchical organization and path conventions apply.</p>
+</details>
+</div>
+<section id="file-system-root-and-project-root-directories">
+<h4>File System Root and Project Root Directories<a class="headerlink" href="#file-system-root-and-project-root-directories" title="Link to this heading">#</a></h4>
+<p>The term <strong>root directory</strong> can have different meanings depending on the context in which it is used. Although the root of the Linux file system is represented by <code class="docutils literal notranslate"><span class="pre">/</span></code>, we also use the term root when referring to the directory hierarchy of a computational project.</p>
+<p>In the example above:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/</span></code> is the <strong>file system root directory</strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/home/student</span></code> is the <strong>user’s home directory</strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/home/student/py4sci</span></code> is the <strong>py4sci project root directory</strong>.</p></li>
+</ul>
+<p>The project root directory is the top-level directory of a project, under which its files and subdirectories are organized. Throughout this course, you will encounter instructions that ask you to navigate to a project’s root directory before executing a command or running a program.</p>
+<p>Understanding which directory is being referred to is important because many command-line tools and scientific computing programs interpret relative file paths with respect to the current working directory.</p>
+</section>
 </section>
 <section id="absolute-and-relative-paths">
 <h3>1.3.2 Absolute and Relative Paths<a class="headerlink" href="#absolute-and-relative-paths" title="Link to this heading">#</a></h3>
 <p>A <strong>file path</strong> identifies the location of a file or directory within the file system. There are two principal ways to specify a path.</p>
-<p>An <strong>absolute path</strong> gives the complete location starting from the root directory. For example:</p>
+<p>In Linuz, an <strong>absolute path</strong> gives the complete location starting from the root directory. For example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/student/py4sci/data/temperatures.csv
 </pre></div>
 </div>
@@ -627,14 +665,13 @@
 </section>
 <section id="the-home-directory-and-working-directory">
 <h3>1.3.3 The Home Directory and Working Directory<a class="headerlink" href="#the-home-directory-and-working-directory" title="Link to this heading">#</a></h3>
-<p>Every user generally has a <strong>home directory</strong>, which serves as the default location for personal files, documents, and projects. In Unix-like environments, the symbol <code class="docutils literal notranslate"><span class="pre">~</span></code> is commonly used as shorthand for the current user’s home directory.</p>
+<p>Every user generally has a <strong>home directory</strong>, which serves as the default location for personal files, documents, and projects. In Linux command-line shells such as Bash, the symbol <code class="docutils literal notranslate"><span class="pre">~</span></code> is commonly used as shorthand for the current user’s home directory.</p>
 <p>For example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/py4sci
 </pre></div>
 </div>
 <p>refers to the <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> directory inside the user’s home directory.</p>
-<p>The <strong>current working directory</strong> is the directory from which a program or command is operating. It determines how relative file paths are interpreted.</p>
-<p>This distinction is especially important when working with Python and Jupyter notebooks. A program may fail to locate a data file if its working directory is different from the directory you expected.</p>
+<p>The <strong>current working directory</strong> is the directory from which a program or command is operating. It determines how relative file paths are interpreted. This distinction is especially important when working with Python and Jupyter notebooks. A program may fail to locate a data file if its working directory is different from the directory you expected.</p>
 </section>
 <section id="why-file-paths-matter-in-scientific-computing">
 <h3>1.3.4 Why File Paths Matter in Scientific Computing<a class="headerlink" href="#why-file-paths-matter-in-scientific-computing" title="Link to this heading">#</a></h3>
@@ -646,7 +683,6 @@
 </div>
 <p>This example assumes that the current working directory contains a subdirectory named <code class="docutils literal notranslate"><span class="pre">data</span></code>, which contains the file <code class="docutils literal notranslate"><span class="pre">temperatures.csv</span></code>.</p>
 <p>Python uses the path you provide to locate the data file. If the file is stored elsewhere, or the program is running from a different working directory, the file may not be found.</p>
-<p>In the next notebook, we will learn to navigate the file system using terminal commands, create directories for our projects, and locate files using absolute and relative paths.</p>
 </section>
 </section>
 <section id="memory-and-storage">
@@ -655,8 +691,7 @@
 <p>The fundamental difference between them is whether information is retained when the computer is turned off. This distinction is described using the terms <strong>volatile</strong> and <strong>nonvolatile</strong> memory.</p>
 <section id="volatile-memory-ram">
 <h3>1.4.1 Volatile Memory: RAM<a class="headerlink" href="#volatile-memory-ram" title="Link to this heading">#</a></h3>
-<p><strong>Random-access memory (RAM)</strong> is the computer’s primary working memory. It temporarily holds the instructions and data that running programs need to access.</p>
-<p>RAM is considered <em>volatile</em> because its contents are lost when the computer is powered off. It is designed for rapid access, allowing the CPU to retrieve and modify information much faster than it typically could from a storage drive.</p>
+<p><strong>Random-access memory (RAM)</strong> is the computer’s primary working memory. It temporarily holds the instructions and data that running programs need to access. RAM is considered <em>volatile</em> because its contents are lost when the computer is powered off. It is designed for rapid access, allowing the CPU to retrieve and modify information much faster than it typically could from a storage drive.</p>
 <p>For example, suppose you are using Python to analyze a CSV file containing thousands of temperature measurements. The file is initially stored on your computer’s SSD. When Python reads the file, the data is loaded into RAM, where it can be processed, analyzed, and used to generate graphs.</p>
 <p>RAM is a limited resource. If you attempt to load a dataset that is too large for the available memory, your program may slow down considerably or fail to execute.</p>
 </section>
@@ -668,12 +703,11 @@
 <li><p><strong>Solid-state drives (SSDs):</strong> Store information electronically using flash memory. They have no moving mechanical parts and are generally faster than traditional hard drives.</p></li>
 <li><p><strong>Hard disk drives (HDDs):</strong> Store information magnetically on rotating disks. They are generally slower than SSDs but can provide large storage capacities at relatively low cost.</p></li>
 </ul>
-<p>Unlike RAM, the contents of persistent storage remain available after the computer is turned off or restarted.</p>
-<p>For scientific computing, this means that experimental measurements, Python scripts, and Jupyter notebooks can be saved and retrieved during future computing sessions.</p>
+<p>Unlike RAM, the contents of persistent storage remain available after the computer is turned off or restarted. For scientific computing, this means that experimental measurements, Python scripts, and Jupyter notebooks can be saved and retrieved during future computing sessions.</p>
 </section>
 <section id="how-memory-and-storage-work-together">
 <h3>1.4.3 How Memory and Storage Work Together<a class="headerlink" href="#how-memory-and-storage-work-together" title="Link to this heading">#</a></h3>
-<p>When you run a Python program, the operating system loads the instructions and necessary data from storage into RAM. The CPU executes the program’s instructions, accessing and modifying data in memory as needed.</p>
+<p>When you run a Python program, the operating system provides the memory and other computing resources needed by the Python interpreter. The interpreter reads and executes the Python instructions, loading additional software resources and data into memory as needed.</p>
 <p>Consider a simple scientific workflow:</p>
 <ol class="arabic simple">
 <li><p>A dataset containing environmental measurements is saved on an SSD.</p></li>
@@ -681,21 +715,30 @@
 <li><p>The CPU executes instructions to calculate averages, identify trends, or generate graphs.</p></li>
 <li><p>The results can be saved back to the SSD for future use.</p></li>
 </ol>
-<p>This illustrates an important distinction: <strong>data being processed in RAM is not necessarily saved to persistent storage</strong>.</p>
-<p>For example, if you modify a dataset in Python but do not save the changes to a file, those modifications may be lost when the Python program ends or the computer is restarted.</p>
+<p>This illustrates an important distinction: <strong>data being processed in RAM is not necessarily saved to persistent storage</strong>. For example, if you modify a dataset in Python but do not save the changes to a file, those modifications may be lost when the Python program ends or the computer is restarted.</p>
 <p>This distinction is particularly important when working in Jupyter notebooks. Saving a notebook preserves its code, markdown, and saved outputs, but it does not automatically preserve every variable or dataset currently held in the Python kernel’s memory.</p>
+<div style="background-color:#f5f5f5; border:1px solid #d0d0d0; border-left:4px solid #7d96a8; border-radius:5px; padding:15px; margin:20px 0;">
+<p style="font-weight:bold; color:#34495e;">🐍 Python Connection: Memory, Storage, and Python Resources</p>
+<p>When Python is installed on your computer, the Python interpreter and its accompanying software are stored in persistent storage. When you start Python, the interpreter and the resources needed to initialize it are loaded into RAM. However, not all installed Python resources are automatically loaded into memory.</p>
+<p>We can distinguish between three categories of Python resources:</p>
+<ul>
+<li><strong>Built-in functions:</strong> Functions such as <code>print()</code>, <code>len()</code>, and <code>sum()</code> are made available in memory as part of Python's initialization and can be used without an import statement.</li>
+<li><strong>Standard library modules:</strong> Modules such as <code>math</code>, <code>csv</code>, and <code>statistics</code> are distributed with Python and reside in persistent storage. When we import them they are loaded into memory and we can use their functionality.</li>
+<li><strong>Third-party packages:</strong> Packages such as NumPy, pandas, and Matplotlib are not part of Python's standard library. They generally need to be installed in persistent storage and then imported before their functionality can be used.</li>
+</ul>
+<p>When a module is imported for the first time in a Python process, Python loads and initializes it in memory. When the Python process terminates, its working memory is released, but the installed software remains in persistent storage and can be imported again during future Python sessions.</p>
+<p>This distinction between installing software in persistent storage and loading software into RAM will be important when we work with Python packages, Conda environments, and Jupyter notebooks.</p>
+</div>
 </section>
 </section>
 <section id="programs-and-processes">
 <h2>1.5. Programs and Processes<a class="headerlink" href="#programs-and-processes" title="Link to this heading">#</a></h2>
 <p>When you open an application, such as a web browser or JupyterLab, your computer begins executing instructions that tell it what to do. In computing, it is important to distinguish between a <strong>program</strong> and a <strong>process</strong>.</p>
 <p>A <strong>program</strong> is a collection of instructions that can be executed by a computer. Programs are typically stored as files on persistent storage, such as an SSD. Examples include web browsers, Python interpreters, and applications used to analyze scientific data.</p>
-<p>A <strong>process</strong> is a running instance of a program. When a program is executed, the operating system creates a process and allocates resources, including memory and CPU time, so that its instructions can be carried out.</p>
-<p>For example, a Python script saved as <code class="docutils literal notranslate"><span class="pre">analyze.py</span></code> is a file containing program instructions. When you execute that script using Python, the operating system runs a Python interpreter process that reads and executes those instructions.</p>
+<p>A <strong>process</strong> is a running instance of a program. When a program is executed, the operating system creates a process and allocates resources, including memory and CPU time, so that its instructions can be carried out. For example, a Python script saved as <code class="docutils literal notranslate"><span class="pre">analyze.py</span></code> is a file containing program instructions. When you execute that script using Python, the operating system runs a Python interpreter process that reads and executes those instructions.</p>
 <section id="running-multiple-processes">
 <h3>1.5.1 Running Multiple Processes<a class="headerlink" href="#running-multiple-processes" title="Link to this heading">#</a></h3>
-<p>Modern operating systems support <strong>multitasking</strong>, allowing multiple processes to execute concurrently. For example, you might have a web browser open while Python analyzes a dataset and another application downloads scientific measurements.</p>
-<p>Each process has its own execution state and generally operates within a protected memory space. The operating system manages these processes, allocating CPU time and other resources as needed.</p>
+<p>Modern operating systems support <strong>multitasking</strong>, allowing multiple processes to execute concurrently. For example, you might have a web browser open while Python analyzes a dataset and another application downloads scientific measurements. Each process has its own execution state and generally operates within a protected memory space. The operating system manages these processes, allocating CPU time and other resources as needed.</p>
 <p>On a computer with multiple CPU cores, different processes may execute instructions simultaneously. Even on a single-core processor, the operating system can rapidly switch between processes, creating the appearance that several programs are running at once.</p>
 </section>
 <section id="processes-in-scientific-computing">
@@ -717,8 +760,7 @@
 <p>Both approaches allow users to accomplish many of the same tasks, but they differ in how instructions are communicated to the operating system.</p>
 <section id="graphical-user-interfaces-guis">
 <h3>1.6.1 Graphical User Interfaces (GUIs)<a class="headerlink" href="#graphical-user-interfaces-guis" title="Link to this heading">#</a></h3>
-<p>A <strong>graphical user interface (GUI)</strong> allows users to interact with a computer through visual elements such as windows, icons, menus, and buttons. Examples include the Windows desktop, macOS Finder, and file managers found in Linux distributions.</p>
-<p>GUIs make many computing tasks intuitive. For example, you can create a directory, rename a file, or launch an application by clicking the appropriate controls.</p>
+<p>A <strong>graphical user interface (GUI)</strong> allows users to interact with a computer through visual elements such as windows, icons, menus, and buttons. Examples include the Windows desktop, macOS Finder, and file managers found in Linux distributions. GUIs make many computing tasks intuitive. For example, you can create a directory, rename a file, or launch an application by clicking the appropriate controls.</p>
 <p>Scientific software also frequently provides graphical interfaces. Applications such as spreadsheet programs, molecular visualization tools, and integrated development environments (IDEs) allow users to analyze data, create visualizations, and develop programs through interactive interfaces.</p>
 <p>JupyterLab, which we will use extensively in this course, provides a graphical interface that runs in a web browser. It allows us to create and edit notebooks, execute Python code, view results, and manage files within a common workspace.</p>
 </section>
@@ -741,8 +783,7 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 </pre></div>
 </div>
-<p>The shell interprets the command and runs the appropriate utility, which obtains the current directory information and displays the result in the terminal.</p>
-<p>In the next notebook, we will learn to use terminal commands to navigate directories, create files, and prepare our computing environment.</p>
+<p>The shell interprets the command, determines the current working directory, and displays the result in the terminal. Some commands, such as pwd, are built into the shell itself, while others cause the shell to execute separate programs.</p>
 </section>
 <section id="why-use-a-command-line-interface">
 <h3>1.6.3 Why Use a Command-Line Interface?<a class="headerlink" href="#why-use-a-command-line-interface" title="Link to this heading">#</a></h3>
@@ -750,6 +791,7 @@
 <p>Although graphical interfaces are convenient for many everyday tasks, command-line tools offer several advantages in scientific computing.</p>
 <ol class="arabic simple">
 <li><p><strong>Automation:</strong> A sequence of commands can be saved in a script and executed repeatedly, reducing the need for manual interaction.</p></li>
+<li><p><strong>Combining tools (pipelines):</strong> Command-line tools can be connected so that the output of one program becomes the input of another. This can be accomplished using pipes, allowing users to combine simple programs into more complex data processing workflows.</p></li>
 <li><p><strong>Reproducibility:</strong> Commands can be documented and shared, making it easier for others to repeat a computational procedure.</p></li>
 <li><p><strong>Remote computing:</strong> Many scientific servers and high-performance computing systems are accessed remotely through command-line interfaces rather than graphical desktops.</p></li>
 <li><p><strong>Software management:</strong> Many scientific programming tools, including Python package managers and development utilities, provide command-line interfaces for installing, configuring, and running software.</p></li>
@@ -758,20 +800,20 @@
 <p>For example, we will use terminal commands to set up Python environments and launch JupyterLab, while using JupyterLab’s graphical interface to write Python code, analyze scientific datasets, and generate visualizations.</p>
 </section>
 </section>
-<section id="why-scientists-use-unix-like-environments">
-<h2>1.7. Why Scientists Use Unix-Like Environments<a class="headerlink" href="#why-scientists-use-unix-like-environments" title="Link to this heading">#</a></h2>
-<p>Python runs on Windows, macOS, and Linux, and many scientific applications work equally well on all three operating systems. So why are we using Unix-like computing environments in this course?</p>
-<p>One reason is that <strong>Linux is widely used in scientific research</strong>, particularly on servers, cloud computing platforms, and high-performance computing (HPC) systems. Many scientific software packages and computational workflows are developed and tested in Linux environments.</p>
-<p>Unix-like operating systems also provide a collection of command-line tools that make it convenient to manage files, execute programs, automate repetitive tasks, and work with large datasets. These tools can be combined into scripts that perform sequences of operations, making computational workflows easier to reproduce and share.</p>
-<p>Another important advantage is consistency. Although Windows and macOS differ in how they manage software and interact with their underlying operating systems, we can use many of the same Unix commands and development tools on both platforms.</p>
+<section id="why-scientists-use-linux">
+<h2>1.7. Why Scientists Use Linux<a class="headerlink" href="#why-scientists-use-linux" title="Link to this heading">#</a></h2>
+<p>Python runs on Windows, macOS, and Linux, and many scientific applications work equally well on all three operating systems. So why is Linux the foundation of the computing environment we will use in this course?</p>
+<p>One reason is that <strong>Linux is widely used in scientific research</strong>, particularly on servers, cloud computing platforms, and high-performance computing (HPC) systems. Many scientific software packages and computational workflows are developed and tested in Linux environments. The open-source nature of Linux also allows researchers to customize their computing environments to meet the needs of their research.</p>
+<p>Linux provides a collection of command-line tools that make it convenient to manage files, execute programs, automate repetitive tasks, and work with large datasets. Individual tools can be connected using pipes or incorporated into scripts that perform sequences of operations, making scientific computing workflows easier to automate, reproduce, and share.</p>
+<p>Another important advantage is consistency. By basing our instructional material on Linux commands and computing practices, we can establish a common approach to scientific computing regardless of the operating system installed on a student’s computer.</p>
 <p>In this course:</p>
 <ul class="simple">
-<li><p><strong>Windows users</strong> will install Ubuntu Linux within Windows Subsystem for Linux (WSL 2).</p></li>
-<li><p><strong>macOS users</strong> will use the Unix-based environment already provided by their operating system.</p></li>
+<li><p><strong>Windows users</strong> will install Ubuntu, a Linux distribution, through the Windows Subsystem for Linux (WSL 2).</p></li>
+<li><p><strong>macOS users</strong> will use the Unix-based environment already provided by their operating system, which supports many of the same command-line tools and conventions as Linux.</p></li>
 <li><p><strong>Linux users</strong> can work directly within their existing Linux environment.</p></li>
 </ul>
-<p>These environments are not identical, but they share many common conventions and tools. This will allow us to follow similar instructions for managing files, installing Python packages, and running scientific programs.</p>
-<p>Learning to work in a Unix-like environment also provides skills that transfer beyond this course. Whether you are analyzing data on your laptop, accessing a remote scientific database, or running calculations on a university computing cluster, many of the same commands and concepts will apply.</p>
+<p>Although these environments are not identical, they support many of the same commands, software tools, and computational practices. Throughout this course, we will use Linux commands, with alternative instructions provided where differences between Linux and macOS are relevant.</p>
+<p>Learning to work with Linux also provides skills that transfer beyond this course. Whether you are analyzing data on your laptop, collecting measurements from a remote sensor, processing large scientific datasets, or running calculations on a university computing cluster, many of the same commands, tools, and concepts will apply.</p>
 </section>
 <section id="introducing-python-and-its-computing-environments">
 <h2>1.8. Introducing Python and Its Computing Environments<a class="headerlink" href="#introducing-python-and-its-computing-environments" title="Link to this heading">#</a></h2>
@@ -791,9 +833,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>21.78
 </pre></div>
 </div>
-<p>This example illustrates how Python can store data, perform calculations, and display results using only a few lines of code.</p>
-<p>However, the code itself does not execute automatically. It must be processed by software called a <strong>Python interpreter</strong>.</p>
-<p>The Python interpreter is a program that executes Python instructions. When you run a Python script or execute a cell in a Jupyter notebook, a Python interpreter carries out the requested operations.</p>
+<p>This example illustrates how Python can store data, perform calculations, and display results using only a few lines of code. However, the code itself does not execute automatically. It must be processed by software called a <strong>Python interpreter</strong>. The Python interpreter is a program that executes Python instructions. When you run a Python script or execute a cell in a Jupyter notebook, a Python interpreter carries out the requested operations.</p>
 <p>This introduces an important distinction:</p>
 <ul class="simple">
 <li><p><strong>Python the language</strong> defines the syntax and behavior of Python programs.</p></li>
@@ -803,8 +843,7 @@
 </section>
 <section id="python-packages">
 <h3>1.8.2 Python Packages<a class="headerlink" href="#python-packages" title="Link to this heading">#</a></h3>
-<p>Python includes a collection of built-in functions and modules, often called its <strong>standard library</strong>, that support common programming tasks.</p>
-<p>However, many scientific applications require additional capabilities. These are provided by packages developed by the Python community.</p>
+<p>Python provides built-in functions that are immediately available when Python starts, along with a collection of modules and packages known as the standard library. However, many scientific applications require additional capabilities beyond those provided by a standard Python installation. These are available through third-party packages developed by the Python community.</p>
 <p>Some widely used scientific packages include:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -834,39 +873,38 @@
 </tbody>
 </table>
 </div>
-<p>Packages allow scientists to build upon software developed by others rather than writing every algorithm from scratch.</p>
-<p>For example, pandas can read measurements stored in a CSV file and organize them into a table for analysis.</p>
-<p>Different projects may require different packages or versions of those packages. Managing these dependencies is one reason we use separate Python computing environments.</p>
+<p>Packages allow scientists to build upon software developed by others rather than writing every algorithm from scratch. Different projects may require different packages or versions of those packages. Managing these dependencies is one reason we use separate Python computing environments.</p>
 </section>
 <section id="python-installations-and-environments">
 <h3>1.8.3 Python Installations and Environments<a class="headerlink" href="#python-installations-and-environments" title="Link to this heading">#</a></h3>
 <p>One potentially confusing aspect of scientific programming is that <strong>a single computer may contain several separate Python installations</strong>.</p>
 <p>For example, after setting up Ubuntu and Miniconda, you may encounter three general categories:</p>
 <p><strong>1. System Python</strong></p>
-<p>Linux operating systems such as Ubuntu often include a Python interpreter installed as part of the operating system. It may be used by system utilities and other software.</p>
-<p>On Ubuntu, this interpreter is commonly located at:</p>
+<p>Linux operating systems such as Ubuntu often include a Python interpreter installed as part of the operating system. It may be used by system utilities and other software. On Ubuntu, this interpreter is commonly located at:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/bin/python3
 </pre></div>
 </div>
 <p>Because system tools may depend on this installation, we generally avoid modifying it or installing scientific packages directly into its system-managed directories.</p>
 <p><strong>2. Conda Base Python</strong></p>
-<p>When we install Miniconda, it creates a default environment called <code class="docutils literal notranslate"><span class="pre">base</span></code>. This environment includes a Python interpreter and the Conda software used to manage environments and packages.</p>
-<p>For example, if Miniconda is installed in a user’s home directory, its Python interpreter may be located at:</p>
+<p>When we install Miniconda, it creates a default environment called <code class="docutils literal notranslate"><span class="pre">base</span></code>. This environment includes a Python interpreter and the Conda software used to manage environments and packages. For example, if Miniconda is installed in a user’s home directory, its Python interpreter may be located at:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/miniconda3/bin/python
 </pre></div>
 </div>
 <p>The base environment is primarily used for managing Conda and creating other environments. We will generally avoid installing our scientific project packages directly into <code class="docutils literal notranslate"><span class="pre">base</span></code>.</p>
-<p><strong>3. Project-Specific Python Environments</strong></p>
-<p>Conda allows us to create separate environments, each containing its own Python interpreter and collection of packages.</p>
-<p>For example, we might create an environment named <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> containing Python, NumPy, pandas, Matplotlib, and other packages needed for this course.</p>
-<p>Another project might require different packages or even a different version of Python.</p>
-<p>These environments are isolated from one another, reducing the likelihood that installing or updating software for one project will interfere with another.</p>
-<p>Importantly, these are not three different Python programming languages. They are different installations or environments that use the same Python language, potentially with different versions and packages.</p>
+<p><strong>3. Purpose-Specific Python Environments</strong></p>
+<p>Conda allows us to create separate computing environments, each of which can contain its own Python interpreter and collection of software packages. These environments can be created for different projects, applications, or computational tasks.</p>
+<p>Throughout this course, we will create and work with several Conda environments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">myenv</span></code>: An introductory Python environment that we will use to learn how to create environments, install packages, and work with Python.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jlab</span></code>: An environment containing the software needed to run JupyterLab.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">py4sci</span></code>: An environment containing NumPy, pandas, Matplotlib, and other scientific Python packages we will use throughout this course.</p></li>
+</ul>
+<p>Each environment has its own collection of installed software in persistent storage. When we run Python using a particular environment, we have access to the Python interpreter and packages installed within that environment. These environments are isolated from one another, reducing the likelihood that installing or updating software in one environment will interfere with another.</p>
+<p>Importantly, these environments do not represent different Python programming languages. They provide separate installations of Python that use the same programming language but may contain different versions of Python and different collections of packages.</p>
 </section>
 <section id="conda-and-environment-management">
 <h3>1.8.4 Conda and Environment Management<a class="headerlink" href="#conda-and-environment-management" title="Link to this heading">#</a></h3>
-<p><strong>Conda</strong> is a software tool used to manage packages and computing environments. It allows us to create separate environments, install software into those environments, and control which versions of Python and its packages are available.</p>
-<p>We will use <strong>Miniconda</strong>, a minimal distribution that provides Conda, Python, and the basic tools needed to manage environments.</p>
+<p><strong>Conda</strong> is a software tool used to manage packages and computing environments. It allows us to create separate environments, install software into those environments, and control which versions of Python and its packages are available. We will use <strong>Miniconda</strong>, a minimal distribution that provides Conda, Python, and the basic tools needed to manage environments.</p>
 <p>For example, a scientific computing project might require Python and packages such as NumPy and pandas. Rather than installing everything into the operating system’s Python installation, we can create a dedicated environment containing those dependencies.</p>
 <p>This approach provides several advantages:</p>
 <ul class="simple">
@@ -875,20 +913,12 @@
 <li><p><strong>Reproducibility:</strong> Environment specifications can be shared so that others can recreate similar computing environments.</p></li>
 <li><p><strong>Maintenance:</strong> Environments can be updated, replaced, or removed without modifying the operating system’s Python installation.</p></li>
 </ul>
-<p>In later notebooks, we will learn how to install Miniconda, create environments, activate them, and install scientific packages.</p>
 </section>
 <section id="jupyterlab-notebooks-and-kernels">
 <h3>1.8.5 JupyterLab, Notebooks, and Kernels<a class="headerlink" href="#jupyterlab-notebooks-and-kernels" title="Link to this heading">#</a></h3>
-<p>Although Python programs can be written as text files and executed from a terminal, we will do much of our work in <strong>JupyterLab</strong>, an interactive development environment that runs in a web browser.</p>
-<p>JupyterLab allows us to work with Jupyter notebooks, which combine executable code, explanatory text, mathematical equations, tables, and visualizations in a single document.</p>
-<p>This makes notebooks particularly useful for scientific computing because they allow us to document not only the results of an analysis but also the procedures used to obtain them.</p>
-<p>A Jupyter notebook is typically saved as a file with the extension <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>.</p>
-<p>However, JupyterLab itself does not execute Python code. When a code cell is executed, the instructions are sent to a separate process called a <strong>Python kernel</strong>.</p>
-<p>The kernel runs the code using a Python interpreter and maintains the variables and data created during the computing session.</p>
-<p>An important feature of Jupyter is that the kernel can use a Python interpreter from an environment different from the environment running JupyterLab.</p>
-<p>For example, we may install JupyterLab in an environment named <code class="docutils literal notranslate"><span class="pre">jbenv</span></code>, while using a kernel associated with our <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> environment to execute scientific Python code.</p>
-<p>This separation allows us to maintain JupyterLab independently from the packages used in individual projects.</p>
-<p>In subsequent notebooks, we will configure these environments and learn how to launch JupyterLab, select a Python kernel, and begin writing scientific programs.</p>
+<p>Although Python programs can be written as text files and executed from a terminal, we will do much of our work in <strong>JupyterLab</strong>, an interactive development environment that runs in a web browser. JupyterLab allows us to work with Jupyter notebooks, which combine executable code, explanatory text, mathematical equations, tables, and visualizations in a single document. A Jupyter notebook is typically saved as a file with the extension <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>.</p>
+<p>However, JupyterLab itself does not execute Python code. When a code cell is executed, the instructions are sent to a separate process called a <strong>Python kernel</strong>. The kernel runs the code using a Python interpreter and maintains the variables and data created during the computing session. An important feature of Jupyter is that the kernel can use a Python interpreter from an environment different from the environment running JupyterLab.</p>
+<p>We will install JupyterLab and its extensions in an environment named <code class="docutils literal notranslate"><span class="pre">jlab</span></code>, while using a kernel associated with our <code class="docutils literal notranslate"><span class="pre">py4sci</span></code> environment to execute scientific Python code. This separation allows us to maintain JupyterLab and its extensions independently of our scientific Python packages, reducing the potential for software dependency conflicts.</p>
 </section>
 </section>
 </section>
@@ -902,16 +932,16 @@
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "cinf26"
+            mode: "nbi"
         },
         kernelOptions: {
-            name: "cinf26",
+            name: "nbi",
             path: "./content/modules/module1-setup"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'cinf26'</script>
+    <script>kernelName = 'nbi'</script>
 
                 </article>
               
@@ -973,7 +1003,10 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#files-directories-and-file-paths">1.3. Files, Directories, and File Paths</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-directory-hierarchy">1.3.1 The Directory Hierarchy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-directory-hierarchy">1.3.1 The Directory Hierarchy</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#file-system-root-and-project-root-directories">File System Root and Project Root Directories</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#absolute-and-relative-paths">1.3.2 Absolute and Relative Paths</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-home-directory-and-working-directory">1.3.3 The Home Directory and Working Directory</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-file-paths-matter-in-scientific-computing">1.3.4 Why File Paths Matter in Scientific Computing</a></li>
@@ -996,7 +1029,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-use-a-command-line-interface">1.6.3 Why Use a Command-Line Interface?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-scientists-use-unix-like-environments">1.7. Why Scientists Use Unix-Like Environments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-scientists-use-linux">1.7. Why Scientists Use Linux</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introducing-python-and-its-computing-environments">1.8. Introducing Python and Its Computing Environments</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-python">1.8.1 What Is Python?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-packages">1.8.2 Python Packages</a></li>
