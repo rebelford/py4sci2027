@@ -442,7 +442,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-unix-commands">1.2.5 Your First Unix Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
@@ -472,9 +472,8 @@
 <section id="preparing-your-computer">
 <h2>1.2.1 Preparing Your Computer<a class="headerlink" href="#preparing-your-computer" title="Link to this heading">#</a></h2>
 <p>Scientific Python relies on more than the Python programming language. Throughout this course, we will use a terminal to install software, manage Python environments, organize scientific projects, and interact with tools such as Git and JupyterLab.</p>
-<p>Before installing Python, we need to establish a computing environment that supports these activities. Windows and macOS handle this differently, but both can provide access to the Unix-style command-line tools commonly used in scientific computing.</p>
 <p>Windows users will install the <strong>Windows Subsystem for Linux (WSL)</strong>, which allows Ubuntu Linux to run alongside Windows without requiring a separate computer or traditional virtual machine. macOS users already have a Unix-based operating system and can access the necessary tools through the built-in Terminal application.</p>
-<p>After completing the operating-system-specific instructions, everyone will work through the same introductory Unix command-line activities. You will learn how to navigate directories, manage files, and execute commands from a terminal.</p>
+<p>After completing the operating-system-specific instructions, everyone will work through the same introductory Linux command-line activities. You will learn how to navigate directories, manage files, and execute commands from a terminal.</p>
 <section id="learning-objectives">
 <h3>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h3>
 <p>By the end of Section 1.2, you should be able to:</p>
@@ -485,13 +484,11 @@
 <li><p>Distinguish between your operating system, terminal, and shell.</p></li>
 <li><p>Prepare your computer for installing Miniconda in Section 1.3.</p></li>
 </ul>
-<p><strong>Note:</strong> You do not need to install Python, Miniconda, or JupyterLab yet. We will install and configure those tools in the following sections.</p>
 </section>
 </section>
 <section id="windows-users-installing-wsl-and-ubuntu">
 <h2>1.2.2 Windows Users: Installing WSL and Ubuntu<a class="headerlink" href="#windows-users-installing-wsl-and-ubuntu" title="Link to this heading">#</a></h2>
-<p>Windows users will install the Windows Subsystem for Linux (WSL), which allows you to run Ubuntu Linux directly within Windows. Ubuntu is a Linux distribution that provides the Unix command-line tools we will use throughout this course.</p>
-<p>WSL allows us to use a Linux computing environment without replacing Windows or installing a separate operating system alongside it. We will use <strong>WSL 2</strong>, the current default version for new installations.</p>
+<p>Windows users will install the Windows Subsystem for Linux (WSL), which allows you to run Ubuntu Linux directly within Windows. WSL allows us to use a Linux computing environment without replacing Windows or installing a separate operating system alongside it. We will use <strong>WSL 2</strong>, the current default version for new installations.</p>
 <section id="computer-requirements">
 <h3>Computer Requirements<a class="headerlink" href="#computer-requirements" title="Link to this heading">#</a></h3>
 <p>Before installing WSL, check that your computer meets the following requirements.</p>
@@ -524,8 +521,10 @@
 </table>
 </div>
 <p>Most modern Windows laptops should be able to run WSL 2. However, older computers and university-managed computers may have restrictions that prevent installation.</p>
-<p>To check your Windows version, press <strong>Windows + R</strong>, type <code class="docutils literal notranslate"><span class="pre">winver</span></code>, and press Enter.</p>
-<p>To check your installed memory, open <strong>Settings → System → About</strong>.</p>
+<ul class="simple">
+<li><p>To check your Windows version, press <strong>Windows + R</strong>, type <code class="docutils literal notranslate"><span class="pre">winver</span></code>, and press Enter.</p></li>
+<li><p>To check your installed memory, open <strong>Settings → System → About</strong>.</p></li>
+</ul>
 <p>If your computer does not meet these recommendations, contact your instructor before purchasing or changing any hardware.</p>
 </section>
 <section id="step-1-open-powershell-as-administrator">
@@ -537,6 +536,7 @@
 <li><p>If Windows asks whether you want to allow the application to make changes to your device, select <strong>Yes</strong>.</p></li>
 </ol>
 <p>You should now see a PowerShell window.</p>
+<p><img alt="image.png" src="../../../_images/attachment-45e6ecc3db03429c.png" /></p>
 </section>
 <section id="step-2-install-wsl-and-ubuntu">
 <h3>Step 2: Install WSL and Ubuntu<a class="headerlink" href="#step-2-install-wsl-and-ubuntu" title="Link to this heading">#</a></h3>
@@ -544,20 +544,19 @@
 <div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
 </pre></div>
 </div>
-<p>This command enables the required Windows components, installs WSL 2, and downloads Ubuntu Linux.</p>
-<p>Follow any instructions that appear on the screen. You may need to <strong>restart your computer</strong> to complete the installation.</p>
+<p>This command enables the required Windows components, installs WSL 2, and downloads Ubuntu Linux. Follow any instructions that appear on the screen. You may need to <strong>restart your computer</strong> to complete the installation.</p>
 <p>For additional information, see Microsoft’s <a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/install">official WSL installation instructions</a>.</p>
 </section>
 <section id="step-3-set-up-ubuntu">
 <h3>Step 3: Set Up Ubuntu<a class="headerlink" href="#step-3-set-up-ubuntu" title="Link to this heading">#</a></h3>
-<p>After installation, open the Windows Start menu, search for <strong>Ubuntu</strong>, and launch it.</p>
-<p>The first time Ubuntu starts, you will be asked to create a Linux username and password.</p>
+<p>After installation, open the Windows Start menu, search for <strong>Ubuntu</strong>, and launch it. The first time Ubuntu starts, you will be asked to create a Linux username and password.</p>
 <ul class="simple">
 <li><p>Choose a username, preferably using lowercase letters without spaces.</p></li>
 <li><p>Create a password that you can remember.</p></li>
 <li><p>When entering your password, <strong>no characters will appear on the screen</strong>. This is normal in Linux.</p></li>
 </ul>
-<p>Your Linux username and password are separate from your Windows credentials. You will use the Linux password when performing certain administrative tasks within Ubuntu.</p>
+<p>Your Linux username and password are separate from your Windows credentials. Ubuntu will automatically use your Linux user account when you open a terminal, but you will need your Linux password when performing certain administrative tasks, such as installing system software using the <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command.</p>
+<p>If you forget your username or need to change or reset your password, consult <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#identifying-your-username">Identifying Your Username and the following password sections</a></strong> in the Linux appendix.</p>
 <p>Once setup is complete, you should see a Linux command prompt similar to:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>student@computer:~$
 </pre></div>
@@ -577,7 +576,7 @@
 </div>
 <p>The important part is that Ubuntu appears in the list and its version is <strong>2</strong>. The state may be <code class="docutils literal notranslate"><span class="pre">Running</span></code> or <code class="docutils literal notranslate"><span class="pre">Stopped</span></code>, depending on whether Ubuntu is currently open.</p>
 <p>You can now close PowerShell and return to your Ubuntu terminal.</p>
-<p>In Section 1.2.4, after our macOS users have opened their terminals, we will begin exploring the Unix file system and learning basic command-line operations.</p>
+<p>In Section 1.2.4, after our macOS users have opened their terminals, we will begin exploring the Unix-style file system and learning basic command-line operations.</p>
 </section>
 <section id="troubleshooting">
 <h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h3>
@@ -677,7 +676,7 @@
 <section id="getting-comfortable-with-the-terminal">
 <h2>1.2.4 Getting Comfortable with the Terminal<a class="headerlink" href="#getting-comfortable-with-the-terminal" title="Link to this heading">#</a></h2>
 <p>You now have access to a Unix-like terminal, either through Ubuntu (WSL) or macOS Terminal. Throughout this course, we will use the terminal to install software, create and manage Python environments, work with GitHub repositories, and launch JupyterLab.</p>
-<p>Although we will do most of our Python programming in JupyterLab, it is important to become comfortable entering commands in a terminal. You do not need to become a Unix expert, but you should understand how to control your computing environment.</p>
+<p>Although we will do most of our Python programming in JupyterLab, it is important to become comfortable entering commands in a terminal. You do not need to become a Linux expert, but you should understand how to control your computing environment.</p>
 <section id="the-command-prompt">
 <h3>The Command Prompt<a class="headerlink" href="#the-command-prompt" title="Link to this heading">#</a></h3>
 <p>When you open your terminal, you will see a <strong>command prompt</strong> indicating that the shell is ready to accept a command.</p>
@@ -798,9 +797,9 @@ Next, enter:</p>
 </section>
 <section id="your-home-directory">
 <h3>Your Home Directory<a class="headerlink" href="#your-home-directory" title="Link to this heading">#</a></h3>
-<p>Unix organizes files and directories into a hierarchical structure called a <strong>directory tree</strong>. At the top is the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>), with other directories located beneath it.</p>
+<p>Linux organizes files and directories into a hierarchical structure called a <strong>directory tree</strong>. At the top is the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>), with other directories located beneath it.</p>
 <p>Every user has a <strong>home directory</strong>, where personal files and projects are stored.</p>
-<p>Unix uses the tilde (<code class="docutils literal notranslate"><span class="pre">~</span></code>) as a shortcut for your home directory.</p>
+<p>Linux uses the tilde (<code class="docutils literal notranslate"><span class="pre">~</span></code>) as a shortcut for your home directory.</p>
 <p>To see your current working directory, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 </pre></div>
@@ -870,8 +869,8 @@ Next, enter:</p>
 <p>These simple practices will help you manage your Python computing environment without needing to become an expert in Unix administration.</p>
 </section>
 </section>
-<section id="your-first-unix-commands">
-<h2>1.2.5 Your First Unix Commands<a class="headerlink" href="#your-first-unix-commands" title="Link to this heading">#</a></h2>
+<section id="your-first-linux-commands">
+<h2>1.2.5 Your First Linux Commands<a class="headerlink" href="#your-first-linux-commands" title="Link to this heading">#</a></h2>
 <section id="understanding-the-command-prompt">
 <h3>Understanding the Command Prompt<a class="headerlink" href="#understanding-the-command-prompt" title="Link to this heading">#</a></h3>
 </section>
@@ -1006,7 +1005,7 @@ Next, enter:</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-unix-commands">1.2.5 Your First Unix Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>

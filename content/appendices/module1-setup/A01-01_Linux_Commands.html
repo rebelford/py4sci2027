@@ -469,6 +469,9 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#administrative-privileges-and-sudo">Administrative Privileges and sudo</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-username">Identifying Your Username</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-your-password">Changing Your Password</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#resetting-a-forgotten-ubuntu-password-under-wsl">Resetting a Forgotten Ubuntu Password under WSL</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-when-sudo-is-needed">Understanding When sudo Is Needed</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permission-denied">Permission Denied</a></li>
 </ul>
@@ -1969,6 +1972,62 @@ Consider the permissions associated with <code class="docutils literal notransla
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">update</span></code> command retrieves updated information about available software packages from configured software repositories. Because it modifies system-level package information, administrative privileges are normally required.</p>
 <p>When executing a command using <code class="docutils literal notranslate"><span class="pre">sudo</span></code>, the system may prompt us to enter our password. Depending on the system configuration, successful authentication may remain valid for a limited period, allowing subsequent <code class="docutils literal notranslate"><span class="pre">sudo</span></code> commands to execute without requiring us to re-enter our password. When entering a password in the terminal, we may not see any characters, asterisks, or other indication that the password is being typed. This is normal behavior. Enter the password and press Enter.</p>
+<section id="identifying-your-username">
+<h4>Identifying Your Username<a class="headerlink" href="#identifying-your-username" title="Link to this heading">#</a></h4>
+<p>When working with a Unix-like operating system, we execute commands within the context of a user account. Our username is often displayed as part of the command prompt. However, we can explicitly identify the user under whose privileges we are operating by entering:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>whoami
+</pre></div>
+</div>
+<p>For example, this might return:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bob
+</pre></div>
+</div>
+<p>We can obtain additional information about our user account, including our numerical user ID (UID), group ID (GID), and group memberships, using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>id
+</pre></div>
+</div>
+<p>Students using Ubuntu through Windows Subsystem for Linux (WSL) should recognize that their Linux user account is separate from their Windows user account. Ubuntu automatically starts under the default Linux user account, so we do not normally enter our Linux password when opening an Ubuntu terminal. However, we may need this password when executing administrative commands using <code class="docutils literal notranslate"><span class="pre">sudo</span></code>.</p>
+</section>
+<section id="changing-your-password">
+<h4>Changing Your Password<a class="headerlink" href="#changing-your-password" title="Link to this heading">#</a></h4>
+<p>We can change our Linux password using the <code class="docutils literal notranslate"><span class="pre">passwd</span></code> (password) command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>passwd
+</pre></div>
+</div>
+<p>We will normally be prompted to enter:</p>
+<ol class="arabic simple">
+<li><p>Our current password.</p></li>
+<li><p>Our new password.</p></li>
+<li><p>Our new password a second time for verification.</p></li>
+</ol>
+<p>Remember that no characters may appear on the screen while entering a password. This is a security feature and does not indicate that the keyboard is malfunctioning.</p>
+<p>Linux does not normally store passwords as readable text. Instead, it stores cryptographically hashed representations of passwords in a protected system file. Consequently, we cannot simply retrieve a forgotten password, but we can reset it.</p>
+</section>
+<section id="resetting-a-forgotten-ubuntu-password-under-wsl">
+<h4>Resetting a Forgotten Ubuntu Password under WSL<a class="headerlink" href="#resetting-a-forgotten-ubuntu-password-under-wsl" title="Link to this heading">#</a></h4>
+<p>Students using Ubuntu through Windows Subsystem for Linux (WSL) can reset a forgotten Linux password from Windows PowerShell without reinstalling Ubuntu or losing their files.</p>
+<p>First, open your normal Ubuntu terminal and identify your Linux username:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>whoami
+</pre></div>
+</div>
+<p>Next, open Windows PowerShell and enter:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span> <span class="n">-u</span> <span class="n">root</span>
+</pre></div>
+</div>
+<p>This starts Ubuntu using the <code class="docutils literal notranslate"><span class="pre">root</span></code> account instead of your normal Linux user account. If your Ubuntu distribution has a different name, you can identify it from PowerShell using <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--list</span> <span class="pre">--verbose</span></code>.</p>
+<p>You are now operating within Linux with administrative privileges. For example, to reset the password for the user <code class="docutils literal notranslate"><span class="pre">bob</span></code>, enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>passwd<span class="w"> </span>bob
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">bob</span></code> with your own Linux username. You will be prompted to enter and confirm a new password without having to provide the old password.</p>
+<p>Once the password has been successfully updated, enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">exit</span>
+</pre></div>
+</div>
+<p>This exits the Linux root shell and returns you to PowerShell. You can now return to your normal Ubuntu terminal and use your new Linux password.</p>
+<p>Changing your Ubuntu password does not change your Windows password.</p>
+<p>For additional information, see Microsoft’s <strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password">Set up your Linux username and password</a></strong> documentation.</p>
+</section>
 <section id="understanding-when-sudo-is-needed">
 <h4>Understanding When sudo Is Needed<a class="headerlink" href="#understanding-when-sudo-is-needed" title="Link to this heading">#</a></h4>
 <p>Not every software installation requires administrative privileges. Whether <code class="docutils literal notranslate"><span class="pre">sudo</span></code> is necessary depends on which resources are being modified and whether our user account has permission to modify them.</p>
@@ -6623,16 +6682,16 @@ ls<span class="w"> </span>-lh<span class="w"> </span>archives
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "nbi"
+            mode: "myenv"
         },
         kernelOptions: {
-            name: "nbi",
+            name: "myenv",
             path: "./content/appendices/module1-setup"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'nbi'</script>
+    <script>kernelName = 'myenv'</script>
 
                 </article>
               
@@ -6731,6 +6790,9 @@ ls<span class="w"> </span>-lh<span class="w"> </span>archives
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#administrative-privileges-and-sudo">Administrative Privileges and sudo</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-username">Identifying Your Username</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-your-password">Changing Your Password</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#resetting-a-forgotten-ubuntu-password-under-wsl">Resetting a Forgotten Ubuntu Password under WSL</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-when-sudo-is-needed">Understanding When sudo Is Needed</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#permission-denied">Permission Denied</a></li>
 </ul>
