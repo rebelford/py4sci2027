@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>1.2 Setting Up Your Computer &#8212; 2027 Python for Scientists</title>
+    <title>2 Setting Up Your Computer &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -183,7 +183,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Module 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.2 Setting Up Your Computer</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2 Setting Up Your Computer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-04_JupyterLab.html">1.4 JupyterLab</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
@@ -414,7 +414,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>1.2 Setting Up Your Computer</h1>
+    <h1>2 Setting Up Your Computer</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -424,11 +424,8 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">1.2.1 Preparing Your Computer</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning Objectives</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-wsl-and-ubuntu">1.2.2 Windows Users: Installing WSL and Ubuntu</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">2.1 Preparing Your Computer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-wsl-and-ubuntu">2.2 Windows Users: Installing WSL and Ubuntu</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computer-requirements">Computer Requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-open-powershell-as-administrator">Step 1: Open PowerShell as Administrator</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-install-wsl-and-ubuntu">Step 2: Install WSL and Ubuntu</a></li>
@@ -437,35 +434,34 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-opening-terminal">1.2.3 macOS Users: Opening Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-opening-terminal">2.3 macOS Users: Opening Terminal</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Computer Requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-open-terminal">Step 1: Open Terminal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-identify-your-shell">Step 2: Identify Your Shell</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-verify-your-unix-environment">Step 3: Verify Your Unix Environment</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-the-terminal">1.2.4 Getting Comfortable with the Terminal</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-prompt">The Command Prompt</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recalling-and-editing-commands">Recalling and Editing Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-the-terminal">2.4 Getting Comfortable with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-prompt">2.4.1 The Command Prompt</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recalling-and-editing-commands">2.4.2 Recalling and Editing Commands</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-commands-with-terminal-history">Reusing Commands with Terminal History</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-tab-completion">Using Tab Completion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-home-directory">Your Home Directory</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-something-goes-wrong">When Something Goes Wrong</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-tab-completion">2.4.3 Using Tab Completion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-home-directory">2.4.4 Your Home Directory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-something-goes-wrong">2.4.5 When Something Goes Wrong</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">Tips for Working with the Terminal</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-current-working-directory">Identifying Your Current Working Directory</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files-and-directories">Listing Files and Directories</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">Navigating the File System</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">Updating and Maintaining System Software</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-unix-commands-and-resources">Additional Unix Commands and Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">1.2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">1.2.5.2 Navigating the File System</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">1.2.5.3 Creating Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">1.2.5.4 Tips for Working with the Terminal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">1.2.5.5 Updating and Maintaining System Software</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">1.2.6 Understanding the Shell and Executing Commands</a></li>
@@ -482,26 +478,27 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="setting-up-your-computer">
-<h1>1.2 Setting Up Your Computer<a class="headerlink" href="#setting-up-your-computer" title="Link to this heading">#</a></h1>
+<h1>2 Setting Up Your Computer<a class="headerlink" href="#setting-up-your-computer" title="Link to this heading">#</a></h1>
 <section id="preparing-your-computer">
-<h2>1.2.1 Preparing Your Computer<a class="headerlink" href="#preparing-your-computer" title="Link to this heading">#</a></h2>
+<h2>2.1 Preparing Your Computer<a class="headerlink" href="#preparing-your-computer" title="Link to this heading">#</a></h2>
 <p>Scientific Python relies on more than the Python programming language. Throughout this course, we will use a terminal to install software, manage Python environments, organize scientific projects, and interact with tools such as Git and JupyterLab.</p>
 <p>Windows users will install the <strong>Windows Subsystem for Linux (WSL)</strong>, which allows Ubuntu Linux to run alongside Windows without requiring a separate computer or traditional virtual machine. macOS users already have a Unix-based operating system and can access the necessary tools through the built-in Terminal application.</p>
 <p>After completing the operating-system-specific instructions, everyone will work through the same introductory Linux command-line activities. You will learn how to navigate directories, manage files, and execute commands from a terminal.</p>
-<section id="learning-objectives">
-<h3>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading">#</a></h3>
-<p>By the end of Section 1.2, you should be able to:</p>
-<ul class="simple">
-<li><p>Open a Unix-like terminal on your computer.</p></li>
-<li><p>Identify your home directory and navigate the file system.</p></li>
-<li><p>Create and manage directories and files using basic shell commands.</p></li>
-<li><p>Distinguish between your operating system, terminal, and shell.</p></li>
-<li><p>Prepare your computer for installing Miniconda in Section 1.3.</p></li>
+<div style="background-color: #fff8e7; border-left: 5px solid #c9a24c; border-radius: 5px; padding: 15px 20px; margin: 20px 0; color: #222;">
+<p style="font-size: 1.2em; font-weight: bold; color: #80601f; margin-top: 0;">
+Learning Objectives
+</p>
+<p>By the end of this notebook, you should be able to:</p>
+<ul>
+    <li>Open a Unix-like terminal on your computer.</li>
+    <li>Identify your home directory and navigate the file system.</li>
+    <li>Create and manage directories and files using basic shell commands.</li>
+    <li>Distinguish between your operating system, terminal, and shell.</li>
+    <li>Prepare your computer for installing Miniconda.</li>
 </ul>
-</section>
-</section>
+</div></section>
 <section id="windows-users-installing-wsl-and-ubuntu">
-<h2>1.2.2 Windows Users: Installing WSL and Ubuntu<a class="headerlink" href="#windows-users-installing-wsl-and-ubuntu" title="Link to this heading">#</a></h2>
+<h2>2.2 Windows Users: Installing WSL and Ubuntu<a class="headerlink" href="#windows-users-installing-wsl-and-ubuntu" title="Link to this heading">#</a></h2>
 <p>Windows users will install the Windows Subsystem for Linux (WSL), which allows you to run Ubuntu Linux directly within Windows. WSL allows us to use a Linux computing environment without replacing Windows or installing a separate operating system alongside it. We will use <strong>WSL 2</strong>, the current default version for new installations.</p>
 <section id="computer-requirements">
 <h3>Computer Requirements<a class="headerlink" href="#computer-requirements" title="Link to this heading">#</a></h3>
@@ -597,7 +594,7 @@ document.write(`
 </section>
 </section>
 <section id="macos-users-opening-terminal">
-<h2>1.2.3 macOS Users: Opening Terminal<a class="headerlink" href="#macos-users-opening-terminal" title="Link to this heading">#</a></h2>
+<h2>2.3 macOS Users: Opening Terminal<a class="headerlink" href="#macos-users-opening-terminal" title="Link to this heading">#</a></h2>
 <p>Unlike Windows, macOS is already a Unix-based operating system. This means Mac users do not need to install Ubuntu or the Windows Subsystem for Linux (WSL). Instead, we will use the <strong>Terminal</strong>  command-line interface included with macOS.</p>
 <section id="id1">
 <h3>Computer Requirements<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
@@ -680,11 +677,11 @@ document.write(`
 </section>
 </section>
 <section id="getting-comfortable-with-the-terminal">
-<h2>1.2.4 Getting Comfortable with the Terminal<a class="headerlink" href="#getting-comfortable-with-the-terminal" title="Link to this heading">#</a></h2>
+<h2>2.4 Getting Comfortable with the Terminal<a class="headerlink" href="#getting-comfortable-with-the-terminal" title="Link to this heading">#</a></h2>
 <p>You now have access to a Unix-like terminal, either through Ubuntu (WSL) or macOS Terminal. Throughout this course, we will use the terminal to install software, create and manage Python environments, work with GitHub repositories, and launch JupyterLab.</p>
 <p>Although we will do most of our Python programming in JupyterLab, it is important to become comfortable entering commands in a terminal. You do not need to become a Linux expert, but you should understand how to control your computing environment.</p>
 <section id="the-command-prompt">
-<h3>The Command Prompt<a class="headerlink" href="#the-command-prompt" title="Link to this heading">#</a></h3>
+<h3>2.4.1 The Command Prompt<a class="headerlink" href="#the-command-prompt" title="Link to this heading">#</a></h3>
 <p>When you open your terminal, you will see a <strong>command prompt</strong> indicating that the shell is ready to accept a command. For example, an Ubuntu command prompt might look like:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>student@computer:~$
 </pre></div>
@@ -702,7 +699,7 @@ document.write(`
 <p>Once the command finishes executing, a new command prompt appears, indicating that the shell is ready to accept another command.</p>
 </section>
 <section id="recalling-and-editing-commands">
-<h3>Recalling and Editing Commands<a class="headerlink" href="#recalling-and-editing-commands" title="Link to this heading">#</a></h3>
+<h3>2.4.2 Recalling and Editing Commands<a class="headerlink" href="#recalling-and-editing-commands" title="Link to this heading">#</a></h3>
 <p>You do not need to retype commands every time you use them. The shell provides several keyboard shortcuts to make working in the terminal easier.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -775,7 +772,7 @@ Next, enter:</p>
 </section>
 </section>
 <section id="using-tab-completion">
-<h3>Using Tab Completion<a class="headerlink" href="#using-tab-completion" title="Link to this heading">#</a></h3>
+<h3>2.4.3 Using Tab Completion<a class="headerlink" href="#using-tab-completion" title="Link to this heading">#</a></h3>
 <p>The <strong>Tab</strong> key can automatically complete commands, file names, and directory names. See <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#tab-completion">1.2.3 Tab Completion</a> in the Linux Appendix for further information.</p>
 <p>It can also help you discover available commands when you are unsure of their exact names. For example, type the following without pressing Enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>py
@@ -801,7 +798,7 @@ Next, enter:</p>
 <p><strong>Tip:</strong> Tab completion does not execute a command. You must press <strong>Enter</strong> to run it. This makes Tab a useful way to explore available commands without actually running them.</p>
 </section>
 <section id="your-home-directory">
-<h3>Your Home Directory<a class="headerlink" href="#your-home-directory" title="Link to this heading">#</a></h3>
+<h3>2.4.4 Your Home Directory<a class="headerlink" href="#your-home-directory" title="Link to this heading">#</a></h3>
 <p>Linux organizes files and directories into a hierarchical structure called a <strong>directory tree</strong>. At the top is the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>), with other directories located beneath it. Every user has a <strong>home directory</strong>, where personal files and projects are stored. Linux uses the tilde (<code class="docutils literal notranslate"><span class="pre">~</span></code>) as a shortcut for your home directory.</p>
 <p>To see your current working directory, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
@@ -815,7 +812,7 @@ Next, enter:</p>
 <p>We will explore directories and file paths in greater detail after downloading the course materials from GitHub. At that point, we will have actual scientific projects, notebooks, and data files to navigate.</p>
 </section>
 <section id="when-something-goes-wrong">
-<h3>When Something Goes Wrong<a class="headerlink" href="#when-something-goes-wrong" title="Link to this heading">#</a></h3>
+<h3>2.4.5 When Something Goes Wrong<a class="headerlink" href="#when-something-goes-wrong" title="Link to this heading">#</a></h3>
 <p>Occasionally, you may enter a command incorrectly or encounter an error message. This is a normal part of working with a terminal. If a command is running and you need to interrupt it, press:</p>
 <p><strong>Ctrl + C</strong></p>
 <p>If you simply want to clear the terminal screen, enter:</p>
@@ -844,7 +841,7 @@ Next, enter:</p>
 <p>In Ubuntu’s Bash shell, command history is normally stored in a hidden file called <code class="docutils literal notranslate"><span class="pre">.bash_history</span></code> in your home directory. When you close a terminal normally, Bash generally saves its history. You do not need to type <code class="docutils literal notranslate"><span class="pre">exit</span></code> every time, although doing so is a reliable way to close a shell session. If multiple terminals are open, each maintains its own command history. Commands entered in one terminal may not immediately appear in another terminal’s history.</p>
 <p><strong>3. Each terminal has its own working directory and active environment.</strong></p>
 <p>When you change directories or activate a Conda environment in one terminal, other terminals are not automatically affected. Later in this course, we will use commands such as:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jbenv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 </pre></div>
 </div>
 <p>This activates a Python environment in the current terminal session only, and you can concurrently  be running different environments in different terminals</p>
@@ -864,32 +861,56 @@ Next, enter:</p>
 </section>
 <section id="your-first-linux-commands">
 <h2>1.2.5 Your First Linux Commands<a class="headerlink" href="#your-first-linux-commands" title="Link to this heading">#</a></h2>
-<section id="understanding-the-command-prompt">
-<h3>Understanding the Command Prompt<a class="headerlink" href="#understanding-the-command-prompt" title="Link to this heading">#</a></h3>
-</section>
-<section id="understanding-command-syntax">
-<h3>Understanding Command Syntax<a class="headerlink" href="#understanding-command-syntax" title="Link to this heading">#</a></h3>
-</section>
+<p>Now that we have established a Unix-like computing environment, we will learn a few basic commands that will enable us to navigate the file system, manage files and directories, obtain help, and interact with software through the command-line interface.</p>
+<p>You do not need to memorize a large number of Linux commands before learning Python. Throughout this course, we will introduce additional commands as we encounter situations where they are useful. <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong> provides a more extensive discussion of the command-line interface and will serve as a reference throughout the course.</p>
+<p>Windows users should execute the following commands in their Ubuntu terminal, while macOS users should use the macOS Terminal application. Most of these commands are common to Unix-like operating systems, and we will identify significant differences where they occur.</p>
+<section id="understanding-command-syntax-and-getting-help">
+<h3>1.2.5.1 Understanding Command Syntax and Getting Help<a class="headerlink" href="#understanding-command-syntax-and-getting-help" title="Link to this heading">#</a></h3>
+<p>Many Linux commands follow the general syntax:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>command [options] [arguments]
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Command:</strong> Identifies the operation to be performed.</p></li>
+<li><p><strong>Options:</strong> Modify the behavior of the command.</p></li>
+<li><p><strong>Arguments:</strong> Supply information to the command, such as the name of a file or directory.</p></li>
+</ul>
+<p>The square brackets indicate components that may be optional and are not typed as part of the command.</p>
+<p>Try executing the following three commands, one at a time, and observe how the output changes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls
+ls<span class="w"> </span>-l
+ls<span class="w"> </span>-l<span class="w"> </span>~
+</pre></div>
+</div>
+<p>The first command lists the contents of your current working directory. The second uses the <code class="docutils literal notranslate"><span class="pre">-l</span></code> option to provide a detailed (long) listing. The third uses the same option but includes the argument <code class="docutils literal notranslate"><span class="pre">~</span></code>, which the shell expands to the path of your home directory.</p>
+<p>Commands, options, and arguments are generally separated by spaces and are case-sensitive. For additional information, including the use of short and long options, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#understanding-command-syntax">1.1.2 Understanding Command Syntax</a></strong> in the Linux appendix.</p>
 <section id="getting-help-with-commands">
-<h3>Getting Help with Commands<a class="headerlink" href="#getting-help-with-commands" title="Link to this heading">#</a></h3>
+<h4>Getting Help with Commands<a class="headerlink" href="#getting-help-with-commands" title="Link to this heading">#</a></h4>
+<p>You do not need to memorize all the options and arguments associated with a command. Linux provides several mechanisms for obtaining help.</p>
+<p>Ubuntu users should try:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Both Ubuntu and macOS users should try:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>ls
+</pre></div>
+</div>
+<p>The first command displays help information directly in the terminal, while the second opens the manual page for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command. When viewing the manual page, you can use the arrow keys to scroll, the spacebar to advance one screen, and <code class="docutils literal notranslate"><span class="pre">q</span></code> to quit and return to the command prompt.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--help</span></code> option is common among Linux utilities but is not supported by all commands, particularly some of those provided with macOS.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#getting-help-with-commands">1.1.3 Getting Help with Commands</a></strong> in the Linux appendix.</p>
 </section>
-<section id="tips-for-working-with-the-terminal">
-<h3>Tips for Working with the Terminal<a class="headerlink" href="#tips-for-working-with-the-terminal" title="Link to this heading">#</a></h3>
-</section>
-<section id="identifying-your-current-working-directory">
-<h3>Identifying Your Current Working Directory<a class="headerlink" href="#identifying-your-current-working-directory" title="Link to this heading">#</a></h3>
-</section>
-<section id="listing-files-and-directories">
-<h3>Listing Files and Directories<a class="headerlink" href="#listing-files-and-directories" title="Link to this heading">#</a></h3>
 </section>
 <section id="navigating-the-file-system">
-<h3>Navigating the File System<a class="headerlink" href="#navigating-the-file-system" title="Link to this heading">#</a></h3>
+<h3>1.2.5.2 Navigating the File System<a class="headerlink" href="#navigating-the-file-system" title="Link to this heading">#</a></h3>
+</section>
+<section id="creating-files-and-directories">
+<h3>1.2.5.3 Creating Files and Directories<a class="headerlink" href="#creating-files-and-directories" title="Link to this heading">#</a></h3>
+</section>
+<section id="tips-for-working-with-the-terminal">
+<h3>1.2.5.4 Tips for Working with the Terminal<a class="headerlink" href="#tips-for-working-with-the-terminal" title="Link to this heading">#</a></h3>
 </section>
 <section id="updating-and-maintaining-system-software">
-<h3>Updating and Maintaining System Software<a class="headerlink" href="#updating-and-maintaining-system-software" title="Link to this heading">#</a></h3>
-</section>
-<section id="additional-unix-commands-and-resources">
-<h3>Additional Unix Commands and Resources<a class="headerlink" href="#additional-unix-commands-and-resources" title="Link to this heading">#</a></h3>
+<h3>1.2.5.5 Updating and Maintaining System Software<a class="headerlink" href="#updating-and-maintaining-system-software" title="Link to this heading">#</a></h3>
 </section>
 </section>
 <section id="understanding-the-shell-and-executing-commands">
@@ -964,11 +985,8 @@ Next, enter:</p>
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">1.2.1 Preparing Your Computer</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning Objectives</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-wsl-and-ubuntu">1.2.2 Windows Users: Installing WSL and Ubuntu</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">2.1 Preparing Your Computer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-wsl-and-ubuntu">2.2 Windows Users: Installing WSL and Ubuntu</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computer-requirements">Computer Requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-open-powershell-as-administrator">Step 1: Open PowerShell as Administrator</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-install-wsl-and-ubuntu">Step 2: Install WSL and Ubuntu</a></li>
@@ -977,35 +995,34 @@ Next, enter:</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-opening-terminal">1.2.3 macOS Users: Opening Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-opening-terminal">2.3 macOS Users: Opening Terminal</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Computer Requirements</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-open-terminal">Step 1: Open Terminal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-identify-your-shell">Step 2: Identify Your Shell</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-verify-your-unix-environment">Step 3: Verify Your Unix Environment</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-the-terminal">1.2.4 Getting Comfortable with the Terminal</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-prompt">The Command Prompt</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recalling-and-editing-commands">Recalling and Editing Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-the-terminal">2.4 Getting Comfortable with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-prompt">2.4.1 The Command Prompt</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recalling-and-editing-commands">2.4.2 Recalling and Editing Commands</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-commands-with-terminal-history">Reusing Commands with Terminal History</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-tab-completion">Using Tab Completion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-home-directory">Your Home Directory</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-something-goes-wrong">When Something Goes Wrong</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-tab-completion">2.4.3 Using Tab Completion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-home-directory">2.4.4 Your Home Directory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-something-goes-wrong">2.4.5 When Something Goes Wrong</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">Understanding the Command Prompt</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">Understanding Command Syntax</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">Tips for Working with the Terminal</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-current-working-directory">Identifying Your Current Working Directory</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files-and-directories">Listing Files and Directories</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">Navigating the File System</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">Updating and Maintaining System Software</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-unix-commands-and-resources">Additional Unix Commands and Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">1.2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">1.2.5.2 Navigating the File System</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">1.2.5.3 Creating Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">1.2.5.4 Tips for Working with the Terminal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">1.2.5.5 Updating and Maintaining System Software</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">1.2.6 Understanding the Shell and Executing Commands</a></li>
