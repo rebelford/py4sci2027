@@ -16,37 +16,40 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -64,6 +67,7 @@
     <link rel="prev" title="1 Understanding Your Computer" href="01-01_Understanding_your_Computer_.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
   </head>
   
   
@@ -79,19 +83,8 @@
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
-  
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
-  
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../../search.html"
       method="get">
@@ -99,7 +92,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -107,8 +99,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -124,7 +116,8 @@
       
       
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -154,21 +147,17 @@
     
     
     <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
-    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="2027 Python for Scientists - Home"/>`);</script>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -206,9 +195,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -369,7 +363,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -383,25 +377,17 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -453,19 +439,96 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">1.2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">1.2.5.2 Navigating the File System</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">1.2.5.3 Creating Files and Directories</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">1.2.5.4 Tips for Working with the Terminal</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">1.2.5.5 Updating and Maintaining System Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">2.5.2 Navigating the File System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-current-working-directory">Identifying Your Current Working Directory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files-and-directories">Listing Files and Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-between-directories">Navigating Between Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#absolute-and-relative-paths">Absolute and Relative Paths</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">1.2.6 Understanding the Shell and Executing Commands</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-computing-environment">1.2.7 Check Your Computing Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">2.5.3 Creating Files and Directories</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories">Creating Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-nested-directories">Creating Nested Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-empty-files">Creating Empty Files</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">2.5.4 Tips for Working with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#retrieving-and-editing-previous-commands">Retrieving and Editing Previous Commands</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-command-history">Using the Command History</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Using Tab Completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-keyboard-shortcuts">Useful Keyboard Shortcuts</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">2.5.5 Updating and Maintaining System Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-ubuntu-system-software">Updating Ubuntu System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#system-software-and-scientific-computing-environments">System Software and Scientific Computing Environments</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2.5.5 Updating and Maintaining System Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Updating Ubuntu System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-macos-system-software">Updating macOS System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">System Software and Scientific Computing Environments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">2.6 Understanding the Shell and Executing Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-builtins-and-external-programs">2.6.1 Shell Builtins and External Programs</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-have-shell-builtins">Why Do We Have Shell Builtins?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-implementations-of-a-command">Multiple Implementations of a Command</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">2.6.2 Environment Variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-environment-variables">Viewing Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-variables-and-environment-variables">Shell Variables and Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-and-scientific-computing">Environment Variables and Scientific Computing</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-path-environment-variable">2.6.3 The PATH Environment Variable</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-path-variable">Examining the PATH Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-importance-of-search-order">The Importance of Search Order</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-computational-environments">PATH and Computational Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-versus-the-current-working-directory">PATH Versus the Current Working Directory</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-which-program-is-executed">2.6.4 Identifying Which Program Is Executed</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-executable-programs">Locating Executable Programs</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-how-the-shell-resolves-a-command">Identifying How the Shell Resolves a Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-python-installations">Identifying Python Installations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-command-cannot-be-found">When a Command Cannot Be Found</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-computing-environment">2.7 Check Your Computing Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-operating-system-and-shell">2.7.1 Identifying Your Operating System and Shell</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-operating-system-and-hardware-architecture">Identifying Your Operating System and Hardware Architecture</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-computer-user-account-and-shell">Identifying Your Computer, User Account, and Shell</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-home-directory-and-file-system">2.7.2 Verifying Your Home Directory and File System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-home-directory">Verifying Your Home Directory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-directory-structure">Verifying Your Directory Structure</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-your-computing-environment">2.7.3 Examining Your Computing Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-path-environment-variable">Examining the PATH Environment Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-existing-python-installations">Identifying Existing Python Installations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#establishing-a-baseline">Establishing a Baseline</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-miniconda">2.7.4 Preparing for Miniconda</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead">Looking Ahead</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -749,7 +812,12 @@ Learning Objectives
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">history</span></code>:</strong> Displays a numbered list of previously entered commands.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">!number</span></code>:</strong> Executes the command associated with that history number.</p></li>
 </ul>
-<p>For example, the following screenshot shows the command history from a Bash terminal running Ubuntu under WSL.
+<p>Command history is maintained by the shell. In Bash, recent commands are held in memory during a terminal session and are normally saved to a history file (typically <code class="docutils literal notranslate"><span class="pre">~/.bash_history</span></code>) when the shell exits. Separate terminal sessions may have their own in-memory histories, so commands entered in one terminal may not immediately appear in another.
+Next, enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">history</span>
+</pre></div>
+</div>
+<p>This displays a numbered list of commands you have previously entered. For example, the following screenshot shows the command history from a Bash terminal running Ubuntu under WSL.
 Notice that command <strong>658</strong> is:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>info<span class="w"> </span>--envs
 </pre></div>
@@ -762,23 +830,16 @@ Notice that command <strong>658</strong> is:</p>
 <p>Bash retrieves command 658 from its history and executes it. In this example, the command lists the Conda environments installed on the computer and identifies the currently active environment with an asterisk (<code class="docutils literal notranslate"><span class="pre">*</span></code>).</p>
 <p>This is particularly useful when working with long commands that would be inconvenient to retype.</p>
 <p><strong>A word of caution:</strong> The <code class="docutils literal notranslate"><span class="pre">!number</span></code> syntax executes the selected command immediately, so be sure you know what the command does before using it. If you would rather inspect or edit the command first, you can retrieve it using the Up Arrow key or search for it with <code class="docutils literal notranslate"><span class="pre">Ctrl+R</span></code>.</p>
-<p>Command history is maintained by the shell. In Bash, recent commands are held in memory during a terminal session and are normally saved to a history file (typically <code class="docutils literal notranslate"><span class="pre">~/.bash_history</span></code>) when the shell exits. Separate terminal sessions may have their own in-memory histories, so commands entered in one terminal may not immediately appear in another.
-Next, enter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">history</span>
-</pre></div>
-</div>
-<p>This displays a numbered list of commands you have previously entered. Your shell generally remembers commands between terminal sessions.</p>
-<p><strong>Tip:</strong> Recalling and editing commands is particularly useful when installing software or managing Python environments, where commands can be lengthy.</p>
 </section>
 </section>
 <section id="using-tab-completion">
 <h3>2.4.3 Using Tab Completion<a class="headerlink" href="#using-tab-completion" title="Link to this heading">#</a></h3>
 <p>The <strong>Tab</strong> key can automatically complete commands, file names, and directory names. See <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#tab-completion">1.2.3 Tab Completion</a> in the Linux Appendix for further information.</p>
-<p>It can also help you discover available commands when you are unsure of their exact names. For example, type the following without pressing Enter:</p>
+<p>It can also help you discover available commands when you are unsure of their exact names. For example, type the following into the terminal without pressing Enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>py
 </pre></div>
 </div>
-<p>Now press <strong>Tab</strong>. Because several commands begin with <code class="docutils literal notranslate"><span class="pre">py</span></code>, the shell cannot determine which one you want. In the Bash shell used by Ubuntu, pressing <strong>Tab</strong> a second time typically displays a list of possible completions, as shown in the image below.</p>
+<p>Now press <strong>Tab</strong>. Because several commands begin with <code class="docutils literal notranslate"><span class="pre">py</span></code>, the shell cannot determine which one you want. Press <strong>Tab</strong> a second time typically displays a list of possible completions, as shown in the image below.</p>
 <p><img alt="image.png" src="../../../_images/attachment-1fed47d8e8a2534d.png" /></p>
 <p>Notice that the list includes several Python-related commands, including <code class="docutils literal notranslate"><span class="pre">python</span></code>, <code class="docutils literal notranslate"><span class="pre">python3</span></code>, and <code class="docutils literal notranslate"><span class="pre">pyhtmlizer3</span></code>.</p>
 <p>If we want to run <code class="docutils literal notranslate"><span class="pre">pyhtmlizer3</span></code>, we can type the next letter, <code class="docutils literal notranslate"><span class="pre">h</span></code>, so the command becomes:</p>
@@ -860,12 +921,12 @@ Next, enter:</p>
 </section>
 </section>
 <section id="your-first-linux-commands">
-<h2>1.2.5 Your First Linux Commands<a class="headerlink" href="#your-first-linux-commands" title="Link to this heading">#</a></h2>
+<h2>2.5 Your First Linux Commands<a class="headerlink" href="#your-first-linux-commands" title="Link to this heading">#</a></h2>
 <p>Now that we have established a Unix-like computing environment, we will learn a few basic commands that will enable us to navigate the file system, manage files and directories, obtain help, and interact with software through the command-line interface.</p>
 <p>You do not need to memorize a large number of Linux commands before learning Python. Throughout this course, we will introduce additional commands as we encounter situations where they are useful. <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong> provides a more extensive discussion of the command-line interface and will serve as a reference throughout the course.</p>
 <p>Windows users should execute the following commands in their Ubuntu terminal, while macOS users should use the macOS Terminal application. Most of these commands are common to Unix-like operating systems, and we will identify significant differences where they occur.</p>
 <section id="understanding-command-syntax-and-getting-help">
-<h3>1.2.5.1 Understanding Command Syntax and Getting Help<a class="headerlink" href="#understanding-command-syntax-and-getting-help" title="Link to this heading">#</a></h3>
+<h3>2.5.1 Understanding Command Syntax and Getting Help<a class="headerlink" href="#understanding-command-syntax-and-getting-help" title="Link to this heading">#</a></h3>
 <p>Many Linux commands follow the general syntax:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>command [options] [arguments]
 </pre></div>
@@ -901,23 +962,1286 @@ ls<span class="w"> </span>-l<span class="w"> </span>~
 </section>
 </section>
 <section id="navigating-the-file-system">
-<h3>1.2.5.2 Navigating the File System<a class="headerlink" href="#navigating-the-file-system" title="Link to this heading">#</a></h3>
+<h3>2.5.2 Navigating the File System<a class="headerlink" href="#navigating-the-file-system" title="Link to this heading">#</a></h3>
+<p>As discussed in the previous notebook, Unix-like operating systems organize files and directories into a hierarchical structure. When working with the terminal, we need to know where we are within this structure, what files and directories are available, and how to navigate between directories.</p>
+<p>Three commands that we will frequently use throughout this course are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pwd</span></code></p></td>
+<td><p>Print working directory</p></td>
+<td><p>Display our current location within the file system</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code></p></td>
+<td><p>List</p></td>
+<td><p>Examine the contents of a directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span></code></p></td>
+<td><p>Change directory</p></td>
+<td><p>Change our current working directory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="identifying-your-current-working-directory">
+<h4>Identifying Your Current Working Directory<a class="headerlink" href="#identifying-your-current-working-directory" title="Link to this heading">#</a></h4>
+<p>When we open a terminal, we normally begin in our home directory. We can determine our current working directory by entering:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>On an Ubuntu computer, the output might be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/student
+</pre></div>
+</div>
+<p>On a macOS computer, the output might be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/student
+</pre></div>
+</div>
+<p>We can also identify our home directory using the <code class="docutils literal notranslate"><span class="pre">HOME</span></code> environment variable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+</pre></div>
+</div>
+<p>Notice that the home directory and the current working directory are not necessarily the same. As we navigate the file system, our current working directory changes, but our home directory remains the same.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#understanding-your-current-working-directory">1.5.1 Understanding Your Current Working Directory</a></strong> in the Linux appendix.</p>
+</section>
+<section id="listing-files-and-directories">
+<h4>Listing Files and Directories<a class="headerlink" href="#listing-files-and-directories" title="Link to this heading">#</a></h4>
+<p>In the previous section, we introduced the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command. Try executing the following commands and compare their output:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls
+ls<span class="w"> </span>-l
+ls<span class="w"> </span>-a
+ls<span class="w"> </span>-lah
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span></code></p></td>
+<td><p>List visible files and directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span></code></p></td>
+<td><p>Display a detailed listing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code></p></td>
+<td><p>Include hidden files and directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-lah</span></code></p></td>
+<td><p>Display a detailed listing that includes hidden entries and human-readable file sizes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Files and directories whose names begin with a period (<code class="docutils literal notranslate"><span class="pre">.</span></code>) are normally hidden. These frequently contain configuration information used by the shell and other software. We will encounter several of these files as we install and configure our scientific computing environment.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#listing-files-and-directories">1.5.3 Listing Files and Directories</a></strong> and <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#hidden-files-and-directories">1.5.4 Hidden Files and Directories</a></strong>.</p>
+</section>
+<section id="navigating-between-directories">
+<h4>Navigating Between Directories<a class="headerlink" href="#navigating-between-directories" title="Link to this heading">#</a></h4>
+<p>We use the <code class="docutils literal notranslate"><span class="pre">cd</span></code> command to change our current working directory. There are several special symbols that are useful when navigating the file system.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Root directory when used at the beginning of a path</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~</span></code></p></td>
+<td><p>Home directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>Current directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">..</span></code></p></td>
+<td><p>Parent directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p>Previous working directory when used with <code class="docutils literal notranslate"><span class="pre">cd</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Try executing the following commands one at a time, observing the output and any changes to your command prompt:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+<span class="nb">pwd</span>
+ls
+<span class="nb">cd</span><span class="w"> </span>..
+<span class="nb">pwd</span>
+ls
+<span class="nb">cd</span><span class="w"> </span>/
+<span class="nb">pwd</span>
+ls
+<span class="nb">cd</span><span class="w"> </span>-
+<span class="nb">pwd</span>
+<span class="nb">cd</span><span class="w"> </span>~
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>Notice that we can examine the contents of different directories without modifying any of the files contained within them.</p>
+<p>We can also list the contents of a directory without navigating to it. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>/
+</pre></div>
+</div>
+<p>This lists the contents of the root directory without changing our current working directory.</p>
+<p>For additional examples, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#navigating-between-directories">1.5.5 Navigating Between Directories</a></strong>.</p>
+</section>
+<section id="absolute-and-relative-paths">
+<h4>Absolute and Relative Paths<a class="headerlink" href="#absolute-and-relative-paths" title="Link to this heading">#</a></h4>
+<p>There are two fundamental approaches to specifying the location of a file or directory:</p>
+<ul class="simple">
+<li><p><strong>Absolute path:</strong> Specifies a location starting from the root directory (<code class="docutils literal notranslate"><span class="pre">/</span></code>).</p></li>
+<li><p><strong>Relative path:</strong> Specifies a location with respect to the current working directory.</p></li>
+</ul>
+<p>For example, on an Ubuntu computer, the following two commands would navigate to the same directory if our current working directory were <code class="docutils literal notranslate"><span class="pre">/home</span></code> and our username were <code class="docutils literal notranslate"><span class="pre">student</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/home/student
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>student
+</pre></div>
+</div>
+<p>Understanding the distinction between absolute and relative paths is particularly important in scientific computing. We will frequently use relative paths within Python programs and Jupyter notebooks so that our computational work can be shared with others without requiring everyone to have identical absolute file paths.</p>
+<p>For a more detailed discussion, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#absolute-and-relative-paths">1.5.2 Absolute and Relative Paths</a></strong>.</p>
+<p>Before proceeding to the next section, return to your home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+</pre></div>
+</div>
+<p>Whenever you are uncertain about your location within the file system, use <code class="docutils literal notranslate"><span class="pre">pwd</span></code> to identify your current working directory and <code class="docutils literal notranslate"><span class="pre">ls</span></code> to examine its contents.</p>
+</section>
 </section>
 <section id="creating-files-and-directories">
-<h3>1.2.5.3 Creating Files and Directories<a class="headerlink" href="#creating-files-and-directories" title="Link to this heading">#</a></h3>
+<h3>2.5.3 Creating Files and Directories<a class="headerlink" href="#creating-files-and-directories" title="Link to this heading">#</a></h3>
+<p>Organizing files and directories is an important part of managing scientific computing projects. We will often create separate directories for experimental data, computational notebooks, Python scripts, and the results of our calculations.</p>
+<p>Two commands that allow us to create files and directories from the command line are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mkdir</span></code></p></td>
+<td><p>Create one or more directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">touch</span></code></p></td>
+<td><p>Create an empty file or update the timestamps of an existing file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="creating-directories">
+<h4>Creating Directories<a class="headerlink" href="#creating-directories" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> (make directory) command creates a new directory. Let’s begin by navigating to our home directory and creating a directory where we can practice Linux commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+mkdir<span class="w"> </span>linux_practice
+</pre></div>
+</div>
+<p>Now navigate into that directory and verify your location:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>linux_practice
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>We can also create multiple directories with a single command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>data<span class="w"> </span>results
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ls</span></code> to verify that both directories have been created.</p>
+</section>
+<section id="creating-nested-directories">
+<h4>Creating Nested Directories<a class="headerlink" href="#creating-nested-directories" title="Link to this heading">#</a></h4>
+<p>When organizing scientific computing projects, we often want to create a hierarchy of directories. The <code class="docutils literal notranslate"><span class="pre">-p</span></code> (parents) option allows us to create a directory along with any missing parent directories.</p>
+<p>For example, from within <code class="docutils literal notranslate"><span class="pre">linux_practice</span></code>, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>data/experiment1
+</pre></div>
+</div>
+<p>This creates the <code class="docutils literal notranslate"><span class="pre">experiment1</span></code> directory within the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory. If <code class="docutils literal notranslate"><span class="pre">data</span></code> did not already exist, the command would create both directories.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option also allows us to repeat the command without generating an error if the directories already exist. This is particularly useful when writing scripts that create directories for computational results.</p>
+</section>
+<section id="creating-empty-files">
+<h4>Creating Empty Files<a class="headerlink" href="#creating-empty-files" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">touch</span></code> command allows us to create an empty file. From within your <code class="docutils literal notranslate"><span class="pre">linux_practice</span></code> directory, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>notes.txt
+ls<span class="w"> </span>-l
+</pre></div>
+</div>
+<p>Notice that the file <code class="docutils literal notranslate"><span class="pre">notes.txt</span></code> has a size of zero bytes, assuming it did not already exist.</p>
+<p>We can also create files in other directories without changing our current working directory. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>touch<span class="w"> </span>data/experiment1/sample1.csv
+</pre></div>
+</div>
+<p>Verify that the file has been created:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>data/experiment1
+</pre></div>
+</div>
+<p>Although we have given this file a <code class="docutils literal notranslate"><span class="pre">.csv</span></code> extension, it does not yet contain any scientific data.</p>
+<p>If a file already exists, the <code class="docutils literal notranslate"><span class="pre">touch</span></code> command normally updates its access and modification timestamps without changing its contents.</p>
+<p>For additional information on these commands and terminal-based text editors, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#creating-files-and-directories">1.6.1 Creating Files and Directories</a></strong> in the Linux appendix.</p>
+<div style="background-color: #f5f5f5; border: 1px solid #d0d0d0; border-radius: 5px; padding: 15px; margin: 20px 0;">
+<p><strong>Activity: Organizing Files and Directories</strong></p>
+<p>You should now have the following directory structure within your home directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>linux_practice/
+├── data/
+│   └── experiment1/
+│       └── sample1.csv
+├── results/
+└── notes.txt
+</pre></div>
+</div>
+<p>Using the commands you have learned:</p>
+<ol class="arabic simple">
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">linux_practice</span></code> directory.</p></li>
+<li><p>Create a second experiment directory called <code class="docutils literal notranslate"><span class="pre">experiment2</span></code> within <code class="docutils literal notranslate"><span class="pre">data</span></code>.</p></li>
+<li><p>Create two empty files, <code class="docutils literal notranslate"><span class="pre">sample1.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">sample2.csv</span></code>, within <code class="docutils literal notranslate"><span class="pre">experiment2</span></code>.</p></li>
+<li><p>List the contents of <code class="docutils literal notranslate"><span class="pre">experiment2</span></code> without changing your working directory.</p></li>
+<li><p>Navigate to your home directory and verify your location.</p></li>
+</ol>
+<div class="alert alert-block alert-success">
+<details>
+<summary><b>Show Answer</b></summary>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/linux_practice
+mkdir<span class="w"> </span>-p<span class="w"> </span>data/experiment2
+touch<span class="w"> </span>data/experiment2/sample1.csv<span class="w"> </span>data/experiment2/sample2.csv
+ls<span class="w"> </span>-l<span class="w"> </span>data/experiment2
+<span class="nb">cd</span><span class="w"> </span>~
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>Your resulting directory structure should look like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>linux_practice/
+├── data/
+│   ├── experiment1/
+│   │   └── sample1.csv
+│   └── experiment2/
+│       ├── sample1.csv
+│       └── sample2.csv
+├── results/
+└── notes.txt
+</pre></div>
+</div>
+</details>
+</div>
+</div></section>
 </section>
 <section id="tips-for-working-with-the-terminal">
-<h3>1.2.5.4 Tips for Working with the Terminal<a class="headerlink" href="#tips-for-working-with-the-terminal" title="Link to this heading">#</a></h3>
+<h3>2.5.4 Tips for Working with the Terminal<a class="headerlink" href="#tips-for-working-with-the-terminal" title="Link to this heading">#</a></h3>
+<p>Although working with the command-line interface may initially seem more time-consuming than using a graphical user interface, modern shells provide several features that allow us to enter commands efficiently without repeatedly typing long commands or file paths.</p>
+<section id="retrieving-and-editing-previous-commands">
+<h4>Retrieving and Editing Previous Commands<a class="headerlink" href="#retrieving-and-editing-previous-commands" title="Link to this heading">#</a></h4>
+<p>The shell maintains a history of previously entered commands. We can use the arrow keys to retrieve and modify these commands.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Up Arrow</p></td>
+<td><p>Retrieve the previous command</p></td>
+</tr>
+<tr class="row-odd"><td><p>Down Arrow</p></td>
+<td><p>Move forward through the command history</p></td>
+</tr>
+<tr class="row-even"><td><p>Left Arrow</p></td>
+<td><p>Move the cursor to the left</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right Arrow</p></td>
+<td><p>Move the cursor to the right</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Try executing the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>~/linux_practice/data/experiment1
+</pre></div>
+</div>
+<p>Once the command has finished executing, press the Up Arrow to retrieve it. Use the arrow keys and Backspace to change <code class="docutils literal notranslate"><span class="pre">experiment1</span></code> to <code class="docutils literal notranslate"><span class="pre">experiment2</span></code>, and then press Enter.</p>
+<p>Notice that you can modify and re-execute a command without having to retype it.</p>
+</section>
+<section id="using-the-command-history">
+<h4>Using the Command History<a class="headerlink" href="#using-the-command-history" title="Link to this heading">#</a></h4>
+<p>We can display previously entered commands using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">history</span>
+</pre></div>
+</div>
+<p>The output might include something like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  35  cd ~/linux_practice
+  36  mkdir -p data/experiment2
+  37  touch data/experiment2/sample1.csv
+  38  ls -l data/experiment2
+  39  cd ~
+  40  pwd
+  41  history
+</pre></div>
+</div>
+<p>Each command is associated with a history number. We can re-execute a command by entering an exclamation mark (<code class="docutils literal notranslate"><span class="pre">!</span></code>) followed by its history number.</p>
+<p>For example, in the above history:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>!38
+</pre></div>
+</div>
+<p>would execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>data/experiment2
+</pre></div>
+</div>
+<p>Try using your own command history to locate and re-execute a previously entered <code class="docutils literal notranslate"><span class="pre">pwd</span></code> or <code class="docutils literal notranslate"><span class="pre">ls</span></code> command. The history numbers on your computer will be different from those in the above example.</p>
+<p><strong>Caution:</strong> Always verify the command associated with a history number before re-executing it. Also, retrieving a previous command does not restore the working directory or computational environment in which it was originally executed.</p>
+<p>For additional information, including how to search your command history using <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code>, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#command-history">1.2.2 Command History</a></strong> in the Linux appendix.</p>
+</section>
+<section id="id2">
+<h4>Using Tab Completion<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p>One of the most useful features of modern shells is <strong>Tab completion</strong>, which allows us to complete partially entered commands, filenames, and directory paths by pressing the Tab key.</p>
+<p>Return to your home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+</pre></div>
+</div>
+<p>Now type the following characters, but do not press Enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>linux_pr
+</pre></div>
+</div>
+<p>Instead, press Tab. If there is only one matching directory, the shell should complete the directory name:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>linux_practice/
+</pre></div>
+</div>
+<p>Press Enter to execute the command.</p>
+<p>Now begin typing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>data/exp
+</pre></div>
+</div>
+<p>Press Tab. Notice that there are two matching directories, <code class="docutils literal notranslate"><span class="pre">experiment1</span></code> and <code class="docutils literal notranslate"><span class="pre">experiment2</span></code>. The shell may complete the common portion of their names:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>data/experiment
+</pre></div>
+</div>
+<p>Depending on your shell, pressing Tab again may display the available matches. Enter the remaining character (<code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">2</span></code>) and press Tab to complete the path. Press Enter to navigate to the directory.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">pwd</span></code> to verify your location.</p>
+<p>Tab completion not only reduces the amount of typing required but also helps us avoid errors when entering filenames and directory paths. This becomes particularly useful when working with scientific data files and deeply nested directory structures.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#tab-completion">1.2.3 Tab Completion</a></strong>.</p>
+</section>
+<section id="useful-keyboard-shortcuts">
+<h4>Useful Keyboard Shortcuts<a class="headerlink" href="#useful-keyboard-shortcuts" title="Link to this heading">#</a></h4>
+<p>The following keyboard shortcuts are commonly available when working with Bash and Zsh using their standard Emacs-style command-line editing:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Keyboard Shortcut</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">A</span></code></p></td>
+<td><p>Move the cursor to the beginning of the command line</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">E</span></code></p></td>
+<td><p>Move the cursor to the end of the command line</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">L</span></code></p></td>
+<td><p>Clear the terminal display</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">C</span></code></p></td>
+<td><p>Interrupt a running foreground program or cancel the current command line</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">R</span></code></p></td>
+<td><p>Search backward through the command history</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You do not need to memorize these shortcuts now, but you are encouraged to use them as you become more comfortable working with the terminal.</p>
+<p>For a more extensive listing, including information on copying and pasting within different terminal applications, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#keyboard-shortcuts">1.2.4 Keyboard Shortcuts</a></strong>.</p>
+<p>Before proceeding to the next section, return to your home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+</pre></div>
+</div>
+</section>
 </section>
 <section id="updating-and-maintaining-system-software">
-<h3>1.2.5.5 Updating and Maintaining System Software<a class="headerlink" href="#updating-and-maintaining-system-software" title="Link to this heading">#</a></h3>
+<h3>2.5.5 Updating and Maintaining System Software<a class="headerlink" href="#updating-and-maintaining-system-software" title="Link to this heading">#</a></h3>
+<p>An important part of maintaining a computing environment is keeping its software up to date. Software updates may provide security patches, correct errors, improve performance, or introduce new functionality.</p>
+<p>A <strong>package manager</strong> is a software tool that facilitates the installation, updating, and removal of software packages. Package managers also help manage <strong>dependencies</strong>, which are other software packages required for a program to function properly.</p>
+<p>The following instructions are specific to your operating system. Ubuntu users should follow the APT instructions below, while macOS users should expand the macOS section and follow those instructions instead.</p>
+<details style="background-color: #eef2fb; border: 1px solid #c5cddd; border-radius: 5px; padding: 15px; margin: 15px 0;">
+<summary style="color: #245580; font-weight: bold;">🍎 macOS</summary>
+<p>macOS does not use APT. Instead, Apple provides its own mechanisms for maintaining operating system software.</p>
+<p><strong>Updating macOS through the Graphical User Interface</strong></p>
+<p>You can check for and install available macOS updates through:</p>
+<p><strong>Apple Menu → System Settings → General → Software Update</strong></p>
+<p>Follow the instructions provided by Apple to install available updates. Some updates may require you to restart your computer.</p>
+<p>For detailed instructions and screenshots, see <strong><a class="reference external" href="https://support.apple.com/en-us/108382">Update macOS on Mac – Apple Support</a></strong>.</p>
+<p><strong>Checking for Updates from the Terminal</strong></p>
+<p>macOS also provides a command-line utility called <code class="docutils literal notranslate"><span class="pre">softwareupdate</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>softwareupdate<span class="w"> </span>--list
+</pre></div>
+</div>
+<p>This command checks for available software updates and lists them without installing them.</p>
+<p>You can obtain additional information about this command using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>softwareupdate
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">softwareupdate</span> <span class="pre">--list</span></code></p></td>
+<td><p>Check for and list available updates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">softwareupdate</span> <span class="pre">--install</span> <span class="pre">--all</span></code></p></td>
+<td><p>Install all available updates reported by the tool</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">softwareupdate</span></code></p></td>
+<td><p>Display the local manual page</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although macOS updates can be installed from the terminal, students are encouraged to use System Settings to review and install operating system updates.</p>
+<p>For additional information on the command-line options, see <strong><a class="reference external" href="https://ss64.com/mac/softwareupdate.html">softwareupdate – SS64</a></strong>.</p>
+<p>Unlike Ubuntu users, macOS users do not need to install a system package manager to complete this activity. Although Homebrew is a popular package manager for macOS, it is not required for installing Miniconda.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#software-management-in-macos">Software Management in macOS</a></strong> in the Linux appendix.</p>
+</details>
+<section id="updating-ubuntu-system-software">
+<h4>Updating Ubuntu System Software<a class="headerlink" href="#updating-ubuntu-system-software" title="Link to this heading">#</a></h4>
+<p>Ubuntu uses the Advanced Package Tool (APT) to manage software packages. When maintaining an Ubuntu system, it is important to distinguish between updating information about available software packages and upgrading the software itself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code></p></td>
+<td><p>Refresh information about available software packages and their versions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--upgradable</span></code></p></td>
+<td><p>List installed packages for which upgrades are available</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code></p></td>
+<td><p>Download and install available upgrades to installed packages</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Windows users working with Ubuntu through WSL should execute the following command in their Ubuntu terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command allows authorized users to execute commands with administrative privileges. You may be prompted to enter the Linux password that you created when setting up Ubuntu. Remember that characters are not displayed while you enter your password.</p>
+<p>Once the package information has been updated, you can examine which packages have available upgrades:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>list<span class="w"> </span>--upgradable
+</pre></div>
+</div>
+<p>To upgrade the installed packages, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</pre></div>
+</div>
+<p>APT will display information about the proposed changes and may ask you to confirm that you wish to proceed. Review the information before entering <code class="docutils literal notranslate"><span class="pre">Y</span></code> (yes) or <code class="docutils literal notranslate"><span class="pre">n</span></code> (no).</p>
+<p>These commands maintain your Ubuntu installation and do not update the Windows operating system.</p>
+<p>For additional information, see the following sections of the Linux appendix:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#updating-package-information">1.4.3 Updating Package Information</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#installing-and-updating-system-software">1.4.4 Installing and Updating System Software</a></strong></p></li>
+</ul>
+</section>
+<section id="system-software-and-scientific-computing-environments">
+<h4>System Software and Scientific Computing Environments<a class="headerlink" href="#system-software-and-scientific-computing-environments" title="Link to this heading">#</a></h4>
+<p>Throughout this course, we will encounter several package managers that operate at different levels of our computing environment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Package Manager</p></th>
+<th class="head"><p>Primary Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>APT (<code class="docutils literal notranslate"><span class="pre">apt</span></code>)</p></td>
+<td><p>Managing system and application software in Ubuntu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Homebrew (<code class="docutils literal notranslate"><span class="pre">brew</span></code>)</p></td>
+<td><p>Managing additional software and libraries, primarily in macOS</p></td>
+</tr>
+<tr class="row-even"><td><p>Conda (<code class="docutils literal notranslate"><span class="pre">conda</span></code>)</p></td>
+<td><p>Managing computational environments, Python interpreters, libraries, and other software packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>pip (<code class="docutils literal notranslate"><span class="pre">pip</span></code>)</p></td>
+<td><p>Installing and managing Python packages</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although these package managers may provide access to some of the same software, they do not necessarily manage the same installation of that software.</p>
+<p>For example, Ubuntu may have a system installation of Python that is managed by APT. In the next notebook, we will install Miniconda, which allows us to create and maintain separate Python environments without modifying the system installation of Python.</p>
+<p>This separation is particularly important in scientific computing, where different research projects may require different versions of Python and its associated software packages.</p>
+<p>Unlike system software, where regular security updates are important, scientific computing environments may need to retain specific software versions to ensure the reproducibility of computational results.</p>
+<p>For a more detailed discussion, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#system-and-python-package-managers">1.4.6 System and Python Package Managers</a></strong> in the Linux appendix.</p>
+<p>In the next notebook, we will install Miniconda and begin establishing our scientific computing environments.</p>
+</section>
+</section>
+<section id="id3">
+<h3>2.5.5 Updating and Maintaining System Software<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>An important part of maintaining a computing environment is keeping its software up to date. Software updates may provide security patches, correct errors, improve performance, or introduce new functionality.</p>
+<p>A <strong>package manager</strong> is a software tool that facilitates the installation, updating, and removal of software packages. Package managers also help manage <strong>dependencies</strong>, which are other software packages required for a program to function properly.</p>
+<p>Different operating systems use different mechanisms for managing software. We will also encounter package managers specifically designed for managing scientific computing environments.</p>
+<section id="id4">
+<h4>Updating Ubuntu System Software<a class="headerlink" href="#id4" title="Link to this heading">#</a></h4>
+<p>Ubuntu uses the Advanced Package Tool (APT) to manage software packages. When maintaining an Ubuntu system, it is important to distinguish between updating information about available software packages and upgrading the software itself.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code></p></td>
+<td><p>Refresh information about available software packages and their versions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--upgradable</span></code></p></td>
+<td><p>List installed packages for which upgrades are available</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code></p></td>
+<td><p>Download and install available upgrades to installed packages</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details style="background-color: #eef2fb; border: 1px solid #c5cddd; border-radius: 5px; padding: 15px; margin: 15px 0;">
+<summary style="color: #245580; font-weight: bold;">🍎 macOS</summary>
+<p>macOS does not use APT. Instead, Apple provides its own mechanisms for maintaining operating system software.</p>
+<p><strong>Updating macOS through the Graphical User Interface</strong></p>
+<p>You can check for and install available macOS updates through:</p>
+<p><strong>Apple Menu → System Settings → General → Software Update</strong></p>
+<p>Follow the instructions provided by Apple to install available updates. Some updates may require you to restart your computer.</p>
+<p>For detailed instructions and screenshots, see <strong><a class="reference external" href="https://support.apple.com/en-us/108382">Update macOS on Mac – Apple Support</a></strong>.</p>
+<p><strong>Checking for Updates from the Terminal</strong></p>
+<p>macOS also provides a command-line utility called <code class="docutils literal notranslate"><span class="pre">softwareupdate</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>softwareupdate<span class="w"> </span>--list
+</pre></div>
+</div>
+<p>This command checks for available software updates and lists them without installing them.</p>
+<p>You can obtain additional information about this command using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>softwareupdate
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">softwareupdate</span> <span class="pre">--list</span></code></p></td>
+<td><p>Check for and list available updates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">softwareupdate</span> <span class="pre">--install</span> <span class="pre">--all</span></code></p></td>
+<td><p>Install all available updates reported by the tool</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">softwareupdate</span></code></p></td>
+<td><p>Display the local manual page</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although macOS updates can be installed from the terminal, students are encouraged to use System Settings to review and install operating system updates.</p>
+<p>For additional information on the command-line options, see <strong><a class="reference external" href="https://ss64.com/mac/softwareupdate.html">softwareupdate – SS64</a></strong>.</p>
+<p>Unlike Ubuntu users, macOS users do not need to install a system package manager to complete this activity. Although Homebrew is a popular package manager for macOS, it is not required for installing Miniconda.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#software-management-in-macos">Software Management in macOS</a></strong> in the Linux appendix.</p>
+</details>
+Windows users working with Ubuntu through WSL should execute the following command in their Ubuntu terminal:
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">sudo</span></code> command allows authorized users to execute commands with administrative privileges. You may be prompted to enter the Linux password that you created when setting up Ubuntu. Remember that characters are not displayed while you enter your password.</p>
+<p>Once the package information has been updated, you can examine which packages have available upgrades:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>list<span class="w"> </span>--upgradable
+</pre></div>
+</div>
+<p>To upgrade the installed packages, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</pre></div>
+</div>
+<p>APT will display information about the proposed changes and may ask you to confirm that you wish to proceed. Review the information before entering <code class="docutils literal notranslate"><span class="pre">Y</span></code> (yes) or <code class="docutils literal notranslate"><span class="pre">n</span></code> (no).</p>
+<p>These commands maintain your Ubuntu installation and do not update the Windows operating system.</p>
+<p>For additional information, see the following sections of the Linux appendix:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#updating-package-information">1.4.3 Updating Package Information</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#installing-and-updating-system-software">1.4.4 Installing and Updating System Software</a></strong></p></li>
+</ul>
+</section>
+<section id="updating-macos-system-software">
+<h4>Updating macOS System Software<a class="headerlink" href="#updating-macos-system-software" title="Link to this heading">#</a></h4>
+<p>macOS does not use APT. Instead, Apple provides its own mechanisms for maintaining operating system software.</p>
+<p>You can check for available macOS updates through:</p>
+<p><strong>Apple Menu → System Settings → General → Software Update</strong></p>
+<p>You can also check for available updates from the terminal using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>softwareupdate<span class="w"> </span>--list
+</pre></div>
+</div>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#software-management-in-macos">Software Management in macOS</a></strong> in the Linux appendix.</p>
+</section>
+<section id="id5">
+<h4>System Software and Scientific Computing Environments<a class="headerlink" href="#id5" title="Link to this heading">#</a></h4>
+<p>Throughout this course, we will encounter several package managers that operate at different levels of our computing environment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Package Manager</p></th>
+<th class="head"><p>Primary Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>APT (<code class="docutils literal notranslate"><span class="pre">apt</span></code>)</p></td>
+<td><p>Managing system and application software in Ubuntu</p></td>
+</tr>
+<tr class="row-odd"><td><p>Homebrew (<code class="docutils literal notranslate"><span class="pre">brew</span></code>)</p></td>
+<td><p>Managing additional software and libraries, primarily in macOS</p></td>
+</tr>
+<tr class="row-even"><td><p>Conda (<code class="docutils literal notranslate"><span class="pre">conda</span></code>)</p></td>
+<td><p>Managing computational environments, Python interpreters, libraries, and other software packages</p></td>
+</tr>
+<tr class="row-odd"><td><p>pip (<code class="docutils literal notranslate"><span class="pre">pip</span></code>)</p></td>
+<td><p>Installing and managing Python packages</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although these package managers may provide access to some of the same software, they do not necessarily manage the same installation of that software.</p>
+<p>For example, Ubuntu may have a system installation of Python that is managed by APT. In the next notebook, we will install Miniconda, which allows us to create and maintain separate Python environments without modifying the system installation of Python.</p>
+<p>This separation is particularly important in scientific computing, where different research projects may require different versions of Python and its associated software packages.</p>
+<p>Unlike system software, where regular security updates are important, scientific computing environments may need to retain specific software versions to ensure the reproducibility of computational results.</p>
+<p>For a more detailed discussion, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#system-and-python-package-managers">1.4.6 System and Python Package Managers</a></strong> in the Linux appendix.</p>
+<p>In the next notebook, we will install Miniconda and begin establishing our scientific computing environments.</p>
+</section>
 </section>
 </section>
 <section id="understanding-the-shell-and-executing-commands">
-<h2>1.2.6 Understanding the Shell and Executing Commands<a class="headerlink" href="#understanding-the-shell-and-executing-commands" title="Link to this heading">#</a></h2>
+<h2>2.6 Understanding the Shell and Executing Commands<a class="headerlink" href="#understanding-the-shell-and-executing-commands" title="Link to this heading">#</a></h2>
+<p>In the previous section, we learned how to execute commands to navigate the file system, create files and directories, and maintain system software. We will now examine what happens when we enter a command and how the shell determines which instructions or programs to execute.</p>
+<p>Some commands are implemented within the shell itself, while others involve executing programs installed on our computer. The shell also maintains information about our computing environment, including where to look for executable programs.</p>
+<p>Understanding these concepts is particularly important in scientific computing because we may have multiple installations of the same software on a single computer. For example, our computer may have several versions of Python installed, each associated with a different computational environment. We need to understand how the shell determines which version to execute.</p>
+<p>These concepts will help us understand what happens when we install Miniconda, activate computational environments, and execute Python programs. Additional information about the shell and command-line environment can be found in <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong>.</p>
+<section id="shell-builtins-and-external-programs">
+<h3>2.6.1 Shell Builtins and External Programs<a class="headerlink" href="#shell-builtins-and-external-programs" title="Link to this heading">#</a></h3>
+<p>When we enter a command into the terminal, the shell interprets the command and determines how to execute it. Although commands may appear similar when we enter them, they are not necessarily implemented in the same way.</p>
+<p>Two common types of commands are:</p>
+<ul class="simple">
+<li><p><strong>Shell builtins:</strong> Commands whose functionality is implemented directly within the shell program.</p></li>
+<li><p><strong>External programs:</strong> Commands that invoke executable programs stored in the file system.</p></li>
+</ul>
+<section id="identifying-the-type-of-command">
+<h4>Identifying the Type of Command<a class="headerlink" href="#identifying-the-type-of-command" title="Link to this heading">#</a></h4>
+<p>We can use the <code class="docutils literal notranslate"><span class="pre">type</span></code> command to determine how the shell interprets a command.</p>
+<p>Try executing the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span><span class="nb">cd</span>
+<span class="nb">type</span><span class="w"> </span>mkdir
+<span class="nb">type</span><span class="w"> </span>touch
+<span class="nb">type</span><span class="w"> </span><span class="nb">echo</span>
+<span class="nb">type</span><span class="w"> </span><span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>On an Ubuntu computer running Bash, the output might look like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cd is a shell builtin
+mkdir is /usr/bin/mkdir
+touch is /usr/bin/touch
+echo is a shell builtin
+pwd is a shell builtin
+</pre></div>
+</div>
+<p>Notice that some commands are implemented directly within the shell, while others are associated with the location of an executable program in the file system. Your output may differ depending on your operating system, shell, and configuration.</p>
+<p><img alt="image.png" src="../../../_images/attachment-dac2ef3b86a1438e.png" /></p>
+<p style="text-align: center; font-size: 0.9em; font-style: italic; margin-top: 5px;">
+Figure 2.6.1. Typical execution of a shell builtin versus an external program entered into an interactive shell.
+</p>
+</section>
+<section id="why-do-we-have-shell-builtins">
+<h4>Why Do We Have Shell Builtins?<a class="headerlink" href="#why-do-we-have-shell-builtins" title="Link to this heading">#</a></h4>
+<p>Some commands need to modify the state of the shell itself. For example, when we execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/linux_practice
+</pre></div>
+</div>
+<p>we are changing the current working directory of the shell process. If a separate process were created to change its own working directory, that would not change the working directory of the shell from which it was launched. This is why <code class="docutils literal notranslate"><span class="pre">cd</span></code> is implemented as a shell builtin.</p>
+<p>Other commands, such as <code class="docutils literal notranslate"><span class="pre">echo</span></code> and <code class="docutils literal notranslate"><span class="pre">pwd</span></code>, can be implemented either as shell builtins or as external programs.</p>
+</section>
+<section id="multiple-implementations-of-a-command">
+<h4>Multiple Implementations of a Command<a class="headerlink" href="#multiple-implementations-of-a-command" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">-a</span></code> option of the <code class="docutils literal notranslate"><span class="pre">type</span></code> command allows us to identify multiple ways in which a command can be resolved.</p>
+<p>Try executing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span><span class="nb">echo</span>
+<span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span><span class="nb">pwd</span>
+<span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>ls
+</pre></div>
+</div>
+<p>On Ubuntu, the output for <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">-a</span> <span class="pre">echo</span></code> might look like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>echo is a shell builtin
+echo is /usr/bin/echo
+echo is /bin/echo
+</pre></div>
+</div>
+<p>This indicates that <code class="docutils literal notranslate"><span class="pre">echo</span></code> is available both as a shell builtin and as an external program. The two file paths may refer to the same executable file.</p>
+<p>We can explicitly execute the external program by specifying its absolute path. For example, on Ubuntu:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Hello, Python for Science!&quot;</span>
+/usr/bin/echo<span class="w"> </span><span class="s2">&quot;Hello, Python for Science!&quot;</span>
+</pre></div>
+</div>
+<p>Although both commands produce the same output in this example, the first normally uses functionality built into the shell, while the second explicitly invokes an external program.</p>
+<p>You may also encounter commands that are defined as <strong>aliases</strong>, which are shortcuts that the shell expands into other commands or command expressions. For example, Ubuntu users may discover that <code class="docutils literal notranslate"><span class="pre">ls</span></code> is an alias that enables color-coded output.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#identifying-the-type-of-command">Identifying the Type of Command</a></strong> in the Linux appendix.</p>
+<p>As we install additional software on our computers, we may encounter multiple executable programs with the same name. This raises an important question: how does the shell determine which program to execute?</p>
+<p>To answer this question, we first need to understand environment variables.</p>
+</section>
+</section>
+<section id="environment-variables">
+<h3>2.6.2 Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h3>
+<p>A <strong>variable</strong> is a name associated with a value. When a program runs on a computer, it may need information about its computing environment, such as the username, the location of the user’s home directory, or the location of other software. One way this information is made available to running programs is through <strong>environment variables</strong>.</p>
+<p>Environment variables contain values stored as strings (text). By convention, their names are usually written in uppercase letters.</p>
+<section id="viewing-environment-variables">
+<h4>Viewing Environment Variables<a class="headerlink" href="#viewing-environment-variables" title="Link to this heading">#</a></h4>
+<p>In Section 2.5.2, we used the following command to identify our home directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+</pre></div>
+</div>
+<p>In this command, the dollar sign (<code class="docutils literal notranslate"><span class="pre">$</span></code>) instructs the shell to substitute the value associated with the variable <code class="docutils literal notranslate"><span class="pre">HOME</span></code> before executing the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command. This is an example of <strong>variable expansion</strong>.</p>
+<p>To illustrate this distinction, try executing the following two commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span>HOME
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+</pre></div>
+</div>
+<p>The first displays the literal text <code class="docutils literal notranslate"><span class="pre">HOME</span></code>, while the second displays the value associated with the variable <code class="docutils literal notranslate"><span class="pre">HOME</span></code>.</p>
+<p>Some commonly encountered environment variables are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HOME</span></code></p></td>
+<td><p>Path to your home directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER</span></code></p></td>
+<td><p>Your username</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SHELL</span></code></p></td>
+<td><p>Path to your configured login shell</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PWD</span></code></p></td>
+<td><p>Path to your current working directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PATH</span></code></p></td>
+<td><p>List of directories searched for executable programs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Try displaying the values of several of these variables:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$USER</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$SHELL</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$PWD</span>
+</pre></div>
+</div>
+<p>Now change your current working directory and examine the values of <code class="docutils literal notranslate"><span class="pre">HOME</span></code> and <code class="docutils literal notranslate"><span class="pre">PWD</span></code> again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/linux_practice
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$PWD</span>
+</pre></div>
+</div>
+<p>Notice that the value of <code class="docutils literal notranslate"><span class="pre">PWD</span></code> has changed, while the value of <code class="docutils literal notranslate"><span class="pre">HOME</span></code> remains the same.</p>
+</section>
+<section id="shell-variables-and-environment-variables">
+<h4>Shell Variables and Environment Variables<a class="headerlink" href="#shell-variables-and-environment-variables" title="Link to this heading">#</a></h4>
+<p>A shell can maintain its own variables, but not all shell variables are automatically available to external programs. Variables that have been exported to the environment are normally inherited by programs launched from that shell.</p>
+<p>We can use the <code class="docutils literal notranslate"><span class="pre">env</span></code> command to display the environment variables available to a program launched from our shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>env
+</pre></div>
+</div>
+<p>You will probably see many more variables than those listed in the table above. Many of these were established automatically when you logged in, started your shell, or configured software on your computer.</p>
+<p>Environment variables may also contain sensitive information, such as authentication tokens or API keys. Avoid publicly sharing the entire output of the <code class="docutils literal notranslate"><span class="pre">env</span></code> command.</p>
+</section>
+<section id="environment-variables-and-scientific-computing">
+<h4>Environment Variables and Scientific Computing<a class="headerlink" href="#environment-variables-and-scientific-computing" title="Link to this heading">#</a></h4>
+<p>Environment variables allow programs to obtain configuration information without requiring that information to be explicitly written into the program’s source code.</p>
+<p>In scientific computing, environment variables can be used to:</p>
+<ul class="simple">
+<li><p>Identify the locations of software and scientific data.</p></li>
+<li><p>Configure the behavior of computational software.</p></li>
+<li><p>Provide authentication information to programs accessing online resources.</p></li>
+<li><p>Identify an active computational environment.</p></li>
+</ul>
+<p>It is important to distinguish between an <strong>environment variable</strong> and a <strong>Conda environment</strong>. A Conda environment is a collection of installed software packages and their dependencies, while environment variables provide information to running processes.</p>
+<p>When we activate a Conda environment, Conda modifies certain environment variables so that the shell can locate and use the software associated with that environment.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#environment-variables">1.2.5 Environment Variables</a></strong> in the Linux appendix.</p>
+<p>One of the most important environment variables for managing computational software is <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, which we will examine in the next section.</p>
+</section>
+</section>
+<section id="the-path-environment-variable">
+<h3>2.6.3 The PATH Environment Variable<a class="headerlink" href="#the-path-environment-variable" title="Link to this heading">#</a></h3>
+<p>When we enter a command such as <code class="docutils literal notranslate"><span class="pre">ls</span></code>, <code class="docutils literal notranslate"><span class="pre">mkdir</span></code>, or <code class="docutils literal notranslate"><span class="pre">python3</span></code>, we do not normally specify the location of the executable program in the file system. How does the shell know where to find these programs?</p>
+<p>One of the most important environment variables for answering this question is <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. The <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable contains a string of directory paths separated by colons (<code class="docutils literal notranslate"><span class="pre">:</span></code>). These directories identify locations where the shell searches for executable programs.</p>
+<section id="examining-the-path-variable">
+<h4>Examining the PATH Variable<a class="headerlink" href="#examining-the-path-variable" title="Link to this heading">#</a></h4>
+<p>We can display the value of <code class="docutils literal notranslate"><span class="pre">PATH</span></code> by entering:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span>
+</pre></div>
+</div>
+<p>Depending on your operating system and the software installed on your computer, the resulting string may be quite long. To make it easier to read, we can display each directory on a separate line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;:&#39;</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
+</pre></div>
+</div>
+<p>This command uses a pipe (<code class="docutils literal notranslate"><span class="pre">|</span></code>) to pass the output of the <code class="docutils literal notranslate"><span class="pre">echo</span></code> command to the <code class="docutils literal notranslate"><span class="pre">tr</span></code> (translate) command, which replaces each colon with a newline character. This changes how the information is displayed without modifying the value of <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. We will explore pipes in greater detail later in this course.</p>
+<p>Some commonly encountered directories in <code class="docutils literal notranslate"><span class="pre">PATH</span></code> include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Typical Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin</span></code></p></td>
+<td><p>System and application executable programs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code></p></td>
+<td><p>Additional locally installed executable programs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/usr/sbin</span></code></p></td>
+<td><p>System administration programs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~/.local/bin</span></code></p></td>
+<td><p>Executable programs installed for an individual user</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Not all of these directories will necessarily appear in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, and your computer may contain many additional entries.</p>
+<p>Windows users working with Ubuntu through WSL may also notice directories associated with the Windows operating system, beginning with <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>. For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#path-and-windows-subsystem-for-linux">PATH and Windows Subsystem for Linux</a></strong> in the Linux appendix.</p>
+</section>
+<section id="the-importance-of-search-order">
+<h4>The Importance of Search Order<a class="headerlink" href="#the-importance-of-search-order" title="Link to this heading">#</a></h4>
+<p>The order of directories in <code class="docutils literal notranslate"><span class="pre">PATH</span></code> is important. When the shell uses <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to locate an external program, it searches the directories in order and normally executes the first matching executable it finds.</p>
+<p>Consider the following hypothetical value of <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/local/bin:/usr/bin:/bin
+</pre></div>
+</div>
+<p>If we enter the command <code class="docutils literal notranslate"><span class="pre">python3</span></code>, the shell searches these directories in order:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/usr/local/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/usr/bin</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/bin</span></code></p></li>
+</ol>
+<p>If an executable named <code class="docutils literal notranslate"><span class="pre">python3</span></code> is found in the first directory, the shell does not need to search the remaining directories.</p>
+<p>Consequently, if we have multiple installations of Python on our computer, the order of directories in <code class="docutils literal notranslate"><span class="pre">PATH</span></code> can determine which Python interpreter is executed.</p>
+<p><img alt="image.png" src="../../../_images/attachment-866c663ab15ae622.png" /></p>
+<p style="text-align: center; font-size: 0.9em; font-style: italic; margin-top: 5px;">
+Figure 2.6.2. The shell searches the directories in PATH in order and normally executes the first matching executable it finds.
+</p>
+</section>
+<section id="path-and-computational-environments">
+<h4>PATH and Computational Environments<a class="headerlink" href="#path-and-computational-environments" title="Link to this heading">#</a></h4>
+<p>When we install Miniconda, we will be able to create separate computational environments containing their own installations of Python and associated software packages.</p>
+<p>When we activate a Conda environment, Conda modifies the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> variable so that the directory containing the executable programs associated with that environment is searched before the directories containing other installations of those programs.</p>
+<p>For example, activating a Conda environment called <code class="docutils literal notranslate"><span class="pre">myenv</span></code> might place the following directory at the beginning of <code class="docutils literal notranslate"><span class="pre">PATH</span></code> on an Ubuntu computer:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/student/miniconda3/envs/myenv/bin
+</pre></div>
+</div>
+<p>If we subsequently enter the command <code class="docutils literal notranslate"><span class="pre">python</span></code>, the shell will normally locate the Python interpreter associated with <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, rather than another Python installation elsewhere on the computer.</p>
+<p>When we deactivate the environment, Conda adjusts <code class="docutils literal notranslate"><span class="pre">PATH</span></code> again.</p>
+<p>This is one of the mechanisms that allows us to maintain and use multiple Python environments on a single computer without having to specify the absolute path to a Python interpreter every time we execute a Python program.</p>
+</section>
+<section id="path-versus-the-current-working-directory">
+<h4>PATH Versus the Current Working Directory<a class="headerlink" href="#path-versus-the-current-working-directory" title="Link to this heading">#</a></h4>
+<p>It is important to distinguish between <code class="docutils literal notranslate"><span class="pre">PATH</span></code> and our current working directory. Consider the following command, which we will encounter later in this course:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>analysis.py
+</pre></div>
+</div>
+<p>Two different mechanisms are involved:</p>
+<ul class="simple">
+<li><p>The shell uses <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to locate the Python executable.</p></li>
+<li><p>The Python interpreter uses the current working directory to locate the file <code class="docutils literal notranslate"><span class="pre">analysis.py</span></code>.</p></li>
+</ul>
+<p>Changing our current working directory with <code class="docutils literal notranslate"><span class="pre">cd</span></code> does not normally change the value of <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p>For additional information and examples, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#path-variable">1.2.6 PATH Variable</a></strong> in the Linux appendix.</p>
+<p>Rather than manually searching the directories listed in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, we can use several commands to identify which executable program the shell will use. We will explore these commands in the next section.</p>
+</section>
+</section>
+<section id="identifying-which-program-is-executed">
+<h3>2.6.4 Identifying Which Program Is Executed<a class="headerlink" href="#identifying-which-program-is-executed" title="Link to this heading">#</a></h3>
+<p>In the previous section, we learned how the shell uses the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable to locate executable programs. Rather than manually examining each directory listed in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, we can use several commands to determine how the shell interprets a command and which executable program it will use.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which</span></code></p></td>
+<td><p>Locate executable programs, typically by searching <code class="docutils literal notranslate"><span class="pre">PATH</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span></code></p></td>
+<td><p>Identify how the current shell resolves a command</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Identify whether a command is a shell builtin, alias, function, or external program</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">-a</span></code></p></td>
+<td><p>Identify multiple ways in which a command can be resolved</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="locating-executable-programs">
+<h4>Locating Executable Programs<a class="headerlink" href="#locating-executable-programs" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">which</span></code> command is commonly used to identify the location of an executable program. For example, try entering:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>mkdir
+which<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>On an Ubuntu computer, the output might be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/bin/mkdir
+/usr/bin/python3
+</pre></div>
+</div>
+<p>These are absolute paths to executable programs. Your results may differ depending on your operating system and the software installed on your computer.</p>
+<p>We can also use the <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>mkdir
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>For external programs, these commands will often return the same results as <code class="docutils literal notranslate"><span class="pre">which</span></code>. However, <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span></code> is a shell builtin that can also identify commands that are implemented within the shell itself.</p>
+</section>
+<section id="identifying-how-the-shell-resolves-a-command">
+<h4>Identifying How the Shell Resolves a Command<a class="headerlink" href="#identifying-how-the-shell-resolves-a-command" title="Link to this heading">#</a></h4>
+<p>In Section 2.6.1, we learned how to use the <code class="docutils literal notranslate"><span class="pre">type</span></code> command to distinguish between shell builtins and external programs.</p>
+<p>Try comparing the results of the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span><span class="nb">echo</span>
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span><span class="nb">echo</span>
+<span class="nb">type</span><span class="w"> </span><span class="nb">echo</span>
+<span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span><span class="nb">echo</span>
+</pre></div>
+</div>
+<p>On an Ubuntu computer running Bash, the results might be:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Example output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">echo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin/echo</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span> <span class="pre">echo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">echo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">shell</span> <span class="pre">builtin</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">-a</span> <span class="pre">echo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">shell</span> <span class="pre">builtin</span></code>, <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">is</span> <span class="pre">/usr/bin/echo</span></code>, <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">is</span> <span class="pre">/bin/echo</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">which</span></code> identifies an external executable even though the shell normally executes its own builtin implementation of <code class="docutils literal notranslate"><span class="pre">echo</span></code>.</p>
+<p>For this reason, <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span></code> are generally more reliable when determining how the shell will interpret a command. The behavior of <code class="docutils literal notranslate"><span class="pre">which</span></code> can differ between shells and operating systems.</p>
+</section>
+<section id="identifying-python-installations">
+<h4>Identifying Python Installations<a class="headerlink" href="#identifying-python-installations" title="Link to this heading">#</a></h4>
+<p>As we develop our scientific computing environment, we may have several installations of Python on our computer. It is important to distinguish between the location of a Python interpreter and its version.</p>
+<p>Try executing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3
+python3<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>The first command identifies how the shell resolves <code class="docutils literal notranslate"><span class="pre">python3</span></code>, while the second executes the Python interpreter and requests its version number.</p>
+<p>We can also investigate whether multiple Python executables are accessible through our current <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>Now try:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>Depending on your computing environment, these commands may identify different executables, the same interpreter through different names, or only one of the two commands may be available.</p>
+<p>Do not be concerned if Python is not currently available on your computer. We will install Python through Miniconda in the next notebook.</p>
+</section>
+<section id="when-a-command-cannot-be-found">
+<h4>When a Command Cannot Be Found<a class="headerlink" href="#when-a-command-cannot-be-found" title="Link to this heading">#</a></h4>
+<p>If the shell cannot resolve a command, it may display a message such as:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>command not found
+</pre></div>
+</div>
+<p>This does not necessarily mean that the software is not installed on your computer. It may indicate that:</p>
+<ul class="simple">
+<li><p>The command has been misspelled.</p></li>
+<li><p>The software has not been installed.</p></li>
+<li><p>The directory containing the executable is not included in <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p>The computational environment containing the executable has not been activated.</p></li>
+</ul>
+<p>Understanding these possibilities will help us troubleshoot problems without unnecessarily reinstalling software.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#identifying-the-location-of-an-executable-program">Identifying the Location of an Executable Program</a></strong> and <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#path-and-conda-environments">PATH and Conda Environments</a></strong> in the Linux appendix.</p>
+<p>After installing Miniconda, we will revisit these commands and observe how activating different Conda environments changes which Python interpreter is executed.</p>
+</section>
+</section>
 </section>
 <section id="check-your-computing-environment">
-<h2>1.2.7 Check Your Computing Environment<a class="headerlink" href="#check-your-computing-environment" title="Link to this heading">#</a></h2>
+<h2>2.7 Check Your Computing Environment<a class="headerlink" href="#check-your-computing-environment" title="Link to this heading">#</a></h2>
+<p>In this notebook, we established a Unix-like computing environment and learned how to interact with our operating system through the command-line interface. We explored the organization of the file system, executed commands to manage files and directories, and examined how the shell locates executable programs.</p>
+<p>Before installing additional software, it is useful to examine our existing computing environment. The following sections provide an opportunity to review the commands we have learned and verify that our computer is ready for the next stage of the course.</p>
+<p>We will also establish a baseline of our computing environment before installing Miniconda. In the next notebook, we will revisit some of these commands to observe how installing Miniconda and activating computational environments affect environment variables, executable program locations, and the Python interpreter used by the shell.</p>
+<p>If you encounter unfamiliar commands or need additional information, consult <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong>.</p>
+<section id="identifying-your-operating-system-and-shell">
+<h3>2.7.1 Identifying Your Operating System and Shell<a class="headerlink" href="#identifying-your-operating-system-and-shell" title="Link to this heading">#</a></h3>
+<p>Before installing additional software, we should be able to identify the operating system, hardware architecture, and shell associated with our computing environment. This information is particularly important when downloading software, as different installers may be provided for different operating systems and processor architectures.</p>
+<section id="identifying-your-operating-system-and-hardware-architecture">
+<h4>Identifying Your Operating System and Hardware Architecture<a class="headerlink" href="#identifying-your-operating-system-and-hardware-architecture" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">uname</span></code> command provides information about the system on which it is executed.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uname<span class="w"> </span>-s
+uname<span class="w"> </span>-m
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-s</span></code> option identifies the operating system kernel, while the <code class="docutils literal notranslate"><span class="pre">-m</span></code> option identifies the machine hardware architecture.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Ubuntu (WSL)</p></th>
+<th class="head"><p>macOS (Intel)</p></th>
+<th class="head"><p>macOS (Apple Silicon)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-s</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Linux</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Darwin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Darwin</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x86_64</span></code> or <code class="docutils literal notranslate"><span class="pre">aarch64</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x86_64</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arm64</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Darwin is the name of the underlying operating system upon which macOS is built.</p>
+<p>Notice that Windows users executing these commands within Ubuntu through WSL obtain information about their Linux computing environment rather than their Windows operating system.</p>
+<p>The hardware architecture is particularly important when selecting software installers. The terms <code class="docutils literal notranslate"><span class="pre">aarch64</span></code> and <code class="docutils literal notranslate"><span class="pre">arm64</span></code> both refer to 64-bit ARM architectures, while <code class="docutils literal notranslate"><span class="pre">x86_64</span></code> refers to the 64-bit x86 architecture commonly associated with Intel and AMD processors.</p>
+<p>Record the results of these two commands, as we will use this information when selecting the appropriate Miniconda installer in the next notebook.</p>
+</section>
+<section id="identifying-your-computer-user-account-and-shell">
+<h4>Identifying Your Computer, User Account, and Shell<a class="headerlink" href="#identifying-your-computer-user-account-and-shell" title="Link to this heading">#</a></h4>
+<p>Execute the following commands to review information about your computing environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hostname
+whoami
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$SHELL</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Information provided</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
+<td><p>Name of your computer within the computing environment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">whoami</span></code></p></td>
+<td><p>Your current username</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$HOME&quot;</span></code></p></td>
+<td><p>Path to your home directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$SHELL&quot;</span></code></p></td>
+<td><p>Path to your configured login shell</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ubuntu users will typically see <code class="docutils literal notranslate"><span class="pre">/bin/bash</span></code> as their configured login shell, while macOS users will typically see <code class="docutils literal notranslate"><span class="pre">/bin/zsh</span></code>.</p>
+<p>Although the <code class="docutils literal notranslate"><span class="pre">SHELL</span></code> environment variable identifies your configured login shell, it does not necessarily identify the shell you are currently running. We can investigate the current shell process using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ps<span class="w"> </span>-p<span class="w"> </span><span class="nv">$$</span>
+</pre></div>
+</div>
+<p>In this command, <code class="docutils literal notranslate"><span class="pre">$$</span></code> represents the process ID (PID) of the shell, and <code class="docutils literal notranslate"><span class="pre">ps</span></code> displays information about that process. We will explore processes and process IDs in greater detail later in the course.</p>
+<p>For additional information about shells and environment variables, consult the following sections of the Linux appendix:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#unix-linux-and-the-shell">1.1.1 Unix, Linux, and the Shell</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#environment-variables">1.2.5 Environment Variables</a></strong></p></li>
+</ul>
+<p>You should now be able to identify the operating system, hardware architecture, user account, home directory, and shell associated with your computing environment.</p>
+</section>
+</section>
+<section id="verifying-your-home-directory-and-file-system">
+<h3>2.7.2 Verifying Your Home Directory and File System<a class="headerlink" href="#verifying-your-home-directory-and-file-system" title="Link to this heading">#</a></h3>
+<p>Before installing Miniconda, let’s verify that we can identify our home directory, navigate the file system, and access the files and directories we created earlier in this notebook.</p>
+<section id="verifying-your-home-directory">
+<h4>Verifying Your Home Directory<a class="headerlink" href="#verifying-your-home-directory" title="Link to this heading">#</a></h4>
+<p>Execute the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+<span class="nb">pwd</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>The output of <code class="docutils literal notranslate"><span class="pre">pwd</span></code> and <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$HOME&quot;</span></code> should normally be identical. Remember that <code class="docutils literal notranslate"><span class="pre">pwd</span></code> identifies your current working directory, while <code class="docutils literal notranslate"><span class="pre">HOME</span></code> is an environment variable that identifies your home directory.</p>
+<p>Next, examine the contents of your home directory, including hidden files and directories:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
+</pre></div>
+</div>
+<p>As we install and configure additional software, we may observe changes to the contents of this directory, including the creation or modification of hidden configuration files.</p>
+</section>
+<section id="verifying-your-directory-structure">
+<h4>Verifying Your Directory Structure<a class="headerlink" href="#verifying-your-directory-structure" title="Link to this heading">#</a></h4>
+<p>In Section 2.5.3, we created the following directory structure within our home directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>linux_practice/
+├── data/
+│   ├── experiment1/
+│   │   └── sample1.csv
+│   └── experiment2/
+│       ├── sample1.csv
+│       └── sample2.csv
+├── results/
+└── notes.txt
+</pre></div>
+</div>
+<p>Navigate to your <code class="docutils literal notranslate"><span class="pre">linux_practice</span></code> directory and verify its contents:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/linux_practice
+<span class="nb">pwd</span>
+ls<span class="w"> </span>-l
+</pre></div>
+</div>
+<p>Without changing your current working directory, examine the contents of the two experiment directories:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>data/experiment1
+ls<span class="w"> </span>-l<span class="w"> </span>data/experiment2
+</pre></div>
+</div>
+<p>If any of these directories or files are missing, return to Section 2.5.3 and review the instructions for creating them.</p>
+<p>For additional information, consult the following sections of the Linux appendix:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#navigating-the-file-system">Navigating the File System</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#creating-files-and-directories">Creating Files and Directories</a></strong></p></li>
+</ul>
+<p>Before proceeding, return to your home directory and verify your location:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>We will use our home directory as the starting point for establishing our scientific computing environment.</p>
+</section>
+</section>
+<section id="examining-your-computing-environment">
+<h3>2.7.3 Examining Your Computing Environment<a class="headerlink" href="#examining-your-computing-environment" title="Link to this heading">#</a></h3>
+<p>Before installing Miniconda, let’s examine our existing computing environment. This will provide a baseline against which we can compare our computing environment after installing Miniconda and activating different Conda environments.</p>
+<section id="examining-the-path-environment-variable">
+<h4>Examining the PATH Environment Variable<a class="headerlink" href="#examining-the-path-environment-variable" title="Link to this heading">#</a></h4>
+<p>Display the directories in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable, with each directory on a separate line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;:&#39;</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
+</pre></div>
+</div>
+<p>Recall that the order of these directories determines the search order when the shell uses <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to locate executable programs.</p>
+<p>Examine the output and identify directories associated with your operating system and any additional software you may have installed.</p>
+<p>Windows users working with Ubuntu through WSL may also see directories associated with their Windows installation.</p>
+<p>For additional information, see <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#path-variable">1.2.6 PATH Variable</a></strong> in the Linux appendix.</p>
+</section>
+<section id="identifying-existing-python-installations">
+<h4>Identifying Existing Python Installations<a class="headerlink" href="#identifying-existing-python-installations" title="Link to this heading">#</a></h4>
+<p>Your computer may already have one or more installations of Python. Execute the following commands to determine whether Python is accessible through your current shell:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>If either command returns a path to an executable, you can determine the version of Python associated with that command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>You can also investigate whether multiple Python executables are accessible through your current <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>python
+<span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>python3
+</pre></div>
+</div>
+<p>Do not be concerned if one or both Python commands are unavailable. You do not need to install, remove, or modify any existing Python installations at this time.</p>
+</section>
+<section id="establishing-a-baseline">
+<h4>Establishing a Baseline<a class="headerlink" href="#establishing-a-baseline" title="Link to this heading">#</a></h4>
+<p>Before proceeding, retain a record of the following information:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Information</p></th>
+<th class="head"><p>Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Operating system kernel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-s</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware architecture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Configured login shell</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$SHELL&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Home directory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$HOME&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Executable search paths</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$PATH&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Location of Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span> <span class="pre">python</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Location of Python 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">-v</span> <span class="pre">python3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Python 3 version, if available</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">--version</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You may wish to save screenshots of your terminal output for future reference.</p>
+<p>After installing Miniconda and creating our computational environments, we will repeat several of these commands. We will then be able to observe how activating a Conda environment changes the executable search paths and determines which Python interpreter is used.</p>
+<p>These observations will help us understand how multiple Python installations and computational environments can coexist on a single computer.</p>
+</section>
+</section>
+<section id="preparing-for-miniconda">
+<h3>2.7.4 Preparing for Miniconda<a class="headerlink" href="#preparing-for-miniconda" title="Link to this heading">#</a></h3>
+<p>We have now established a Unix-like computing environment that will serve as the foundation for our scientific computing activities. Before proceeding to the next notebook, review the following checklist to ensure that you are comfortable with the concepts and techniques introduced in this notebook.</p>
+<p><strong>Computing Environment Readiness Checklist</strong></p>
+<ul class="simple">
+<li><p>I can open an Ubuntu terminal in Windows or a terminal in macOS.</p></li>
+<li><p>I can identify my operating system and hardware architecture.</p></li>
+<li><p>I know my username and home directory.</p></li>
+<li><p>I can identify my current working directory and navigate the file system.</p></li>
+<li><p>I can create files and directories within my home directory.</p></li>
+<li><p>I can obtain help with unfamiliar commands.</p></li>
+<li><p>I can retrieve previous commands and use Tab completion.</p></li>
+<li><p>I can examine environment variables, including <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p>I can determine how the shell locates and executes a program.</p></li>
+<li><p>I can investigate whether Python is already installed on my computer.</p></li>
+</ul>
+<p>You do not need to memorize all the commands introduced in this notebook. As we progress through the course, we will continue to use these commands and introduce additional ones as needed. <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong> will serve as a reference throughout the course.</p>
+<section id="looking-ahead">
+<h4>Looking Ahead<a class="headerlink" href="#looking-ahead" title="Link to this heading">#</a></h4>
+<p>In the next notebook, we will install Miniconda and learn how to create and manage separate scientific computing environments. These environments will allow us to install Python interpreters, scientific libraries, and other software without modifying the Python installation associated with our operating system.</p>
+<p>If you already have Python installed on your computer, there is no need to remove it. One of the advantages of using Conda is that we can maintain multiple Python installations and computational environments on the same computer.</p>
+<p>We will build upon our understanding of the shell, environment variables, executable search paths, and package managers as we establish our scientific computing environments.</p>
+<div style="background-color: #f2eef7; border-left: 5px solid #9278b2; border-radius: 5px; padding: 15px 20px; margin: 20px 0; color: #222;">
+<p style="font-size: 1.2em; font-weight: bold; color: #65517d; margin-top: 0;">
+📋 Notebook Assessment
+</p>
+<p>After completing this notebook, complete the associated assessment to demonstrate your understanding of the material and your ability to apply the concepts and techniques introduced in this notebook.</p>
+<p><strong>To be developed.</strong></p>
+</div>
+</section>
+</section>
 </section>
 </section>
 
@@ -976,14 +2300,16 @@ ls<span class="w"> </span>-l<span class="w"> </span>~
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-your-computer">2.1 Preparing Your Computer</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-wsl-and-ubuntu">2.2 Windows Users: Installing WSL and Ubuntu</a><ul class="nav section-nav flex-column">
@@ -1014,19 +2340,96 @@ ls<span class="w"> </span>-l<span class="w"> </span>~
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-best-practices">Terminal Best Practices</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">1.2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">1.2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#your-first-linux-commands">2.5 Your First Linux Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax-and-getting-help">2.5.1 Understanding Command Syntax and Getting Help</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">Getting Help with Commands</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">1.2.5.2 Navigating the File System</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">1.2.5.3 Creating Files and Directories</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">1.2.5.4 Tips for Working with the Terminal</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">1.2.5.5 Updating and Maintaining System Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-the-file-system">2.5.2 Navigating the File System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-current-working-directory">Identifying Your Current Working Directory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-files-and-directories">Listing Files and Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#navigating-between-directories">Navigating Between Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#absolute-and-relative-paths">Absolute and Relative Paths</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">1.2.6 Understanding the Shell and Executing Commands</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-computing-environment">1.2.7 Check Your Computing Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-files-and-directories">2.5.3 Creating Files and Directories</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories">Creating Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-nested-directories">Creating Nested Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-empty-files">Creating Empty Files</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-for-working-with-the-terminal">2.5.4 Tips for Working with the Terminal</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#retrieving-and-editing-previous-commands">Retrieving and Editing Previous Commands</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-command-history">Using the Command History</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Using Tab Completion</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#useful-keyboard-shortcuts">Useful Keyboard Shortcuts</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-and-maintaining-system-software">2.5.5 Updating and Maintaining System Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-ubuntu-system-software">Updating Ubuntu System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#system-software-and-scientific-computing-environments">System Software and Scientific Computing Environments</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2.5.5 Updating and Maintaining System Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Updating Ubuntu System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-macos-system-software">Updating macOS System Software</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">System Software and Scientific Computing Environments</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-shell-and-executing-commands">2.6 Understanding the Shell and Executing Commands</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-builtins-and-external-programs">2.6.1 Shell Builtins and External Programs</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-have-shell-builtins">Why Do We Have Shell Builtins?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-implementations-of-a-command">Multiple Implementations of a Command</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">2.6.2 Environment Variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-environment-variables">Viewing Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shell-variables-and-environment-variables">Shell Variables and Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables-and-scientific-computing">Environment Variables and Scientific Computing</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-path-environment-variable">2.6.3 The PATH Environment Variable</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-path-variable">Examining the PATH Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-importance-of-search-order">The Importance of Search Order</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-and-computational-environments">PATH and Computational Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#path-versus-the-current-working-directory">PATH Versus the Current Working Directory</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-which-program-is-executed">2.6.4 Identifying Which Program Is Executed</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-executable-programs">Locating Executable Programs</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-how-the-shell-resolves-a-command">Identifying How the Shell Resolves a Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-python-installations">Identifying Python Installations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#when-a-command-cannot-be-found">When a Command Cannot Be Found</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-your-computing-environment">2.7 Check Your Computing Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-operating-system-and-shell">2.7.1 Identifying Your Operating System and Shell</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-operating-system-and-hardware-architecture">Identifying Your Operating System and Hardware Architecture</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-your-computer-user-account-and-shell">Identifying Your Computer, User Account, and Shell</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-home-directory-and-file-system">2.7.2 Verifying Your Home Directory and File System</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-home-directory">Verifying Your Home Directory</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-your-directory-structure">Verifying Your Directory Structure</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-your-computing-environment">2.7.3 Examining Your Computing Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-path-environment-variable">Examining the PATH Environment Variable</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-existing-python-installations">Identifying Existing Python Installations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#establishing-a-baseline">Establishing a Baseline</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-miniconda">2.7.4 Preparing for Miniconda</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead">Looking Ahead</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1089,8 +2492,8 @@ By Robert Belford
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
   <footer class="bd-footer">
   </footer>
