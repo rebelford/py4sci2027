@@ -1,0 +1,1782 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Appendix 1.3: Working with WSL, Ubuntu, and Windows &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Appendix 1.2 Conda" href="A01-02_Conda.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="2027 Python for Scientists - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Core Modules</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/datachemolcc/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fcontent/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Appendix 1.3: Working with WSL, Ubuntu, and Windows</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-windows-wsl-and-ubuntu">3.1 Understanding Windows, WSL, and Ubuntu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-across-windows-and-linux-file-systems">3.2 Working Across Windows and Linux File Systems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-windows-files-from-ubuntu">3.2.1 Accessing Windows Files from Ubuntu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-ubuntu-files-from-windows">3.2.2 Accessing Ubuntu Files from Windows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-and-managing-disk-space">3.3 Understanding and Managing Disk Space</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-wsl-virtual-disk">3.3.1 Understanding the WSL Virtual Disk</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-disk-usage">3.3.2 Examining Disk Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-available-disk-space">Examining Available Disk Space</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-size-of-linux-directories">Examining the Size of Linux Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-disk-usage-from-windows">Examining Disk Usage from Windows</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reclaiming-disk-space">3.3.3 Reclaiming Disk Space</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#freeing-disk-space-within-ubuntu">Freeing Disk Space Within Ubuntu</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#returning-disk-space-to-windows">Returning Disk Space to Windows</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-generated-metadata-files">3.4 Windows-Generated Metadata Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-zone-identifier-files">3.4.1 Understanding Zone.Identifier Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-and-managing-metadata-files">3.4.2 Identifying and Managing Metadata Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-metadata-files">Identifying Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-metadata-files">Removing Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-the-creation-of-metadata-files">Reducing the Creation of Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preventing-metadata-files-from-being-added-to-git">Preventing Metadata Files from Being Added to Git</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-and-maintaining-wsl">3.5 Managing and Maintaining WSL</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-wsl">3.5.1 Starting and Stopping WSL</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-installed-linux-distributions">Examining Installed Linux Distributions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Starting and Stopping WSL</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-wsl-and-ubuntu">3.5.2 Updating WSL and Ubuntu</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-wsl">Updating WSL</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-ubuntu">Updating Ubuntu</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-scientific-software">Updating Scientific Software</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backing-up-a-linux-distribution">3.5.3 Backing Up a Linux Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-a-linux-distribution">Exporting a Linux Distribution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-a-linux-distribution">Restoring a Linux Distribution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-backup-strategies">Comparing Backup Strategies</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wsl-command-reference">3.6 WSL Command Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-and-configuring-wsl">3.6.1 Examining and Configuring WSL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-linux-distributions">3.6.2 Starting and Stopping Linux Distributions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.6.3 Working Across Windows and Linux File Systems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-and-managing-disk-space">3.6.4 Examining and Managing Disk Space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-windows-generated-metadata-files">3.6.5 Managing Windows-Generated Metadata Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-ubuntu">3.6.6 Maintaining Ubuntu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backing-up-and-restoring-linux-distributions">3.6.7 Backing Up and Restoring Linux Distributions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">3.6.8 Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-3-working-with-wsl-ubuntu-and-windows">
+<h1>Appendix 1.3: Working with WSL, Ubuntu, and Windows<a class="headerlink" href="#appendix-1-3-working-with-wsl-ubuntu-and-windows" title="Link to this heading">#</a></h1>
+<p>Students using Windows computers in this course will use the Windows Subsystem for Linux (WSL) to run Ubuntu and access a Linux computing environment. Although much of our work will take place within Ubuntu, it is important to understand how this environment interacts with the underlying Windows operating system. For example, students may download data files or receive Jupyter notebooks as email attachments in Windows and need to transfer these files into their Linux working directories.</p>
+<p>This appendix provides a practical reference for working across the Windows and Linux file systems, understanding how WSL uses computer storage, managing files generated by Windows, and performing basic WSL maintenance. It is intended to serve as a resource that students can consult as needed throughout the semester and beyond.</p>
+<section id="understanding-windows-wsl-and-ubuntu">
+<h2>3.1 Understanding Windows, WSL, and Ubuntu<a class="headerlink" href="#understanding-windows-wsl-and-ubuntu" title="Link to this heading">#</a></h2>
+<p>When you install Ubuntu using the Windows Subsystem for Linux (WSL), you are creating a Linux computing environment within your Windows computer. It is important to distinguish between these three components.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows</p></td>
+<td><p>The host operating system that manages your computer’s physical hardware and provides your primary desktop environment.</p></td>
+</tr>
+<tr class="row-odd"><td><p>WSL</p></td>
+<td><p>The software infrastructure that enables Linux distributions to run within Windows and facilitates interaction between the two operating systems.</p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu</p></td>
+<td><p>A Linux distribution that provides the Linux commands, utilities, package manager, and computing environment we use in this course.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>WSL2 uses virtualization technology to run a Linux kernel within a lightweight virtual machine managed by Windows. Ubuntu has its own file system, users, installed software, and running processes, while sharing the physical computing resources (processor, memory, storage, and network connection) of your Windows computer.</p>
+<p>Although Windows and Ubuntu have separate computing environments, WSL provides mechanisms that allow them to interact. For example:</p>
+<ul class="simple">
+<li><p>Linux programs can access files stored in Windows directories.</p></li>
+<li><p>Windows File Explorer can access files stored in Linux directories.</p></li>
+<li><p>Certain Windows programs can be launched from the Ubuntu terminal.</p></li>
+<li><p>A web browser running in Windows can communicate with a JupyterLab server running in Ubuntu.</p></li>
+</ul>
+<p>In fact, when you use JupyterLab in this course, you are already working across these two computing environments. Your web browser is running in Windows, while your JupyterLab server and Python kernels are running in Ubuntu.</p>
+<p>For additional information, see Microsoft’s documentation: <strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/about">What is the Windows Subsystem for Linux?</a></strong>.</p>
+</section>
+<section id="working-across-windows-and-linux-file-systems">
+<h2>3.2 Working Across Windows and Linux File Systems<a class="headerlink" href="#working-across-windows-and-linux-file-systems" title="Link to this heading">#</a></h2>
+<p>Windows and Ubuntu maintain separate file systems, each with its own directory structure and conventions for identifying files. WSL provides mechanisms for accessing both file systems from either computing environment.</p>
+<p>Understanding which file system you are working in is important because it can affect the performance of your programs, file permissions, and how you manage your scientific projects.</p>
+<section id="accessing-windows-files-from-ubuntu">
+<h3>3.2.1 Accessing Windows Files from Ubuntu<a class="headerlink" href="#accessing-windows-files-from-ubuntu" title="Link to this heading">#</a></h3>
+<p>When Ubuntu runs under WSL, Windows drives are normally mounted within the Linux <code class="docutils literal notranslate"><span class="pre">/mnt</span></code> directory. Mounting a file system makes its contents accessible through a directory in another file system.</p>
+<p>For example, the Windows <code class="docutils literal notranslate"><span class="pre">C:</span></code> drive is normally accessible from Ubuntu through <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Windows Path</p></th>
+<th class="head"><p>Corresponding Linux Path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C:\</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/c/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C:\Users</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/c/Users</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C:\Users\username</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/c/Users/username</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">C:\Users\username\Downloads</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/c/Users/username/Downloads</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D:\</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mnt/d/</span></code> (if mounted)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note that Windows and Linux use different characters to separate directories within a path. Windows normally uses a backslash (<code class="docutils literal notranslate"><span class="pre">\</span></code>), while Linux uses a forward slash (<code class="docutils literal notranslate"><span class="pre">/</span></code>).</p>
+<p>You can view the Windows drives accessible from Ubuntu using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>/mnt
+</pre></div>
+</div>
+<p>You can view the Windows user directories using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>/mnt/c/Users
+</pre></div>
+</div>
+<p>To navigate to your Windows Downloads directory, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/mnt/c/Users/username/Downloads
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">username</span></code> with the name of your Windows user directory. This may be different from your Ubuntu username. Also note that some Windows installations redirect folders such as Documents and Desktop to OneDrive.</p>
+<p>If a Windows directory or filename contains spaces, enclose the path in quotation marks.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;/mnt/c/Program Files&quot;</span>
+</pre></div>
+</div>
+<p>You can use standard Linux commands such as <code class="docutils literal notranslate"><span class="pre">ls</span></code>, <code class="docutils literal notranslate"><span class="pre">cp</span></code>, <code class="docutils literal notranslate"><span class="pre">mv</span></code>, and <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> to interact with accessible Windows files and directories. Remember that these commands are operating on actual Windows files, not copies of those files.</p>
+</section>
+<section id="accessing-ubuntu-files-from-windows">
+<h3>3.2.2 Accessing Ubuntu Files from Windows<a class="headerlink" href="#accessing-ubuntu-files-from-windows" title="Link to this heading">#</a></h3>
+<p>Windows File Explorer can also access files stored within the Ubuntu file system.</p>
+<p>One of the easiest ways to do this is to navigate to a directory using the Ubuntu terminal and enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>explorer.exe<span class="w"> </span>.
+</pre></div>
+</div>
+<p>The period (<code class="docutils literal notranslate"><span class="pre">.</span></code>) represents the current working directory. This command launches Windows File Explorer and displays the contents of your current Linux directory.</p>
+<p>For example, to open your Linux home directory in Windows File Explorer, enter:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
+explorer.exe<span class="w"> </span>.
+</pre></div>
+</div>
+<p>Alternatively, you can enter the following path directly into the Windows File Explorer address bar:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>\\wsl$\Ubuntu
+</pre></div>
+</div>
+<p>This opens the root directory of the Ubuntu file system. You can then navigate to your home directory.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>\\wsl$\Ubuntu\home\username
+</pre></div>
+</div>
+<p>Another supported form of this path is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>\\wsl.localhost\Ubuntu\home\username
+</pre></div>
+</div>
+<p>In these examples, replace <code class="docutils literal notranslate"><span class="pre">username</span></code> with your Linux username and <code class="docutils literal notranslate"><span class="pre">Ubuntu</span></code> with the registered name of your Linux distribution if it is different.</p>
+<p>Recent versions of Windows File Explorer may also provide a Linux entry in the navigation pane, which allows you to browse your installed Linux distributions.</p>
+<p><strong>Important:</strong> Always access Linux files from Windows through the WSL interface described above. Do not attempt to locate and directly modify the underlying virtual disk or internal WSL storage files.</p>
+</section>
+</section>
+<section id="understanding-and-managing-disk-space">
+<h2>3.3 Understanding and Managing Disk Space<a class="headerlink" href="#understanding-and-managing-disk-space" title="Link to this heading">#</a></h2>
+<p>Although Windows and Ubuntu share the physical storage resources of your computer, they manage their file systems differently. When using WSL2, it is important to distinguish between the disk space available within your Linux file system and the physical disk space available on your Windows computer.</p>
+<p>As you install software, create Conda environments, download scientific data, and generate computational results, the amount of Windows disk space occupied by your Linux computing environment may increase. However, deleting files within Ubuntu does not necessarily return that disk space to Windows.</p>
+<section id="understanding-the-wsl-virtual-disk">
+<h3>3.3.1 Understanding the WSL Virtual Disk<a class="headerlink" href="#understanding-the-wsl-virtual-disk" title="Link to this heading">#</a></h3>
+<p>WSL2 stores the Linux file system of each installed Linux distribution in a virtual hard disk (VHD). This virtual disk is typically stored as a file named <code class="docutils literal notranslate"><span class="pre">ext4.vhdx</span></code> within the Windows file system.</p>
+<p>From the perspective of Windows, the virtual disk is a large file. From the perspective of Ubuntu, it is a disk containing a complete Linux file system, including:</p>
+<ul class="simple">
+<li><p>Linux operating system files</p></li>
+<li><p>Installed software and system packages</p></li>
+<li><p>Conda environments and package caches</p></li>
+<li><p>User home directories</p></li>
+<li><p>Jupyter notebooks and scientific data</p></li>
+</ul>
+<p>The virtual disk is dynamically expandable, meaning that it grows as additional storage is required rather than immediately occupying its maximum possible capacity.</p>
+<p>However, when files are deleted within Ubuntu, the space they previously occupied becomes available for reuse within the Linux file system, but the virtual disk file may not decrease in size.</p>
+<p>Consider the following hypothetical example:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head text-right"><p>Space Used Within Ubuntu</p></th>
+<th class="head text-right"><p>Space Occupied by Virtual Disk in Windows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initial Ubuntu installation</p></td>
+<td class="text-right"><p>5 GB</p></td>
+<td class="text-right"><p>6 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Install several Conda environments</p></td>
+<td class="text-right"><p>20 GB</p></td>
+<td class="text-right"><p>21 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Download scientific data</p></td>
+<td class="text-right"><p>30 GB</p></td>
+<td class="text-right"><p>31 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Delete 10 GB of scientific data</p></td>
+<td class="text-right"><p>20 GB</p></td>
+<td class="text-right"><p>31 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Remove 5 GB of Conda environments</p></td>
+<td class="text-right"><p>15 GB</p></td>
+<td class="text-right"><p>31 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Compact the virtual disk</p></td>
+<td class="text-right"><p>15 GB</p></td>
+<td class="text-right"><p>Approximately 16 GB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These values are illustrative. Actual virtual disk sizes depend on file system overhead, WSL configuration, and disk reclamation behavior.</p>
+<p>This distinction becomes important when your Windows computer begins to run low on disk space. Although you may have deleted many files within Ubuntu, Windows may not have recovered the corresponding storage capacity.</p>
+<p>Also note that Ubuntu may report more available disk space than physically exists on your computer. This is because Ubuntu reports the capacity of its virtual disk, which may have a maximum size greater than the capacity of the underlying Windows drive.</p>
+</section>
+<section id="examining-disk-usage">
+<h3>3.3.2 Examining Disk Usage<a class="headerlink" href="#examining-disk-usage" title="Link to this heading">#</a></h3>
+<p>When examining disk usage on a Windows computer running WSL2, we may want to answer three different questions:</p>
+<ul class="simple">
+<li><p>How much space is available within the Linux file system?</p></li>
+<li><p>How much space is being used by particular Linux files and directories?</p></li>
+<li><p>How much physical disk space is available on the Windows computer?</p></li>
+</ul>
+<section id="examining-available-disk-space">
+<h4>Examining Available Disk Space<a class="headerlink" href="#examining-available-disk-space" title="Link to this heading">#</a></h4>
+<p>From the Ubuntu terminal, use the <code class="docutils literal notranslate"><span class="pre">df</span></code> (disk free) command to examine the capacity and utilization of the Linux file system.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>df<span class="w"> </span>-h<span class="w"> </span>/
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-h</span></code> option displays the results in human-readable units, while <code class="docutils literal notranslate"><span class="pre">/</span></code> specifies the root of the Linux file system.</p>
+<p>An example of the output is shown below:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc       1007G   25G  931G   3% /
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Filesystem</p></td>
+<td><p>Device associated with the file system</p></td>
+</tr>
+<tr class="row-odd"><td><p>Size</p></td>
+<td><p>Total capacity of the file system</p></td>
+</tr>
+<tr class="row-even"><td><p>Used</p></td>
+<td><p>Space currently occupied</p></td>
+</tr>
+<tr class="row-odd"><td><p>Avail</p></td>
+<td><p>Space available for use</p></td>
+</tr>
+<tr class="row-even"><td><p>Use%</p></td>
+<td><p>Percentage of available capacity being used</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mounted on</p></td>
+<td><p>Location where the file system is mounted</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this example, Ubuntu reports that approximately 931 GB of storage is available. However, this does not mean that the Windows computer has 931 GB of available physical storage.</p>
+<p>To examine the capacity and available space of the Windows <code class="docutils literal notranslate"><span class="pre">C:</span></code> drive from Ubuntu, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>df<span class="w"> </span>-h<span class="w"> </span>/mnt/c
+</pre></div>
+</div>
+<p>Comparing the results of these two commands illustrates the distinction between the capacity of the Linux virtual disk and the capacity of the Windows drive.</p>
+</section>
+<section id="examining-the-size-of-linux-directories">
+<h4>Examining the Size of Linux Directories<a class="headerlink" href="#examining-the-size-of-linux-directories" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">du</span></code> (disk usage) command allows you to examine the amount of disk space occupied by files and directories.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~</span></code></p></td>
+<td><p>Total disk usage of your Linux home directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/miniconda3</span></code></p></td>
+<td><p>Disk usage of your Miniconda installation, if installed at this location</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/my_work</span></code></p></td>
+<td><p>Disk usage of your scientific working directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/py4sci</span></code></p></td>
+<td><p>Disk usage of your course repository</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-h</span> <span class="pre">--max-depth=1</span> <span class="pre">~</span></code></p></td>
+<td><p>Disk usage of the home directory and its immediate subdirectories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-h</span> <span class="pre">--max-depth=1</span> <span class="pre">~</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">-h</span></code></p></td>
+<td><p>Sort directory usage from smallest to largest</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">df</span></code>, which examines the file system as a whole, <code class="docutils literal notranslate"><span class="pre">du</span></code> examines the storage occupied by particular files and directories.</p>
+<p>Note that examining directories containing large numbers of files, such as a Miniconda installation, may take some time.</p>
+</section>
+<section id="examining-disk-usage-from-windows">
+<h4>Examining Disk Usage from Windows<a class="headerlink" href="#examining-disk-usage-from-windows" title="Link to this heading">#</a></h4>
+<p>You can also examine physical disk usage using the Windows graphical interface.</p>
+<p>Navigate to:</p>
+<p><strong>Windows Settings → System → Storage</strong></p>
+<p>Alternatively, open Windows File Explorer and select <strong>This PC</strong> to view the capacity and available space of your Windows drives.</p>
+<p>It is a good practice to periodically examine the available physical storage on your Windows computer, particularly if you are installing large software packages, creating multiple Conda environments, or working with large scientific datasets.</p>
+</section>
+</section>
+<section id="reclaiming-disk-space">
+<h3>3.3.3 Reclaiming Disk Space<a class="headerlink" href="#reclaiming-disk-space" title="Link to this heading">#</a></h3>
+<p>When working with WSL2, reclaiming disk space may involve two separate operations:</p>
+<ol class="arabic simple">
+<li><p>Freeing space within the Linux file system.</p></li>
+<li><p>Returning unused space in the Linux virtual disk to Windows.</p></li>
+</ol>
+<p>The first operation is part of routine file and software maintenance. The second involves managing the virtual disk itself and may not be necessary.</p>
+<section id="freeing-disk-space-within-ubuntu">
+<h4>Freeing Disk Space Within Ubuntu<a class="headerlink" href="#freeing-disk-space-within-ubuntu" title="Link to this heading">#</a></h4>
+<p>There are several ways to reduce the amount of storage used within Ubuntu.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Identify large directories</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-h</span> <span class="pre">--max-depth=1</span> <span class="pre">~</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>List Conda environments</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">env</span> <span class="pre">list</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Remove an unused Conda environment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">env</span> <span class="pre">remove</span> <span class="pre">-n</span> <span class="pre">env_name</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Preview Conda cache cleanup</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">clean</span> <span class="pre">--all</span> <span class="pre">--dry-run</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Clean unnecessary cached Conda files</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">clean</span> <span class="pre">--all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Remove cached Ubuntu package downloads</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">clean</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">env_name</span></code> with the name of the Conda environment you wish to remove. You should deactivate an environment before removing it.</p>
+<p>Conda maintains a cache of downloaded and extracted software packages that can be reused when creating or updating environments. Cleaning this cache can recover disk space, although packages may need to be downloaded again during future installations.</p>
+<p>You should also periodically examine your scientific working directories for unnecessary copies of data files, temporary files, and computational results that are no longer needed.</p>
+<p>Be careful when deleting scientific data. Before removing files, consider whether they are needed to reproduce your computational results.</p>
+</section>
+<section id="returning-disk-space-to-windows">
+<h4>Returning Disk Space to Windows<a class="headerlink" href="#returning-disk-space-to-windows" title="Link to this heading">#</a></h4>
+<p>Deleting files and removing software packages within Ubuntu makes disk space available for reuse by Linux. Depending on your WSL version and configuration, however, the Windows virtual disk file may continue to occupy more physical storage than is currently needed.</p>
+<p>The process of reducing the physical size of a virtual disk is called <strong>virtual disk compaction</strong>.</p>
+<p>Some versions and configurations of WSL support automatic disk space reclamation. Windows also provides utilities that can be used to manually compact virtual hard disks.</p>
+<p>Manual compaction is not considered routine maintenance for this course. If you have sufficient physical disk space on your Windows computer, there is generally no need to compact the virtual disk, as Ubuntu can reuse the available space when you install additional software or create new files.</p>
+<p>If compaction becomes necessary, you should:</p>
+<ol class="arabic">
+<li><p>Remove unnecessary files and software from Ubuntu.</p></li>
+<li><p>Back up important files and your Linux distribution.</p></li>
+<li><p>Save your work and shut down JupyterLab and other Linux applications.</p></li>
+<li><p>Shut down WSL from Windows PowerShell:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</pre></div>
+</div>
+</li>
+<li><p>Follow a virtual disk compaction procedure appropriate for your version of Windows and WSL.</p></li>
+</ol>
+<p>You should never attempt to reclaim disk space by manually deleting the <code class="docutils literal notranslate"><span class="pre">ext4.vhdx</span></code> file. This file contains your Linux file system, including your installed software, Conda environments, notebooks, and scientific data.</p>
+</section>
+<section id="additional-resources">
+<h4>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/disk-space">Microsoft: How to Manage WSL Disk Space</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/wsl-config">Microsoft: Advanced Settings Configuration in WSL</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">Microsoft: Basic Commands for WSL</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/compact-vdisk">Microsoft: Compact Virtual Disk</a></strong></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="windows-generated-metadata-files">
+<h2>3.4 Windows-Generated Metadata Files<a class="headerlink" href="#windows-generated-metadata-files" title="Link to this heading">#</a></h2>
+<p>Operating systems and applications often maintain additional information about files and directories. This information is called <strong>metadata</strong>, which is commonly described as data about data. File metadata may include information about a file’s origin, creation date, modification date, ownership, permissions, or other characteristics.</p>
+<p>Windows and Linux use different mechanisms for storing and managing file metadata. When transferring files between these two computing environments, you may encounter additional files that were not visible in the original directory.</p>
+<p>These files are generally not part of your scientific data or computational work. However, they can clutter your working directories and may inadvertently become part of a Git repository.</p>
+<section id="understanding-zone-identifier-files">
+<h3>3.4.1 Understanding Zone.Identifier Files<a class="headerlink" href="#understanding-zone-identifier-files" title="Link to this heading">#</a></h3>
+<p>When you download a file from the Internet or save an email attachment using a Windows application, Windows may attach additional security-related information to the file. This mechanism is commonly referred to as the <strong>Mark of the Web (MotW)</strong>.</p>
+<p>The Windows NTFS file system supports a mechanism called <strong>Alternate Data Streams (ADS)</strong>, which allows additional information to be associated with a file without changing the primary contents of that file. One such data stream is called <code class="docutils literal notranslate"><span class="pre">Zone.Identifier</span></code>, which can contain information about the origin of a downloaded file.</p>
+<p>This information is used by Windows and certain Windows applications when making security decisions, such as whether to display a warning before opening a downloaded file.</p>
+<p>The Linux ext4 file system does not support NTFS alternate data streams. Consequently, when files are transferred from Windows to Ubuntu using Windows File Explorer, this metadata may appear as a separate file within the Linux file system.</p>
+<p>For example, after transferring a downloaded Jupyter notebook into Ubuntu, you might encounter the following two files:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>experiment.ipynb
+experiment.ipynb:Zone.Identifier
+</pre></div>
+</div>
+<p>The first file is the actual Jupyter notebook. The second contains metadata generated by Windows.</p>
+<p>You can examine the contents of the metadata file using the Linux <code class="docutils literal notranslate"><span class="pre">cat</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>experiment.ipynb:Zone.Identifier
+</pre></div>
+</div>
+<p>The output might look something like:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://example.org/
+HostUrl=https://example.org/experiment.ipynb
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[ZoneTransfer]</span></code></p></td>
+<td><p>Identifies the section containing security zone information</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZoneId=3</span></code></p></td>
+<td><p>Indicates that the file originated from the Internet security zone</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ReferrerUrl</span></code></p></td>
+<td><p>May identify the web page from which the download was initiated</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HostUrl</span></code></p></td>
+<td><p>May identify the URL associated with the downloaded file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Not all <code class="docutils literal notranslate"><span class="pre">Zone.Identifier</span></code> files contain all of these entries.</p>
+<p>These separate metadata files are not required for executing a Python program, opening a Jupyter notebook, or processing a scientific data file within Ubuntu. However, they may contain useful information about a file’s origin and should not be confused with a record of scientific data provenance maintained as part of a research project.</p>
+<p>For additional information about this behavior in WSL, see <strong><a class="reference external" href="https://github.com/microsoft/WSL/issues/4609">Microsoft WSL GitHub Issue #4609</a></strong>.</p>
+</section>
+<section id="identifying-and-managing-metadata-files">
+<h3>3.4.2 Identifying and Managing Metadata Files<a class="headerlink" href="#identifying-and-managing-metadata-files" title="Link to this heading">#</a></h3>
+<p>As you transfer files from Windows to Ubuntu throughout the semester, Windows-generated metadata files may accumulate within your Linux working directories. You can use standard Linux commands to identify, examine, and remove these files.</p>
+<section id="identifying-metadata-files">
+<h4>Identifying Metadata Files<a class="headerlink" href="#identifying-metadata-files" title="Link to this heading">#</a></h4>
+<p>To list files ending in <code class="docutils literal notranslate"><span class="pre">:Zone.Identifier</span></code> within your current working directory, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>*:Zone.Identifier
+</pre></div>
+</div>
+<p>To search your current working directory and all its subdirectories, use the <code class="docutils literal notranslate"><span class="pre">find</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;*:Zone.Identifier&#39;</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span></code></p></td>
+<td><p>Searches for files and directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>Begins the search in the current working directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-type</span> <span class="pre">f</span></code></p></td>
+<td><p>Restricts the search to regular files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-name</span></code></p></td>
+<td><p>Specifies a filename pattern</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'*:Zone.Identifier'</span></code></p></td>
+<td><p>Matches filenames ending in <code class="docutils literal notranslate"><span class="pre">:Zone.Identifier</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The quotation marks prevent the shell from expanding the wildcard before it is passed to the <code class="docutils literal notranslate"><span class="pre">find</span></code> command.</p>
+<p>For example, to search your entire scientific working directory for these files, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span>~/my_work<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;*:Zone.Identifier&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="removing-metadata-files">
+<h4>Removing Metadata Files<a class="headerlink" href="#removing-metadata-files" title="Link to this heading">#</a></h4>
+<p>If you have identified a separate <code class="docutils literal notranslate"><span class="pre">Zone.Identifier</span></code> file within Ubuntu and determined that you do not need it, you can remove it using the <code class="docutils literal notranslate"><span class="pre">rm</span></code> command.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>experiment.ipynb:Zone.Identifier
+</pre></div>
+</div>
+<p>This removes the separate metadata file without deleting or modifying the original Jupyter notebook.</p>
+<p>To remove all matching metadata files within your current working directory and its subdirectories, you can use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;*:Zone.Identifier&#39;</span><span class="w"> </span>-delete
+</pre></div>
+</div>
+<p><strong>Important:</strong> Before executing a <code class="docutils literal notranslate"><span class="pre">find</span></code> command with the <code class="docutils literal notranslate"><span class="pre">-delete</span></code> option, execute the same command without <code class="docutils literal notranslate"><span class="pre">-delete</span></code> to verify which files will be removed.</p>
+<p>These instructions apply to separate metadata files stored within the Linux file system. They are not intended to remove Windows security protections from downloaded files.</p>
+</section>
+<section id="reducing-the-creation-of-metadata-files">
+<h4>Reducing the Creation of Metadata Files<a class="headerlink" href="#reducing-the-creation-of-metadata-files" title="Link to this heading">#</a></h4>
+<p>One way to reduce the occurrence of separate <code class="docutils literal notranslate"><span class="pre">Zone.Identifier</span></code> files is to use Linux commands rather than Windows File Explorer when transferring downloaded files from Windows to Ubuntu.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>/mnt/c/Users/username/Downloads/experiment.csv<span class="w"> </span>~/my_work/data/module1/
+</pre></div>
+</div>
+<p>When appropriate, you can also download scientific resources directly from Ubuntu using programs such as <code class="docutils literal notranslate"><span class="pre">wget</span></code> or <code class="docutils literal notranslate"><span class="pre">curl</span></code>.</p>
+</section>
+<section id="preventing-metadata-files-from-being-added-to-git">
+<h4>Preventing Metadata Files from Being Added to Git<a class="headerlink" href="#preventing-metadata-files-from-being-added-to-git" title="Link to this heading">#</a></h4>
+<p>Windows-generated metadata files generally should not be included in your scientific Git repositories.</p>
+<p>You can instruct Git to ignore these files by adding the following pattern to your repository’s <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*:Zone.Identifier
+</pre></div>
+</div>
+<p>This prevents matching untracked files from being inadvertently added to the repository. It does not delete the files or remove files that Git is already tracking.</p>
+<p>Other operating systems and applications may also generate metadata and cache files that are generally unnecessary in scientific Git repositories.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Filename or Pattern</p></th>
+<th class="head"><p>Origin</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">*:Zone.Identifier</span></code></p></td>
+<td><p>Windows</p></td>
+<td><p>Download origin and security metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Thumbs.db</span></code></p></td>
+<td><p>Windows</p></td>
+<td><p>Image thumbnail cache</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">desktop.ini</span></code></p></td>
+<td><p>Windows</p></td>
+<td><p>Directory appearance and configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.DS_Store</span></code></p></td>
+<td><p>macOS</p></td>
+<td><p>Directory appearance and configuration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file could therefore contain the following entries:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Operating system generated files
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
+.DS_Store
+</pre></div>
+</div>
+<p>Ignoring these files helps keep your Git repository focused on the files associated with your scientific work.</p>
+</section>
+</section>
+</section>
+<section id="managing-and-maintaining-wsl">
+<h2>3.5 Managing and Maintaining WSL<a class="headerlink" href="#managing-and-maintaining-wsl" title="Link to this heading">#</a></h2>
+<p>Although most of our work in this course will take place within Ubuntu, there may be occasions when you need to manage the Windows Subsystem for Linux (WSL) itself.</p>
+<p>It is important to distinguish between the different levels of software management within your computing environment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Software Component</p></th>
+<th class="head"><p>Management Tool</p></th>
+<th class="head"><p>Where Managed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Windows operating system</p></td>
+<td><p>Windows Update</p></td>
+<td><p>Windows Settings</p></td>
+</tr>
+<tr class="row-odd"><td><p>Windows Subsystem for Linux</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wsl</span></code></p></td>
+<td><p>Windows PowerShell</p></td>
+</tr>
+<tr class="row-even"><td><p>Ubuntu system software</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apt</span></code></p></td>
+<td><p>Ubuntu terminal</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conda environments and packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conda</span></code></p></td>
+<td><p>Ubuntu terminal</p></td>
+</tr>
+<tr class="row-even"><td><p>Python packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span></code></p></td>
+<td><p>Appropriate Python environment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These tools manage different components of your computing environment. Updating one component does not necessarily update the others.</p>
+<p>Unless otherwise indicated, the WSL management commands in this section should be executed from Windows PowerShell.</p>
+<section id="starting-and-stopping-wsl">
+<h3>3.5.1 Starting and Stopping WSL<a class="headerlink" href="#starting-and-stopping-wsl" title="Link to this heading">#</a></h3>
+<p>When you open Ubuntu from the Windows Start menu, WSL starts the Linux computing environment if it is not already running. You can also manage the starting and stopping of Linux distributions directly from Windows PowerShell.</p>
+<section id="examining-installed-linux-distributions">
+<h4>Examining Installed Linux Distributions<a class="headerlink" href="#examining-installed-linux-distributions" title="Link to this heading">#</a></h4>
+<p>WSL allows multiple Linux distributions to be installed on the same Windows computer. To identify your installed distributions and determine whether they are running, execute the following command from PowerShell:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</pre></div>
+</div>
+<p>This can be abbreviated as:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="n">-l</span> <span class="n">-v</span>
+</pre></div>
+</div>
+<p>An example of the output is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  NAME      STATE           VERSION
+* Ubuntu    Running         2
+</pre></div>
+</div>
+<p>The asterisk identifies the default distribution, while the VERSION column indicates whether the distribution is using WSL1 or WSL2.</p>
+</section>
+<section id="id1">
+<h4>Starting and Stopping WSL<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<p>The following commands are executed from Windows PowerShell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span></code></p></td>
+<td><p>Start the default Linux distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">~</span></code></p></td>
+<td><p>Start the default distribution in your Linux home directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-d</span> <span class="pre">Ubuntu</span></code></p></td>
+<td><p>Start the distribution registered as Ubuntu</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--terminate</span> <span class="pre">Ubuntu</span></code></p></td>
+<td><p>Stop the Ubuntu distribution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--shutdown</span></code></p></td>
+<td><p>Stop all running Linux distributions and shut down the WSL2 virtual machine</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">Ubuntu</span></code> with the registered name of your distribution if it is different.</p>
+<p>From within the Ubuntu terminal, you can exit your current shell session using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">exit</span>
+</pre></div>
+</div>
+<p>Exiting a shell session or closing a terminal window does not necessarily stop Ubuntu. Other Linux processes, such as JupyterLab servers and Python kernels, may still be running.</p>
+<p>Before terminating a distribution or shutting down WSL, save your work and properly shut down any running applications.</p>
+<p>Shutting down WSL does not remove your files, installed software, or Conda environments. Restarting WSL can sometimes resolve problems associated with networking, unresponsive processes, or communication between Windows and Ubuntu.</p>
+</section>
+</section>
+<section id="updating-wsl-and-ubuntu">
+<h3>3.5.2 Updating WSL and Ubuntu<a class="headerlink" href="#updating-wsl-and-ubuntu" title="Link to this heading">#</a></h3>
+<p>WSL and Ubuntu are separate software components that are maintained independently. Updating WSL does not update the software packages installed within Ubuntu.</p>
+<section id="updating-wsl">
+<h4>Updating WSL<a class="headerlink" href="#updating-wsl" title="Link to this heading">#</a></h4>
+<p>The following commands are executed from Windows PowerShell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--version</span></code></p></td>
+<td><p>Display version information for WSL and its associated components</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--status</span></code></p></td>
+<td><p>Display general WSL configuration information</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--update</span></code></p></td>
+<td><p>Check for and install WSL updates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--help</span></code></p></td>
+<td><p>Display available WSL commands and options</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>After updating WSL, you may need to restart the WSL computing environment.</p>
+<p>Save your work, shut down your Linux applications, and execute:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</pre></div>
+</div>
+<p>You can then reopen Ubuntu.</p>
+</section>
+<section id="updating-ubuntu">
+<h4>Updating Ubuntu<a class="headerlink" href="#updating-ubuntu" title="Link to this heading">#</a></h4>
+<p>Ubuntu uses the Advanced Package Tool (<code class="docutils literal notranslate"><span class="pre">apt</span></code>) to manage its system software. The following commands are executed from the Ubuntu terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/etc/os-release</span></code></p></td>
+<td><p>Identify the installed Ubuntu release</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code></p></td>
+<td><p>Refresh information about available software packages</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--upgradable</span></code></p></td>
+<td><p>List installed packages for which updates are available</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code></p></td>
+<td><p>Install available package upgrades</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">clean</span></code></p></td>
+<td><p>Remove cached package downloads</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A typical routine for updating Ubuntu is:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</pre></div>
+</div>
+<p>Periodically updating Ubuntu helps maintain system security and stability.</p>
+<p>Updating software packages within an Ubuntu release is different from upgrading to a new release of the Ubuntu operating system. You do not need to upgrade to a new Ubuntu release simply because one becomes available during the semester.</p>
+</section>
+<section id="updating-scientific-software">
+<h4>Updating Scientific Software<a class="headerlink" href="#updating-scientific-software" title="Link to this heading">#</a></h4>
+<p>Updating Windows, WSL, or Ubuntu does not automatically update the scientific software packages installed within your Conda environments.</p>
+<p>These packages are managed independently through Conda or, where appropriate, pip.</p>
+<p>While routine operating system updates are important for security and stability, updating scientific software can affect the reproducibility of computational results. You should therefore be deliberate about when and why you update packages within an established scientific computing environment.</p>
+</section>
+</section>
+<section id="backing-up-a-linux-distribution">
+<h3>3.5.3 Backing Up a Linux Distribution<a class="headerlink" href="#backing-up-a-linux-distribution" title="Link to this heading">#</a></h3>
+<p>Over the course of the semester, you may invest considerable time installing software, configuring Conda environments, customizing JupyterLab, and developing scientific notebooks and programs.</p>
+<p>WSL provides a mechanism for exporting an entire Linux distribution to a backup file. This preserves the Linux file system, rather than simply providing instructions for recreating a software environment.</p>
+<p>A WSL distribution backup can include:</p>
+<ul class="simple">
+<li><p>Ubuntu system files and installed software</p></li>
+<li><p>Linux user accounts and configuration files</p></li>
+<li><p>Conda installations and environments</p></li>
+<li><p>JupyterLab installations and configurations</p></li>
+<li><p>Git repositories</p></li>
+<li><p>Scientific notebooks, programs, and data</p></li>
+</ul>
+<p>Files stored on mounted Windows drives, such as <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code>, are not included in the distribution backup.</p>
+<section id="exporting-a-linux-distribution">
+<h4>Exporting a Linux Distribution<a class="headerlink" href="#exporting-a-linux-distribution" title="Link to this heading">#</a></h4>
+<p>Before exporting your distribution, save your work and shut down running Linux applications.</p>
+<p>From Windows PowerShell, identify the registered name of your distribution:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</pre></div>
+</div>
+<p>Shut down WSL:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>
+</pre></div>
+</div>
+<p>Create a Windows directory to store your backups:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="s2">&quot;$HOME\WSL_Backups&quot;</span>
+</pre></div>
+</div>
+<p>Export your Ubuntu distribution:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Ubuntu</span> <span class="s2">&quot;$HOME\WSL_Backups\Ubuntu-backup.tar&quot;</span>
+</pre></div>
+</div>
+<p>In PowerShell, <code class="docutils literal notranslate"><span class="pre">$HOME</span></code> represents your Windows user home directory, not your Linux home directory.</p>
+<p>The export command creates a TAR archive containing the Linux file system. Depending on the amount of software and data stored within Ubuntu, this archive may be several gigabytes or larger. Make sure you have sufficient physical storage available before exporting your distribution.</p>
+<p>You may wish to include the date in the backup filename so that you can distinguish between multiple backups.</p>
+<p>For example:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ubuntu-backup-2027-02-15.tar
+</pre></div>
+</div>
+<p>A backup stored on the same physical drive as your Ubuntu installation does not protect you against failure of that drive. Important backups should also be stored on a separate storage device or an appropriate backup service.</p>
+<p>Remember that a distribution backup may contain passwords or authentication-related files, SSH keys, and other sensitive information. It should not be uploaded to a public GitHub repository or shared with others.</p>
+</section>
+<section id="restoring-a-linux-distribution">
+<h4>Restoring a Linux Distribution<a class="headerlink" href="#restoring-a-linux-distribution" title="Link to this heading">#</a></h4>
+<p>An exported distribution can be imported into WSL on the same Windows computer or another compatible Windows computer.</p>
+<p>The following PowerShell commands create a new distribution from the backup without removing the original Ubuntu installation.</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="s2">&quot;$HOME\WSL\Ubuntu-Restored&quot;</span>
+</pre></div>
+</div>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Ubuntu-Restored</span> <span class="s2">&quot;$HOME\WSL\Ubuntu-Restored&quot;</span> <span class="s2">&quot;$HOME\WSL_Backups\Ubuntu-backup.tar&quot;</span> <span class="p">-</span><span class="n">-version</span> <span class="n">2</span>
+</pre></div>
+</div>
+<p>The arguments specify the name of the new distribution, its installation directory, the location of the backup archive, and the WSL version.</p>
+<p>You can verify that the restored distribution is available using:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</pre></div>
+</div>
+<p>Imported distributions may initially use the Linux <code class="docutils literal notranslate"><span class="pre">root</span></code> account as their default user. To launch the restored distribution using your original Linux username, use:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu-Restored</span> <span class="n">-u</span> <span class="n">username</span>
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">username</span></code> with your original Linux username.</p>
+<p>Importing a distribution under a different name allows you to examine and test the restored environment without modifying your original installation. Note that the restored distribution will require additional physical disk space.</p>
+</section>
+<section id="comparing-backup-strategies">
+<h4>Comparing Backup Strategies<a class="headerlink" href="#comparing-backup-strategies" title="Link to this heading">#</a></h4>
+<p>Several complementary approaches can be used to preserve your scientific computing environment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Backup Method</p></th>
+<th class="head"><p>What It Preserves</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Copying files</p></td>
+<td><p>Selected notebooks, programs, and scientific data</p></td>
+</tr>
+<tr class="row-odd"><td><p>Git and GitHub</p></td>
+<td><p>Committed project files and version history, when pushed to GitHub</p></td>
+</tr>
+<tr class="row-even"><td><p>Conda environment export</p></td>
+<td><p>Information needed to recreate a software environment</p></td>
+</tr>
+<tr class="row-odd"><td><p>WSL distribution export</p></td>
+<td><p>The Linux file system, including installed software, configurations, and user files</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These approaches serve different purposes. Exporting an entire WSL distribution can be useful after establishing a complex computing environment, before performing major system maintenance, or when transferring a Linux computing environment to another Windows computer.</p>
+<p>However, periodically exporting your WSL distribution is not a substitute for regularly saving and backing up your scientific work.</p>
+<p>For additional information, see Microsoft’s documentation:</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">Basic Commands for WSL</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/faq">Frequently Asked Questions About WSL</a></strong></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="wsl-command-reference">
+<h2>3.6 WSL Command Reference<a class="headerlink" href="#wsl-command-reference" title="Link to this heading">#</a></h2>
+<p>The following tables summarize commands useful for working with Ubuntu under the Windows Subsystem for Linux (WSL). Pay particular attention to whether a command should be executed from Windows PowerShell or the Ubuntu terminal.</p>
+<section id="examining-and-configuring-wsl">
+<h3>3.6.1 Examining and Configuring WSL<a class="headerlink" href="#examining-and-configuring-wsl" title="Link to this heading">#</a></h3>
+<p>These commands are executed from Windows PowerShell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--help</span></code></p></td>
+<td><p>Display available WSL commands and options</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--version</span></code></p></td>
+<td><p>Display WSL and associated component versions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--status</span></code></p></td>
+<td><p>Display WSL configuration information</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--list</span> <span class="pre">--verbose</span></code></p></td>
+<td><p>List installed distributions, their running status, and WSL versions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-l</span> <span class="pre">-v</span></code></p></td>
+<td><p>Abbreviated form of the preceding command</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--list</span> <span class="pre">--online</span></code></p></td>
+<td><p>List Linux distributions available for installation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--set-default</span> <span class="pre">Ubuntu</span></code></p></td>
+<td><p>Set Ubuntu as the default Linux distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--update</span></code></p></td>
+<td><p>Check for and install WSL updates</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="starting-and-stopping-linux-distributions">
+<h3>3.6.2 Starting and Stopping Linux Distributions<a class="headerlink" href="#starting-and-stopping-linux-distributions" title="Link to this heading">#</a></h3>
+<p>These commands are executed from Windows PowerShell unless otherwise indicated.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span></code></p></td>
+<td><p>Start the default Linux distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">~</span></code></p></td>
+<td><p>Start the default distribution in the Linux home directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-d</span> <span class="pre">Ubuntu</span></code></p></td>
+<td><p>Start the Ubuntu distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-d</span> <span class="pre">Ubuntu</span> <span class="pre">-u</span> <span class="pre">username</span></code></p></td>
+<td><p>Start Ubuntu as a specified Linux user</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--terminate</span> <span class="pre">Ubuntu</span></code></p></td>
+<td><p>Stop the Ubuntu distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--shutdown</span></code></p></td>
+<td><p>Stop all running distributions and shut down the WSL2 virtual machine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">exit</span></code></p></td>
+<td><p>Exit the current shell session (Ubuntu terminal)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Save your work and properly shut down running applications before terminating a distribution or shutting down WSL.</p>
+</section>
+<section id="id2">
+<h3>3.6.3 Working Across Windows and Linux File Systems<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>These commands are executed from the Ubuntu terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/mnt</span></code></p></td>
+<td><p>List directories under the Linux mount directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">/mnt/c/Users</span></code></p></td>
+<td><p>List Windows user directories</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/mnt/c</span></code></p></td>
+<td><p>Navigate to the Windows C: drive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/mnt/c/Users/username/Downloads</span></code></p></td>
+<td><p>Navigate to a Windows user’s Downloads directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~</span></code></p></td>
+<td><p>Navigate to your Linux home directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">explorer.exe</span> <span class="pre">.</span></code></p></td>
+<td><p>Open the current Linux directory in Windows File Explorer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">explorer.exe</span> <span class="pre">/mnt/c</span></code></p></td>
+<td><p>Open the Windows C: drive in File Explorer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wslpath</span> <span class="pre">-w</span> <span class="pre">&quot;$(pwd)&quot;</span></code></p></td>
+<td><p>Display the Windows representation of the current Linux path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wslpath</span> <span class="pre">-u</span> <span class="pre">'C:\Users'</span></code></p></td>
+<td><p>Convert a Windows path to a Linux path</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following paths can be entered directly into the Windows File Explorer address bar.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Path</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\\wsl$</span></code></p></td>
+<td><p>Access installed WSL distributions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\\wsl$\Ubuntu</span></code></p></td>
+<td><p>Access the root of the Ubuntu file system</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\\wsl$\Ubuntu\home</span></code></p></td>
+<td><p>Access Linux user home directories</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\\wsl$\Ubuntu\home\username</span></code></p></td>
+<td><p>Access a specific Linux user’s home directory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Remember that your Windows and Linux usernames may be different.</p>
+</section>
+<section id="examining-and-managing-disk-space">
+<h3>3.6.4 Examining and Managing Disk Space<a class="headerlink" href="#examining-and-managing-disk-space" title="Link to this heading">#</a></h3>
+<p>These commands are executed from the Ubuntu terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">-h</span> <span class="pre">/</span></code></p></td>
+<td><p>Examine the capacity and available space of the Linux file system</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">-h</span> <span class="pre">/mnt/c</span></code></p></td>
+<td><p>Examine the capacity and available space of the Windows C: drive</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~</span></code></p></td>
+<td><p>Examine the disk usage of your Linux home directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/miniconda3</span></code></p></td>
+<td><p>Examine the disk usage of a Miniconda installation at this location</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-sh</span> <span class="pre">~/my_work</span></code></p></td>
+<td><p>Examine the disk usage of your scientific working directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-h</span> <span class="pre">--max-depth=1</span> <span class="pre">~</span></code></p></td>
+<td><p>Examine the disk usage of immediate subdirectories within your home directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">du</span> <span class="pre">-h</span> <span class="pre">--max-depth=1</span> <span class="pre">~</span> <span class="pre">|</span> <span class="pre">sort</span> <span class="pre">-h</span></code></p></td>
+<td><p>Display directory disk usage sorted by size</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">clean</span></code></p></td>
+<td><p>Remove cached Ubuntu package downloads</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">clean</span> <span class="pre">--all</span> <span class="pre">--dry-run</span></code></p></td>
+<td><p>Preview Conda cache cleanup</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">clean</span> <span class="pre">--all</span></code></p></td>
+<td><p>Remove unnecessary cached Conda files</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Remember that freeing disk space within Ubuntu does not necessarily return that space to Windows.</p>
+</section>
+<section id="managing-windows-generated-metadata-files">
+<h3>3.6.5 Managing Windows-Generated Metadata Files<a class="headerlink" href="#managing-windows-generated-metadata-files" title="Link to this heading">#</a></h3>
+<p>These commands are executed from the Ubuntu terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">*:Zone.Identifier</span></code></p></td>
+<td><p>List Zone.Identifier files in the current directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">filename:Zone.Identifier</span></code></p></td>
+<td><p>Examine the contents of a metadata file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">.</span> <span class="pre">-type</span> <span class="pre">f</span> <span class="pre">-name</span> <span class="pre">'*:Zone.Identifier'</span></code></p></td>
+<td><p>Search the current directory and its subdirectories for metadata files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">~/my_work</span> <span class="pre">-type</span> <span class="pre">f</span> <span class="pre">-name</span> <span class="pre">'*:Zone.Identifier'</span></code></p></td>
+<td><p>Search your scientific working directory for metadata files</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">.</span> <span class="pre">-type</span> <span class="pre">f</span> <span class="pre">-name</span> <span class="pre">'*:Zone.Identifier'</span> <span class="pre">-delete</span></code></p></td>
+<td><p>Delete matching metadata files recursively</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Always examine the results of a <code class="docutils literal notranslate"><span class="pre">find</span></code> command before adding the <code class="docutils literal notranslate"><span class="pre">-delete</span></code> option.</p>
+</section>
+<section id="maintaining-ubuntu">
+<h3>3.6.6 Maintaining Ubuntu<a class="headerlink" href="#maintaining-ubuntu" title="Link to this heading">#</a></h3>
+<p>These commands are executed from the Ubuntu terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/etc/os-release</span></code></p></td>
+<td><p>Identify the installed Ubuntu release</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">uname</span> <span class="pre">-r</span></code></p></td>
+<td><p>Display the running Linux kernel version</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">whoami</span></code></p></td>
+<td><p>Display the current Linux username</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code></p></td>
+<td><p>Refresh available package information</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">list</span> <span class="pre">--upgradable</span></code></p></td>
+<td><p>List packages with available upgrades</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code></p></td>
+<td><p>Install available package upgrades</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">clean</span></code></p></td>
+<td><p>Remove cached package downloads</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="backing-up-and-restoring-linux-distributions">
+<h3>3.6.7 Backing Up and Restoring Linux Distributions<a class="headerlink" href="#backing-up-and-restoring-linux-distributions" title="Link to this heading">#</a></h3>
+<p>These commands are executed from Windows PowerShell.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--shutdown</span></code></p></td>
+<td><p>Shut down WSL before performing a backup</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--export</span> <span class="pre">Ubuntu</span> <span class="pre">Ubuntu-backup.tar</span></code></p></td>
+<td><p>Export Ubuntu to a TAR archive in the current Windows directory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--import</span> <span class="pre">Ubuntu-Restored</span> <span class="pre">install_path</span> <span class="pre">Ubuntu-backup.tar</span> <span class="pre">--version</span> <span class="pre">2</span></code></p></td>
+<td><p>Import the backup as a new WSL2 distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-d</span> <span class="pre">Ubuntu-Restored</span></code></p></td>
+<td><p>Start the restored distribution</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-d</span> <span class="pre">Ubuntu-Restored</span> <span class="pre">-u</span> <span class="pre">username</span></code></p></td>
+<td><p>Start the restored distribution as a specified Linux user</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-l</span> <span class="pre">-v</span></code></p></td>
+<td><p>Verify that the restored distribution is registered</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">install_path</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, distribution names, and archive filenames as appropriate. See Section 3.5.3 for a more detailed explanation of the backup and restoration procedures.</p>
+</section>
+<section id="id3">
+<h3>3.6.8 Additional Resources<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Microsoft maintains extensive documentation on WSL, including installation, configuration, file system interoperability, and troubleshooting.</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/">Windows Subsystem for Linux Documentation</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/basic-commands">Basic Commands for WSL</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/filesystems">Working Across Windows and Linux File Systems</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/disk-space">How to Manage WSL Disk Space</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/faq">Frequently Asked Questions About WSL</a></strong></p></li>
+<li><p><strong><a class="reference external" href="https://learn.microsoft.com/en-us/windows/wsl/troubleshooting">Troubleshooting Windows Subsystem for Linux</a></strong></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "py4sci"
+        },
+        kernelOptions: {
+            name: "py4sci",
+            path: "./content/appendices/module1-setup"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'py4sci'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="A01-02_Conda.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Appendix 1.2 Conda</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-windows-wsl-and-ubuntu">3.1 Understanding Windows, WSL, and Ubuntu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-across-windows-and-linux-file-systems">3.2 Working Across Windows and Linux File Systems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-windows-files-from-ubuntu">3.2.1 Accessing Windows Files from Ubuntu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-ubuntu-files-from-windows">3.2.2 Accessing Ubuntu Files from Windows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-and-managing-disk-space">3.3 Understanding and Managing Disk Space</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-wsl-virtual-disk">3.3.1 Understanding the WSL Virtual Disk</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-disk-usage">3.3.2 Examining Disk Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-available-disk-space">Examining Available Disk Space</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-size-of-linux-directories">Examining the Size of Linux Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-disk-usage-from-windows">Examining Disk Usage from Windows</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reclaiming-disk-space">3.3.3 Reclaiming Disk Space</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#freeing-disk-space-within-ubuntu">Freeing Disk Space Within Ubuntu</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#returning-disk-space-to-windows">Returning Disk Space to Windows</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-resources">Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-generated-metadata-files">3.4 Windows-Generated Metadata Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-zone-identifier-files">3.4.1 Understanding Zone.Identifier Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-and-managing-metadata-files">3.4.2 Identifying and Managing Metadata Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-metadata-files">Identifying Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-metadata-files">Removing Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reducing-the-creation-of-metadata-files">Reducing the Creation of Metadata Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preventing-metadata-files-from-being-added-to-git">Preventing Metadata Files from Being Added to Git</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-and-maintaining-wsl">3.5 Managing and Maintaining WSL</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-wsl">3.5.1 Starting and Stopping WSL</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-installed-linux-distributions">Examining Installed Linux Distributions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Starting and Stopping WSL</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-wsl-and-ubuntu">3.5.2 Updating WSL and Ubuntu</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-wsl">Updating WSL</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-ubuntu">Updating Ubuntu</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-scientific-software">Updating Scientific Software</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backing-up-a-linux-distribution">3.5.3 Backing Up a Linux Distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-a-linux-distribution">Exporting a Linux Distribution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-a-linux-distribution">Restoring a Linux Distribution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-backup-strategies">Comparing Backup Strategies</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wsl-command-reference">3.6 WSL Command Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-and-configuring-wsl">3.6.1 Examining and Configuring WSL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-linux-distributions">3.6.2 Starting and Stopping Linux Distributions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">3.6.3 Working Across Windows and Linux File Systems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-and-managing-disk-space">3.6.4 Examining and Managing Disk Space</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-windows-generated-metadata-files">3.6.5 Managing Windows-Generated Metadata Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-ubuntu">3.6.6 Maintaining Ubuntu</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backing-up-and-restoring-linux-distributions">3.6.7 Backing Up and Restoring Linux Distributions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">3.6.8 Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes full responsibility
+  for the final material.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
