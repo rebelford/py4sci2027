@@ -18,3 +18,5 @@ parts:
     - file: content/appendices/module1-setup/README
       sections:
       - file: content/appendices/module1-setup/A01-01_Linux_Commands
+      - file: content/appendices/module1-setup/A01-02_Conda
+      - file: content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows
