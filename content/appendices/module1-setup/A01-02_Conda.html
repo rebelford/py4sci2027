@@ -437,7 +437,6 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-information-about-your-conda-installation">2.1.3 Obtaining Information About Your Conda Installation</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-installed-version-of-conda">Identifying the Installed Version of Conda</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-information-about-your-conda-installation">Viewing Information About Your Conda Installation</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-your-conda-installation">Locating Your Conda Installation</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-commands">Summary of Commands</a></li>
 </ul>
 </li>
@@ -449,7 +448,6 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-empty-environment">Creating an Empty Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-with-python">Creating an Environment with Python</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-with-multiple-packages">Creating an Environment with Multiple Packages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-at-a-specific-directory-path">Creating an Environment at a Specific Directory Path</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-options-for-creating-environments">Common Options for Creating Environments</a></li>
 </ul>
 </li>
@@ -812,12 +810,10 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-2-conda">
 <h1>Appendix 1.2 Conda<a class="headerlink" href="#appendix-1-2-conda" title="Link to this heading">#</a></h1>
-<p>This appendix provides a reference for using Conda to create, manage, and maintain scientific computing environments. We are introduced to Conda in <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html">Module 1.3 Installing Miniconda</a></strong>, where we install Miniconda and create our initial computing environments. As we progress through the course, we will need to install additional software, create new environments, and occasionally troubleshoot problems associated with software dependencies.</p>
-<p>This appendix is organized according to the types of tasks we perform when working with Conda. It is not intended to be studied sequentially, but used as a reference throughout the course and beyond. Additional information is available in the official <strong><a class="reference external" href="https://docs.conda.io/">Conda Documentation</a></strong> and <strong><a class="reference external" href="https://conda-forge.org/docs/">conda-forge Documentation</a></strong>.</p>
+<p>This appendix provides a reference for using Conda to create, manage, and maintain scientific computing environments. Installation instructions can be found in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html">Module 1.3 Installing Miniconda</a>. This appendix is organized according to the types of tasks we perform when working with Conda. It is not intended to be studied sequentially, but used as a reference throughout the course and beyond. Additional information is available in the official <strong><a class="reference external" href="https://docs.conda.io/">Conda Documentation</a></strong> and <strong><a class="reference external" href="https://conda-forge.org/docs/">conda-forge Documentation</a></strong>.</p>
 <section id="introduction-to-conda-commands">
 <h2>2.1 Introduction to Conda Commands<a class="headerlink" href="#introduction-to-conda-commands" title="Link to this heading">#</a></h2>
-<p>Although Conda is a separate software application, we interact with it through the command-line interface (CLI) of our operating system, much as we do with the Linux commands described in <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong>. Conda provides its own set of commands for managing software packages, computing environments, and configuration settings.</p>
-<p>The commands in this appendix are intended to be executed in a terminal, such as the Ubuntu terminal in Windows, the Terminal application in macOS, or the terminal within JupyterLab.</p>
+<p>Although Conda is a separate software application, we interact with it through the command-line interface (CLI) of our operating system, much as we do with the Linux commands described in <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></strong>. Conda provides its own set of commands for managing software packages, computing environments, and configuration settings. The commands in this appendix are intended to be executed in a terminal, such as the Ubuntu terminal in Windows, the Terminal application in macOS, or the terminal within JupyterLab.</p>
 <section id="understanding-conda-command-syntax">
 <h3>2.1.1 Understanding Conda Command Syntax<a class="headerlink" href="#understanding-conda-command-syntax" title="Link to this heading">#</a></h3>
 <p>Unlike many Linux utilities, which are separate programs with their own names (such as <code class="docutils literal notranslate"><span class="pre">ls</span></code>, <code class="docutils literal notranslate"><span class="pre">mkdir</span></code>, and <code class="docutils literal notranslate"><span class="pre">grep</span></code>), Conda provides multiple operations through a single command-line interface. We specify the operation we wish to perform by providing a <strong>subcommand</strong> following <code class="docutils literal notranslate"><span class="pre">conda</span></code>.</p>
@@ -1054,18 +1050,6 @@ document.write(`
 </div>
 <p>It is important to distinguish between the Python version reported by <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">info</span></code> and the version reported by <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">--version</span></code>. Conda itself uses Python, but the Python interpreter we use to perform scientific computations may be installed in a separate environment and may be a different version.</p>
 </section>
-<section id="locating-your-conda-installation">
-<h4>Locating Your Conda Installation<a class="headerlink" href="#locating-your-conda-installation" title="Link to this heading">#</a></h4>
-<p>To obtain the directory path of the base Conda environment, enter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>info<span class="w"> </span>--base
-</pre></div>
-</div>
-<p>For a typical Miniconda installation in Ubuntu, this might return:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/username/miniconda3
-</pre></div>
-</div>
-<p>This is useful if we need to locate the files associated with our Conda installation.</p>
-</section>
 <section id="summary-of-commands">
 <h4>Summary of Commands<a class="headerlink" href="#summary-of-commands" title="Link to this heading">#</a></h4>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1111,19 +1095,15 @@ document.write(`
 </section>
 <section id="working-with-conda-environments">
 <h2>2.2 Working with Conda Environments<a class="headerlink" href="#working-with-conda-environments" title="Link to this heading">#</a></h2>
-<p>A Conda environment is a directory containing a collection of software packages and their dependencies. Each environment can contain its own version of Python, Python packages, and other software. This allows us to maintain multiple computing environments on the same computer without requiring all of our software to share the same dependencies.</p>
-<p>In <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html">Module 1.3 Installing Miniconda</a></strong>, we created separate environments for running JupyterLab (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>) and performing scientific computations (<code class="docutils literal notranslate"><span class="pre">myenv</span></code>). As we progress through the course, we may create additional environments for specific projects, applications, or computational workflows.</p>
+<p>In <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html">Module 1.3 Installing Miniconda</a></strong>, we created separate environments for running JupyterLab (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>) and performing scientific computations (<code class="docutils literal notranslate"><span class="pre">myenv</span></code>). As you progress through the course you will created additional environments for specific projects, applications, or computational workflows, and it is important that you know how to navigate through and maintain them.</p>
 <section id="listing-environments">
 <h3>2.2.1 Listing Environments<a class="headerlink" href="#listing-environments" title="Link to this heading">#</a></h3>
-<p>There are two equivalent Conda commands for listing the environments that Conda knows about:</p>
+<p>To list the environments that Conda knows about, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>list
 </pre></div>
 </div>
-<p>or</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>info<span class="w"> </span>--envs
-</pre></div>
-</div>
-<p>Both commands display the names and directory paths of the environments. For example, the output might look like:</p>
+<p>The alternative command <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">info</span> <span class="pre">--envs</span></code> provides the same information.</p>
+<p>The output includes the names and directory paths of the environments. For example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span># conda environments:
 #
 base                  *  /home/username/miniconda3
@@ -1131,9 +1111,8 @@ jlab                     /home/username/miniconda3/envs/jlab
 myenv                    /home/username/miniconda3/envs/myenv
 </pre></div>
 </div>
-<p>The asterisk (<code class="docutils literal notranslate"><span class="pre">*</span></code>) identifies the currently active environment. In this example, the <code class="docutils literal notranslate"><span class="pre">base</span></code> environment is active.</p>
-<p>Notice that each environment is associated with a directory on the file system. These directories contain the software installed in their respective environments.</p>
-<p>Although we can navigate to these directories using Linux commands or a graphical file browser, we should generally use Conda commands to modify their contents. Conda maintains information about the packages installed in each environment and their dependencies.</p>
+<p>The asterisk (<code class="docutils literal notranslate"><span class="pre">*</span></code>) identifies the currently active environment.</p>
+<p>Notice that each environment is associated with a directory on the file system. Although we can access these directories using Linux commands or a graphical file browser, we should use Conda to manage the software installed within them.</p>
 </section>
 <section id="creating-environments">
 <h3>2.2.2 Creating Environments<a class="headerlink" href="#creating-environments" title="Link to this heading">#</a></h3>
@@ -1141,44 +1120,26 @@ myenv                    /home/username/miniconda3/envs/myenv
 <section id="creating-an-empty-environment">
 <h4>Creating an Empty Environment<a class="headerlink" href="#creating-an-empty-environment" title="Link to this heading">#</a></h4>
 <p>To create an environment without explicitly requesting any software packages, enter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env1
 </pre></div>
 </div>
-<p>An environment created in this manner does not necessarily contain a Python interpreter. Unlike Python’s <code class="docutils literal notranslate"><span class="pre">venv</span></code>, Conda is a general-purpose package and environment manager, and a Conda environment does not have to contain Python.</p>
-<p>Note that Conda may install packages automatically if default packages have been specified in its configuration.</p>
+<p>An environment created in this manner does not necessarily contain a Python interpreter. Unlike Python’s <code class="docutils literal notranslate"><span class="pre">venv</span></code>, Conda is a general-purpose package and environment manager, and a Conda environment does not have to contain Python. Conda may install packages automatically if default packages have been specified in its configuration.</p>
 </section>
 <section id="creating-an-environment-with-python">
 <h4>Creating an Environment with Python<a class="headerlink" href="#creating-an-environment-with-python" title="Link to this heading">#</a></h4>
 <p>The following command creates an environment containing Python 3.12:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env2<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
 </pre></div>
 </div>
-<p>Conda determines which additional software packages are required to support the requested version of Python and installs them into the new environment.</p>
-<p>Specifying <code class="docutils literal notranslate"><span class="pre">python=3.12</span></code> allows Conda to select a compatible release within the Python 3.12 series.</p>
+<p>Conda determines which additional software packages are required to support the requested version of Python and installs them into the new environment. Specifying <code class="docutils literal notranslate"><span class="pre">python=3.12</span></code> allows Conda to select a compatible release within the Python 3.12 series.</p>
 </section>
 <section id="creating-an-environment-with-multiple-packages">
 <h4>Creating an Environment with Multiple Packages<a class="headerlink" href="#creating-an-environment-with-multiple-packages" title="Link to this heading">#</a></h4>
 <p>We can specify multiple packages when creating an environment by separating their names with spaces.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>numpy<span class="w"> </span>matplotlib
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>practice_env3<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>numpy<span class="w"> </span>matplotlib
 </pre></div>
 </div>
-<p>This creates an environment containing Python, NumPy, Matplotlib, and their dependencies.</p>
-<p>When creating an environment for a specific project, it is often advantageous to specify the major packages together in a single command. This allows Conda to consider their dependencies simultaneously when determining which package versions to install.</p>
-<p>The preceding three commands are alternative ways of creating <code class="docutils literal notranslate"><span class="pre">practice_env</span></code>. They are not intended to be executed sequentially using the same environment name.</p>
-</section>
-<section id="creating-an-environment-at-a-specific-directory-path">
-<h4>Creating an Environment at a Specific Directory Path<a class="headerlink" href="#creating-an-environment-at-a-specific-directory-path" title="Link to this heading">#</a></h4>
-<p>By default, Conda determines where to store a named environment. Alternatively, we can use the <code class="docutils literal notranslate"><span class="pre">--prefix</span></code> (<code class="docutils literal notranslate"><span class="pre">-p</span></code>) option to specify the directory path ourselves.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-p<span class="w"> </span>~/my_work/project_env<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>--override-channels<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
-</pre></div>
-</div>
-<p>This creates an environment in the <code class="docutils literal notranslate"><span class="pre">project_env</span></code> directory within <code class="docutils literal notranslate"><span class="pre">my_work</span></code>.</p>
-<p>To activate this environment, we can specify its path:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>~/my_work/project_env
-</pre></div>
-</div>
-<p>Creating environments within project directories can be useful for certain workflows. However, in this course we will generally use named environments that are stored separately from our project files.</p>
-<p>If an environment is located within a Git repository, its directory should generally be excluded from version control. Instead of sharing the entire environment directory, we can share a file describing the software required to reproduce the environment.</p>
+<p>This creates an environment containing Python, NumPy, Matplotlib, and their dependencies. When creating an environment for a specific project, it is often advantageous to specify the major packages together in a single command. This allows Conda to consider their dependencies simultaneously when determining which package versions to install.</p>
 </section>
 <section id="common-options-for-creating-environments">
 <h4>Common Options for Creating Environments<a class="headerlink" href="#common-options-for-creating-environments" title="Link to this heading">#</a></h4>
@@ -1226,12 +1187,11 @@ myenv                    /home/username/miniconda3/envs/myenv
 <h3>2.2.3 Activating and Deactivating Environments<a class="headerlink" href="#activating-and-deactivating-environments" title="Link to this heading">#</a></h3>
 <section id="activating-an-environment">
 <h4>Activating an Environment<a class="headerlink" href="#activating-an-environment" title="Link to this heading">#</a></h4>
-<p>Creating an environment does not automatically activate it.</p>
 <p>To activate an existing environment, use the <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span></code> command followed by the environment name.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 </pre></div>
 </div>
-<p>The terminal prompt will normally change to include the name of the active environment.</p>
+<p>The name of the active environment will appear in parenthesis at the front of the terminal prompt.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(myenv) username@computer:~$
 </pre></div>
 </div>
@@ -6754,7 +6714,6 @@ python<span class="w"> </span>--version
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-information-about-your-conda-installation">2.1.3 Obtaining Information About Your Conda Installation</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-installed-version-of-conda">Identifying the Installed Version of Conda</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-information-about-your-conda-installation">Viewing Information About Your Conda Installation</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-your-conda-installation">Locating Your Conda Installation</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-commands">Summary of Commands</a></li>
 </ul>
 </li>
@@ -6766,7 +6725,6 @@ python<span class="w"> </span>--version
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-empty-environment">Creating an Empty Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-with-python">Creating an Environment with Python</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-with-multiple-packages">Creating an Environment with Multiple Packages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-an-environment-at-a-specific-directory-path">Creating an Environment at a Specific Directory Path</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-options-for-creating-environments">Common Options for Creating Environments</a></li>
 </ul>
 </li>
