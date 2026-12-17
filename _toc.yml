@@ -1,22 +1,33 @@
 format: jb-book
 root: content/intro
 
-parts:
-  - caption: Core Modules
-    chapters:
-    - file: content/modules/module1-setup/README
-      sections:
-      - file: content/modules/module1-setup/01-01_Understanding_your_Computer_
-      - file: content/modules/module1-setup/01-02_Setting_Up_Your_Computer
-      - file: content/modules/module1-setup/01-03_Installing_Miniconda
-      - file: content/modules/module1-setup/01-04_JupyterLab
-      - file: content/modules/module1-setup/01-05_Jupyter_Notebooks
-      - file: content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects
-      - file: content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization
-  - caption: Appendices
-    chapters:
-    - file: content/appendices/module1-setup/README
-      sections:
-      - file: content/appendices/module1-setup/A01-01_Linux_Commands
-      - file: content/appendices/module1-setup/A01-02_Conda
-      - file: content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows
+chapters:
+  - file: "content/modules/README"
+    title: Core Modules
+    sections:
+      - file: "content/modules/module1-setup/README"
+        sections:
+          - file: "content/modules/module1-setup/01-01_Understanding_your_Computer_"
+          - file: "content/modules/module1-setup/01-02_Setting_Up_Your_Computer"
+          - file: "content/modules/module1-setup/01-03_Installing_Miniconda"
+          - file: "content/modules/module1-setup/01-04_JupyterLab"
+          - file: "content/modules/module1-setup/01-05_Jupyter_Notebooks"
+          - file: "content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects"
+          - file: "content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization"
+
+  - file: "content/appendices/README"
+    title: Appendices
+    sections:
+      - file: "content/appendices/module1-setup/README"
+        sections:
+          - file: "content/appendices/module1-setup/A01-01_Linux_Commands"
+          - file: "content/appendices/module1-setup/A01-02_Conda"
+          - file: "content/appendices/module1-setup/A031-03_WSL_Ubuntu_Windows"
+
+  - file: "content/assignments/README"
+    title: Assignments
+    sections:
+      - file: "content/assignments/module1-setup/README"
+        sections:
+          - file: "content/assignments/module1-setup/01_Asgn1"
+

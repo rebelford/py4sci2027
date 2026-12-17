@@ -1,5 +1,6 @@
 from pathlib import Path
 import re
+import json
 
 # --------------------------------------------------
 # Paths
@@ -52,11 +53,11 @@ def collect_chapter(dir_path: Path):
 def collect_part(base_dir: Path):
     """
     Collect chapters for a top-level directory
-    (modules or appendices).
+    (modules, appendices, or assignments).
     """
     chapters = []
     for d in sorted(base_dir.iterdir(), key=lambda p: numeric_key(p.name)):
-        if d.is_dir():
+        if d.is_dir() and not d.name.startswith((".", "wip_")):
             ch = collect_chapter(d)
             if ch:
                 chapters.append(ch)
@@ -64,43 +65,59 @@ def collect_part(base_dir: Path):
 
 
 # --------------------------------------------------
+# Build navigation
 # --------------------------------------------------
-# Write TOC
-# --------------------------------------------------
-with open(TOC, "w", encoding="utf-8") as f:
-    f.write("format: jb-book\n")
-    f.write("root: content/intro\n\n")
+# Each top-level directory has a clickable README landing page.
+# Its subdirectories are the module, appendix, or assignment sets.
+COURSE_SECTIONS = (
+    ("modules", "Core Modules"),
+    ("appendices", "Appendices"),
+    ("assignments", "Assignments"),
+)
 
-    # -------------------------
-    # Modules
-    # -------------------------
-    modules_dir = CONTENT / "modules"
-    if modules_dir.exists():
-        f.write("parts:\n")
-        f.write("  - caption: Core Modules\n")
-        f.write("    chapters:\n")
+lines = [
+    "format: jb-book",
+    "root: content/intro",
+    "",
+    "chapters:",
+]
 
-        for ch in collect_part(modules_dir):
-            f.write(f"    - file: {ch['chapter'].as_posix()}\n")
+
+def yaml_path(path: Path):
+    """Quote paths safely for YAML, including paths containing spaces."""
+    return json.dumps(path.as_posix())
+
+
+for directory, title in COURSE_SECTIONS:
+    base_dir = CONTENT / directory
+    if not base_dir.is_dir():
+        continue
+
+    landing_page = base_dir / "README.md"
+    if not landing_page.is_file():
+        raise SystemExit(
+            f"Missing landing page: {landing_page.relative_to(BOOK_ROOT)}. "
+            "Create it before regenerating the TOC. "
+            "The existing _toc.yml has not been changed."
+        )
+
+    lines.append(f"  - file: {yaml_path(landing_page.relative_to(BOOK_ROOT).with_suffix(''))}")
+    lines.append(f"    title: {title}")
+
+    chapters = collect_part(base_dir)
+    if chapters:
+        lines.append("    sections:")
+        for ch in chapters:
+            lines.append(f"      - file: {yaml_path(ch['chapter'])}")
             if ch["sections"]:
-                f.write("      sections:\n")
+                lines.append("        sections:")
                 for sec in ch["sections"]:
-                    f.write(f"      - file: {sec.as_posix()}\n")
+                    lines.append(f"          - file: {yaml_path(sec)}")
+    lines.append("")
 
-    # -------------------------
-    # Appendices
-    # -------------------------
-    appendices_dir = CONTENT / "appendices"
-    if appendices_dir.exists():
-        f.write("\n")
-        f.write("  - caption: Appendices\n")
-        f.write("    chapters:\n")
+if not any((CONTENT / directory).is_dir() for directory, _ in COURSE_SECTIONS):
+    raise SystemExit("No course directories found. Run from the book root.")
 
-        for ch in collect_part(appendices_dir):
-            f.write(f"    - file: {ch['chapter'].as_posix()}\n")
-            if ch["sections"]:
-                f.write("      sections:\n")
-                for sec in ch["sections"]:
-                    f.write(f"      - file: {sec.as_posix()}\n")
+# Write only after validating the landing pages.
+TOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print("✅ _toc.yml regenerated from directory structure.")
-
