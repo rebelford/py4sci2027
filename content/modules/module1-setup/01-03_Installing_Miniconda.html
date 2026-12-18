@@ -168,8 +168,7 @@
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Core Modules</span></p>
-<ul class="current nav bd-sidenav">
+        <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Module 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
@@ -180,13 +179,14 @@
 <li class="toctree-l2"><a class="reference internal" href="01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
 </ul>
 </details></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A031-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments for Module 1</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
 </ul>
 </details></li>
 </ul>
@@ -478,7 +478,7 @@
 <p>Python packages are distributed through online repositories, including the <a class="reference external" href="https://pypi.org/">Python Package Index (PyPI)</a> and <a class="reference external" href="https://conda-forge.org/">conda-forge</a>. PyPI is the primary repository for packages installed using <code class="docutils literal notranslate"><span class="pre">pip</span></code>, while conda-forge is a community-maintained repository of packages installed using <code class="docutils literal notranslate"><span class="pre">conda</span></code>. We will learn more about these tools later in this notebook.</p>
 <p>Installing packages, however, is not always straightforward. Many packages depend on other packages, which are called <strong>dependencies</strong>. For example, <strong><a class="reference external" href="https://numpy.org/">NumPy</a></strong> (Numerical Python) provides tools for numerical calculations and working with arrays of data. It is a foundational package used by many other scientific Python packages, including <strong><a class="reference external" href="https://matplotlib.org/">Matplotlib</a></strong>, which creates graphs and visualizations, and <strong><a class="reference external" href="https://pandas.pydata.org/">pandas</a></strong>, which organizes and analyzes tabular data. Both depend on NumPy for numerical operations. Furthermore, different packages may require specific versions of Python or their dependencies. A <strong>package manager</strong> helps us install software, identify dependencies, and find compatible versions.</p>
 <p>One major challenge is that <strong>updating one package can break another</strong>. For example, suppose a scientific program requires an older version of NumPy. Installing another program that requires a newer version of NumPy may cause the original program to stop working. A package manager can help identify these conflicts, but it cannot always resolve incompatible requirements within a single Python installation.</p>
-<p>Another concern is protecting the operating system itself. Linux distributions such as Ubuntu and Raspberry Pi OS use Python for some system utilities, and modifying their Python installations can interfere with system software. Python’s development is guided in part by Python Enhancement Proposals (PEPs), which are documents used to propose, discuss, and standardize changes to Python and its ecosystem. One example is PEP 668, which allows operating systems to designate their Python installations as externally managed, meaning that the operating system’s package manager (such as Ubuntu’s apt), rather than Python’s pip, is responsible for maintaining them. This prevents pip from inadvertently modifying software that other system programs depend on.</p>
+<p>Another concern is protecting the operating system itself. Linux distributions such as Ubuntu and Raspberry Pi OS use Python for some system utilities, and modifying their Python installations can interfere with system software. Python’s development is guided in part by Python Enhancement Proposals (PEPs), which are documents used to propose, discuss, and standardize changes to Python and its ecosystem. One example is <a class="reference external" href="https://peps.python.org/pep-0668/">PEP 668</a>, which allows operating systems to designate their Python installations as externally managed, meaning that the operating system’s package manager (such as Ubuntu’s apt), rather than Python’s pip, is responsible for maintaining them. This prevents pip from inadvertently modifying software that other system programs depend on.</p>
 <p>The solution is to use <strong>isolated Python environments</strong>, each containing its own Python interpreter and collection of packages. This allows different projects to use different versions of Python and their dependencies without interfering with one another.</p>
 <p>In this course, we will use Miniconda, which provides the conda package and environment manager. Conda allows us to install and manage Python and its scientific packages independently of the operating system’s Python installation. We will learn to create separate environments for our scientific computing projects, allowing us to install, update, and maintain packages without interfering with other projects or the operating system.</p>
 </section>
@@ -513,7 +513,7 @@
 <p>Unlike <code class="docutils literal notranslate"><span class="pre">pip</span></code>, which primarily installs Python packages from PyPI, Conda obtains packages from repositories called <strong>channels</strong>. One widely used channel is <a class="reference external" href="https://conda-forge.org/">conda-forge</a>, a community-maintained repository containing scientific software and its dependencies.</p>
 <p>Conda is particularly useful in scientific computing, where packages may depend on compiled libraries and software written in languages other than Python.</p>
 <p>In this course, we will use <strong>Conda as our primary package and environment manager</strong>. This provides a consistent approach for installing Python, managing scientific packages, and maintaining separate computing environments.</p>
-<p>You will still encounter <code class="docutils literal notranslate"><span class="pre">pip</span></code> installation instructions, and there will be situations where we use <code class="docutils literal notranslate"><span class="pre">pip</span></code> within a Conda environment. However, our general practice will be to look for packages on conda-forge first, using <code class="docutils literal notranslate"><span class="pre">pip</span></code> when necessary.</p>
+<p>You will still encounter <code class="docutils literal notranslate"><span class="pre">pip</span></code> installation instructions, and there will be situations where we use <code class="docutils literal notranslate"><span class="pre">pip</span></code> within a Conda environment. However, our general practice will be to look for packages on conda-forge first, and only use <code class="docutils literal notranslate"><span class="pre">pip</span></code> when necessary.</p>
 <p>We will also return to <code class="docutils literal notranslate"><span class="pre">venv</span></code> later in the course so that you gain experience with both approaches to managing Python environments.</p>
 <p>The next section introduces the Conda ecosystem and the differences between Conda, Anaconda, and Miniconda.</p>
 </section>
@@ -531,9 +531,18 @@
 <p>These components provide complementary ways to access and manage scientific software. Anaconda Distribution offers a ready-to-use collection of scientific tools, while Miniconda provides a smaller starting point from which users can install the software they need. Both can access packages from repositories such as conda-forge.</p>
 <section id="anaconda-distribution-and-graphical-interfaces">
 <h3>Anaconda Distribution and Graphical Interfaces<a class="headerlink" href="#anaconda-distribution-and-graphical-interfaces" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda">Anaconda Distribution</a> provides a ready-to-use scientific computing environment that includes Python, Conda, JupyterLab, and hundreds of preinstalled packages for data analysis, visualization, machine learning, and other applications. This allows users to begin exploring scientific Python without first identifying and installing individual packages.</p>
-<p>Anaconda also provides graphical interfaces for managing these resources. <strong><a class="reference external" href="https://www.anaconda.com/products/navigator">Anaconda Navigator</a></strong> allows users to discover and install packages, create and manage environments, and launch applications such as JupyterLab without using terminal commands. Its newer successor, <strong><a class="reference external" href="https://www.anaconda.com/products/desktop">Anaconda Desktop</a></strong>, provides similar capabilities while adding tools for discovering and running artificial intelligence models locally.</p>
-<p>These tools offer a convenient way to explore the scientific Python ecosystem, discover new software, and manage computing environments. Although we will use Miniconda and the command-line interface in this course, Anaconda’s graphical tools remain valuable resources for students interested in exploring additional scientific applications.</p>
+<p><strong><a class="reference external" href="https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda">Anaconda Distribution</a></strong> provides a ready-to-use scientific computing environment that includes Python, Conda, JupyterLab, and hundreds of preinstalled packages for data analysis, visualization, machine learning, and other applications. This allows users to begin exploring scientific Python without first identifying and installing individual packages.</p>
+<p>Anaconda has also developed graphical user interfaces (GUIs) for managing computing environments, discovering software packages, and launching scientific applications.</p>
+<ul class="simple">
+<li><p><strong><a class="reference external" href="https://www.anaconda.com/docs/legacy/anaconda-navigator/main">Anaconda Navigator</a></strong> is the traditional graphical interface for managing Conda packages and environments and launching applications such as JupyterLab and Spyder without using terminal commands. Anaconda now classifies Navigator as a legacy application.</p></li>
+<li><p><strong><a class="reference external" href="https://www.anaconda.com/docs/anaconda-desktop/key-features">Anaconda Desktop</a></strong> is its successor, combining traditional package and environment management with tools for discovering, downloading, and running artificial intelligence models locally. It also allows users to establish local API servers through which other applications can interact programmatically with these models.</p></li>
+<li><p><strong><a class="reference external" href="https://kilo.ai/desktop">Kilo Desktop</a></strong> extends these capabilities into an AI-assisted development workspace that integrates Python notebooks, Conda environments, terminals, Git, and AI coding agents. The application is free for individual users, although the use of remotely hosted AI models may incur charges. Users can also run models locally, access available free hosted models, or connect supported AI subscriptions such as ChatGPT Plus.</p></li>
+</ul>
+<p>The evolution of these applications reflects a broader shift in scientific computing. Historically, computational environments primarily consisted of programming languages, software packages, and their dependencies. Increasingly, they also include AI models, inference servers, and AI agents that can interact with software, data, and other computational resources.</p>
+<p>There are different approaches to integrating these emerging technologies into scientific computing environments. Applications such as Kilo Desktop bring scientific computing tools into an AI-centered development workspace. An alternative approach is to extend established scientific computing applications with AI capabilities. For example, <strong><a class="reference external" href="https://github.com/plmbr/notebook-intelligence">Notebook Intelligence</a></strong> extends JupyterLab with AI chat, code generation, notebook editing, and agent-based computing using local or remotely hosted AI models.</p>
+<p>In this course, we will take the latter approach, using Miniconda to establish and manage our computing environments, JupyterLab as our primary scientific computing application, and extensions to introduce additional capabilities, including AI-assisted computing. We will explore these extensions in Module 1.7.</p>
+<p>Learning to work directly with Conda and the command-line interface provides an understanding of the underlying technology that is independent of any particular graphical application. Our modular approach also allows us to explore, compare, and replace individual components of our computing environment as new technologies emerge.</p>
+<p>Students are encouraged to explore alternative applications and approaches throughout the course. One of our objectives is not simply to learn how to use a particular collection of software tools, but to develop the skills needed to evaluate emerging technologies and integrate them into our own scientific workflows.</p>
 </section>
 <section id="miniconda-and-the-command-line-interface">
 <h3>Miniconda and the Command-Line Interface<a class="headerlink" href="#miniconda-and-the-command-line-interface" title="Link to this heading">#</a></h3>
@@ -621,7 +630,7 @@
 <p>For Intel-based Macs, consult the <a class="reference external" href="https://repo.anaconda.com/miniconda/">official Miniconda installer archive</a> for the appropriate Intel-compatible installer. Anaconda has ended new Miniconda releases for Intel macOS, so the most recent compatible installer may be older than the Apple Silicon version.</p>
 <p><strong>Step 4: Run the installer</strong></p>
 <p>For Apple Silicon Macs, enter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>Miniconda3-latest-MacOSX-arm64.sh
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Miniconda3-latest-MacOSX-arm64.sh
 </pre></div>
 </div>
 <p>Follow the installation prompts, accept the default installation location, and allow Conda to initialize your shell when prompted. Most modern macOS installations use the <strong>Z shell (<code class="docutils literal notranslate"><span class="pre">zsh</span></code>)</strong> as their default terminal shell. The installer should configure Conda for the shell you are using.</p>
@@ -701,7 +710,8 @@
 </section>
 <section id="controlling-automatic-activation-of-base">
 <h3>Controlling Automatic Activation of Base<a class="headerlink" href="#controlling-automatic-activation-of-base" title="Link to this heading">#</a></h3>
-<p>By default, Miniconda may configure your terminal to automatically activate <code class="docutils literal notranslate"><span class="pre">base</span></code> whenever you open a new terminal session. Although convenient, we will configure Conda so that <code class="docutils literal notranslate"><span class="pre">base</span></code> is not automatically activated. This helps us distinguish between the operating system’s Python installation and the Conda environments we will create for our projects.</p>
+<p>By default, Miniconda may configure your terminal to automatically activate <code class="docutils literal notranslate"><span class="pre">base</span></code> whenever you open a new terminal session. Although convenient, we will configure Conda so that <code class="docutils literal notranslate"><span class="pre">base</span></code> is not automatically activated.</p>
+<p>This allows us to begin each terminal session without an active Conda environment and explicitly activate the environment appropriate for the task we wish to perform. It also helps prevent the unintended installation of software into <code class="docutils literal notranslate"><span class="pre">base</span></code>, which we will primarily reserve for Conda and its supporting software.</p>
 <p>Enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>config<span class="w"> </span>--set<span class="w"> </span>auto_activate_base<span class="w"> </span><span class="nb">false</span>
 </pre></div>
@@ -730,7 +740,7 @@
 <section id="creating-and-exploring-conda-environments">
 <h2>1.3.6 Creating and Exploring Conda Environments<a class="headerlink" href="#creating-and-exploring-conda-environments" title="Link to this heading">#</a></h2>
 <p>Now that we have installed Miniconda and learned how to activate and deactivate environments, we are ready to create our first scientific Python environment.</p>
-<p>We will name this environment <strong><code class="docutils literal notranslate"><span class="pre">py4sci</span></code></strong>, and it will contain the Python interpreter and many of the scientific packages we will use throughout this course.</p>
+<p>We will name this environment <strong><code class="docutils literal notranslate"><span class="pre">myenv</span></code></strong>, and it will contain the Python interpreter and many of the scientific packages we will use throughout this course.</p>
 <p>After creating the environment, we will explore how Conda organizes and manages environments using commands entered in the terminal.</p>
 <section id="creating-our-first-conda-environment">
 <span id="sec-1-3-6-1"></span><h3>1.3.6.1 Creating Our First Conda Environment<a class="headerlink" href="#creating-our-first-conda-environment" title="Link to this heading">#</a></h3>
@@ -795,8 +805,9 @@
 </section>
 <section id="creating-a-jupyterlab-environment-jlab">
 <span id="sec-1-3-6-2"></span><h3>1.3.6.2 Creating a JupyterLab Environment (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>)<a class="headerlink" href="#creating-a-jupyterlab-environment-jlab" title="Link to this heading">#</a></h3>
-<p>We will now create a second Conda environment named <strong><code class="docutils literal notranslate"><span class="pre">jlab</span></code></strong>, which will contain <a class="reference external" href="https://jupyterlab.readthedocs.io/">JupyterLab</a>, the interactive development environment we will use to work with Python notebooks throughout this course.</p>
-<p>Unlike <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, which contains packages for scientific computing, <strong><code class="docutils literal notranslate"><span class="pre">jlab</span></code> will contain JupyterLab and the software needed to run it</strong>. Keeping these environments separate allows us to maintain or update JupyterLab without unnecessarily changing the scientific packages used in our projects.</p>
+<p>We will now create a second Conda environment named <strong><code class="docutils literal notranslate"><span class="pre">jlab</span></code></strong>, which will contain <strong><a class="reference external" href="https://jupyterlab.readthedocs.io/">JupyterLab</a></strong>, the interactive development environment we will use to work with Python notebooks throughout this course.</p>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, which contains packages for scientific computing, <strong><code class="docutils literal notranslate"><span class="pre">jlab</span></code> will contain JupyterLab and the software needed to run and extend it</strong>. Keeping these environments separate allows us to maintain or update JupyterLab without unnecessarily changing the scientific packages used in our projects.</p>
+<p>An additional advantage of this approach is that JupyterLab supports extensions that provide functionality beyond that of the standard application. These include tools for working with Git and GitHub, as well as AI integrations such as <strong><a class="reference external" href="https://github.com/plmbr/notebook-intelligence">Notebook Intelligence</a></strong>. Such extensions may introduce additional software dependencies or require updates that could affect the operation of JupyterLab. Maintaining a separate <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment allows us to experiment with these extensions while reducing the risk of introducing dependency conflicts into either our scientific computing environments or the <code class="docutils literal notranslate"><span class="pre">base</span></code> environment responsible for managing Conda itself. We will explore JupyterLab extensions and AI integrations in Module 1.7.</p>
 <p>When we work in JupyterLab, we will be able to select a <strong>Python kernel</strong> associated with another environment, such as <code class="docutils literal notranslate"><span class="pre">myenv</span></code>. The kernel executes our Python code using the interpreter and packages installed in that environment. This is why we installed <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> in <code class="docutils literal notranslate"><span class="pre">myenv</span></code> in the previous section.</p>
 <p><strong>Step 1: Create the JupyterLab environment</strong></p>
 <p>Open your terminal and enter:</p>
@@ -839,7 +850,7 @@
 <h3>1.3.6.3 Exploring Our Conda Environments<a class="headerlink" href="#exploring-our-conda-environments" title="Link to this heading">#</a></h3>
 <p>We have now created three Conda environments: <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, and <code class="docutils literal notranslate"><span class="pre">jlab</span></code>. Each serves a different purpose and contains its own collection of software.</p>
 <p>In the following guided activities, we will explore these environments and learn how to inspect the software installed in each one.</p>
-<p><strong>Keep the Conda Command Reference in the appendix open in a separate browser tab.</strong> Use it to identify the commands needed to complete each activity. You may also find it helpful to keep your terminal open alongside the notebook.</p>
+<p>Keep the <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html#conda-command-reference">Conda Command Reference</a></strong> in the appendix open in a separate browser window. Use it to identify the commands needed to complete each activity. You may also find it helpful to keep your terminal open alongside the notebook.</p>
 <p>Each activity includes questions with expandable answers. Try to answer the questions by running the appropriate Conda commands before revealing the explanations.</p>
 <p>The goal is not to memorize commands, but to become comfortable finding and using the tools needed to investigate your computing environment.</p>
 <section id="activity-1-exploring-conda-environments">
@@ -847,7 +858,7 @@
 <div class="alert alert-block alert-info">
 <p><strong>Activity 1: Exploring Conda Environments</strong></p>
 <div class="alert alert-block alert-success">
-<p><strong>Use the Conda Command Reference in the appendix to find the command that lists the Conda environments installed on your computer.</strong></p>
+<p><strong>Use the <strong><a href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html#conda-command-reference" target="_blank" rel="noopener noreferrer">Conda Command Reference</a></strong> in the appendix to find the command that lists the Conda environments installed on your computer.</strong></p>
 </div>
 <p><strong>1.</strong> What command did you use, and what environments are listed?</p>
 <details>
@@ -1125,16 +1136,16 @@ pip<span class="w"> </span>install<span class="w"> </span>numpy
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "py4sci"
+            mode: "myenv"
         },
         kernelOptions: {
-            name: "py4sci",
+            name: "myenv",
             path: "./content/modules/module1-setup"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'py4sci'</script>
+    <script>kernelName = 'myenv'</script>
 
                 </article>
               
