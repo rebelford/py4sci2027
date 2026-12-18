@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.4 JupyterLab &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/A01-04_JupyterLab';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="../../assignments/README.html" />
+    <link rel="prev" title="Appendix 1.3: Working with WSL, Ubuntu, and Windows" href="A01-03_WSL_Ubuntu_Windows.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.4 JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/datachemolcc/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fcontent/appendices/module1-setup/A01-04_JupyterLab.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/appendices/module1-setup/A01-04_JupyterLab.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.4 JupyterLab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-jupyterlab-architecture">4.1 Understanding the JupyterLab Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-browser-jupyter-server-and-kernels">4.1.1 The Browser, Jupyter Server, and Kernels</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-web-browser-and-frontend">The Web Browser and Frontend</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyter-server-and-backend">The Jupyter Server and Backend</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-computational-kernel">The Computational Kernel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-between-components">Communication Between Components</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-technologies">Communication Technologies</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-python-environments">4.1.2 JupyterLab and Python Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-jupyterlab-extensions">4.1.3 Understanding JupyterLab Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-jupyterlab-instances">4.1.4 Local and Remote JupyterLab Instances</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolbars">4.2.2 Toolbars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-main-work-area">4.2.4 The Main Work Area</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-launcher">4.2.5 The Launcher</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-palette">4.2.6 The Command Palette</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-status-bar">4.2.7 The Status Bar</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-documents">4.3 Working with Files and Documents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-file-browser">4.3.1 The File Browser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-file-types-and-viewers">4.3.2 Supported File Types and Viewers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-text-editor">4.3.3 The Text Editor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-multiple-documents">4.3.4 Working with Multiple Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-for-files-and-file-contents">4.3.5 Searching for Files and File Contents</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-computing-tools">4.4 Interactive Computing Tools</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebooks">4.4.1 Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-consoles">4.4.2 Code Consoles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminals">4.4.3 Terminals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-text-editors-to-kernels">4.4.4 Connecting Text Editors to Kernels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-debugger">4.4.5 The Debugger</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-interactive-computing-tools">4.4.6 Comparing Interactive Computing Tools</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-servers-kernels-and-sessions">4.5 Managing Servers, Kernels, and Sessions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-startup-options">4.5.1 JupyterLab Startup Options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-jupyter-servers">4.5.2 Managing Running Jupyter Servers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-kernel-specifications">4.5.3 Understanding Kernel Specifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-and-removing-kernels">4.5.4 Registering and Removing Kernels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-kernels-and-terminals">4.5.5 Managing Running Kernels and Terminals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoring-computational-resources">4.5.6 Monitoring Computational Resources</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-jupyterlab">4.6 Customizing JupyterLab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-settings-editor">4.6.1 The Settings Editor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#themes-and-visual-appearance">4.6.2 Themes and Visual Appearance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keyboard-shortcuts">4.6.3 Keyboard Shortcuts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-toolbars-and-interface-layouts">4.6.4 Customizing Toolbars and Interface Layouts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-managing-jupyterlab-workspaces">4.6.5 Creating and Managing JupyterLab Workspaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files-and-settings-directories">4.6.6 Configuration Files and Settings Directories</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-and-managing-jupyterlab-extensions">4.7 Installing and Managing JupyterLab Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-types-of-extensions">4.7.1 Understanding Types of Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-evaluating-extensions">4.7.2 Finding and Evaluating Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-compatibility-and-dependencies">4.7.3 Extension Compatibility and Dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-extensions">4.7.4 Installing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-extensions">4.7.5 Configuring Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-extension-installations">4.7.6 Verifying Extension Installations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-disabling-and-removing-extensions">4.7.7 Updating, Disabling, and Removing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-security-and-privacy">4.7.8 Extension Security and Privacy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-jupyterlab-extension-integrations">4.7.9 Examples of JupyterLab Extension Integrations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-and-troubleshooting-jupyterlab">4.8 Maintaining and Troubleshooting JupyterLab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-installed-versions-and-packages">4.8.1 Identifying Installed Versions and Packages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab">4.8.2 Updating JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-server-and-connection-problems">4.8.3 Troubleshooting Server and Connection Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-kernels-and-python-environments">4.8.4 Troubleshooting Kernels and Python Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-extensions">4.8.5 Troubleshooting Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovering-interface-layouts-and-settings">4.8.6 Recovering Interface Layouts and Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recreating-the-jupyterlab-environment">4.8.7 Recreating the JupyterLab Environment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-reference">4.9 JupyterLab Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-reference">4.9.1 Command-Line Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keyboard-shortcut-reference">4.9.2 Keyboard Shortcut Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-and-directory-reference">4.9.3 Configuration and Directory Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-extensions">4.9.4 Commonly Used Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-and-additional-resources">4.9.5 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="jupyterlab">
+<h1>1.4 JupyterLab<a class="headerlink" href="#jupyterlab" title="Link to this heading">#</a></h1>
+<section id="understanding-the-jupyterlab-architecture">
+<h2>4.1 Understanding the JupyterLab Architecture<a class="headerlink" href="#understanding-the-jupyterlab-architecture" title="Link to this heading">#</a></h2>
+<p>In Module 1.4, we introduced JupyterLab as an interactive environment for working with notebooks, Python programs, data files, and terminals. Although JupyterLab appears to be a single application running in our web browser, it consists of several software components that communicate with one another.</p>
+<p>Understanding how these components interact can help us configure our computing environments, install software in the appropriate locations, troubleshoot problems, and integrate additional computational tools into JupyterLab.</p>
+<section id="the-browser-jupyter-server-and-kernels">
+<h3>4.1.1 The Browser, Jupyter Server, and Kernels<a class="headerlink" href="#the-browser-jupyter-server-and-kernels" title="Link to this heading">#</a></h3>
+<p>JupyterLab utilizes a <strong>client-server architecture</strong> in which the graphical interface, the server managing computational resources, and the processes executing our programs are separate software components.</p>
+<p>Although these components may operate on the same computer, they perform different functions and communicate by exchanging messages.</p>
+<p><img alt="image.png" src="../../../_images/attachment-59c69e4143cdf35f.png" /></p>
+<p><em>Figure: The relationship between the web browser, Jupyter Server, computational kernels, and the underlying file system.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Primary Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Web Browser</p></td>
+<td><p>Displays the graphical interface and handles user interactions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jupyter Server</p></td>
+<td><p>Manages files, sessions, kernels, terminals, and communication between components.</p></td>
+</tr>
+<tr class="row-even"><td><p>Kernel</p></td>
+<td><p>Executes code and maintains the computational state of a session.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-web-browser-and-frontend">
+<h4>The Web Browser and Frontend<a class="headerlink" href="#the-web-browser-and-frontend" title="Link to this heading">#</a></h4>
+<p>The graphical interface we interact with in our web browser is commonly referred to as the <strong>frontend</strong>. It includes the menus, toolbars, sidebars, notebook editors, file browser, and other graphical tools that allow us to interact with JupyterLab.</p>
+<p>The JupyterLab frontend is implemented using web technologies such as JavaScript, TypeScript, HTML, and CSS. When we interact with the interface, some operations are performed directly within the browser, while others require communication with the Jupyter Server.</p>
+<p>For example, rearranging panels within the graphical interface does not require executing Python code. However, executing a Python code cell requires communication with a computational kernel through the Jupyter Server.</p>
+</section>
+<section id="the-jupyter-server-and-backend">
+<h4>The Jupyter Server and Backend<a class="headerlink" href="#the-jupyter-server-and-backend" title="Link to this heading">#</a></h4>
+<p>The term <strong>backend</strong> refers to software components that provide functionality behind the graphical interface. The Jupyter Server is a central component of the JupyterLab backend.</p>
+<p>The Jupyter Server provides services that include:</p>
+<ul class="simple">
+<li><p>Reading and saving files.</p></li>
+<li><p>Starting, connecting to, and shutting down kernels.</p></li>
+<li><p>Managing computational sessions and terminals.</p></li>
+<li><p>Facilitating communication between the frontend and kernels.</p></li>
+<li><p>Managing authentication and access to resources.</p></li>
+<li><p>Providing additional functionality through server extensions.</p></li>
+</ul>
+<p>The Jupyter Server does not normally execute the Python code contained in our notebook cells. Instead, it communicates with the kernel responsible for executing that code.</p>
+</section>
+<section id="the-computational-kernel">
+<h4>The Computational Kernel<a class="headerlink" href="#the-computational-kernel" title="Link to this heading">#</a></h4>
+<p>A <strong>kernel</strong> is an independent computational process that executes code in a particular programming language. In this course, we primarily use Python kernels provided by the <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> package, although Jupyter also supports kernels for other programming languages, such as Julia and R.</p>
+<p>A Python kernel maintains the computational state of a running session, including variables, imported modules, defined functions, and datasets loaded into memory.</p>
+<p>A single Jupyter Server can manage multiple kernels simultaneously. These kernels may use the same Python environment, different Python environments, or even different programming languages. Separate kernel processes maintain independent computational states, although multiple documents or interfaces can connect to and share the same kernel.</p>
+</section>
+<section id="communication-between-components">
+<h4>Communication Between Components<a class="headerlink" href="#communication-between-components" title="Link to this heading">#</a></h4>
+<p>When we execute a code cell in a Jupyter notebook, several operations occur:</p>
+<ol class="arabic simple">
+<li><p>The frontend sends an execution request to the Jupyter Server.</p></li>
+<li><p>The Jupyter Server passes the request to the associated kernel.</p></li>
+<li><p>The kernel executes the code and produces computational results.</p></li>
+<li><p>The resulting output and status information are communicated back through the Jupyter Server.</p></li>
+<li><p>The frontend displays the output in the notebook.</p></li>
+</ol>
+</section>
+<section id="communication-technologies">
+<h4>Communication Technologies<a class="headerlink" href="#communication-technologies" title="Link to this heading">#</a></h4>
+<p>The frontend, Jupyter Server, and computational kernels communicate by exchanging messages. Different communication technologies are used depending on which components are interacting.</p>
+<p><img alt="image.png" src="../../../_images/attachment-b6b0fc2f96f40cfd.png" /></p>
+<p><em>Figure: Communication technologies connecting the JupyterLab frontend, Jupyter Server, and computational kernel.</em></p>
+<ul class="simple">
+<li><p><strong>HTTP</strong> supports conventional web requests between the browser and Jupyter Server, such as requesting or saving files.</p></li>
+<li><p><strong>WebSocket</strong> provides an ongoing, bidirectional communication channel between the browser and Jupyter Server, allowing execution requests and computational results to be exchanged as a program runs.</p></li>
+<li><p><strong>ZeroMQ</strong> provides the messaging infrastructure used by the Jupyter Server to communicate with conventional computational kernels.</p></li>
+</ul>
+<p>We do not need to understand the implementation of these technologies to use JupyterLab. The important concept is that the individual components communicate by exchanging messages rather than operating as a single software process.</p>
+<p>This separation is fundamental to our ability to use different Python environments, integrate extensions into JupyterLab, and perform computations on remote computers while interacting with them through a local web browser.</p>
+<p>Additional information can be found in the <a class="reference external" href="https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html">Jupyter Architecture documentation</a>.</p>
+</section>
+</section>
+<section id="jupyterlab-and-python-environments">
+<h3>4.1.2 JupyterLab and Python Environments<a class="headerlink" href="#jupyterlab-and-python-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="understanding-jupyterlab-extensions">
+<h3>4.1.3 Understanding JupyterLab Extensions<a class="headerlink" href="#understanding-jupyterlab-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="local-and-remote-jupyterlab-instances">
+<h3>4.1.4 Local and Remote JupyterLab Instances<a class="headerlink" href="#local-and-remote-jupyterlab-instances" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="anatomy-of-the-jupyterlab-interface">
+<h2>4.2 Anatomy of the JupyterLab Interface<a class="headerlink" href="#anatomy-of-the-jupyterlab-interface" title="Link to this heading">#</a></h2>
+<section id="menus-and-context-menus">
+<h3>4.2.1 Menus and Context Menus<a class="headerlink" href="#menus-and-context-menus" title="Link to this heading">#</a></h3>
+</section>
+<section id="toolbars">
+<h3>4.2.2 Toolbars<a class="headerlink" href="#toolbars" title="Link to this heading">#</a></h3>
+</section>
+<section id="left-and-right-sidebars">
+<h3>4.2.3 Left and Right Sidebars<a class="headerlink" href="#left-and-right-sidebars" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-main-work-area">
+<h3>4.2.4 The Main Work Area<a class="headerlink" href="#the-main-work-area" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-launcher">
+<h3>4.2.5 The Launcher<a class="headerlink" href="#the-launcher" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-command-palette">
+<h3>4.2.6 The Command Palette<a class="headerlink" href="#the-command-palette" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-status-bar">
+<h3>4.2.7 The Status Bar<a class="headerlink" href="#the-status-bar" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="working-with-files-and-documents">
+<h2>4.3 Working with Files and Documents<a class="headerlink" href="#working-with-files-and-documents" title="Link to this heading">#</a></h2>
+<section id="the-file-browser">
+<h3>4.3.1 The File Browser<a class="headerlink" href="#the-file-browser" title="Link to this heading">#</a></h3>
+</section>
+<section id="supported-file-types-and-viewers">
+<h3>4.3.2 Supported File Types and Viewers<a class="headerlink" href="#supported-file-types-and-viewers" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-text-editor">
+<h3>4.3.3 The Text Editor<a class="headerlink" href="#the-text-editor" title="Link to this heading">#</a></h3>
+</section>
+<section id="working-with-multiple-documents">
+<h3>4.3.4 Working with Multiple Documents<a class="headerlink" href="#working-with-multiple-documents" title="Link to this heading">#</a></h3>
+</section>
+<section id="searching-for-files-and-file-contents">
+<h3>4.3.5 Searching for Files and File Contents<a class="headerlink" href="#searching-for-files-and-file-contents" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="interactive-computing-tools">
+<h2>4.4 Interactive Computing Tools<a class="headerlink" href="#interactive-computing-tools" title="Link to this heading">#</a></h2>
+<section id="jupyter-notebooks">
+<h3>4.4.1 Jupyter Notebooks<a class="headerlink" href="#jupyter-notebooks" title="Link to this heading">#</a></h3>
+</section>
+<section id="code-consoles">
+<h3>4.4.2 Code Consoles<a class="headerlink" href="#code-consoles" title="Link to this heading">#</a></h3>
+</section>
+<section id="terminals">
+<h3>4.4.3 Terminals<a class="headerlink" href="#terminals" title="Link to this heading">#</a></h3>
+</section>
+<section id="connecting-text-editors-to-kernels">
+<h3>4.4.4 Connecting Text Editors to Kernels<a class="headerlink" href="#connecting-text-editors-to-kernels" title="Link to this heading">#</a></h3>
+</section>
+<section id="the-debugger">
+<h3>4.4.5 The Debugger<a class="headerlink" href="#the-debugger" title="Link to this heading">#</a></h3>
+</section>
+<section id="comparing-interactive-computing-tools">
+<h3>4.4.6 Comparing Interactive Computing Tools<a class="headerlink" href="#comparing-interactive-computing-tools" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="managing-servers-kernels-and-sessions">
+<h2>4.5 Managing Servers, Kernels, and Sessions<a class="headerlink" href="#managing-servers-kernels-and-sessions" title="Link to this heading">#</a></h2>
+<section id="jupyterlab-startup-options">
+<h3>4.5.1 JupyterLab Startup Options<a class="headerlink" href="#jupyterlab-startup-options" title="Link to this heading">#</a></h3>
+</section>
+<section id="managing-running-jupyter-servers">
+<h3>4.5.2 Managing Running Jupyter Servers<a class="headerlink" href="#managing-running-jupyter-servers" title="Link to this heading">#</a></h3>
+</section>
+<section id="understanding-kernel-specifications">
+<h3>4.5.3 Understanding Kernel Specifications<a class="headerlink" href="#understanding-kernel-specifications" title="Link to this heading">#</a></h3>
+</section>
+<section id="registering-and-removing-kernels">
+<h3>4.5.4 Registering and Removing Kernels<a class="headerlink" href="#registering-and-removing-kernels" title="Link to this heading">#</a></h3>
+</section>
+<section id="managing-running-kernels-and-terminals">
+<h3>4.5.5 Managing Running Kernels and Terminals<a class="headerlink" href="#managing-running-kernels-and-terminals" title="Link to this heading">#</a></h3>
+</section>
+<section id="monitoring-computational-resources">
+<h3>4.5.6 Monitoring Computational Resources<a class="headerlink" href="#monitoring-computational-resources" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="customizing-jupyterlab">
+<h2>4.6 Customizing JupyterLab<a class="headerlink" href="#customizing-jupyterlab" title="Link to this heading">#</a></h2>
+<section id="the-settings-editor">
+<h3>4.6.1 The Settings Editor<a class="headerlink" href="#the-settings-editor" title="Link to this heading">#</a></h3>
+</section>
+<section id="themes-and-visual-appearance">
+<h3>4.6.2 Themes and Visual Appearance<a class="headerlink" href="#themes-and-visual-appearance" title="Link to this heading">#</a></h3>
+</section>
+<section id="keyboard-shortcuts">
+<h3>4.6.3 Keyboard Shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Link to this heading">#</a></h3>
+</section>
+<section id="customizing-toolbars-and-interface-layouts">
+<h3>4.6.4 Customizing Toolbars and Interface Layouts<a class="headerlink" href="#customizing-toolbars-and-interface-layouts" title="Link to this heading">#</a></h3>
+</section>
+<section id="creating-and-managing-jupyterlab-workspaces">
+<h3>4.6.5 Creating and Managing JupyterLab Workspaces<a class="headerlink" href="#creating-and-managing-jupyterlab-workspaces" title="Link to this heading">#</a></h3>
+</section>
+<section id="configuration-files-and-settings-directories">
+<h3>4.6.6 Configuration Files and Settings Directories<a class="headerlink" href="#configuration-files-and-settings-directories" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="installing-and-managing-jupyterlab-extensions">
+<h2>4.7 Installing and Managing JupyterLab Extensions<a class="headerlink" href="#installing-and-managing-jupyterlab-extensions" title="Link to this heading">#</a></h2>
+<section id="understanding-types-of-extensions">
+<h3>4.7.1 Understanding Types of Extensions<a class="headerlink" href="#understanding-types-of-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="finding-and-evaluating-extensions">
+<h3>4.7.2 Finding and Evaluating Extensions<a class="headerlink" href="#finding-and-evaluating-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="extension-compatibility-and-dependencies">
+<h3>4.7.3 Extension Compatibility and Dependencies<a class="headerlink" href="#extension-compatibility-and-dependencies" title="Link to this heading">#</a></h3>
+</section>
+<section id="installing-extensions">
+<h3>4.7.4 Installing Extensions<a class="headerlink" href="#installing-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="configuring-extensions">
+<h3>4.7.5 Configuring Extensions<a class="headerlink" href="#configuring-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="verifying-extension-installations">
+<h3>4.7.6 Verifying Extension Installations<a class="headerlink" href="#verifying-extension-installations" title="Link to this heading">#</a></h3>
+</section>
+<section id="updating-disabling-and-removing-extensions">
+<h3>4.7.7 Updating, Disabling, and Removing Extensions<a class="headerlink" href="#updating-disabling-and-removing-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="extension-security-and-privacy">
+<h3>4.7.8 Extension Security and Privacy<a class="headerlink" href="#extension-security-and-privacy" title="Link to this heading">#</a></h3>
+</section>
+<section id="examples-of-jupyterlab-extension-integrations">
+<h3>4.7.9 Examples of JupyterLab Extension Integrations<a class="headerlink" href="#examples-of-jupyterlab-extension-integrations" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="maintaining-and-troubleshooting-jupyterlab">
+<h2>4.8 Maintaining and Troubleshooting JupyterLab<a class="headerlink" href="#maintaining-and-troubleshooting-jupyterlab" title="Link to this heading">#</a></h2>
+<section id="identifying-installed-versions-and-packages">
+<h3>4.8.1 Identifying Installed Versions and Packages<a class="headerlink" href="#identifying-installed-versions-and-packages" title="Link to this heading">#</a></h3>
+</section>
+<section id="updating-jupyterlab">
+<h3>4.8.2 Updating JupyterLab<a class="headerlink" href="#updating-jupyterlab" title="Link to this heading">#</a></h3>
+</section>
+<section id="troubleshooting-server-and-connection-problems">
+<h3>4.8.3 Troubleshooting Server and Connection Problems<a class="headerlink" href="#troubleshooting-server-and-connection-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="troubleshooting-kernels-and-python-environments">
+<h3>4.8.4 Troubleshooting Kernels and Python Environments<a class="headerlink" href="#troubleshooting-kernels-and-python-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="troubleshooting-extensions">
+<h3>4.8.5 Troubleshooting Extensions<a class="headerlink" href="#troubleshooting-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="recovering-interface-layouts-and-settings">
+<h3>4.8.6 Recovering Interface Layouts and Settings<a class="headerlink" href="#recovering-interface-layouts-and-settings" title="Link to this heading">#</a></h3>
+</section>
+<section id="recreating-the-jupyterlab-environment">
+<h3>4.8.7 Recreating the JupyterLab Environment<a class="headerlink" href="#recreating-the-jupyterlab-environment" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="jupyterlab-reference">
+<h2>4.9 JupyterLab Reference<a class="headerlink" href="#jupyterlab-reference" title="Link to this heading">#</a></h2>
+<section id="command-line-reference">
+<h3>4.9.1 Command-Line Reference<a class="headerlink" href="#command-line-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="keyboard-shortcut-reference">
+<h3>4.9.2 Keyboard Shortcut Reference<a class="headerlink" href="#keyboard-shortcut-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="configuration-and-directory-reference">
+<h3>4.9.3 Configuration and Directory Reference<a class="headerlink" href="#configuration-and-directory-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="commonly-used-extensions">
+<h3>4.9.4 Commonly Used Extensions<a class="headerlink" href="#commonly-used-extensions" title="Link to this heading">#</a></h3>
+</section>
+<section id="documentation-and-additional-resources">
+<h3>4.9.5 Documentation and Additional Resources<a class="headerlink" href="#documentation-and-additional-resources" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "myenv"
+        },
+        kernelOptions: {
+            name: "myenv",
+            path: "./content/appendices/module1-setup"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'myenv'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="A01-03_WSL_Ubuntu_Windows.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Appendix 1.3: Working with WSL, Ubuntu, and Windows</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../assignments/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">&lt;no title&gt;</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-jupyterlab-architecture">4.1 Understanding the JupyterLab Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-browser-jupyter-server-and-kernels">4.1.1 The Browser, Jupyter Server, and Kernels</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-web-browser-and-frontend">The Web Browser and Frontend</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyter-server-and-backend">The Jupyter Server and Backend</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-computational-kernel">The Computational Kernel</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-between-components">Communication Between Components</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-technologies">Communication Technologies</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-python-environments">4.1.2 JupyterLab and Python Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-jupyterlab-extensions">4.1.3 Understanding JupyterLab Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-jupyterlab-instances">4.1.4 Local and Remote JupyterLab Instances</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolbars">4.2.2 Toolbars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-main-work-area">4.2.4 The Main Work Area</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-launcher">4.2.5 The Launcher</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-command-palette">4.2.6 The Command Palette</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-status-bar">4.2.7 The Status Bar</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-documents">4.3 Working with Files and Documents</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-file-browser">4.3.1 The File Browser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-file-types-and-viewers">4.3.2 Supported File Types and Viewers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-text-editor">4.3.3 The Text Editor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-multiple-documents">4.3.4 Working with Multiple Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-for-files-and-file-contents">4.3.5 Searching for Files and File Contents</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-computing-tools">4.4 Interactive Computing Tools</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-notebooks">4.4.1 Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-consoles">4.4.2 Code Consoles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminals">4.4.3 Terminals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-text-editors-to-kernels">4.4.4 Connecting Text Editors to Kernels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-debugger">4.4.5 The Debugger</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-interactive-computing-tools">4.4.6 Comparing Interactive Computing Tools</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-servers-kernels-and-sessions">4.5 Managing Servers, Kernels, and Sessions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-startup-options">4.5.1 JupyterLab Startup Options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-jupyter-servers">4.5.2 Managing Running Jupyter Servers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-kernel-specifications">4.5.3 Understanding Kernel Specifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-and-removing-kernels">4.5.4 Registering and Removing Kernels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-kernels-and-terminals">4.5.5 Managing Running Kernels and Terminals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#monitoring-computational-resources">4.5.6 Monitoring Computational Resources</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-jupyterlab">4.6 Customizing JupyterLab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-settings-editor">4.6.1 The Settings Editor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#themes-and-visual-appearance">4.6.2 Themes and Visual Appearance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keyboard-shortcuts">4.6.3 Keyboard Shortcuts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#customizing-toolbars-and-interface-layouts">4.6.4 Customizing Toolbars and Interface Layouts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-managing-jupyterlab-workspaces">4.6.5 Creating and Managing JupyterLab Workspaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files-and-settings-directories">4.6.6 Configuration Files and Settings Directories</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-and-managing-jupyterlab-extensions">4.7 Installing and Managing JupyterLab Extensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-types-of-extensions">4.7.1 Understanding Types of Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-evaluating-extensions">4.7.2 Finding and Evaluating Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-compatibility-and-dependencies">4.7.3 Extension Compatibility and Dependencies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-extensions">4.7.4 Installing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-extensions">4.7.5 Configuring Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-extension-installations">4.7.6 Verifying Extension Installations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-disabling-and-removing-extensions">4.7.7 Updating, Disabling, and Removing Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extension-security-and-privacy">4.7.8 Extension Security and Privacy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-jupyterlab-extension-integrations">4.7.9 Examples of JupyterLab Extension Integrations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maintaining-and-troubleshooting-jupyterlab">4.8 Maintaining and Troubleshooting JupyterLab</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-installed-versions-and-packages">4.8.1 Identifying Installed Versions and Packages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab">4.8.2 Updating JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-server-and-connection-problems">4.8.3 Troubleshooting Server and Connection Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-kernels-and-python-environments">4.8.4 Troubleshooting Kernels and Python Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-extensions">4.8.5 Troubleshooting Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recovering-interface-layouts-and-settings">4.8.6 Recovering Interface Layouts and Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recreating-the-jupyterlab-environment">4.8.7 Recreating the JupyterLab Environment</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-reference">4.9 JupyterLab Reference</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-reference">4.9.1 Command-Line Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keyboard-shortcut-reference">4.9.2 Keyboard Shortcut Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-and-directory-reference">4.9.3 Configuration and Directory Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-extensions">4.9.4 Commonly Used Extensions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-and-additional-resources">4.9.5 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes full responsibility
+  for the final material.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
