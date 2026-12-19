@@ -443,6 +443,17 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complementary-computing-environments">Complementary Computing Environments</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-menu-bar">The Menu Bar</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-menu-commands">Context-Dependent Menu Commands</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-menus">Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-context-menus-vs-browser-context-menus">JupyterLab Context Menus vs. Browser Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-menus">Extensions and Menus</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolbars">4.2.2 Toolbars</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-notebook-toolbar">The Notebook Toolbar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cell-toolbar">The Cell Toolbar</a></li>
@@ -453,6 +464,7 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bars">The Activity Bars</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bar">The Activity Bar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-left-sidebar">The Left Sidebar</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#file-browser">File Browser</a></li>
@@ -1065,6 +1077,196 @@ ure is important when installing and configuring additional software. An integra
 <p>Remotely hosted resources such as nanoHUB and Google Colab complement these local environments and can be of great value if you do not have access to a computer you have set up your Jupyter Lab in.</p>
 </section>
 </section>
+</section>
+<section id="anatomy-of-the-jupyterlab-interface">
+<h2>4.2 Anatomy of the JupyterLab Interface<a class="headerlink" href="#anatomy-of-the-jupyterlab-interface" title="Link to this heading">#</a></h2>
+<p>JupyterLab provides a graphical interface for interacting with a computing environment. Although many users initially encounter JupyterLab as an application for working with Jupyter notebooks, it is a much broader interactive computing environment that supports notebooks, text editors, terminals, code consoles, file management tools, and a growing collection of extensions.</p>
+<p>JupyterLab provides a flexible workspace in which multiple documents and computational activities can be open simultaneously. The interface can be rearranged and customized to support different scientific computing workflows.</p>
+<p><img alt="image.png" src="../../../_images/attachment-308d02b7cd8e1842.png" /></p>
+<p><em>Figure: Major components of the JupyterLab interface.</em></p>
+<p>The JupyterLab interface can be divided into several functional components:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interface Component</p></th>
+<th class="head"><p>Primary Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Menu Bar</p></td>
+<td><p>Provides access to commands organized by function.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Context Menus</p></td>
+<td><p>Provide commands associated with selected objects or activities.</p></td>
+</tr>
+<tr class="row-even"><td><p>Toolbars</p></td>
+<td><p>Provide quick access to frequently used commands.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Left and Right Sidebars</p></td>
+<td><p>Provide access to navigation, management, inspection, and other supporting tools.</p></td>
+</tr>
+<tr class="row-even"><td><p>Main Work Area</p></td>
+<td><p>Contains open notebooks, terminals, editors, and other activities.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Launcher</p></td>
+<td><p>Provides a starting point for creating documents and launching activities.</p></td>
+</tr>
+<tr class="row-even"><td><p>Command Palette</p></td>
+<td><p>Provides a searchable interface for discovering and executing commands.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status Bar</p></td>
+<td><p>Displays information about the current activity and computing environment.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These components are not entirely independent of one another. For example, a command used to save a notebook may be accessible through the menu bar, a toolbar button, a keyboard shortcut, or the Command Palette. These are different ways of accessing the same underlying functionality.</p>
+<p><strong>An Extensible Interface</strong></p>
+<p>An important characteristic of JupyterLab is that its interface is extensible. Installing and enabling extensions can introduce additional interface elements, including:</p>
+<ul class="simple">
+<li><p>New menus and menu items</p></li>
+<li><p>Additional toolbar buttons</p></li>
+<li><p>New sidebar panels</p></li>
+<li><p>New document types and editors</p></li>
+<li><p>Additional commands and keyboard shortcuts</p></li>
+<li><p>New entries in the Launcher</p></li>
+<li><p>Additional status bar information</p></li>
+</ul>
+<p>Consequently, two installations of JupyterLab running the same version may have different interfaces because they have different extensions installed or have been configured differently.</p>
+<p>The appearance of JupyterLab may also change as new versions are released. The purpose of this section is to understand the organization and functionality of the interface rather than to memorize the precise location of every command or icon.</p>
+<section id="menus-and-context-menus">
+<h3>4.2.1 Menus and Context Menus<a class="headerlink" href="#menus-and-context-menus" title="Link to this heading">#</a></h3>
+<p>JupyterLab provides two principal types of menus: the menus located in the main menu bar and context menus associated with particular elements of the interface. Both provide access to JupyterLab commands, but they differ in how those commands are organized and presented to the user.</p>
+<section id="the-menu-bar">
+<h4>The Menu Bar<a class="headerlink" href="#the-menu-bar" title="Link to this heading">#</a></h4>
+<p>The menu bar is located at the top of the JupyterLab interface and organizes commands into categories according to their general purpose.</p>
+<p><img alt="image.png" src="../../../_images/attachment-6c58c83ff74451f6.png" /></p>
+<p><em>Figure: The main menu bar in JupyterLab.</em></p>
+<p>A standard JupyterLab installation typically includes the following menus:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Menu</p></th>
+<th class="head"><p>Primary Function</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>File</strong></p></td>
+<td><p>Managing files and documents</p></td>
+<td><p>Creating, opening, saving, and closing documents</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Edit</strong></p></td>
+<td><p>Modifying documents and their contents</p></td>
+<td><p>Copying, pasting, undoing changes, and manipulating notebook cells</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>View</strong></p></td>
+<td><p>Controlling the appearance and layout of JupyterLab</p></td>
+<td><p>Displaying sidebars, toolbars, and other interface components</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Run</strong></p></td>
+<td><p>Executing code</p></td>
+<td><p>Running individual notebook cells or an entire notebook</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Kernel</strong></p></td>
+<td><p>Managing computational kernels</p></td>
+<td><p>Interrupting execution, restarting, shutting down, and changing kernels</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Tabs</strong></p></td>
+<td><p>Navigating between open documents and activities</p></td>
+<td><p>Switching between notebooks, terminals, and text editors</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Settings</strong></p></td>
+<td><p>Configuring JupyterLab and its components</p></td>
+<td><p>Modifying themes, keyboard shortcuts, and extension settings</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Help</strong></p></td>
+<td><p>Accessing documentation and assistance</p></td>
+<td><p>Finding JupyterLab and kernel-related documentation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some menu entries also display the keyboard shortcuts associated with their commands. Exploring the menus can therefore help you discover both available commands and more efficient ways of accessing them.</p>
+</section>
+<section id="context-dependent-menu-commands">
+<h4>Context-Dependent Menu Commands<a class="headerlink" href="#context-dependent-menu-commands" title="Link to this heading">#</a></h4>
+<p>Although the menu bar remains accessible throughout a JupyterLab session, the commands available within its menus may depend on the currently active document or activity.</p>
+<p>For example, if you are working with a Jupyter notebook, commands associated with running cells and managing kernels will be available. If you switch to a text editor containing a Markdown file, there are no notebook cells to execute, and some of these commands will become unavailable.</p>
+<p>Commands that are not applicable to the current activity may appear grayed out or may not be displayed.</p>
+<p>This is an important characteristic of JupyterLab because multiple types of documents and computational activities can be open simultaneously. Before executing a command from the menu bar, you should be aware of which document or activity is currently active.</p>
+</section>
+<section id="context-menus">
+<h4>Context Menus<a class="headerlink" href="#context-menus" title="Link to this heading">#</a></h4>
+<p>A <strong>context menu</strong> is a menu containing commands relevant to a particular object or region of the interface. Context menus are typically accessed by right-clicking on an element.</p>
+<p>Unlike the main menu bar, which organizes commands into broad functional categories, a context menu provides direct access to operations appropriate to the object with which you are interacting.</p>
+<p><img alt="image.png" src="../../../_images/attachment-59bf8b02d25cb409.png" /></p>
+<p><em>Figure: Context menus provide different commands depending on the object with which the user is interacting.</em></p>
+<p>Examples of context menus include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interface Element</p></th>
+<th class="head"><p>Examples of Available Commands</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>File in the File Browser</p></td>
+<td><p>Open, rename, duplicate, download, delete, or open with a different application</p></td>
+</tr>
+<tr class="row-odd"><td><p>Directory in the File Browser</p></td>
+<td><p>Rename, delete, or copy its path</p></td>
+</tr>
+<tr class="row-even"><td><p>Notebook Cell</p></td>
+<td><p>Cut, copy, paste, or delete cells</p></td>
+</tr>
+<tr class="row-odd"><td><p>Document Tab</p></td>
+<td><p>Close the tab, close other tabs, or rearrange the work area</p></td>
+</tr>
+<tr class="row-even"><td><p>Sidebar Panel</p></td>
+<td><p>Move the panel to another region of the interface</p></td>
+</tr>
+<tr class="row-odd"><td><p>Text Editor</p></td>
+<td><p>Access commands associated with editing text</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The precise commands available depend on the object selected, the version of JupyterLab, and the extensions installed.</p>
+<p>Context menus are particularly useful when learning to use unfamiliar features or extensions. If you are unsure what operations can be performed on an object, right-clicking on it is often a good starting point.</p>
+</section>
+<section id="jupyterlab-context-menus-vs-browser-context-menus">
+<h4>JupyterLab Context Menus vs. Browser Context Menus<a class="headerlink" href="#jupyterlab-context-menus-vs-browser-context-menus" title="Link to this heading">#</a></h4>
+<p>Because JupyterLab runs within a web browser, there are two applications capable of providing context menus:</p>
+<ul class="simple">
+<li><p>JupyterLab</p></li>
+<li><p>The web browser displaying JupyterLab</p></li>
+</ul>
+<p>Normally, when you right-click within a region that provides a JupyterLab context menu, JupyterLab intercepts the action and displays its own context menu instead of the browser’s native context menu.</p>
+<p>You can access the browser’s native context menu by holding down the <code class="docutils literal notranslate"><span class="pre">Shift</span></code> key while right-clicking.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Menu Displayed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Right-click</p></td>
+<td><p>JupyterLab context menu, where available</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shift + right-click</p></td>
+<td><p>Web browser context menu</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This distinction can be useful when working with hyperlinks, images, and other web-based content displayed within JupyterLab.</p>
+</section>
+<section id="extensions-and-menus">
+<h4>Extensions and Menus<a class="headerlink" href="#extensions-and-menus" title="Link to this heading">#</a></h4>
+<p>JupyterLab extensions can introduce entirely new menus, add commands to existing menus, and modify context menus.</p>
+<p>For example, installing a Git extension may introduce menu commands associated with version control. Installing an AI extension such as Notebook Intelligence may introduce commands associated with interacting with an AI assistant.</p>
+<p>Thus, the menu system is also a means of discovering functionality introduced by newly installed extensions.</p>
+<p>For additional information, see <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">The JupyterLab Interface</a> in the official JupyterLab documentation.</p>
+</section>
+</section>
 <section id="toolbars">
 <h3>4.2.2 Toolbars<a class="headerlink" href="#toolbars" title="Link to this heading">#</a></h3>
 <p>A <strong>toolbar</strong> is a collection of graphical controls that provides quick access to frequently used commands and settings. Toolbars typically contain buttons, icons, drop-down menus, and other interactive controls.</p>
@@ -1143,8 +1345,7 @@ ure is important when installing and configuring additional software. An integra
 <section id="the-file-browser-toolbar">
 <h4>The File Browser Toolbar<a class="headerlink" href="#the-file-browser-toolbar" title="Link to this heading">#</a></h4>
 <p>The File Browser also has a toolbar containing controls associated with managing files and directories.</p>
-<!-- IMAGE PLACEHOLDER: Screenshot of the File Browser toolbar. -->
-<p><em>Figure: The toolbar associated with the JupyterLab File Browser.</em></p>
+<p><img alt="image.png" src="../../../_images/attachment-fcf2ca68e617c5bb.png" /></p>
 <p>Common File Browser toolbar controls include:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1208,9 +1409,6 @@ ure is important when installing and configuring additional software. An integra
 <h4>Discovering Toolbar Functionality<a class="headerlink" href="#discovering-toolbar-functionality" title="Link to this heading">#</a></h4>
 <p>Toolbar controls often use graphical icons rather than text labels. Although some icons are familiar, such as a floppy disk representing the Save command, others may be unfamiliar.</p>
 <p>Hovering the mouse pointer over a toolbar button without clicking will typically display a <strong>tooltip</strong>. A tooltip is a small informational message that identifies the control and may also display its associated keyboard shortcut.</p>
-<!-- IMAGE PLACEHOLDER: Screenshot of a tooltip displayed while hovering over a notebook toolbar button. -->
-<p><em>Figure: A tooltip identifying the function of a toolbar button.</em></p>
-<p>Tooltips provide a convenient way to explore unfamiliar toolbar controls without executing their commands.</p>
 </section>
 <section id="customizing-toolbars">
 <h4>Customizing Toolbars<a class="headerlink" href="#customizing-toolbars" title="Link to this heading">#</a></h4>
@@ -1227,14 +1425,10 @@ ure is important when installing and configuring additional software. An integra
 </section>
 <section id="left-and-right-sidebars">
 <h3>4.2.3 Left and Right Sidebars<a class="headerlink" href="#left-and-right-sidebars" title="Link to this heading">#</a></h3>
-<p>JupyterLab provides two sidebars, located on either side of the main work area. These sidebars provide access to tools that support navigation, file management, computational activities, and document inspection without requiring the user to leave the document they are working on.</p>
-<p>Both sidebars can be expanded, collapsed, resized, and customized. Although certain tools are initially associated with the left or right sidebar, their locations are not necessarily fixed.</p>
-<section id="the-activity-bar">
-<h4>The Activity Bar<a class="headerlink" href="#the-activity-bar" title="Link to this heading">#</a></h4>
-<p>The strip of icons typically located along the outer edge of each sidebar is called the <strong>Activity Bar</strong>. Each icon represents a tab that provides access to a particular tool or panel.</p>
-<p><img alt="image.png" src="../../../_images/attachment-61d94535240815f4.png" /></p>
-<p><em>Figure: The relationship between the Activity Bar, sidebar panel, and main work area.</em></p>
-<p>It is useful to distinguish between the following interface components:</p>
+<p>JupyterLab provides two sidebars, located on either side of the main work area. Associated with each sidebar is an <strong>Activity Bar</strong>, which contains icons that allow us to select the tools displayed within that sidebar.</p>
+<p>The Activity Bars and sidebars are distinct interface components. The Activity Bar provides access to the available tools, while the sidebar displays the panel associated with the selected tool.</p>
+<p><img alt="image.png" src="../../../_images/attachment-406451b4f229a044.png" /></p>
+<p><em>Figure: The left and right Activity Bars and their associated sidebar panels in JupyterLab.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Component</p></th>
@@ -1254,6 +1448,18 @@ ure is important when installing and configuring additional software. An integra
 </tbody>
 </table>
 </div>
+<section id="the-activity-bars">
+<h4>The Activity Bars<a class="headerlink" href="#the-activity-bars" title="Link to this heading">#</a></h4>
+<p>Each icon within an Activity Bar represents a selectable tab associated with a particular tool. Clicking an icon opens its associated sidebar panel, clicking another icon switches panels, and clicking the currently selected icon generally collapses the sidebar.</p>
+<p>When a sidebar is collapsed, its Activity Bar normally remains visible, allowing us to reopen the sidebar or select another tool.</p>
+<p>Hovering over an unfamiliar Activity Bar icon will typically display a tooltip identifying its function.</p>
+<p>&amp;&amp;&amp;&amp;&amp;</p>
+</section>
+<section id="the-activity-bar">
+<h4>The Activity Bar<a class="headerlink" href="#the-activity-bar" title="Link to this heading">#</a></h4>
+<p>The strip of icons typically located along the outer edge of each sidebar is called the <strong>Activity Bar</strong>. Each icon represents a tab that provides access to a particular tool or panel.</p>
+<p><img alt="image.png" src="../../../_images/attachment-61d94535240815f4.png" /></p>
+<p><em>Figure: The relationship between the Activity Bar, sidebar panel, and main work area.</em></p>
 <p>Clicking an icon in the Activity Bar opens its associated panel. Clicking a different icon switches to another panel, while clicking the currently active icon generally collapses the sidebar.</p>
 <p>As with toolbar buttons, hovering over an unfamiliar Activity Bar icon will typically display a tooltip identifying its function.</p>
 </section>
@@ -4936,6 +5142,17 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complementary-computing-environments">Complementary Computing Environments</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-menu-bar">The Menu Bar</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-menu-commands">Context-Dependent Menu Commands</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-menus">Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-context-menus-vs-browser-context-menus">JupyterLab Context Menus vs. Browser Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-menus">Extensions and Menus</a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#toolbars">4.2.2 Toolbars</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-notebook-toolbar">The Notebook Toolbar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cell-toolbar">The Cell Toolbar</a></li>
@@ -4946,6 +5163,7 @@ http://localhost:8889/?token=... :: /home/student/experiments
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bars">The Activity Bars</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bar">The Activity Bar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-left-sidebar">The Left Sidebar</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#file-browser">File Browser</a></li>
