@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>1.4 JupyterLab &#8212; 2027 Python for Scientists</title>
+    <title>Appendix 1.4: JupyterLab &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -184,7 +184,7 @@
 <li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.4 JupyterLab</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.4: JupyterLab</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -404,7 +404,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>1.4 JupyterLab</h1>
+    <h1>Appendix 1.4: JupyterLab</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -420,7 +420,6 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyter-server-and-backend">The Jupyter Server and Backend</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-computational-kernel">The Computational Kernel</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-between-components">Communication Between Components</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-technologies">Communication Technologies</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-python-environments">4.1.2 JupyterLab and Python Environments</a><ul class="nav section-nav flex-column">
@@ -437,6 +436,8 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-jupyterlab-instances">4.1.4 Local and Remote JupyterLab Instances</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterhub-and-multi-user-computing-environments">JupyterHub and Multi-User Computing Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#binder-and-repository-based-computing-environments">Binder and Repository-Based Computing Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remotely-hosted-jupyterlab-nanohub">Remotely Hosted JupyterLab: nanoHUB</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#google-colaboratory-colab">Google Colaboratory (Colab)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complementary-computing-environments">Complementary Computing Environments</a></li>
@@ -733,19 +734,17 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="jupyterlab">
-<h1>1.4 JupyterLab<a class="headerlink" href="#jupyterlab" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-4-jupyterlab">
+<h1>Appendix 1.4: JupyterLab<a class="headerlink" href="#appendix-1-4-jupyterlab" title="Link to this heading">#</a></h1>
 <section id="understanding-the-jupyterlab-architecture">
 <h2>4.1 Understanding the JupyterLab Architecture<a class="headerlink" href="#understanding-the-jupyterlab-architecture" title="Link to this heading">#</a></h2>
-<p>In Module 1.4, we introduced JupyterLab as an interactive environment for working with notebooks, Python programs, data files, and terminals. Although JupyterLab appears to be a single application running in our web browser, it consists of several software components that communicate with one another.</p>
-<p>Understanding how these components interact can help us configure our computing environments, install software in the appropriate locations, troubleshoot problems, and integrate additional computational tools into JupyterLab.</p>
+<p>In Module 1.4, we introduced JupyterLab as an interactive environment for working with notebooks, Python programs, data files, and terminals. Although JupyterLab appears to be a single application running in our web browser, it consists of several software components that communicate with one another. Understanding how these components interact can help us configure our computing environments, install software in the appropriate locations, troubleshoot problems, and integrate additional computational tools into JupyterLab.</p>
 <p><img alt="image.png" src="../../../_images/attachment-de9356ee0e493c0a.png" /></p>
 <p><em>Figure: Screenshot of Jupyter Lab Frontend</em></p>
 <section id="the-browser-jupyter-server-and-kernels">
 <h3>4.1.1 The Browser, Jupyter Server, and Kernels<a class="headerlink" href="#the-browser-jupyter-server-and-kernels" title="Link to this heading">#</a></h3>
-<p>JupyterLab utilizes a <strong>client-server architecture</strong> in which the graphical interface, the server managing computational resources, and the processes executing our programs are separate software components.</p>
-<p>Although these components may operate on the same computer, they perform different functions and communicate by exchanging messages.</p>
-<p><img alt="image.png" src="../../../_images/attachment-d2407155e6d3f526.png" /></p>
+<p>JupyterLab utilizes a <strong>client-server architecture</strong> in which the graphical interface, the server managing computational resources, and the processes executing our programs are separate software components. Although these components may operate on the same computer, they perform different functions and communicate by exchanging messages.</p>
+<p><img alt="image.png" src="../../../_images/attachment-1d55fe99940537ec.png" /></p>
 <p><em>Figure: The relationship between the web browser, Jupyter Server, computational kernels, and the underlying file system.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -812,27 +811,24 @@
 </section>
 <section id="communication-between-components">
 <h4>Communication Between Components<a class="headerlink" href="#communication-between-components" title="Link to this heading">#</a></h4>
-<p>When we execute a code cell in a Jupyter notebook, several operations occur:</p>
+<p>The frontend, Jupyter Server, and computational kernels communicate by exchanging messages. This allows the individual software components to perform their respective functions while providing the experience of working within a single integrated computing environment.</p>
+<p><img alt="image.png" src="../../../_images/attachment-815b33b92ed7b436.png" /></p>
+<p><em>Figure: Communication pathways and technologies connecting the JupyterLab frontend, Jupyter Server, launching terminal, computational kernel, and file system.</em></p>
+<p>To understand how these components interact, consider what happens when we execute a code cell in a Jupyter notebook:</p>
 <ol class="arabic simple">
 <li><p>The frontend sends an execution request to the Jupyter Server.</p></li>
 <li><p>The Jupyter Server passes the request to the associated kernel.</p></li>
-<li><p>The kernel executes the code and produces computational results.</p></li>
+<li><p>The kernel executes the code and generates computational results.</p></li>
 <li><p>The resulting output and status information are communicated back through the Jupyter Server.</p></li>
 <li><p>The frontend displays the output in the notebook.</p></li>
 </ol>
-</section>
-<section id="communication-technologies">
-<h4>Communication Technologies<a class="headerlink" href="#communication-technologies" title="Link to this heading">#</a></h4>
-<p>The frontend, Jupyter Server, and computational kernels communicate by exchanging messages. Different communication technologies are used depending on which components are interacting.</p>
-<p><img alt="image.png" src="../../../_images/attachment-b6b0fc2f96f40cfd.png" /></p>
-<p><em>Figure: Communication technologies connecting the JupyterLab frontend, Jupyter Server, and computational kernel.</em></p>
+<p>As illustrated in the figure above, different communication technologies are used depending on which components are exchanging messages:</p>
 <ul class="simple">
 <li><p><strong>HTTP</strong> supports conventional web requests between the browser and Jupyter Server, such as requesting or saving files.</p></li>
-<li><p><strong>WebSocket</strong> provides an ongoing, bidirectional communication channel between the browser and Jupyter Server, allowing execution requests and computational results to be exchanged as a program runs.</p></li>
+<li><p><strong>WebSocket</strong> provides an ongoing, bidirectional communication channel between the browser and Jupyter Server, allowing execution requests, computational results, and status information to be exchanged as a program runs.</p></li>
 <li><p><strong>ZeroMQ</strong> provides the messaging infrastructure used by the Jupyter Server to communicate with conventional computational kernels.</p></li>
 </ul>
-<p>We do not need to understand the implementation of these technologies to use JupyterLab. The important concept is that the individual components communicate by exchanging messages rather than operating as a single software process. This separation is fundamental to our ability to use different Python environments, integrate extensions into JupyterLab, and perform computations on remote computers while interacting with them through a local web browser.</p>
-<p>Additional information can be found in the <a class="reference external" href="https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html">Jupyter Architecture documentation</a>.</p>
+<p>We do not need to understand the implementation of these technologies to use JupyterLab. The important concept is that the individual components communicate by exchanging messages rather than operating as a single software process. Additional information can be found in the <a class="reference external" href="https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html">Jupyter Architecture documentation</a>.</p>
 </section>
 </section>
 <section id="jupyterlab-and-python-environments">
@@ -849,9 +845,7 @@
 </section>
 <section id="connecting-jupyterlab-to-python-environments">
 <h4>Connecting JupyterLab to Python Environments<a class="headerlink" href="#connecting-jupyterlab-to-python-environments" title="Link to this heading">#</a></h4>
-<p>Jupyter uses configuration information known as a <strong>kernel specification</strong>, or <strong>kernelspec</strong>, to determine how to launch a computational kernel.</p>
-<p>For a Python kernel, this information includes the location of the Python interpreter and the command used to start the kernel. Registering a kernel does not create another Python environment or copy its installed packages. It provides Jupyter with the information needed to access an existing environment.</p>
-<p>Multiple kernels can operate within the same Python environment while maintaining independent computational states.</p>
+<p>Jupyter uses configuration information known as a <strong>kernel specification</strong>, or <strong>kernelspec</strong>, to determine how to launch a computational kernel. For a Python kernel, this information includes the location of the Python interpreter and the command used to start the kernel. Registering a kernel does not create another Python environment or copy its installed packages. It provides Jupyter with the information needed to access an existing environment. Multiple kernels can operate within the same Python environment while maintaining independent computational states.</p>
 <p>We will examine how to register, inspect, and remove kernel specifications in Section 4.5.</p>
 </section>
 <section id="determining-where-software-should-be-installed">
@@ -896,21 +890,27 @@
 </section>
 <section id="advantages-of-a-dedicated-jupyterlab-environment">
 <h4>Advantages of a Dedicated JupyterLab Environment<a class="headerlink" href="#advantages-of-a-dedicated-jupyterlab-environment" title="Link to this heading">#</a></h4>
+<p>Although we have chosen to install JupyterLab in a dedicated Conda environment, this is not a requirement. An alternative approach is to install JupyterLab directly into the same environment as the scientific packages we intend to use. This is often the simpler approach when working on a single project or performing a specific computational task, as it avoids the need to maintain separate environments and register additional kernels.</p>
+<p>However, as we begin working on multiple scientific projects, we may encounter different software requirements, Python versions, and package dependencies. If we install JupyterLab separately into each of our computational environments, we may also need to install, configure, and maintain its extensions independently within each environment.</p>
+<p>By separating the software that provides our computing interface from the software that performs our scientific computations, we can manage these two aspects of our computing environment more independently.</p>
 <p>Maintaining JupyterLab in a dedicated environment provides several advantages:</p>
 <ul class="simple">
 <li><p>Different scientific projects can use different versions of Python and scientific packages.</p></li>
 <li><p>Scientific computing environments can be created, modified, and removed independently of JupyterLab.</p></li>
+<li><p>A single JupyterLab installation can provide access to multiple scientific computing environments.</p></li>
 <li><p>JupyterLab extensions can be installed and updated without unnecessarily modifying scientific computing environments.</p></li>
 <li><p>Software dependency conflicts can often be isolated within individual environments.</p></li>
 <li><p>The JupyterLab environment can be recreated without reinstalling the scientific software associated with our projects.</p></li>
 </ul>
-<p>This separation is particularly valuable as we extend JupyterLab with additional functionality. Although it does not eliminate all compatibility issues, it gives us greater control over both the software providing our computing interface and the software performing our scientific computations.</p>
+<p>Although this approach requires some additional configuration, it becomes particularly valuable as we develop multiple scientific projects and extend JupyterLab with additional functionality. It does not eliminate all compatibility issues, but it gives us greater control over both the software providing our computing interface and the software performing our scientific computations.</p>
+<p>Our objective in this course is not simply to establish a computing environment that works for a particular assignment, but to develop an understanding of how scientific computing environments can be organized, maintained, adapted, and extended as our computational needs evolve.</p>
 </section>
 </section>
 <section id="understanding-jupyterlab-extensions">
 <h3>4.1.3 Understanding JupyterLab Extensions<a class="headerlink" href="#understanding-jupyterlab-extensions" title="Link to this heading">#</a></h3>
-<p>One of the distinguishing characteristics of JupyterLab is its extensible architecture. Extensions allow us to introduce additional functionality, customize the graphical interface, and integrate JupyterLab with other software and services.</p>
-<p>Much of the standard JupyterLab application is itself implemented through extensions and plugins. Third-party developers can utilize this same architecture to introduce additional capabilities.</p>
+<p>One of the distinguishing characteristics of JupyterLab is its extensible architecture. We can extend the capabilities of both the JupyterLab frontend running in our web browser and the Jupyter Server providing backend services. These are referred to as <strong>frontend extensions</strong> and <strong>server extensions</strong>, respectively. Many JupyterLab integrations utilize both, providing additional backend functionality along with graphical tools through which we can access that functionality.</p>
+<p>Within the JupyterLab frontend, an extension is a software package containing one or more <strong>plugins</strong>. A plugin is an individual software component that provides a particular feature or service. An extension may contain several related plugins that work together to provide a more comprehensive set of capabilities.</p>
+<p>Much of the standard JupyterLab interface, including the file browser, menu system, and notebook editor, is itself implemented using plugins. Third-party developers can utilize this same architecture to introduce additional capabilities without modifying the core JupyterLab application.</p>
 <p>Extensions can provide functionality such as:</p>
 <ul class="simple">
 <li><p>Additional sidebar panels, menus, and commands.</p></li>
@@ -923,13 +923,14 @@
 </ul>
 <section id="frontend-and-server-extensions">
 <h4>Frontend and Server Extensions<a class="headerlink" href="#frontend-and-server-extensions" title="Link to this heading">#</a></h4>
-<p>Extensions can introduce functionality into different components of the JupyterLab architecture.</p>
-<p><strong>Frontend extensions</strong> extend the JupyterLab application running in our web browser. They can introduce graphical tools, modify the appearance of the interface, and provide additional ways of interacting with computational resources.</p>
-<p><strong>Server extensions</strong> extend the functionality of the Jupyter Server. They can provide additional services, interact with software running on the host computer, and facilitate communication with external services.</p>
-<p>Some integrations contain both frontend and server extensions.</p>
+<p>Understanding the distinction between frontend and server extensions requires us to consider where the additional functionality is implemented within the JupyterLab architecture.</p>
+<p><strong>Frontend extensions</strong> extend the capabilities of the JupyterLab application running in our web browser. They can modify the appearance of the graphical interface, introduce new graphical tools, enhance existing tools, and provide additional ways of interacting with computational resources.</p>
+<p><strong>Server extensions</strong> extend the capabilities of the Jupyter Server. They can introduce additional backend services, interact with software and resources on the host computer, and facilitate communication with external applications and services.</p>
+<p>Some extensions operate entirely within the frontend, while others extend only the server. Many integrations, however, require both components working together, as illustrated below.</p>
 <p><img alt="image.png" src="../../../_images/attachment-cc537b37955b4cba.png" /></p>
-<p><em>Figure: An example of a JupyterLab integration containing both frontend and server extensions.</em></p>
-<p>For example, a Git integration can provide a graphical sidebar within JupyterLab while utilizing server-side software to perform Git operations on repositories located within the file system.</p>
+<p><em>Figure: A JupyterLab integration utilizing both frontend and server extensions. The frontend extends the capabilities of the graphical interface, while the server extension provides additional backend services and access to other software and resources.</em></p>
+<p>Consider, for example, the integration of Git into JupyterLab. A frontend extension can introduce a Git sidebar containing graphical tools for examining changes to files, staging changes, and creating commits. A corresponding server extension can interact with the Git software installed on the host computer to perform these operations on repositories located within the file system.</p>
+<p>From the user’s perspective, these capabilities appear to be part of a single integrated application. However, the graphical interface and the backend functionality are implemented within different components of the JupyterLab architecture.</p>
 </section>
 <section id="integrating-jupyterlab-with-other-software">
 <h4>Integrating JupyterLab with Other Software<a class="headerlink" href="#integrating-jupyterlab-with-other-software" title="Link to this heading">#</a></h4>
@@ -959,14 +960,11 @@
 </tbody>
 </table>
 </div>
-<p>For example, when we use a Git extension to manage a repository, we are working with the same Git repository that we could manage using commands in a terminal.</p>
-<p>Similarly, an AI extension may provide an interface for communicating with a remotely hosted AI service or a locally hosted AI model. The extension itself does not necessarily perform the AI computation.</p>
+<p>For example, when we use a Git extension to manage a repository, we are working with the same Git repository that we could manage using commands in a terminal. Similarly, an AI extension may provide an interface for communicating with a remotely hosted AI service or a locally hosted AI model. The extension itself does not necessarily perform the AI computation.</p>
 </section>
 <section id="integrations-that-require-computational-packages">
 <h4>Integrations That Require Computational Packages<a class="headerlink" href="#integrations-that-require-computational-packages" title="Link to this heading">#</a></h4>
-<p>Some integrations require software within both the JupyterLab environment and the computational environment associated with a kernel.</p>
-<p>Interactive widgets provide a useful example. A widget may provide a graphical slider, button, or other control within a notebook that allows the user to interact with Python code.</p>
-<p>For our separate JupyterLab and computational environments, widget functionality involves the following packages:</p>
+<p>Some integrations require software within both the JupyterLab environment and the computational environment associated with a kernel. Interactive widgets provide a useful example. A widget may provide a graphical slider, button, or other control within a notebook that allows the user to interact with Python code. For our separate JupyterLab and computational environments, widget functionality involves the following packages:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Package</p></th>
@@ -986,30 +984,51 @@
 </tbody>
 </table>
 </div>
-<p>When a user adjusts a slider, the graphical interface can communicate the change to the computational kernel, allowing Python code to respond to that change.</p>
-<p>This illustrates why understanding the JupyterLab architecture is important when installing and configuring additional software. An integration may involve the frontend, the Jupyter Server, the computational kernel, or a combination of these components.</p>
-<p>We will examine how to find, install, configure, update, and troubleshoot JupyterLab extensions in Section 4.7.</p>
-<p>Additional information can be found in the <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/extensions.html">JupyterLab Extensions documentation</a>.</p>
+<p>When a user adjusts a slider, the graphical interface can communicate the change to the computational kernel, allowing Python code to respond to that change. This illustrates why understanding the JupyterLab architect
+ure is important when installing and configuring additional software. An integration may involve the frontend, the Jupyter Server, the computational kernel, or a combination of these components. We will examine how to find, install, configure, update, and troubleshoot JupyterLab extensions in Section 4.7.</p>
 </section>
 </section>
 <section id="local-and-remote-jupyterlab-instances">
 <h3>4.1.4 Local and Remote JupyterLab Instances<a class="headerlink" href="#local-and-remote-jupyterlab-instances" title="Link to this heading">#</a></h3>
-<p>Because JupyterLab utilizes a client-server architecture, the computer displaying the graphical interface does not necessarily need to be the computer performing the computations.</p>
-<p>In a local installation, such as the one we have developed for this course, the Jupyter Server and computational kernels operate on our personal computer. In a remote installation, we access a Jupyter Server running on another computer through our local web browser.</p>
+<p>Because JupyterLab utilizes a client-server architecture, the computer displaying the graphical interface does not necessarily need to be the computer performing the computations. In a local installation, such as the one we have developed for this course, the Jupyter Server and computational kernels operate on our personal computer. In a remote installation, we access a Jupyter Server running on another computer through our local web browser.</p>
 <p><img alt="image.png" src="../../../_images/attachment-18f9e262e082ed63.png" /></p>
 <p><em>Figure: Comparison of local and remotely hosted JupyterLab installations.</em></p>
+<p>Jupyter Books can be configured to provide direct access to remotely hosted computational environments through <strong>launch buttons</strong>, identified by the rocket icon in the toolbar of the published book. These buttons allow readers to move from viewing static course materials to interacting with live computational notebooks. Depending on how the book is configured, readers may be provided with launch options for services such as nanoHUB, JupyterHub, Binder, or Google Colab.</p>
+<section id="jupyterhub-and-multi-user-computing-environments">
+<h4>JupyterHub and Multi-User Computing Environments<a class="headerlink" href="#jupyterhub-and-multi-user-computing-environments" title="Link to this heading">#</a></h4>
+<p>While we can configure a Jupyter Server on a remote computer for our own personal use, organizations frequently need to provide computational resources to multiple users. <a class="reference external" href="https://jupyterhub.readthedocs.io/">JupyterHub</a> is an open-source software system developed to manage multiple Jupyter Servers on shared computing infrastructure. Rather than having each user manually start a Jupyter Server, JupyterHub manages user access, launches individual servers, and connects users to their computing environments through their web browsers.</p>
+<p><img alt="image.png" src="../../../_images/attachment-c3bec56c82517f8b.png" /></p>
+<p><em>Figure: JupyterHub managing individual Jupyter Servers for multiple users accessing shared computing infrastructure through their web browsers.</em></p>
+<p>JupyterHub can be deployed by universities, research laboratories, and other organizations to provide computing environments containing software and resources appropriate for particular courses or research projects. An advantage of this approach is that an instructor or system administrator can configure computational environments in advance, allowing multiple users to access consistent collections of scientific software without having to install and configure the software on their personal computers.</p>
+<p>The software available to users, their ability to install additional packages and extensions, the computational resources allocated to them, and the persistence of their files depend on how the particular JupyterHub installation is configured.</p>
+</section>
+<section id="binder-and-repository-based-computing-environments">
+<h4>Binder and Repository-Based Computing Environments<a class="headerlink" href="#binder-and-repository-based-computing-environments" title="Link to this heading">#</a></h4>
+<p>Although this course provides access to a preconfigured JupyterLab environment hosted on nanoHUB, <a class="reference external" href="https://jupyter.org/binder">Binder</a> provides an alternative approach to remotely hosted scientific computing by allowing computational environments to be created from software repositories, such as those hosted on GitHub. A repository can contain Jupyter notebooks, Python programs, data files, and configuration files that describe the software required to execute its contents. These configuration files can include a Conda <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> file or a pip <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> file.</p>
+<p>When a user launches a repository through Binder, the Binder infrastructure builds or retrieves an environment containing the specified software and launches a Jupyter session in which the repository’s contents can be accessed and executed.</p>
+<p><img alt="image.png" src="../../../_images/attachment-fc0b49863bb46723.png" /></p>
+<p><em>Figure: Binder uses the contents and environment specifications of a software repository to provide an executable computing environment accessible through a web browser.</em></p>
+<p><a class="reference external" href="https://mybinder.org/">MyBinder</a> is a free public service that provides access to this technology. Many published Jupyter Books, scientific publications, and GitHub repositories provide Binder launch links, allowing readers to interact with computational materials without installing the required software on their personal computers. This approach is particularly valuable for reproducible science because the software requirements associated with a computational project can be distributed alongside its code and data.</p>
+<p>However, public MyBinder sessions are temporary and subject to computational resource limitations. Users should download modified notebooks and other files they wish to retain before their session terminates. Binder is particularly useful for exploring computational materials and reproducing scientific calculations, rather than maintaining a persistent personal computing environment.</p>
+</section>
 <section id="remotely-hosted-jupyterlab-nanohub">
 <h4>Remotely Hosted JupyterLab: nanoHUB<a class="headerlink" href="#remotely-hosted-jupyterlab-nanohub" title="Link to this heading">#</a></h4>
-<p><a class="reference external" href="https://nanohub.org/">nanoHUB</a>, developed at Purdue University, provides access to remotely hosted scientific computing tools and resources.</p>
-<p>A JupyterLab environment developed for an earlier offering of this course is available through <a class="reference external" href="https://nanohub.org/tools/py4sci">Py4Sci on nanoHUB</a>. Our Jupyter Book also provides integration with nanoHUB, allowing us to access supported interactive computing resources directly from the published course materials.</p>
-<p>The nanoHUB environment provides access to preinstalled scientific Python packages, including specialized packages such as RDKit for cheminformatics. This allows students to work with these packages without having to install and configure them individually.</p>
-<p>An important advantage of this resource is that students can continue working on course activities from another computer when they do not have access to their personal computing environment.</p>
+<p><a class="reference external" href="https://nanohub.org/">nanoHUB</a>, developed at Purdue University with support from the National Science Foundation (NSF), is an online platform supporting computational science, research, education, and collaboration. It provides access to remotely hosted scientific software, simulation tools, computational resources, and educational materials across a variety of scientific and engineering disciplines.</p>
+<p>Applications published on nanoHUB are referred to as <strong>tools</strong>. Students can create free nanoHUB accounts and access a wide range of scientific computing tools through their web browsers without having to install the software on their personal computers.</p>
+<p>A JupyterLab environment developed for an earlier offering of this course is available through <a class="reference external" href="https://nanohub.org/tools/py4sci">Py4Sci on nanoHUB</a>. Our Jupyter Book is configured with a JupyterHub launch option that connects readers to nanoHUB. This option is accessible through the rocket icon in the toolbar of the published book.</p>
+<p><img alt="image.png" src="../../../_images/attachment-7c71d0f287680b33.png" /></p>
+<p><em>Figure: The JupyterHub launch option in our Jupyter Book provides access to the Py4Sci computing environment hosted on nanoHUB.</em></p>
+<p>The Py4Sci environment provides access to preinstalled scientific Python packages. Although our locally installed JupyterLab environment remains the primary computing environment for this course, nanoHUB provides a valuable complementary resource. Students can continue working on course activities from another computer when they do not have access to their personal computing environment.</p>
 </section>
 <section id="google-colaboratory-colab">
 <h4>Google Colaboratory (Colab)<a class="headerlink" href="#google-colaboratory-colab" title="Link to this heading">#</a></h4>
-<p><a class="reference external" href="https://colab.research.google.com/">Google Colaboratory</a>, commonly referred to as Google Colab, is another platform for working with Jupyter notebooks using remotely hosted computational resources. Google Colab is available to UA Little Rock students.</p>
-<p>Unlike nanoHUB’s Py4Sci environment, Colab does not provide the standard JupyterLab interface. Instead, it provides its own notebook-oriented interface and integrates with services such as Google Drive.</p>
-<p>Colab provides a collection of commonly used Python packages. However, specialized scientific packages that are not included in its default environment may need to be installed each time a new computational runtime is created. In contrast, the Py4Sci environment on nanoHUB has been preconfigured with packages supporting our course activities.</p>
+<p>Google Colaboratory can be integrated directly into Google Drive as a Google Drive app. If Colaboratory is not already available in your Google Drive, visit the <a class="reference external" href="https://workspace.google.com/marketplace/">Google Workspace Marketplace</a>, search for <a class="reference external" href="https://workspace.google.com/marketplace/app/colaboratory/1014160490159">Colaboratory</a>, and install the app.</p>
+<p>Once installed you can simply move a Jupyter notebook to a Google Drive folder and open it in Colab. You can also create new notebooks by navigating to the folder in Google Drive where you wish to create a notebook and select <strong>New → More → Google Colaboratory</strong>. You can also access this menu by right-clicking an empty area within the folder.</p>
+<p>The resulting Jupyter notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> file) is stored in Google Drive, while code execution takes place in a computational environment hosted by Google.</p>
+<p>Google Colab is available to UA Little Rock students. Unlike nanoHUB’s Py4Sci environment, Colab does not provide the standard JupyterLab interface. Instead, it provides its own notebook-oriented interface and integrates with services such as Google Drive.</p>
+<p><img alt="image.png" src="../../../_images/attachment-e467b81f62655059.png" /></p>
+<p><em>figure: Top image shows jupyter notebook files that were uploaded to a Google Drive Folder and the bottom shows the Google Colab interface for the selected folder on molecular similarity</em></p>
+<p>Colab provides a collection of commonly used Python packages. However, specialized scientific packages that are not included in its default environment may need to be installed each time a new computational runtime is created. In contrast, the Py4Sci environment on nanoHUB has been preconfigured with packages supporting our course activities. None-the-less, this means you can run Jupyter Notebooks from your Google Drive extension.</p>
 </section>
 <section id="complementary-computing-environments">
 <h4>Complementary Computing Environments<a class="headerlink" href="#complementary-computing-environments" title="Link to this heading">#</a></h4>
@@ -1052,7 +1071,7 @@
 </table>
 </div>
 <p>One of the objectives of this course is to develop the skills needed to create, configure, extend, and maintain our own scientific computing environments. Consequently, our locally installed JupyterLab environments will serve as our primary computing platforms.</p>
-<p>Remotely hosted resources such as nanoHUB and Google Colab complement these local environments by providing additional flexibility, accessibility, and computational capabilities.</p>
+<p>Remotely hosted resources such as nanoHUB and Google Colab complement these local environments and can be of great value if you do not have access to a computer you have set up your Jupyter Lab in.</p>
 </section>
 </section>
 </section>
@@ -5093,7 +5112,6 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-jupyter-server-and-backend">The Jupyter Server and Backend</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-computational-kernel">The Computational Kernel</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-between-components">Communication Between Components</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#communication-technologies">Communication Technologies</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-and-python-environments">4.1.2 JupyterLab and Python Environments</a><ul class="nav section-nav flex-column">
@@ -5110,6 +5128,8 @@ http://localhost:8889/?token=... :: /home/student/experiments
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-jupyterlab-instances">4.1.4 Local and Remote JupyterLab Instances</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterhub-and-multi-user-computing-environments">JupyterHub and Multi-User Computing Environments</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#binder-and-repository-based-computing-environments">Binder and Repository-Based Computing Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#remotely-hosted-jupyterlab-nanohub">Remotely Hosted JupyterLab: nanoHUB</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#google-colaboratory-colab">Google Colaboratory (Colab)</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complementary-computing-environments">Complementary Computing Environments</a></li>
