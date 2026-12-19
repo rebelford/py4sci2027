@@ -739,11 +739,13 @@
 <h2>4.1 Understanding the JupyterLab Architecture<a class="headerlink" href="#understanding-the-jupyterlab-architecture" title="Link to this heading">#</a></h2>
 <p>In Module 1.4, we introduced JupyterLab as an interactive environment for working with notebooks, Python programs, data files, and terminals. Although JupyterLab appears to be a single application running in our web browser, it consists of several software components that communicate with one another.</p>
 <p>Understanding how these components interact can help us configure our computing environments, install software in the appropriate locations, troubleshoot problems, and integrate additional computational tools into JupyterLab.</p>
+<p><img alt="image.png" src="../../../_images/attachment-de9356ee0e493c0a.png" /></p>
+<p><em>Figure: Screenshot of Jupyter Lab Frontend</em></p>
 <section id="the-browser-jupyter-server-and-kernels">
 <h3>4.1.1 The Browser, Jupyter Server, and Kernels<a class="headerlink" href="#the-browser-jupyter-server-and-kernels" title="Link to this heading">#</a></h3>
 <p>JupyterLab utilizes a <strong>client-server architecture</strong> in which the graphical interface, the server managing computational resources, and the processes executing our programs are separate software components.</p>
 <p>Although these components may operate on the same computer, they perform different functions and communicate by exchanging messages.</p>
-<p><img alt="image.png" src="../../../_images/attachment-59c69e4143cdf35f.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-d2407155e6d3f526.png" /></p>
 <p><em>Figure: The relationship between the web browser, Jupyter Server, computational kernels, and the underlying file system.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -768,12 +770,19 @@
 <h4>The Web Browser and Frontend<a class="headerlink" href="#the-web-browser-and-frontend" title="Link to this heading">#</a></h4>
 <p>The graphical interface we interact with in our web browser is commonly referred to as the <strong>frontend</strong>. It includes the menus, toolbars, sidebars, notebook editors, file browser, and other graphical tools that allow us to interact with JupyterLab.</p>
 <p>The JupyterLab frontend is implemented using web technologies such as JavaScript, TypeScript, HTML, and CSS. When we interact with the interface, some operations are performed directly within the browser, while others require communication with the Jupyter Server.</p>
-<p>For example, rearranging panels within the graphical interface does not require executing Python code. However, executing a Python code cell requires communication with a computational kernel through the Jupyter Server.</p>
+<p>For example, rearranging panels within the graphical interface does not require executing Python code. However, saving a notebook to the file system or executing a Python code cell requires communication with components of the backend.</p>
 </section>
 <section id="the-jupyter-server-and-backend">
 <h4>The Jupyter Server and Backend<a class="headerlink" href="#the-jupyter-server-and-backend" title="Link to this heading">#</a></h4>
-<p>The term <strong>backend</strong> refers to software components that provide functionality behind the graphical interface. The Jupyter Server is a central component of the JupyterLab backend.</p>
-<p>The Jupyter Server provides services that include:</p>
+<p>The term <strong>backend</strong> refers to the software components that provide functionality behind the graphical interface. The Jupyter Server is a central component of the JupyterLab backend.</p>
+<p>When we activate our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment and execute the command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<p>we are launching a Jupyter Server configured to provide the JupyterLab interface. The server starts listening for connections on a network port, typically port 8888. Depending on the operating system and its configuration, JupyterLab may automatically open the interface in our default web browser.</p>
+<p>In our WSL environment, where the Jupyter Server runs within Ubuntu and our web browser typically runs within Windows, we may need to manually open the browser and navigate to <code class="docutils literal notranslate"><span class="pre">http://localhost:8888/lab</span></code> or use the URL provided in the terminal.</p>
+<p>Unlike many of the Linux commands we examined earlier, <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">lab</span></code> does not complete its execution and immediately return us to the command prompt. Instead, the Jupyter Server continues to run as a <strong>foreground process</strong> within the terminal session from which it was launched. If we need to execute additional shell commands, we can open another terminal or terminal tab.</p>
+<p>Once running, the Jupyter Server provides services that include:</p>
 <ul class="simple">
 <li><p>Reading and saving files.</p></li>
 <li><p>Starting, connecting to, and shutting down kernels.</p></li>
@@ -782,11 +791,22 @@
 <li><p>Managing authentication and access to resources.</p></li>
 <li><p>Providing additional functionality through server extensions.</p></li>
 </ul>
-<p>The Jupyter Server does not normally execute the Python code contained in our notebook cells. Instead, it communicates with the kernel responsible for executing that code.</p>
+<p>Although most of these operations occur behind the graphical interface, we can observe some of them by examining the messages displayed in the terminal from which we launched JupyterLab. These messages, commonly referred to as <strong>server logs</strong>, provide information about the activities of the Jupyter Server while we interact with the frontend in our browser.</p>
+<p><img alt="image.png" src="../../../_images/attachment-24d44ae914a9412d.png" /></p>
+<p><em>Figure: Jupyter Server log messages displayed in the launching terminal, showing communication with a computational kernel and the periodic saving of a notebook to the file system.</em></p>
+<p>In the above figure, we can observe several aspects of the operation of the Jupyter Server:</p>
+<ul class="simple">
+<li><p><strong>Connecting to kernel:</strong> The server is establishing communication with a computational kernel, which is identified by a unique identifier.</p></li>
+<li><p><strong>Adapting from protocol version 5.3 to 5.4:</strong> The server is handling differences between versions of the Jupyter messaging protocol used by the communicating components.</p></li>
+<li><p><strong>Saving file:</strong> The server is writing the contents of a Jupyter notebook to the file system. The regularly spaced messages illustrate JupyterLab’s automatic saving mechanism.</p></li>
+</ul>
+<p>The server logs can also contain warnings and errors that may not be visible within the graphical interface. Examining these messages can be particularly useful when troubleshooting problems involving kernels, extensions, file access, or server connections.</p>
+<p>Because the Jupyter Server operates independently of the web browser, closing the browser does not normally shut down the server or its running computational kernels. We can reconnect to an existing server by opening another browser tab and navigating to its URL.</p>
+<p>We can also run multiple Jupyter Servers simultaneously by launching them from separate terminal sessions. Each server operates as an independent process and normally listens on a different network port. However, a single Jupyter Server can manage multiple notebooks and computational kernels, and we do not need to launch a new server for each notebook.</p>
 </section>
 <section id="the-computational-kernel">
 <h4>The Computational Kernel<a class="headerlink" href="#the-computational-kernel" title="Link to this heading">#</a></h4>
-<p>A <strong>kernel</strong> is an independent computational process that executes code in a particular programming language. In this course, we primarily use Python kernels provided by the <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> package, although Jupyter also supports kernels for other programming languages, such as Julia and R.</p>
+<p>A <strong>kernel</strong> is an independent computational process that executes code in a particular programming language. In this course, we primarily use Python kernels provided by the <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> package, although Jupyter also supports kernels for other programming languages.</p>
 <p>A Python kernel maintains the computational state of a running session, including variables, imported modules, defined functions, and datasets loaded into memory.</p>
 <p>A single Jupyter Server can manage multiple kernels simultaneously. These kernels may use the same Python environment, different Python environments, or even different programming languages. Separate kernel processes maintain independent computational states, although multiple documents or interfaces can connect to and share the same kernel.</p>
 </section>
@@ -811,8 +831,7 @@
 <li><p><strong>WebSocket</strong> provides an ongoing, bidirectional communication channel between the browser and Jupyter Server, allowing execution requests and computational results to be exchanged as a program runs.</p></li>
 <li><p><strong>ZeroMQ</strong> provides the messaging infrastructure used by the Jupyter Server to communicate with conventional computational kernels.</p></li>
 </ul>
-<p>We do not need to understand the implementation of these technologies to use JupyterLab. The important concept is that the individual components communicate by exchanging messages rather than operating as a single software process.</p>
-<p>This separation is fundamental to our ability to use different Python environments, integrate extensions into JupyterLab, and perform computations on remote computers while interacting with them through a local web browser.</p>
+<p>We do not need to understand the implementation of these technologies to use JupyterLab. The important concept is that the individual components communicate by exchanging messages rather than operating as a single software process. This separation is fundamental to our ability to use different Python environments, integrate extensions into JupyterLab, and perform computations on remote computers while interacting with them through a local web browser.</p>
 <p>Additional information can be found in the <a class="reference external" href="https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html">Jupyter Architecture documentation</a>.</p>
 </section>
 </section>
@@ -4581,8 +4600,10 @@ jupyter<span class="w"> </span>lab
 <li><p>Shut down the Jupyter server when it is no longer needed.</p></li>
 </ol>
 <p>The Jupyter server can remain running even when no browser is connected to it. Similarly, kernels managed by the server may continue executing computations after their associated browser tabs have been closed.</p>
-<img class="interactive-figure-proxy" src="../../../_static/interactive/jupyter-server-lifecycle-proxy.png" alt="Jupyter Server Lifecycle" width="100%" />
-<iframe class="interactive-figure" src="../../../_static/interactive/jupyter-server-lifecycle.html" width="100%" height="450" style="border: none;" title="Interactive Jupyter Server Lifecycle"></iframe>
+<div class="interactive-figure-proxy">
+<p><img alt="Jupyter Server Lifecycle" src="../../../_images/jupyter-server-lifecycle-proxy.png" /></p>
+</div>
+<iframe class="interactive-figure" src="../../../_static/interactive/jupyter-server-lifecycle.html" width="100%" height="450" style="border: none;"></iframe>
 <p><em>Figure: Closing a web browser disconnects the user interface but does not normally terminate the Jupyter server or its running kernels.</em></p>
 </section>
 <section id="identifying-running-jupyter-servers">
