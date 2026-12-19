@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupyter server lifecycle</title>
+<style>
+:root {color-scheme:light dark; font-family:system-ui,sans-serif; color:light-dark(#243041,#edf2f7);}
+* {box-sizing:border-box;}
+body {margin:0;padding:12px;}
+figure {margin:0 auto;max-width:660px;}
+.controls {display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;}
+button {font:inherit;font-size:14px;cursor:pointer;border:1px solid #8b95a3;border-radius:6px;padding:8px 12px;background:transparent;color:inherit;}
+button[aria-pressed="true"] {background:#315c87;border-color:#315c87;color:white;}
+button:focus-visible {outline:3px solid #cb9a38;outline-offset:2px;}
+svg {display:block;width:100%;height:auto;max-height:300px;}
+.node {stroke:#6d7b8a;stroke-width:1.1;fill:#8995a00c;}
+.live {fill:#32966a17;stroke:#32966a;}
+.connected {fill:#337ab516;stroke:#5485b6;}
+.inactive {fill:#8995a009;stroke:#999;}
+.link {fill:none;stroke:#5485b6;stroke-width:1.8;}
+.disconnected {stroke:#999;stroke-dasharray:5 4;}
+.label {font-weight:650;font-size:14px;fill:currentColor;text-anchor:middle;}
+.detail {font-size:11px;fill:currentColor;text-anchor:middle;}
+.active-text {fill:light-dark(#207647,#7adeaa);}
+.inactive-text {fill:light-dark(#676f7a,#aeb7c2);}
+#explanation {font-size:14px;margin:9px 0;min-height:3em;line-height:1.5;}
+figcaption {font-size:12px;line-height:1.4;color:light-dark(#566375,#aeb7c2);}
+</style>
+</head>
+<body>
+<figure>
+ <div class="controls" role="group" aria-label="Choose a server state">
+  <button type="button" data-state="connected" aria-pressed="true">Connected</button>
+  <button type="button" data-state="closed" aria-pressed="false">Browser closed</button>
+  <button type="button" data-state="stopped" aria-pressed="false">Server stopped</button>
+ </div>
+ <svg viewBox="0 0 420 249" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Jupyter server lifecycle</title>
+  <desc id="diagram-desc">The browser, server, Python kernel and terminal are active.</desc>
+  <rect id="browser" class="node connected" x="113" y="6" width="194" height="55" rx="7"/>
+  <text class="label" x="210" y="27">Web Browser</text>
+  <text id="browser-status" class="detail active-text" x="210" y="47">Connected</text>
+  <path id="browser-link" class="link" d="M210 61 V96"/>
+  <rect class="node" x="20" y="91" width="380" height="151" rx="8"/>
+  <text class="label" x="210" y="109">Host computer</text>
+  <rect id="server" class="node live" x="34" y="120" width="352" height="46" rx="6"/>
+  <text class="label" x="210" y="138">Jupyter Server</text>
+  <text id="server-status" class="detail active-text" x="210" y="154">Running — port 8888</text>
+  <path id="kernel-link" class="link" d="M121 166 V188"/>
+  <path id="terminal-link" class="link" d="M299 166 V188"/>
+  <rect id="kernel" class="node live" x="34" y="188" width="174" height="42" rx="6"/>
+  <text class="label" x="121" y="205">Python Kernel</text>
+  <text id="kernel-status" class="detail active-text" x="121" y="221">Running</text>
+  <rect id="terminal" class="node live" x="212" y="188" width="174" height="42" rx="6"/>
+  <text class="label" x="299" y="205">Terminal</text>
+  <text id="terminal-status" class="detail active-text" x="299" y="221">Running</text>
+ </svg>
+ <p id="explanation" aria-live="polite">The browser, server, and computational processes are all active.</p>
+ <figcaption>Three possible states of a locally hosted JupyterLab environment. A normal shutdown terminates the server and its managed kernels and terminal sessions.</figcaption>
+</figure>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll("button[data-state]")];
+function show(state) {
+  const connected = state === "connected";
+  const stopped = state === "stopped";
+  buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.state === state)));
+  $("browser").setAttribute("class", "node " + (connected ? "connected" : "inactive"));
+  $("browser-status").textContent = connected ? "Connected" : stopped ? "Disconnected" : "Closed";
+  $("browser-status").setAttribute("class", "detail " + (connected ? "active-text" : "inactive-text"));
+  $("browser-link").setAttribute("class", connected ? "link" : "link disconnected");
+  for (const id of ["server", "kernel", "terminal"]) {
+    $(id).setAttribute("class", "node " + (stopped ? "inactive" : "live"));
+    $(id + "-status").textContent = stopped ? (id === "server" ? "Stopped" : "Terminated") : (id === "server" ? "Running — port 8888" : "Running");
+    $(id + "-status").setAttribute("class", "detail " + (stopped ? "inactive-text" : "active-text"));
+  }
+  for (const id of ["kernel-link", "terminal-link"]) {
+    $(id).setAttribute("class", stopped ? "link disconnected" : "link");
+  }
+  const explanation = connected ? "The browser, server, and computational processes are all active." :
+    stopped ? "The server has been shut down, terminating its managed computational processes. Saved documents remain on disk." :
+    "The browser is closed, but the server and its computational processes continue running.";
+  $("explanation").textContent = explanation;
+  $("diagram-desc").textContent = explanation;
+}
+buttons.forEach(button => button.addEventListener("click", () => show(button.dataset.state)));
+</script>
+</body>
+</html>
