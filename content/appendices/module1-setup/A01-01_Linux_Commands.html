@@ -4452,6 +4452,9 @@ humidity_2027-02-03.csv
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-F</span></code></p></td>
 <td><p>Interpret the pattern as literal text rather than a regular expression</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--include=&quot;pattern&quot;</span></code></p></td>
+<td><p>Restrict searches to files with matching filenames</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -4481,6 +4484,45 @@ humidity_2027-02-03.csv
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;temperature&quot;</span><span class="w"> </span>~/my_work/data/module1
 </pre></div>
 </div>
+<p>When searching recursively, we may want to restrict the search to particular types of files. The <code class="docutils literal notranslate"><span class="pre">--include</span></code> option allows us to specify a filename pattern.</p>
+<p>For example, to search Python scripts within the current directory and its subdirectories for occurrences of the term <code class="docutils literal notranslate"><span class="pre">concentration</span></code>, we can use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">&quot;*.py&quot;</span><span class="w"> </span><span class="s2">&quot;concentration&quot;</span><span class="w"> </span>.
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span></code></p></td>
+<td><p>Searches file contents for matching text.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span></code></p></td>
+<td><p>Searches recursively through subdirectories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
+<td><p>Includes line numbers in the results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--include=&quot;*.py&quot;</span></code></p></td>
+<td><p>Restricts the search to Python script filenames.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;concentration&quot;</span></code></p></td>
+<td><p>Specifies the search pattern.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>Specifies the current directory as the starting location.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Similarly, to search Jupyter notebook files:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">&quot;*.ipynb&quot;</span><span class="w"> </span><span class="s2">&quot;concentration&quot;</span><span class="w"> </span>.
+</pre></div>
+</div>
+<p>Jupyter notebooks are stored as JSON documents. Consequently, matches may include source code, narrative text, notebook metadata, and saved computational output. The reported line numbers refer to the underlying JSON file rather than individual notebook cells.</p>
+<p>These commands are particularly useful when working with scientific computing projects containing numerous scripts, notebooks, and data files.</p>
 </section>
 <section id="introduction-to-regular-expressions">
 <h4>Introduction to Regular Expressions<a class="headerlink" href="#introduction-to-regular-expressions" title="Link to this heading">#</a></h4>

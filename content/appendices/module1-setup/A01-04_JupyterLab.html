@@ -538,7 +538,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#features-of-the-text-editor">Features of the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-the-text-editor">Configuring the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-python-scripts">Working with Python Scripts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-the-text-editor-to-a-code-console">Connecting the Text Editor to a Code Console</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-python-code-from-the-text-editor">Executing Python Code from the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#text-editors-and-notebook-editors">Text Editors and Notebook Editors</a></li>
 </ul>
 </li>
@@ -546,19 +546,13 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-document-tabs">Working with Document Tabs</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arranging-documents-in-multiple-panels">Arranging Documents in Multiple Panels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Multiple Views of the Same Document</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-representations-of-the-same-file">Multiple Representations of the Same File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-the-work-area-for-scientific-computing">Organizing the Work Area for Scientific Computing</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#single-document-mode">Single-Document Mode</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#closing-documents-and-computational-activities">Closing Documents and Computational Activities</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-representations-of-the-same-document">Multiple Representations of the Same Document</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-for-files-and-file-contents">4.3.5 Searching for Files and File Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-files-by-name">Filtering Files by Name</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-within-a-document">Searching Within a Document</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-a-notebook-versus-searching-a-webpage">Searching a Notebook Versus Searching a Webpage</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-replacing-text">Finding and Replacing Text</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-and-replacing-text-within-a-document">Searching and Replacing Text Within a Document</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-across-multiple-files-and-directories">Searching Across Multiple Files and Directories</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-jupyterlab-s-search-capabilities">Extending JupyterLab’s Search Capabilities</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-search-tools">Summary of Search Tools</a></li>
 </ul>
 </li>
@@ -2331,37 +2325,69 @@ At,2.2,Low Electronegativity
 </section>
 <section id="extending-file-format-support">
 <h4>Extending File Format Support<a class="headerlink" href="#extending-file-format-support" title="Link to this heading">#</a></h4>
-<p>JupyterLab provides built-in viewers for several common file formats, but specialized scientific file formats may not have a dedicated graphical viewer.</p>
-<p>For example, a molecular structure file (<code class="docutils literal notranslate"><span class="pre">.mol</span></code>) contains information about atoms, atomic coordinates, and bonds. The JupyterLab Text Editor can display the underlying data without interpreting it as a molecular structure.</p>
-<p><img alt="image.png" src="../../../_images/attachment-cd688978f902169d.png" /></p>
-<p><em>Figure: The JupyterLab Text Editor displaying the underlying data of a molecular structure file for acetylcholine.</em></p>
-<p>A scientific Python package such as RDKit can interpret the same file and generate a graphical representation of the molecule within a Jupyter notebook.</p>
-<p><img alt="image.png" src="../../../_images/attachment-e2c032c4658449e0.png" /></p>
-<p><em>Figure: RDKit interprets the molecular structure file and generates a graphical representation of acetylcholine as notebook output.</em></p>
-<p>Although RDKit extends the computational capabilities of Python, installing it does not automatically add a molecular structure viewer to the JupyterLab interface.</p>
-<p>JupyterLab extensions, on the other hand, can add specialized viewers directly to the interface. For example, the <a class="reference external" href="https://megane-labs.github.io/megane/guide/jupyterlab/">Megane JupyterLab extension</a> enables users to open supported molecular structure files directly in a graphical viewer without executing a notebook cell.</p>
-<p>This illustrates an important distinction between extending the computational capabilities of a kernel environment and extending the graphical capabilities of JupyterLab itself.</p>
+<p>JupyterLab extensions can provide specialized viewers for scientific file formats that are not supported by its built-in viewers. For example, the <a class="reference external" href="https://megane-labs.github.io/megane/guide/jupyterlab/">Megane JupyterLab extension</a> enables users to open molecular structure files (<code class="docutils literal notranslate"><span class="pre">.mol</span></code>, <code class="docutils literal notranslate"><span class="pre">.sdf</span></code>, <code class="docutils literal notranslate"><span class="pre">.pdb</span></code>, etc.) directly from the file browser and visualize their molecular structures without running a notebook or starting a Python kernel.</p>
+<p>This differs from using a Python library such as RDKit within a notebook, where a code cell reads the molecular structure file and generates a graphical representation as cell output. The extension provides a document viewer, whereas the notebook approach provides a programmable environment in which molecular data can be processed, analyzed, modified, and visualized.</p>
 </section>
 </section>
 <section id="the-text-editor">
 <h3>4.3.3 The Text Editor<a class="headerlink" href="#the-text-editor" title="Link to this heading">#</a></h3>
-<p>JupyterLab includes a general-purpose Text Editor that allows users to create and modify plain-text files without leaving the JupyterLab environment. These files may contain program code, scientific data, documentation, configuration settings, or other text-based information.</p>
-<p>Unlike a Jupyter notebook, a text file is not organized into cells and does not normally store computational output along with its source code.</p>
+<p>JupyterLab includes a general-purpose Text Editor that allows users to create, inspect, and modify plain-text files without leaving the JupyterLab environment. Many files encountered in scientific computing are plain-text files, even though they have different filename extensions and contain different types of information.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>File Type</p></th>
+<th class="head"><p>Extension</p></th>
+<th class="head"><p>Typical Application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Plain text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.txt</span></code></p></td>
+<td><p>Notes and unstructured information</p></td>
+</tr>
+<tr class="row-odd"><td><p>Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.py</span></code></p></td>
+<td><p>Python scripts and reusable modules</p></td>
+</tr>
+<tr class="row-even"><td><p>Markdown</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.md</span></code></p></td>
+<td><p>Documentation and formatted narrative</p></td>
+</tr>
+<tr class="row-odd"><td><p>CSV</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.csv</span></code></p></td>
+<td><p>Tabular scientific data</p></td>
+</tr>
+<tr class="row-even"><td><p>JSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.json</span></code></p></td>
+<td><p>Structured data and configuration settings</p></td>
+</tr>
+<tr class="row-odd"><td><p>YAML</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">.yaml</span></code></p></td>
+<td><p>Software and environment configuration</p></td>
+</tr>
+<tr class="row-even"><td><p>Molecular structure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.mol</span></code></p></td>
+<td><p>Atomic coordinates and molecular connectivity</p></td>
+</tr>
+<tr class="row-odd"><td><p>Turtle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.ttl</span></code></p></td>
+<td><p>RDF data and knowledge graphs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although some of these files can be opened with specialized viewers, the Text Editor allows users to inspect and modify their underlying text. Unlike a Jupyter notebook, a text file is not organized into cells and does not normally store computational output alongside its source code. Opening or editing a text file does not require a computational kernel.</p>
 <section id="creating-and-opening-text-files">
 <h4>Creating and Opening Text Files<a class="headerlink" href="#creating-and-opening-text-files" title="Link to this heading">#</a></h4>
 <p>A new text file can be created in several ways:</p>
 <ul class="simple">
-<li><p>Selecting the <strong>Text Editor</strong> from the Launcher.</p></li>
+<li><p>Selecting <strong>Text Editor</strong> from the Launcher.</p></li>
 <li><p>Selecting <strong>File → New → Text File</strong>.</p></li>
-<li><p>Right-clicking within the File Browser and selecting an appropriate new file option.</p></li>
 </ul>
-<p>An existing text file can normally be opened by double-clicking its name in the File Browser. For file types associated with a specialized viewer, the Text Editor can be selected through the <strong>Open With</strong> submenu.</p>
+<p>A newly created text file can be renamed using the File Browser. The filename extension helps JupyterLab determine how the contents of the file should be displayed and interpreted by the editor. An existing text file can normally be opened by double-clicking its name in the File Browser. For file types associated with a specialized viewer, right-click on the file and select <strong>Open With → Editor</strong>.</p>
 </section>
 <section id="features-of-the-text-editor">
 <h4>Features of the Text Editor<a class="headerlink" href="#features-of-the-text-editor" title="Link to this heading">#</a></h4>
-<p>The Text Editor provides several features commonly associated with programming editors.</p>
-<p><strong>[IMAGE PLACEHOLDER: JupyterLab Text Editor displaying a Python script]</strong></p>
-<p><em>Figure: The JupyterLab Text Editor showing Python syntax highlighting, line numbers, and code indentation.</em></p>
+<p>The Text Editor provides several features commonly associated with programming editors. These features assist users in reading, writing, and maintaining source code and other structured text files.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Feature</p></th>
@@ -2381,22 +2407,25 @@ At,2.2,Low Electronegativity
 <tr class="row-odd"><td><p>Bracket Matching</p></td>
 <td><p>Helps identify corresponding parentheses, brackets, and braces.</p></td>
 </tr>
-<tr class="row-even"><td><p>Code Folding</p></td>
-<td><p>Allows portions of structured code to be collapsed or expanded.</p></td>
+<tr class="row-even"><td><p>Automatic Bracket Closing</p></td>
+<td><p>Automatically inserts the corresponding closing bracket when an opening bracket is entered, when enabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Word Wrap</p></td>
+<tr class="row-odd"><td><p>Code Folding</p></td>
+<td><p>Allows portions of structured code to be collapsed or expanded without modifying the contents of the file.</p></td>
+</tr>
+<tr class="row-even"><td><p>Word Wrap</p></td>
 <td><p>Allows long lines to be displayed across multiple screen lines without inserting additional line breaks into the file.</p></td>
 </tr>
-<tr class="row-even"><td><p>Find and Replace</p></td>
-<td><p>Searches for and optionally replaces text within a document.</p></td>
+<tr class="row-odd"><td><p>Find and Replace</p></td>
+<td><p>Searches for and optionally replaces text within the active document.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Undo and Redo</p></td>
+<tr class="row-even"><td><p>Undo and Redo</p></td>
 <td><p>Allows editing operations to be reversed or reapplied.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Some features depend on the language associated with the file and the current editor configuration.</p>
+<p>Some features depend on the programming language associated with the file and the current editor configuration.</p>
 </section>
 <section id="configuring-the-text-editor">
 <h4>Configuring the Text Editor<a class="headerlink" href="#configuring-the-text-editor" title="Link to this heading">#</a></h4>
@@ -2408,46 +2437,34 @@ At,2.2,Low Electronegativity
 <li><p>Tab width</p></li>
 <li><p>Indentation using tabs or spaces</p></li>
 <li><p>Line wrapping</p></li>
-<li><p>Editor themes</p></li>
+<li><p>Bracket matching and automatic bracket closing</p></li>
 <li><p>Code folding</p></li>
 </ul>
-<p><strong>[IMAGE PLACEHOLDER: Text Editor settings in the JupyterLab Settings Editor]</strong></p>
-<p><em>Figure: Configuration options controlling the appearance and behavior of the Text Editor.</em></p>
-<p>Indentation settings are particularly important when working with programming languages such as Python, where indentation is part of the language’s syntax. Python convention generally recommends using four spaces for each indentation level.</p>
+<p>Indentation settings are particularly important when working with programming languages such as Python, where indentation is part of the language’s syntax. Python convention recommends using four spaces for each indentation level.</p>
 </section>
 <section id="working-with-python-scripts">
 <h4>Working with Python Scripts<a class="headerlink" href="#working-with-python-scripts" title="Link to this heading">#</a></h4>
-<p>Although much of our computational work will initially involve Jupyter notebooks, Python code can also be stored in ordinary text files with a <code class="docutils literal notranslate"><span class="pre">.py</span></code> extension.</p>
-<p>For example, we could create a file named <code class="docutils literal notranslate"><span class="pre">calibration.py</span></code> containing the following code:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_concentration</span><span class="p">(</span><span class="n">absorbance</span><span class="p">,</span> <span class="n">slope</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">absorbance</span> <span class="o">/</span> <span class="n">slope</span>
-
-<span class="n">concentration</span> <span class="o">=</span> <span class="n">calculate_concentration</span><span class="p">(</span><span class="mf">0.375</span><span class="p">,</span> <span class="mi">125</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">concentration</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>This file could be edited using the JupyterLab Text Editor and executed from a terminal using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>calibration.py
-</pre></div>
-</div>
-<p>This assumes that the terminal is in the directory containing the script and that an appropriate Python environment is active.</p>
-<p>Python scripts are particularly useful when developing reusable functions, automating repetitive tasks, or creating programs that operate independently of a notebook.</p>
+<p>Although much of our computational work will initially involve Jupyter notebooks, Python code can also be stored in ordinary text files with a <code class="docutils literal notranslate"><span class="pre">.py</span></code> extension. These files can be created and modified using the JupyterLab Text Editor. For example, we could create a file named <code class="docutils literal notranslate"><span class="pre">calibration.py</span></code> that calculates the concentrations of several samples using a linear calibration curve with a zero intercept.</p>
+<p><img alt="image.png" src="../../../_images/attachment-1b59c194368ac50f.png" /></p>
+<p><em>Figure: A Python script displayed in the Text Editor and executed from a JupyterLab terminal. The source code and computational output are displayed in separate documents.</em></p>
+<p>The Text Editor itself does not execute Python code. In this example, the Python interpreter is launched from the terminal to execute the contents of the saved file.</p>
 </section>
-<section id="connecting-the-text-editor-to-a-code-console">
-<h4>Connecting the Text Editor to a Code Console<a class="headerlink" href="#connecting-the-text-editor-to-a-code-console" title="Link to this heading">#</a></h4>
-<p>Although a text document does not normally have an associated computational kernel, JupyterLab allows users to connect a document to a Code Console.</p>
-<p>To create an associated console:</p>
+<section id="executing-python-code-from-the-text-editor">
+<h4>Executing Python Code from the Text Editor<a class="headerlink" href="#executing-python-code-from-the-text-editor" title="Link to this heading">#</a></h4>
+<p>JupyterLab allows users to execute Python code directly from the Text Editor by connecting the editor to a Code Console and its computational kernel. This provides an interactive programming environment without requiring a Jupyter notebook.</p>
+<p>To execute Python code from the Text Editor:</p>
 <ol class="arabic simple">
-<li><p>Open a Python script in the Text Editor.</p></li>
+<li><p>Open the Python script in the Text Editor.</p></li>
 <li><p>Right-click within the editor.</p></li>
 <li><p>Select <strong>Create Console for Editor</strong>.</p></li>
-<li><p>Select an appropriate kernel if prompted.</p></li>
+<li><p>Select an appropriate Python kernel if prompted.</p></li>
+<li><p>Select the code you wish to execute in the Text Editor.</p></li>
+<li><p>Chose Run Selected Code from the Run tab on the Menu Bar .</p></li>
 </ol>
-<p>Individual lines or selected blocks of code can then be sent from the Text Editor to the Code Console using <code class="docutils literal notranslate"><span class="pre">Shift+Enter</span></code>.</p>
-<p><strong>[IMAGE PLACEHOLDER: Python script and associated Code Console displayed side by side]</strong></p>
-<p><em>Figure: A Python script connected to a Code Console, allowing selected portions of the script to be executed interactively.</em></p>
-<p>This provides an alternative interactive programming workflow in which the source code remains in a conventional text file while computational output is displayed in a separate console.</p>
-<p>Code executed in this manner uses the environment associated with the selected kernel, which may differ from the Python environment active in a terminal.</p>
+<p><img alt="image.png" src="../../../_images/attachment-9ebfdfd777e55f0b.png" /></p>
+<p><em>Figure: Execution of a Python script from the JupyterLab Text Editor using an associated Code Console and computational kernel. The upper panel contains the Python source code, while the lower panel displays the computational results.</em></p>
+<p>Individual lines or selected blocks of code can also be executed independently. Variables created during execution remain in the kernel’s memory and can be accessed directly from the Code Console. Unlike a Jupyter notebook, where source code and computational output are integrated into a single document, this approach separates the source code from the computational output. The Python environment used to execute the code is determined by the kernel associated with the Code Console.</p>
+<p>For additional information, see the JupyterLab documentation on <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/documents_kernels.html">Documents and Kernels</a>.</p>
 </section>
 <section id="text-editors-and-notebook-editors">
 <h4>Text Editors and Notebook Editors<a class="headerlink" href="#text-editors-and-notebook-editors" title="Link to this heading">#</a></h4>
@@ -2460,9 +2477,9 @@ At,2.2,Low Electronegativity
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Python file format</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.py</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.ipynb</span></code></p></td>
+<tr class="row-even"><td><p>Document format</p></td>
+<td><p>Plain text (<code class="docutils literal notranslate"><span class="pre">.py</span></code>, <code class="docutils literal notranslate"><span class="pre">.md</span></code>, <code class="docutils literal notranslate"><span class="pre">.csv</span></code>, etc.)</p></td>
+<td><p>Jupyter notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Document organization</p></td>
 <td><p>Continuous text</p></td>
@@ -2473,127 +2490,82 @@ At,2.2,Low Electronegativity
 <td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>Markdown narrative</p></td>
-<td><p>Normally a separate document or code comments</p></td>
+<td><p>Separate Markdown document or code comments</p></td>
 <td><p>Integrated Markdown cells</p></td>
 </tr>
-<tr class="row-even"><td><p>Interactive execution</p></td>
-<td><p>Through an associated console</p></td>
+<tr class="row-even"><td><p>Kernel required to edit</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interactive code execution</p></td>
+<td><p>Through an associated console and kernel</p></td>
 <td><p>Through an associated kernel</p></td>
 </tr>
-<tr class="row-odd"><td><p>Execution from a terminal</p></td>
-<td><p>Directly with Python</p></td>
+<tr class="row-even"><td><p>Execution of Python code from a terminal</p></td>
+<td><p>Directly with Python for <code class="docutils literal notranslate"><span class="pre">.py</span></code> files</p></td>
 <td><p>Requires a notebook execution tool or conversion</p></td>
 </tr>
-<tr class="row-even"><td><p>Typical applications</p></td>
-<td><p>Scripts, modules, configuration files</p></td>
-<td><p>Interactive analysis, instruction, computational narratives</p></td>
+<tr class="row-odd"><td><p>Typical applications</p></td>
+<td><p>Scripts, modules, data files, documentation, and configuration files</p></td>
+<td><p>Interactive analysis, instruction, and computational narratives</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>A scientific workflow may make use of both approaches. For example, reusable computational functions can be developed in Python scripts and imported into notebooks that document their application to scientific problems.</p>
+<p>A scientific workflow may make use of both approaches. For example, reusable computational functions can be developed in Python scripts and imported into Jupyter notebooks that document their application to scientific problems.</p>
+<p>Additional information can be found in the JupyterLab documentation:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/file_editor.html">Text Editor</a></p></li>
+<li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/documents_kernels.html">Documents and Kernels</a></p></li>
+</ul>
 </section>
 </section>
 <section id="working-with-multiple-documents">
 <h3>4.3.4 Working with Multiple Documents<a class="headerlink" href="#working-with-multiple-documents" title="Link to this heading">#</a></h3>
-<p>One of the advantages of JupyterLab is the ability to work with multiple documents and computational activities within a single interface. Notebooks, text files, data viewers, images, terminals, and code consoles can be opened simultaneously and arranged within the main work area.</p>
-<p>This allows us to organize our computing environment around the requirements of a particular scientific task.</p>
+<p>One of the advantages of JupyterLab is the ability to work with multiple documents and computational activities within a single interface. Notebooks, text files, data viewers, images, terminals, and code consoles can be opened simultaneously and arranged within the main work area. This allows us to organize our computing environment around the requirements of a particular scientific task.</p>
 <section id="working-with-document-tabs">
 <h4>Working with Document Tabs<a class="headerlink" href="#working-with-document-tabs" title="Link to this heading">#</a></h4>
-<p>When multiple documents are opened in JupyterLab, each document occupies its own tab within the main work area.</p>
+<p>When multiple documents are opened in JupyterLab, each document is represented by a tab in the main work area. These tabs may be grouped together within a single panel or distributed among multiple panels.</p>
 <p>Document tabs can be:</p>
 <ul class="simple">
 <li><p>Selected to switch between open documents.</p></li>
-<li><p>Dragged to change their order.</p></li>
-<li><p>Moved between panels.</p></li>
+<li><p>Dragged horizontally to change their order within a panel.</p></li>
+<li><p>Dragged from one panel to another.</p></li>
 <li><p>Closed when they are no longer needed.</p></li>
 </ul>
-<p>The active tab identifies the document or activity that currently has focus. Many keyboard shortcuts and menu commands operate on the currently active document.</p>
-<p><strong>[IMAGE PLACEHOLDER: Multiple notebooks and documents opened as tabs]</strong></p>
-<p><em>Figure: Multiple documents opened within a single tabbed panel in JupyterLab.</em></p>
+<p>Each panel displays one document at a time, although it may contain several open document tabs. The tab associated with the currently active document is identified by a colored upper border (blue by default). Many keyboard shortcuts and menu commands operate on this document.</p>
 </section>
 <section id="arranging-documents-in-multiple-panels">
 <h4>Arranging Documents in Multiple Panels<a class="headerlink" href="#arranging-documents-in-multiple-panels" title="Link to this heading">#</a></h4>
-<p>Documents do not need to occupy the same tabbed panel. JupyterLab allows the main work area to be divided into multiple panels, each of which may contain one or more document tabs.</p>
-<p>To create a separate panel:</p>
+<p>The main work area can be divided horizontally or vertically into multiple panels, allowing several documents or activities to be displayed simultaneously.</p>
+<p><img alt="image.png" src="../../../_images/attachment-398c7cf74e57f3b5.png" /></p>
+<p><em>Figure: The JupyterLab main work area divided into two panels. The left panel contains four document tabs, while the right panel contains a single molecular structure file opened in the Text Editor. The vertical divider between the panels can be dragged horizontally to adjust their relative widths.</em></p>
+<p>To create an additional panel:</p>
 <ol class="arabic simple">
 <li><p>Open two or more documents.</p></li>
-<li><p>Select and drag one of the document tabs.</p></li>
-<li><p>Move the tab toward the left, right, top, or bottom edge of another panel.</p></li>
+<li><p>Click and hold one of the document tabs.</p></li>
+<li><p>Drag the tab toward the left, right, top, or bottom edge of a panel.</p></li>
 <li><p>Release the tab when the highlighted region indicates the desired placement.</p></li>
 </ol>
-<p>Dragging a tab toward the center of another panel moves it into that panel’s collection of tabs rather than creating a separate panel.</p>
-<p>The relative size of adjacent panels can be adjusted by dragging the divider between them.</p>
-<p><strong>[IMAGE PLACEHOLDER: Dragging a document tab to the edge of the main work area]</strong></p>
-<p><em>Figure: Dragging a document tab toward the edge of a panel creates a subdivided work area.</em></p>
+<p>Dragging a tab toward the center of an existing panel moves the document into that panel’s group of tabs rather than creating a new panel. The relative sizes of adjacent panels can be adjusted by positioning the mouse over the divider between them. When the pointer changes to a resize cursor, click and drag the divider to the desired position. This flexibility allows users to organize the main work area around a computational task. For example, a scientist might display a Jupyter notebook alongside a scientific data file, a Python script alongside a Code Console, or a documentation file alongside a terminal.</p>
 </section>
 <section id="id1">
 <h4>Multiple Views of the Same Document<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
-<p>In addition to opening different documents simultaneously, JupyterLab allows multiple views of the same document to be opened.</p>
-<p>For many document types, this can be accomplished by right-clicking the document tab and selecting the <strong>New View for…</strong> command.</p>
-<p>The resulting tabs can be arranged in separate panels, allowing different portions of the same document to be viewed simultaneously.</p>
-<p>This is particularly useful when working with a long Jupyter notebook. For example, one view could display the functions defined near the beginning of a notebook, while another displays the cells that use those functions.</p>
-<p><strong>[IMAGE PLACEHOLDER: Two views of the same notebook displayed side by side]</strong></p>
-<p><em>Figure: Multiple synchronized views of a single Jupyter notebook allow different portions of the notebook to be accessed simultaneously.</em></p>
-<p>These are not independent copies of the notebook. Changes made through one view are reflected in the other view, and notebook views share the same computational kernel.</p>
-<p>If independent versions of a document are needed, a separate file must be created using a command such as Duplicate or Save As.</p>
+<p>JupyterLab allows multiple synchronized views of the same document to be opened simultaneously. For a Jupyter notebook, this can be accomplished by right-clicking its document tab and selecting <strong>New View for Notebook</strong>.</p>
+<p>The resulting tabs can be arranged in separate panels, allowing users to navigate independently through different portions of the same document. This is particularly useful when working on activities embedded within a textbook notebook. A student can work on an activity in one panel while navigating the instructional material in another, without repeatedly scrolling between the two locations.</p>
+<p><img alt="image.png" src="../../../_images/attachment-0d1b9ef17140d95c.png" /></p>
+<p><em>Figure: Multiple synchronized views of a single notebook allow students to consult instructional material while completing an activity elsewhere in the notebook.</em></p>
+<p>Both views share the same underlying notebook document and computational kernel. Changes made in one view are reflected in the other.</p>
 </section>
-<section id="multiple-representations-of-the-same-file">
-<h4>Multiple Representations of the Same File<a class="headerlink" href="#multiple-representations-of-the-same-file" title="Link to this heading">#</a></h4>
-<p>As discussed in Section 4.3.2, some file types can be opened using different viewers or editors. These representations can also be arranged in separate panels.</p>
-<p>For example, a Markdown document can be opened in the Text Editor and then opened again using Markdown Preview through the Open With submenu in the File Browser.</p>
-<p>When arranged side by side, changes made to the Markdown source are automatically reflected in the rendered preview.</p>
-<p><strong>[IMAGE PLACEHOLDER: Markdown source and rendered Markdown preview side by side]</strong></p>
-<p><em>Figure: Editing the source of a Markdown document while simultaneously viewing its formatted representation.</em></p>
-</section>
-<section id="organizing-the-work-area-for-scientific-computing">
-<h4>Organizing the Work Area for Scientific Computing<a class="headerlink" href="#organizing-the-work-area-for-scientific-computing" title="Link to this heading">#</a></h4>
-<p>Different scientific tasks may benefit from different arrangements of documents and computational activities.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Tasks</p></th>
-<th class="head"><p>Suggested Panel Arrangement</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Analyzing experimental data</p></td>
-<td><p>CSV Viewer and computational notebook</p></td>
-</tr>
-<tr class="row-odd"><td><p>Developing Python scripts</p></td>
-<td><p>Text Editor and Code Console</p></td>
-</tr>
-<tr class="row-even"><td><p>Writing documentation</p></td>
-<td><p>Markdown Editor and Markdown Preview</p></td>
-</tr>
-<tr class="row-odd"><td><p>Implementing a published method</p></td>
-<td><p>PDF Viewer and computational notebook</p></td>
-</tr>
-<tr class="row-even"><td><p>Working with the filesystem</p></td>
-<td><p>File Browser, notebook, and terminal</p></td>
-</tr>
-<tr class="row-odd"><td><p>Developing reusable functions</p></td>
-<td><p>Python script and notebook that imports the script</p></td>
-</tr>
-<tr class="row-even"><td><p>Working with long notebooks</p></td>
-<td><p>Multiple views of the same notebook</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Panels can be rearranged as the requirements of a task change.</p>
-</section>
-<section id="single-document-mode">
-<h4>Single-Document Mode<a class="headerlink" href="#single-document-mode" title="Link to this heading">#</a></h4>
-<p>Although the ability to display multiple documents is a major feature of JupyterLab, there are situations where displaying one document at a time is desirable, particularly on computers with smaller screens.</p>
-<p>JupyterLab provides a <strong>Simple Interface</strong>, also referred to as single-document mode, which can be enabled through the View menu or the corresponding interface control.</p>
-<p>This mode provides more screen space for the active document without requiring other documents to be closed. Returning to the multiple-document interface restores access to the multi-panel arrangement.</p>
-</section>
-<section id="closing-documents-and-computational-activities">
-<h4>Closing Documents and Computational Activities<a class="headerlink" href="#closing-documents-and-computational-activities" title="Link to this heading">#</a></h4>
-<p>Closing a document tab removes that view from the work area. It does not delete the underlying file.</p>
-<p>It is also important to remember that closing a notebook, terminal, or code console does not necessarily terminate its associated computational process.</p>
-<p>Running kernels and terminal sessions can be examined and managed through the <strong>Running Terminals and Kernels</strong> panel in the left sidebar.</p>
-</section>
+<section id="multiple-representations-of-the-same-document">
+<h4>Multiple Representations of the Same Document<a class="headerlink" href="#multiple-representations-of-the-same-document" title="Link to this heading">#</a></h4>
+<p>In addition to displaying different portions of a document, JupyterLab allows users to display different representations of the same content.</p>
+<p>For example, two synchronized views of a Jupyter notebook can display the source of a Markdown cell in one panel and its rendered content in another. Changes made to the Markdown source can be automatically reflected in the rendered view.</p>
+<p><img alt="image.png" src="../../../_images/attachment-1b5e7fbcfdaf291a.png" /></p>
+<p><em>Figure: Simultaneously editing Markdown source and viewing its rendered representation in two synchronized views of the same notebook.</em></p>
+<p>This approach is particularly useful when developing scientific reports, documenting computational procedures, and creating Jupyter notebooks for course assignments.</p>
+<p>Different representations can also be obtained using separate editors or viewers. As discussed in Section 4.3.2, the <strong>Open With</strong> submenu in the File Browser allows certain files to be opened using different software components within JupyterLab. For example, a CSV file can be displayed as text in the Text Editor or as tabular data in the CSV Viewer.</p>
+<!-- TODO: Develop a scientific example demonstrating different editors or viewers of the same file, possibly using molecular structure files and a specialized JupyterLab extension. --></section>
 </section>
 <section id="searching-for-files-and-file-contents">
 <h3>4.3.5 Searching for Files and File Contents<a class="headerlink" href="#searching-for-files-and-file-contents" title="Link to this heading">#</a></h3>
@@ -2607,144 +2579,92 @@ At,2.2,Low Electronegativity
 <p>Different tools are available for each of these operations.</p>
 <section id="filtering-files-by-name">
 <h4>Filtering Files by Name<a class="headerlink" href="#filtering-files-by-name" title="Link to this heading">#</a></h4>
-<p>The File Browser provides a filename filter that allows users to reduce the number of files and directories displayed within the current directory.</p>
-<p>Entering text into the filter box updates the file listing to display matching items. Clearing the filter restores the original directory listing.</p>
-<p><strong>[IMAGE PLACEHOLDER: File Browser with an active filename filter]</strong></p>
-<p><em>Figure: Using the File Browser filename filter to locate files within the currently displayed directory.</em></p>
-<p>The filename filter does not examine file contents or recursively search through subdirectories. Depending on its configuration, it may also use fuzzy matching, allowing filenames to be located without entering their exact names.</p>
+<p>The File Browser provides a filename filter that allows users to reduce the number of files and directories displayed within the current directory. Entering text into the filter box updates the file listing to display matching items. Clicking the X clears the filter and restores the original directory listing.</p>
+<p>By default, JupyterLab uses <strong>fuzzy matching</strong>, which allows characters to match even when they are not adjacent within a filename. The matching characters are displayed in bold. Fuzzy matching can be enabled or disabled through the File Browser settings in the Settings Editor.</p>
+<p><img alt="image.png" src="../../../_images/attachment-ae80ad35ecdab97a.png" /></p>
+<p><em>Figure: Fuzzy filename matching in the JupyterLab File Browser. The search term <code class="docutils literal notranslate"><span class="pre">act</span></code> matches filenames containing those characters in sequence, even when other characters occur between them.</em></p>
+<p>The filename filter does not examine file contents or recursively search through subdirectories..</p>
 </section>
-<section id="searching-within-a-document">
-<h4>Searching Within a Document<a class="headerlink" href="#searching-within-a-document" title="Link to this heading">#</a></h4>
-<p>JupyterLab provides a built-in search tool for locating text within notebooks and other supported documents.</p>
+<section id="searching-and-replacing-text-within-a-document">
+<h4>Searching and Replacing Text Within a Document<a class="headerlink" href="#searching-and-replacing-text-within-a-document" title="Link to this heading">#</a></h4>
+<p>JupyterLab provides a built-in Find and Replace tool for locating and modifying text within notebooks and other supported documents.</p>
 <p>The search tool can be opened using:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Ctrl+F</span></code> on Windows and Linux.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Cmd+F</span></code> on macOS.</p></li>
 </ul>
-<p>Entering a search term highlights matching text and allows users to navigate between occurrences within the active document.</p>
-<p><strong>[IMAGE PLACEHOLDER: Document search toolbar showing highlighted search results]</strong></p>
-<p><em>Figure: Searching for occurrences of a term within an open document.</em></p>
-<p>Depending on the document type, additional search options may be available.</p>
+<p>Entering a search term highlights matching text and allows users to navigate between occurrences within the active document. The match counter displays the position of the currently selected match and the total number of matches.</p>
+<p><img alt="image.png" src="../../../_images/attachment-ed4ca0feaabacb1e.png" /></p>
+<p><em>Figure: Searching a Jupyter notebook for the text <code class="docutils literal notranslate"><span class="pre">dimen</span></code>. The match counter (10/24) indicates that the tenth of 24 matching occurrences is currently selected.</em></p>
+<p>Selecting the small arrow to the left of the Find field expands the search interface to reveal the replacement controls.</p>
+<p><img alt="image.png" src="../../../_images/attachment-ab9fedd5b3f915b7.png" /></p>
+<p><em>Figure: The expanded Find and Replace interface showing search options, search filters, the match counter, and replacement controls.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Search Option</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Match Case</p></td>
-<td><p>Distinguishes between uppercase and lowercase characters.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Match Whole Word</p></td>
-<td><p>Restricts results to complete words rather than portions of words.</p></td>
-</tr>
-<tr class="row-even"><td><p>Regular Expression</p></td>
-<td><p>Allows searches for patterns rather than literal text.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Search in Selection</p></td>
-<td><p>Restricts the search to selected content.</p></td>
-</tr>
-<tr class="row-even"><td><p>Search Cell Outputs</p></td>
-<td><p>Includes supported notebook cell outputs in the search.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Find Next</p></td>
-<td><p>Navigates to the next matching occurrence.</p></td>
-</tr>
-<tr class="row-even"><td><p>Find Previous</p></td>
-<td><p>Navigates to the previous matching occurrence.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The notebook search tool is particularly useful because a notebook may contain both source code and narrative text, as well as computational output.</p>
-</section>
-<section id="searching-a-notebook-versus-searching-a-webpage">
-<h4>Searching a Notebook Versus Searching a Webpage<a class="headerlink" href="#searching-a-notebook-versus-searching-a-webpage" title="Link to this heading">#</a></h4>
-<p>Because JupyterLab operates within a web browser, both the browser and JupyterLab provide search capabilities.</p>
-<p>These search mechanisms are not equivalent.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Search Tool</p></th>
-<th class="head"><p>Search Scope</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Web browser Find</p></td>
-<td><p>Content currently available to the browser’s webpage search mechanism.</p></td>
-</tr>
-<tr class="row-odd"><td><p>JupyterLab document search</p></td>
-<td><p>Content within the active JupyterLab document.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>JupyterLab may render only a portion of a large notebook at a particular time to improve performance. Consequently, the web browser’s native search may fail to locate content elsewhere in the notebook.</p>
-<p>For this reason, JupyterLab’s built-in search tool should normally be used when searching notebooks.</p>
-</section>
-<section id="finding-and-replacing-text">
-<h4>Finding and Replacing Text<a class="headerlink" href="#finding-and-replacing-text" title="Link to this heading">#</a></h4>
-<p>The document search tool also provides the ability to replace matching text.</p>
-<p>Depending on the document type, users may replace individual occurrences or all matching occurrences within the document.</p>
-<p>For example, suppose a Python script contains a variable named <code class="docutils literal notranslate"><span class="pre">conc</span></code> that we wish to rename to <code class="docutils literal notranslate"><span class="pre">concentration</span></code>.</p>
-<p>Enabling the Match Whole Word option helps prevent unintended replacements within other variable names that contain the same sequence of characters, such as <code class="docutils literal notranslate"><span class="pre">conc_initial</span></code>.</p>
-<p><strong>[IMAGE PLACEHOLDER: Find and Replace toolbar with Match Whole Word enabled]</strong></p>
-<p><em>Figure: Finding and replacing a variable name within a Python script.</em></p>
-<p>Care should be taken when replacing all occurrences of a search term. Search and replace operates on text and does not necessarily understand the meaning of that text within a programming language.</p>
-<p>For example, it may also replace matching terms within comments, strings, or documentation.</p>
-</section>
-<section id="searching-across-multiple-files-and-directories">
-<h4>Searching Across Multiple Files and Directories<a class="headerlink" href="#searching-across-multiple-files-and-directories" title="Link to this heading">#</a></h4>
-<p>The standard JupyterLab filename filter and document search tool have different scopes and do not provide a general-purpose recursive search across the contents of an entire project.</p>
-<p>However, this can be accomplished using Linux commands from the JupyterLab Terminal.</p>
-<p>To locate all Python scripts within the current directory and its subdirectories, we can use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.py&quot;</span>
-</pre></div>
-</div>
-<p>To locate all Jupyter notebooks within the same directory hierarchy:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.ipynb&quot;</span>
-</pre></div>
-</div>
-<p>To search Python scripts for occurrences of a particular term:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">&quot;*.py&quot;</span><span class="w"> </span><span class="s2">&quot;concentration&quot;</span><span class="w"> </span>.
-</pre></div>
-</div>
-<p>In this example:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
 <th class="head"><p>Function</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grep</span></code></p></td>
-<td><p>Searches file contents for matching text.</p></td>
+<tr class="row-even"><td><p>Match Case (Aa)</p></td>
+<td><p>Distinguishes between uppercase and lowercase characters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span></code></p></td>
-<td><p>Searches recursively through subdirectories.</p></td>
+<tr class="row-odd"><td><p>Match Whole Word (ab)</p></td>
+<td><p>Restricts matches to complete words.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
-<td><p>Includes line numbers in the results.</p></td>
+<tr class="row-even"><td><p>Regular Expression (.*)</p></td>
+<td><p>Allows searches for patterns rather than literal text.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--include=&quot;*.py&quot;</span></code></p></td>
-<td><p>Restricts the search to Python files.</p></td>
+<tr class="row-odd"><td><p>Search Filters</p></td>
+<td><p>Provides additional search options appropriate to the active document.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;concentration&quot;</span></code></p></td>
-<td><p>Specifies the search term.</p></td>
+<tr class="row-even"><td><p>Match Counter</p></td>
+<td><p>Displays the current match number and the total number of matches.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
-<td><p>Specifies the current directory as the starting location.</p></td>
+<tr class="row-odd"><td><p>Find Previous / Next</p></td>
+<td><p>Navigates between matching occurrences.</p></td>
+</tr>
+<tr class="row-even"><td><p>Preserve Case (Aa)</p></td>
+<td><p>Attempts to preserve the capitalization pattern of matched text during replacement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Replace</p></td>
+<td><p>Replaces the currently selected match.</p></td>
+</tr>
+<tr class="row-even"><td><p>Replace All</p></td>
+<td><p>Replaces all eligible matches within the search scope.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>These commands search files stored on the filesystem rather than documents currently open in JupyterLab. They can therefore locate matching information in files that have not been opened.</p>
-<p>Although command-line tools can also search <code class="docutils literal notranslate"><span class="pre">.ipynb</span></code> files, Jupyter notebooks are stored as JSON documents. The resulting matches may include notebook metadata, source code, and saved output, rather than only the content normally displayed in the Notebook Editor.</p>
+<p>Depending on the document type, the Search Filters menu may provide additional options, such as searching only within selected content or including notebook cell outputs. Find and Replace is particularly useful when working with long notebooks containing both executable code and narrative text. For example, it can help locate references to a variable, function, or scientific term throughout a notebook.</p>
+<p>Care should be taken when using Replace All, especially when modifying program code, because matching text may occur in places where a replacement is not appropriate.</p>
+<div style="background-color: #fff8e6; border-left: 5px solid #c9a227; padding: 12px 18px; margin: 15px 0; border-radius: 4px;">
+<p style="font-size: 1.2em; font-weight: bold; color: #80601f; margin-top: 0;">
+Note: Searching a Notebook Versus Searching a Webpage
+</p>
+<p>Because JupyterLab operates within a web browser, both the browser and JupyterLab provide search capabilities. However, these search mechanisms are not equivalent.</p>
+<ul>
+    <li><strong>Web Browser Find:</strong> Searches content currently available to the browser's webpage search mechanism.</li>
+    <li><strong>JupyterLab Document Search:</strong> Searches the active document, including notebook cells that may not currently be displayed.</li>
+</ul>
+<p>To improve performance, JupyterLab may render only a portion of a large notebook at a particular time. Consequently, the browser's native search may fail to locate content elsewhere in the notebook.</p>
+<p><strong>When searching a notebook, use JupyterLab's built-in search tool rather than the web browser's Find command.</strong></p>
+</div>
 </section>
-<section id="extending-jupyterlab-s-search-capabilities">
-<h4>Extending JupyterLab’s Search Capabilities<a class="headerlink" href="#extending-jupyterlab-s-search-capabilities" title="Link to this heading">#</a></h4>
-<p>JupyterLab extensions can provide additional search capabilities, including searching and replacing text across multiple files.</p>
-<p>One example is the <code class="docutils literal notranslate"><span class="pre">jupyterlab-search-replace</span></code> extension, which integrates project-wide text searching into the JupyterLab interface using the <code class="docutils literal notranslate"><span class="pre">ripgrep</span></code> search utility.</p>
-<p>This provides a graphical alternative to searching files through the terminal and may be particularly useful when working with large software or documentation projects.</p>
+<section id="searching-across-multiple-files-and-directories">
+<h4>Searching Across Multiple Files and Directories<a class="headerlink" href="#searching-across-multiple-files-and-directories" title="Link to this heading">#</a></h4>
+<p>The JupyterLab File Browser filename filter operates within the currently displayed directory, while the document search tool searches within the active document.</p>
+<p>When working with larger scientific computing projects, we may need to locate files or search their contents across multiple directories, including files that are not currently open in JupyterLab.</p>
+<p>This can be accomplished using command-line tools from the JupyterLab Terminal.</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">find</span></code> command locates files and directories based on their names and other filesystem attributes.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">grep</span></code> command searches file contents for matching text or patterns.</p></li>
+</ul>
+<p>For examples and instructions, see the following sections of Appendix 1.1:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#finding-files-and-directories">1.6.5 Finding Files and Directories</a></p></li>
+<li><p><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html#searching-file-contents">1.8.3 Searching File Contents</a></p></li>
+</ul>
 </section>
 <section id="summary-of-search-tools">
 <h4>Summary of Search Tools<a class="headerlink" href="#summary-of-search-tools" title="Link to this heading">#</a></h4>
@@ -4751,16 +4671,16 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "cinf26"
+            mode: "myenv"
         },
         kernelOptions: {
-            name: "cinf26",
+            name: "myenv",
             path: "./content/appendices/module1-setup"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'cinf26'</script>
+    <script>kernelName = 'myenv'</script>
 
                 </article>
               
@@ -4932,7 +4852,7 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#features-of-the-text-editor">Features of the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-the-text-editor">Configuring the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-python-scripts">Working with Python Scripts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#connecting-the-text-editor-to-a-code-console">Connecting the Text Editor to a Code Console</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#executing-python-code-from-the-text-editor">Executing Python Code from the Text Editor</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#text-editors-and-notebook-editors">Text Editors and Notebook Editors</a></li>
 </ul>
 </li>
@@ -4940,19 +4860,13 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-document-tabs">Working with Document Tabs</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arranging-documents-in-multiple-panels">Arranging Documents in Multiple Panels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Multiple Views of the Same Document</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-representations-of-the-same-file">Multiple Representations of the Same File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-the-work-area-for-scientific-computing">Organizing the Work Area for Scientific Computing</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#single-document-mode">Single-Document Mode</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#closing-documents-and-computational-activities">Closing Documents and Computational Activities</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-representations-of-the-same-document">Multiple Representations of the Same Document</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-for-files-and-file-contents">4.3.5 Searching for Files and File Contents</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-files-by-name">Filtering Files by Name</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-within-a-document">Searching Within a Document</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-a-notebook-versus-searching-a-webpage">Searching a Notebook Versus Searching a Webpage</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-replacing-text">Finding and Replacing Text</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-and-replacing-text-within-a-document">Searching and Replacing Text Within a Document</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-across-multiple-files-and-directories">Searching Across Multiple Files and Directories</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-jupyterlab-s-search-capabilities">Extending JupyterLab’s Search Capabilities</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-search-tools">Summary of Search Tools</a></li>
 </ul>
 </li>
