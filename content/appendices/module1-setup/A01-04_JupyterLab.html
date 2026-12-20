@@ -448,8 +448,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-menu-bar">The Menu Bar</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-menu-commands">Context-Dependent Menu Commands</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-menus">Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-commands-and-context-menus">Context-Dependent Commands and Context Menus</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-context-menus-vs-browser-context-menus">JupyterLab Context Menus vs. Browser Context Menus</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-menus">Extensions and Menus</a></li>
 </ul>
@@ -465,7 +464,6 @@
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bars">The Activity Bars</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bar">The Activity Bar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-left-sidebar">The Left Sidebar</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#file-browser">File Browser</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#running-kernels-and-terminals">Running Kernels and Terminals</a></li>
@@ -668,7 +666,12 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-running-jupyter-servers">Identifying Running Jupyter Servers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-second-terminal">Using a Second Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reconnecting-to-an-existing-server">Reconnecting to an Existing Server</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#running-multiple-jupyter-servers">Running Multiple Jupyter Servers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#running-multiple-jupyter-servers">Running Multiple Jupyter Servers</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#separate-servers-and-a-shared-file-system">Separate Servers and a Shared File System</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-conflicts-when-editing-the-same-notebook">Potential Conflicts When Editing the Same Notebook</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-practices">Recommended Practices</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-jupyterlab-through-the-graphical-interface">Shutting Down JupyterLab Through the Graphical Interface</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-its-original-terminal">Shutting Down a Server from Its Original Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-another-terminal">Shutting Down a Server from Another Terminal</a></li>
@@ -1187,20 +1190,13 @@ ure is important when installing and configuring additional software. An integra
 </div>
 <p>Some menu entries also display the keyboard shortcuts associated with their commands. Exploring the menus can therefore help you discover both available commands and more efficient ways of accessing them.</p>
 </section>
-<section id="context-dependent-menu-commands">
-<h4>Context-Dependent Menu Commands<a class="headerlink" href="#context-dependent-menu-commands" title="Link to this heading">#</a></h4>
-<p>Although the menu bar remains accessible throughout a JupyterLab session, the commands available within its menus may depend on the currently active document or activity.</p>
-<p>For example, if you are working with a Jupyter notebook, commands associated with running cells and managing kernels will be available. If you switch to a text editor containing a Markdown file, there are no notebook cells to execute, and some of these commands will become unavailable.</p>
-<p>Commands that are not applicable to the current activity may appear grayed out or may not be displayed.</p>
-<p>This is an important characteristic of JupyterLab because multiple types of documents and computational activities can be open simultaneously. Before executing a command from the menu bar, you should be aware of which document or activity is currently active.</p>
-</section>
-<section id="context-menus">
-<h4>Context Menus<a class="headerlink" href="#context-menus" title="Link to this heading">#</a></h4>
-<p>A <strong>context menu</strong> is a menu containing commands relevant to a particular object or region of the interface. Context menus are typically accessed by right-clicking on an element.</p>
-<p>Unlike the main menu bar, which organizes commands into broad functional categories, a context menu provides direct access to operations appropriate to the object with which you are interacting.</p>
+<section id="context-dependent-commands-and-context-menus">
+<h4>Context-Dependent Commands and Context Menus<a class="headerlink" href="#context-dependent-commands-and-context-menus" title="Link to this heading">#</a></h4>
+<p>The commands available in JupyterLab depend on the document, activity, or interface element with which the user is interacting.</p>
+<p>Although the main menu bar remains accessible throughout a JupyterLab session, some commands may become unavailable when switching between activities. For example, commands for executing notebook cells are not applicable when editing a Markdown file in the Text Editor. Unavailable commands may appear grayed out or may not be displayed.</p>
+<p>A <strong>context menu</strong>, typically accessed by right-clicking on an interface element, provides direct access to commands relevant to that particular object.</p>
 <p><img alt="image.png" src="../../../_images/attachment-59bf8b02d25cb409.png" /></p>
 <p><em>Figure: Context menus provide different commands depending on the object with which the user is interacting.</em></p>
-<p>Examples of context menus include:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Interface Element</p></th>
@@ -1209,7 +1205,7 @@ ure is important when installing and configuring additional software. An integra
 </thead>
 <tbody>
 <tr class="row-even"><td><p>File in the File Browser</p></td>
-<td><p>Open, rename, duplicate, download, delete, or open with a different application</p></td>
+<td><p>Open, rename, duplicate, download, or delete</p></td>
 </tr>
 <tr class="row-odd"><td><p>Directory in the File Browser</p></td>
 <td><p>Rename, delete, or copy its path</p></td>
@@ -1218,19 +1214,18 @@ ure is important when installing and configuring additional software. An integra
 <td><p>Cut, copy, paste, or delete cells</p></td>
 </tr>
 <tr class="row-odd"><td><p>Document Tab</p></td>
-<td><p>Close the tab, close other tabs, or rearrange the work area</p></td>
+<td><p>Close the tab or close other tabs</p></td>
 </tr>
 <tr class="row-even"><td><p>Sidebar Panel</p></td>
 <td><p>Move the panel to another region of the interface</p></td>
 </tr>
 <tr class="row-odd"><td><p>Text Editor</p></td>
-<td><p>Access commands associated with editing text</p></td>
+<td><p>Access text editing commands</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The precise commands available depend on the object selected, the version of JupyterLab, and the extensions installed.</p>
-<p>Context menus are particularly useful when learning to use unfamiliar features or extensions. If you are unsure what operations can be performed on an object, right-clicking on it is often a good starting point.</p>
+<p>The available commands depend on the selected object, the JupyterLab version, and the installed extensions. If you are unsure what operations can be performed on an object, right-clicking on it is often a good starting point.</p>
 </section>
 <section id="jupyterlab-context-menus-vs-browser-context-menus">
 <h4>JupyterLab Context Menus vs. Browser Context Menus<a class="headerlink" href="#jupyterlab-context-menus-vs-browser-context-menus" title="Link to this heading">#</a></h4>
@@ -1239,8 +1234,7 @@ ure is important when installing and configuring additional software. An integra
 <li><p>JupyterLab</p></li>
 <li><p>The web browser displaying JupyterLab</p></li>
 </ul>
-<p>Normally, when you right-click within a region that provides a JupyterLab context menu, JupyterLab intercepts the action and displays its own context menu instead of the browser’s native context menu.</p>
-<p>You can access the browser’s native context menu by holding down the <code class="docutils literal notranslate"><span class="pre">Shift</span></code> key while right-clicking.</p>
+<p>Normally, when you right-click within a region that provides a JupyterLab context menu, JupyterLab intercepts the action and displays its own context menu instead of the browser’s native context menu. You can access the browser’s native context menu by holding down the <code class="docutils literal notranslate"><span class="pre">Shift</span></code> key while right-clicking.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Action</p></th>
@@ -1261,17 +1255,13 @@ ure is important when installing and configuring additional software. An integra
 </section>
 <section id="extensions-and-menus">
 <h4>Extensions and Menus<a class="headerlink" href="#extensions-and-menus" title="Link to this heading">#</a></h4>
-<p>JupyterLab extensions can introduce entirely new menus, add commands to existing menus, and modify context menus.</p>
-<p>For example, installing a Git extension may introduce menu commands associated with version control. Installing an AI extension such as Notebook Intelligence may introduce commands associated with interacting with an AI assistant.</p>
-<p>Thus, the menu system is also a means of discovering functionality introduced by newly installed extensions.</p>
+<p>JupyterLab extensions can introduce entirely new menus, add commands to existing menus, and modify context menus. For example, installing a Git extension may introduce menu commands associated with version control. Installing an AI extension such as Notebook Intelligence may introduce commands associated with interacting with an AI assistant.</p>
 <p>For additional information, see <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">The JupyterLab Interface</a> in the official JupyterLab documentation.</p>
 </section>
 </section>
 <section id="toolbars">
 <h3>4.2.2 Toolbars<a class="headerlink" href="#toolbars" title="Link to this heading">#</a></h3>
-<p>A <strong>toolbar</strong> is a collection of graphical controls that provides quick access to frequently used commands and settings. Toolbars typically contain buttons, icons, drop-down menus, and other interactive controls.</p>
-<p>Unlike the main menu bar, which is shared across the JupyterLab interface, toolbars are generally associated with particular documents, activities, or panels. Consequently, multiple toolbars may be visible at the same time.</p>
-<p>Many toolbar buttons provide access to commands that are also available through menus, context menus, keyboard shortcuts, and the Command Palette.</p>
+<p>A <strong>toolbar</strong> is a collection of graphical controls that provides quick access to frequently used commands and settings. Toolbars typically contain buttons, icons, drop-down menus, and other interactive controls. Unlike the main menu bar, which is shared across the JupyterLab interface, toolbars are generally associated with particular documents, activities, or panels. Consequently, multiple toolbars may be visible at the same time. Many toolbar buttons provide access to commands that are also available through menus, context menus, keyboard shortcuts, and the Command Palette.</p>
 <section id="the-notebook-toolbar">
 <h4>The Notebook Toolbar<a class="headerlink" href="#the-notebook-toolbar" title="Link to this heading">#</a></h4>
 <p>The notebook toolbar is located near the top of an open Jupyter notebook, immediately below its document tab. It provides convenient access to commonly used notebook operations.</p>
@@ -1324,7 +1314,7 @@ ure is important when installing and configuring additional software. An integra
 </tbody>
 </table>
 </div>
-<p>Additional controls may be present depending on the version of JupyterLab and the extensions installed.</p>
+<p><em>Additional controls may be present depending on the version of JupyterLab and the extensions installed.</em></p>
 <p>It is important to recognize that some of these controls operate on the notebook document, while others operate on its computational kernel. For example, saving a notebook saves its document contents but does not preserve the Python variables currently stored in the kernel’s memory.</p>
 </section>
 <section id="the-cell-toolbar">
@@ -1339,8 +1329,7 @@ ure is important when installing and configuring additional software. An integra
 <li><p>Inserting additional cells</p></li>
 <li><p>Deleting a cell</p></li>
 </ul>
-<p>The cell toolbar provides convenient access to operations on individual cells without requiring the user to navigate to the notebook toolbar or open a context menu.</p>
-<p>The visibility of the cell toolbar can be configured through the JupyterLab Settings Editor.</p>
+<p>The cell toolbar provides convenient access to operations on individual cells without requiring the user to navigate to the notebook toolbar or open a context menu. The visibility of the cell toolbar can be configured through the JupyterLab Settings Editor.</p>
 </section>
 <section id="the-file-browser-toolbar">
 <h4>The File Browser Toolbar<a class="headerlink" href="#the-file-browser-toolbar" title="Link to this heading">#</a></h4>
@@ -1425,9 +1414,8 @@ ure is important when installing and configuring additional software. An integra
 </section>
 <section id="left-and-right-sidebars">
 <h3>4.2.3 Left and Right Sidebars<a class="headerlink" href="#left-and-right-sidebars" title="Link to this heading">#</a></h3>
-<p>JupyterLab provides two sidebars, located on either side of the main work area. Associated with each sidebar is an <strong>Activity Bar</strong>, which contains icons that allow us to select the tools displayed within that sidebar.</p>
-<p>The Activity Bars and sidebars are distinct interface components. The Activity Bar provides access to the available tools, while the sidebar displays the panel associated with the selected tool.</p>
-<p><img alt="image.png" src="../../../_images/attachment-406451b4f229a044.png" /></p>
+<p>JupyterLab provides two sidebars, located on either side of the main work area. Associated with each sidebar is an <strong>Activity Bar</strong>, which contains icons that allow us to select the tools displayed within that sidebar. The Activity Bars and sidebars are distinct interface components. The Activity Bar provides access to the available tools, while the sidebar displays the panel associated with the selected tool.</p>
+<p><img alt="image.png" src="../../../_images/attachment-ea94d5af58b43539.png" /></p>
 <p><em>Figure: The left and right Activity Bars and their associated sidebar panels in JupyterLab.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1450,24 +1438,13 @@ ure is important when installing and configuring additional software. An integra
 </div>
 <section id="the-activity-bars">
 <h4>The Activity Bars<a class="headerlink" href="#the-activity-bars" title="Link to this heading">#</a></h4>
-<p>Each icon within an Activity Bar represents a selectable tab associated with a particular tool. Clicking an icon opens its associated sidebar panel, clicking another icon switches panels, and clicking the currently selected icon generally collapses the sidebar.</p>
-<p>When a sidebar is collapsed, its Activity Bar normally remains visible, allowing us to reopen the sidebar or select another tool.</p>
-<p>Hovering over an unfamiliar Activity Bar icon will typically display a tooltip identifying its function.</p>
-<p>&amp;&amp;&amp;&amp;&amp;</p>
-</section>
-<section id="the-activity-bar">
-<h4>The Activity Bar<a class="headerlink" href="#the-activity-bar" title="Link to this heading">#</a></h4>
-<p>The strip of icons typically located along the outer edge of each sidebar is called the <strong>Activity Bar</strong>. Each icon represents a tab that provides access to a particular tool or panel.</p>
-<p><img alt="image.png" src="../../../_images/attachment-61d94535240815f4.png" /></p>
-<p><em>Figure: The relationship between the Activity Bar, sidebar panel, and main work area.</em></p>
-<p>Clicking an icon in the Activity Bar opens its associated panel. Clicking a different icon switches to another panel, while clicking the currently active icon generally collapses the sidebar.</p>
-<p>As with toolbar buttons, hovering over an unfamiliar Activity Bar icon will typically display a tooltip identifying its function.</p>
+<p>Each icon within an Activity Bar represents a selectable tab associated with a particular tool. Clicking an icon opens its associated sidebar panel, clicking another icon switches panels, and clicking the currently selected icon generally collapses the sidebar. When a sidebar is collapsed, its Activity Bar normally remains visible, allowing us to reopen the sidebar or select another tool.  Hovering over an unfamiliar Activity Bar icon will typically display a tooltip identifying its function.</p>
 </section>
 <section id="the-left-sidebar">
 <h4>The Left Sidebar<a class="headerlink" href="#the-left-sidebar" title="Link to this heading">#</a></h4>
 <p>The left sidebar primarily provides tools associated with navigating and managing files, documents, computational activities, and extensions.</p>
-<p><img alt="image.png" src="../../../_images/attachment-f044b6b00c77898e.png" />S
-<em>Figure: Common tools accessible through the left sidebar.</em></p>
+<p><img alt="image.png" src="../../../_images/attachment-81691e6eab571ea7.png" /></p>
+<p><em>Figure: Common tools accessible through the left sidebar.</em></p>
 <p>Depending on the version and configuration of JupyterLab, the left sidebar may include the following tools:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1488,15 +1465,17 @@ ure is important when installing and configuring additional software. An integra
 <tr class="row-odd"><td><p>Extension Manager</p></td>
 <td><p>Discovers and manages JupyterLab extensions.</p></td>
 </tr>
+<tr class="row-even"><td><p>Notebook Intelligence</p></td>
+<td><p>Jupyter Extension that connects to AI LLMs</p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>The Command Palette can also be configured to appear in a sidebar, although recent versions of JupyterLab normally display it in a separate pop-up interface.</p>
 <p>Installed extensions may introduce additional tabs and panels.</p>
 <section id="file-browser">
 <h5>File Browser<a class="headerlink" href="#file-browser" title="Link to this heading">#</a></h5>
-<p>The File Browser provides a graphical interface for navigating and managing the file system accessible to the Jupyter server.
-<img alt="image.png" src="../../../_images/attachment-bb3d13f47f4bd6f9.png" /></p>
+<p>The File Browser provides a graphical interface for navigating and managing the file system accessible to the Jupyter server.</p>
+<p><img alt="image.png" src="../../../_images/attachment-bb3d13f47f4bd6f9.png" /></p>
 <p>Common operations include:</p>
 <ul class="simple">
 <li><p>Navigating between directories</p></li>
@@ -1508,7 +1487,6 @@ ure is important when installing and configuring additional software. An integra
 <li><p>Opening files with different editors or viewers</p></li>
 </ul>
 <p>Many of these operations can be performed through the File Browser toolbar or through context menus.</p>
-<p>When using a locally hosted JupyterLab instance, the File Browser displays files accessible to the Jupyter server on your computer. When using a remotely hosted instance, such as nanoHUB, it displays files within the remote computing environment.</p>
 </section>
 <section id="running-kernels-and-terminals">
 <h5>Running Kernels and Terminals<a class="headerlink" href="#running-kernels-and-terminals" title="Link to this heading">#</a></h5>
@@ -1522,24 +1500,14 @@ ure is important when installing and configuring additional software. An integra
 </ul>
 <p><img alt="image.png" src="../../../_images/attachment-c79c146bd9054319.png" />-&gt;</p>
 <p><em>Figure: Monitoring computational activities through the Running panel.</em></p>
-<p>The Running panel is particularly important when managing computational resources. Closing the document tab associated with a notebook, code console, or terminal does not necessarily terminate its underlying computational process.</p>
-<p>The Running panel allows you to identify processes that remain active, reconnect to associated documents where applicable, and shut down kernels or terminals that are no longer needed.</p>
+<p>The Running panel is particularly important when managing computational resources. Closing the document tab associated with a notebook, code console, or terminal does not necessarily terminate its underlying computational process. The Running panel allows you to identify processes that remain active, reconnect to associated documents where applicable, and shut down kernels or terminals that are no longer needed.</p>
 <p>Shutting down a kernel releases its computational resources but also removes the variables and other computational state stored in its memory.</p>
 </section>
 <section id="table-of-contents">
 <h5>Table of Contents<a class="headerlink" href="#table-of-contents" title="Link to this heading">#</a></h5>
-<p>The Table of Contents provides a hierarchical representation of the structure of the currently active document.</p>
-<p>For Jupyter notebooks, this structure is generated from the headings within Markdown cells. Selecting a heading in the Table of Contents navigates to the corresponding section of the notebook.</p>
-<p><img alt="image.png" src="../../../_images/attachment-769084bc776a4ef6.png" /></p>
+<p>The Table of Contents provides a hierarchical representation of the structure of the currently active document. For Jupyter notebooks, this structure is generated from the headings within Markdown cells. Headings level 1 through 4 show up in the Table of Contents. Selecting a heading navigates to the corresponding section of the notebook.</p>
+<p><img alt="image.png" src="../../../_images/attachment-6a581a55347c2647.png" /></p>
 <p><em>Figure: Navigating a structured Jupyter notebook using its Table of Contents.</em></p>
-<p>Depending on the document type and configuration, the Table of Contents can also support:</p>
-<ul class="simple">
-<li><p>Expanding and collapsing heading levels</p></li>
-<li><p>Automatic section numbering</p></li>
-<li><p>Navigation between sections</p></li>
-<li><p>Collapsing corresponding notebook sections</p></li>
-<li><p>Selecting and executing code cells associated with a section</p></li>
-</ul>
 <p>The Table of Contents becomes particularly useful when working with large notebooks containing extensive narrative material, such as the notebooks used to develop this textbook.</p>
 <p>For additional information, see <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/toc.html">JupyterLab Table of Contents</a>.</p>
 </section>
@@ -1561,7 +1529,7 @@ ure is important when installing and configuring additional software. An integra
 <section id="the-right-sidebar">
 <h4>The Right Sidebar<a class="headerlink" href="#the-right-sidebar" title="Link to this heading">#</a></h4>
 <p>The right sidebar typically provides tools associated with inspecting documents, examining notebook properties, and monitoring computational activities.</p>
-<p><img alt="image.png" src="../../../_images/attachment-dd1c5f7508e39213.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-2e74a7b2498e535a.png" /></p>
 <p><em>Figure: Common tools accessible through the right sidebar.</em></p>
 <p>A standard JupyterLab installation generally includes the following tools in the right sidebar:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1582,9 +1550,9 @@ ure is important when installing and configuring additional software. An integra
 </div>
 <section id="property-inspector">
 <h5>Property Inspector<a class="headerlink" href="#property-inspector" title="Link to this heading">#</a></h5>
-<p>The Property Inspector provides access to information and settings associated with the active notebook and its selected cells.
-<img alt="image.png" src="../../../_images/attachment-4cbd70ac2518a68f.png" />
-Depending on the JupyterLab version, these may include:</p>
+<p>The Property Inspector provides access to information and settings associated with the active notebook and its selected cells.</p>
+<p><img alt="image.png" src="../../../_images/attachment-3925a7eea799b1a4.png" /></p>
+<p>Depending on the JupyterLab version, these may include:</p>
 <ul class="simple">
 <li><p>Notebook metadata</p></li>
 <li><p>Cell metadata</p></li>
@@ -1592,14 +1560,12 @@ Depending on the JupyterLab version, these may include:</p>
 <li><p>Presentation-related properties</p></li>
 <li><p>Other document-specific settings</p></li>
 </ul>
-<p><strong>Metadata</strong> is descriptive or configuration information associated with a document or cell rather than its primary content.</p>
-<p>For example, a cell may contain Python code as its primary content but also have metadata that instructs another application how that cell should be processed or displayed.</p>
-<p>Cell metadata and tags are particularly useful when working with tools that process notebook documents, such as Jupyter Book, nbconvert, and automated notebook assessment systems.</p>
+<p><strong>Metadata</strong> is descriptive or configuration information associated with a document or cell rather than its primary content. For example, a cell may contain Python code as its primary content but also have metadata that instructs another application how that cell should be processed or displayed. Cell metadata and tags are particularly useful when working with tools that process notebook documents.</p>
 </section>
 <section id="debugger">
 <h5>Debugger<a class="headerlink" href="#debugger" title="Link to this heading">#</a></h5>
 <p>The Debugger provides a graphical interface for examining the execution of code within a compatible computational kernel.</p>
-<p><img alt="image.png" src="../../../_images/attachment-eeddf43badea31d4.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-0304398c44681889.png" /></p>
 <p><em>Figure: Examining computational state using the JupyterLab Debugger.</em></p>
 <p>The Debugger may provide access to:</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1627,8 +1593,7 @@ Depending on the JupyterLab version, these may include:</p>
 </tbody>
 </table>
 </div>
-<p>The availability of debugging functionality depends on whether the selected kernel supports the required debugging capabilities.</p>
-<p>The Debugger can be particularly useful when developing scientific programs because it allows you to examine intermediate computational results and investigate how a program produces its final output.</p>
+<p>The availability of debugging functionality depends on whether the selected kernel supports the required debugging capabilities. The Debugger can be particularly useful when developing scientific programs because it allows you to pause program execution, examine the values of variables and intermediate computational results, and follow the execution of individual statements without inserting additional <code class="docutils literal notranslate"><span class="pre">print()</span></code> statements into the code.</p>
 </section>
 </section>
 <section id="managing-sidebar-panels">
@@ -1662,9 +1627,6 @@ Depending on the JupyterLab version, these may include:</p>
 </tbody>
 </table>
 </div>
-<p>In recent versions of JupyterLab, certain panels can also be relocated to the main work area or the area below it.</p>
-<p>These operations modify the arrangement of the JupyterLab interface but do not modify the contents of the open documents.</p>
-<p>Collapsing the sidebars can be particularly useful when working with large plots, wide tables, or molecular visualizations that require additional screen space.</p>
 </section>
 <section id="extensions-and-sidebars">
 <h4>Extensions and Sidebars<a class="headerlink" href="#extensions-and-sidebars" title="Link to this heading">#</a></h4>
@@ -1678,8 +1640,7 @@ Depending on the JupyterLab version, these may include:</p>
 <li><p>Advanced search tools</p></li>
 <li><p>Additional file management capabilities</p></li>
 </ul>
-<p>An AI extension such as Notebook Intelligence may provide a chat interface in a sidebar, allowing you to interact with an AI assistant while simultaneously editing or executing a notebook in the main work area.</p>
-<p>Similarly, a Git extension may provide a panel for examining changes to files and managing version control operations without leaving JupyterLab.</p>
+<p>An AI extension such as Notebook Intelligence may provide a chat interface in a sidebar, allowing you to interact with an AI assistant while simultaneously editing or executing a notebook in the main work area. Similarly, a Git extension may provide a panel for examining changes to files and managing version control operations without leaving JupyterLab.</p>
 <p>The ability to arrange these tools alongside computational documents is one of the features that makes JupyterLab an extensible scientific computing environment.</p>
 <p>For additional information, see <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">The JupyterLab Interface</a> in the official JupyterLab documentation.</p>
 </section>
@@ -1737,6 +1698,7 @@ Depending on the JupyterLab version, these may include:</p>
 <section id="working-with-tabs">
 <h4>Working with Tabs<a class="headerlink" href="#working-with-tabs" title="Link to this heading">#</a></h4>
 <p>Each open document or activity is generally represented by a tab in the Main Work Area. Clicking a tab brings its associated document or activity into view.</p>
+<p><img alt="image.png" src="../../../_images/attachment-cdaaaaedd628049a.png" /></p>
 <p>Tabs can be manipulated in several ways:</p>
 <ul class="simple">
 <li><p>Click a tab to activate its associated document or activity.</p></li>
@@ -1745,14 +1707,12 @@ Depending on the JupyterLab version, these may include:</p>
 <li><p>Click the close button on a tab to close its associated view.</p></li>
 <li><p>Drag a tab into another region of the Main Work Area to rearrange the layout.</p></li>
 </ul>
-<p>The <strong>Tabs</strong> menu in the main menu bar provides another mechanism for identifying and navigating between open documents and activities.</p>
-<p>Although multiple documents may be visible simultaneously, JupyterLab maintains a single currently active activity. The active tab is typically identified by a highlighted border or other visual indicator.</p>
-<p>This distinction is important because commands selected from the main menu bar may operate on the currently active document rather than on every visible document.</p>
+<p>The <strong>Tabs</strong> menu in the main menu bar provides another mechanism for identifying and navigating between open documents and activities. Although multiple documents may be visible simultaneously, JupyterLab maintains a single currently active activity. The active tab is typically identified by a highlighted border or other visual indicator. This distinction is important because commands selected from the main menu bar may operate on the currently active document rather than on every visible document.</p>
 </section>
 <section id="dividing-the-main-work-area">
 <h4>Dividing the Main Work Area<a class="headerlink" href="#dividing-the-main-work-area" title="Link to this heading">#</a></h4>
-<p>One of the most useful features of JupyterLab is the ability to divide the Main Work Area into multiple regions, commonly referred to as panels or panes.</p>
-<p>Each panel can contain its own collection of tabs. This allows multiple documents and activities to be displayed simultaneously rather than requiring the user to switch between them.</p>
+<p>One of the most useful features of JupyterLab is the ability to divide the Main Work Area into multiple regions, commonly referred to as panels or panes.
+Each panel can contain its own collection of tabs. This allows multiple documents and activities to be displayed simultaneously rather than requiring the user to switch between them.</p>
 <p>To divide the Main Work Area:</p>
 <ol class="arabic simple">
 <li><p>Open two or more documents or activities.</p></li>
@@ -1793,20 +1753,17 @@ Depending on the JupyterLab version, these may include:</p>
 </section>
 <section id="resizing-and-rearranging-panels">
 <h4>Resizing and Rearranging Panels<a class="headerlink" href="#resizing-and-rearranging-panels" title="Link to this heading">#</a></h4>
-<p>Once the Main Work Area has been divided into multiple panels, their relative sizes can be adjusted by dragging the boundaries between them.</p>
-<p>Documents can also be moved between existing panels by dragging their tabs. When a panel no longer contains any documents or activities, it is removed from the layout.</p>
+<p>Once the Main Work Area has been divided into multiple panels, their relative sizes can be adjusted by dragging the boundaries between them. Documents can also be moved between existing panels by dragging their tabs. When a panel no longer contains any documents or activities, it is removed from the layout.</p>
 <!-- IMAGE PLACEHOLDER: Screenshot of a divided Main Work Area containing a notebook, a terminal, and a CSV file. -->
 <p><em>Figure: A customized Main Work Area displaying multiple computational activities simultaneously.</em></p>
 <p>Rearranging or resizing panels changes how documents and activities are displayed but does not modify their contents or restart their computational processes.</p>
 </section>
 <section id="multiple-views-of-the-same-document">
 <h4>Multiple Views of the Same Document<a class="headerlink" href="#multiple-views-of-the-same-document" title="Link to this heading">#</a></h4>
-<p>JupyterLab also supports creating multiple views of certain documents. This allows different portions of the same document, or different representations of that document, to be displayed simultaneously.</p>
-<p>For example, a Markdown file can be opened in a text editor and also displayed as rendered Markdown in an adjacent panel. As changes are made to the source document, its rendered representation can update.</p>
-<!-- IMAGE PLACEHOLDER: Screenshot of a Markdown source file displayed alongside its rendered Markdown preview. -->
-<p><em>Figure: Editing a Markdown document while simultaneously viewing its rendered representation.</em></p>
-<p>Multiple views can also be useful when working with large documents because they allow different portions of a document to be examined without repeatedly scrolling between sections.</p>
-<p>It is important to distinguish between creating another view of a document and creating a duplicate file. Multiple views provide access to the same underlying document, whereas duplicating a file creates a separate document within the file system.</p>
+<p>JupyterLab also supports creating multiple views of certain documents. This allows different portions of the same document, or different representations of that document, to be displayed simultaneously. For example, a Markdown file can be opened in a text editor and also displayed as rendered Markdown in an adjacent panel. As changes are made to the source document, its rendered representation can update.</p>
+<p><img alt="image.png" src="../../../_images/attachment-25ebdb509e45ceb4.png" /></p>
+<p><em>Figure: Editing a Markdown document while simultaneously viewing its rendered representation. By right clicking the tab and choosing “New iew for Notebook</em> we can have two views of the same notebook*</p>
+<p>Multiple views of a notebook share the same underlying notebook document and computational kernel. Changes made in one view are reflected in the other views, while each view can display a different portion of the notebook. This is particularly useful when working with long notebooks, as users can examine or edit different sections simultaneously.</p>
 </section>
 <section id="creating-separate-views-of-notebook-output">
 <h4>Creating Separate Views of Notebook Output<a class="headerlink" href="#creating-separate-views-of-notebook-output" title="Link to this heading">#</a></h4>
@@ -4711,18 +4668,55 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <li><p>Testing JupyterLab extensions.</p></li>
 <li><p>Maintaining separate teaching and experimental installations.</p></li>
 </ul>
-<p>For example, a user could start a Jupyter server in the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment using port <code class="docutils literal notranslate"><span class="pre">8888</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8888</span>
+<p>For example, a user could start a Jupyter server from the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment using port <code class="docutils literal notranslate"><span class="pre">8888</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8888</span>
 </pre></div>
 </div>
-<p>A second server could be started from another terminal using port <code class="docutils literal notranslate"><span class="pre">8889</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8889</span>
+<p>A second server could be started from another terminal using a different Conda environment that already contains JupyterLab, such as an environment configured for testing experimental extensions:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>experimental
+jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8889</span>
 </pre></div>
 </div>
-<p>Each server manages its own kernels, terminals, and sessions.</p>
-<p>However, the servers may still have access to the same files and directories. They may also use kernels associated with the same Conda environments.</p>
-<p>Running separate servers does not necessarily isolate their files or software packages. Opening and modifying the same notebook file through two different servers may result in conflicting changes.</p>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">experimental</span></code> represents a separate, previously configured Conda environment. It is not one of the environments we have created for this course.</p>
+<p>Verify the actual port numbers assigned to the servers by examining the startup messages or executing <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">server</span> <span class="pre">list</span></code>.</p>
+<p>Each server manages its own kernels, terminals, and sessions. Depending on their configurations, both servers may also provide access to kernels associated with the same computational Conda environments.</p>
+<section id="separate-servers-and-a-shared-file-system">
+<h5>Separate Servers and a Shared File System<a class="headerlink" href="#separate-servers-and-a-shared-file-system" title="Link to this heading">#</a></h5>
+<p>An important distinction is that <strong>Conda environments isolate software packages, but they do not isolate the user’s file system.</strong></p>
+<p>Although two Jupyter servers may be running from different Conda environments, they may still have access to the same files and directories on the host computer.</p>
+<p>Consequently, it is possible to open the same physical notebook file through two independent JupyterLab instances without realizing that both are accessing the same file.</p>
+<p><img alt="image.png" src="../../../_images/attachment-23233531d3cefd27.png" /></p>
+<p><em>Figure: Separate Jupyter servers may operate from different Conda environments while sharing access to the same underlying file system.</em></p>
+</section>
+<section id="potential-conflicts-when-editing-the-same-notebook">
+<h5>Potential Conflicts When Editing the Same Notebook<a class="headerlink" href="#potential-conflicts-when-editing-the-same-notebook" title="Link to this heading">#</a></h5>
+<p>Consider the following sequence of events:</p>
+<ol class="arabic simple">
+<li><p>A notebook is opened through Jupyter Server A.</p></li>
+<li><p>The same notebook is opened through Jupyter Server B.</p></li>
+<li><p>New Markdown cells, Python code, or image attachments are added and saved through Server A.</p></li>
+<li><p>The notebook opened through Server B may still contain an older representation of the document.</p></li>
+<li><p>A subsequent save operation through Server B could create a conflict with the changes previously saved through Server A.</p></li>
+</ol>
+<p>JupyterLab can detect changes to files on disk and may display a warning when a save conflict occurs. However, users should not rely exclusively on these mechanisms to protect their work.</p>
+<p>This situation is particularly important because JupyterLab can automatically save documents without requiring the user to explicitly execute a Save command.</p>
+<p>If an older version of a notebook overwrites a newer version, recently added Markdown cells, Python code, computational outputs, or embedded image attachments may appear to have disappeared.</p>
+<p>Similar conflicts may occur when independently editing the same notebook through multiple browser tabs or different applications, such as JupyterLab and Visual Studio Code.</p>
+</section>
+<section id="recommended-practices">
+<h5>Recommended Practices<a class="headerlink" href="#recommended-practices" title="Link to this heading">#</a></h5>
+<p>When working with multiple Jupyter servers:</p>
+<ul class="simple">
+<li><p>Avoid independently editing the same notebook through different JupyterLab instances.</p></li>
+<li><p>Use separate notebooks when testing extensions or experimenting with different software configurations.</p></li>
+<li><p>Save and close a notebook before opening it for editing through another server.</p></li>
+<li><p>Pay attention to warnings indicating that a file has changed on disk.</p></li>
+<li><p>Use Git to maintain recoverable versions of important notebooks.</p></li>
+</ul>
+<p>If a notebook unexpectedly appears to have reverted to an earlier version, investigate the running Jupyter servers and the notebook’s Git history before continuing to edit or save the document.</p>
 <p>For routine activities in this course, a single running Jupyter server will generally be sufficient.</p>
+</section>
 </section>
 <section id="shutting-down-jupyterlab-through-the-graphical-interface">
 <h4>Shutting Down JupyterLab Through the Graphical Interface<a class="headerlink" href="#shutting-down-jupyterlab-through-the-graphical-interface" title="Link to this heading">#</a></h4>
@@ -4895,6 +4889,9 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <tr class="row-even"><td><p>The JupyterLab application remains unresponsive.</p></td>
 <td><p>Save accessible work and attempt a normal server shutdown and restart.</p></td>
 </tr>
+<tr class="row-odd"><td><p>Notebook content or images unexpectedly revert to an earlier version.</p></td>
+<td><p>Check whether the same notebook is open through multiple Jupyter servers or applications. Investigate saved versions and Git history before attempting recovery.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -5056,16 +5053,16 @@ http://localhost:8889/?token=... :: /home/student/experiments
         },
         codeMirrorConfig: {
             theme: "abcdef",
-            mode: "cinf26"
+            mode: "myenv"
         },
         kernelOptions: {
-            name: "cinf26",
+            name: "myenv",
             path: "./content/appendices/module1-setup"
         },
         predefinedOutput: true
     }
     </script>
-    <script>kernelName = 'cinf26'</script>
+    <script>kernelName = 'myenv'</script>
 
                 </article>
               
@@ -5147,8 +5144,7 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-the-jupyterlab-interface">4.2 Anatomy of the JupyterLab Interface</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#menus-and-context-menus">4.2.1 Menus and Context Menus</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-menu-bar">The Menu Bar</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-menu-commands">Context-Dependent Menu Commands</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-menus">Context Menus</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#context-dependent-commands-and-context-menus">Context-Dependent Commands and Context Menus</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-context-menus-vs-browser-context-menus">JupyterLab Context Menus vs. Browser Context Menus</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#extensions-and-menus">Extensions and Menus</a></li>
 </ul>
@@ -5164,7 +5160,6 @@ http://localhost:8889/?token=... :: /home/student/experiments
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#left-and-right-sidebars">4.2.3 Left and Right Sidebars</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bars">The Activity Bars</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-activity-bar">The Activity Bar</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-left-sidebar">The Left Sidebar</a><ul class="nav section-nav flex-column">
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#file-browser">File Browser</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#running-kernels-and-terminals">Running Kernels and Terminals</a></li>
@@ -5367,7 +5362,12 @@ http://localhost:8889/?token=... :: /home/student/experiments
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-running-jupyter-servers">Identifying Running Jupyter Servers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-a-second-terminal">Using a Second Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reconnecting-to-an-existing-server">Reconnecting to an Existing Server</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#running-multiple-jupyter-servers">Running Multiple Jupyter Servers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#running-multiple-jupyter-servers">Running Multiple Jupyter Servers</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#separate-servers-and-a-shared-file-system">Separate Servers and a Shared File System</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-conflicts-when-editing-the-same-notebook">Potential Conflicts When Editing the Same Notebook</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-practices">Recommended Practices</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-jupyterlab-through-the-graphical-interface">Shutting Down JupyterLab Through the Graphical Interface</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-its-original-terminal">Shutting Down a Server from Its Original Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-another-terminal">Shutting Down a Server from Another Terminal</a></li>
