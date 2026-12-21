@@ -74,9 +74,12 @@ parse:
     - colon_fence
 
 sphinx:
+  recursive_update: true
   config:
     suppress_warnings:
       - mystnb.unknown_mime_type
     exclude_patterns:
       - README.md
+    html_theme_options:
+      show_toc_level: 2
 copyright: "CC 4.0 2026 Robert Belford, additional info on each notebook"
