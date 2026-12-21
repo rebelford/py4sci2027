@@ -184,7 +184,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -415,31 +415,31 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-need-package-managers">3.1 Why Do We Need Package Managers?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-package-and-environment-management-pip-venv-and-conda">3.2 Python Package and Environment Management: pip, venv, and Conda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-package-and-environment-management-pip-venv-and-conda">3.2 Python Package and Environment Management: pip, venv, and Conda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pip-installing-python-packages">pip: Installing Python Packages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#venv-creating-python-virtual-environments">venv: Creating Python Virtual Environments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conda-managing-packages-and-environments">conda: Managing Packages and Environments</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-conda-ecosystem">3.3 The Conda Ecosystem</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-conda-ecosystem">3.3 The Conda Ecosystem</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anaconda-distribution-and-graphical-interfaces">Anaconda Distribution and Graphical Interfaces</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miniconda-and-the-command-line-interface">Miniconda and the Command-Line Interface</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.4 Installing Miniconda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.4 Installing Miniconda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-miniconda-in-wsl-ubuntu">Windows Users: Installing Miniconda in WSL Ubuntu</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-installing-miniconda">macOS Users: Installing Miniconda</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-installation">Verifying the Installation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-have-we-installed">What Have We Installed?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-conda-base-environment">3.5 Understanding the Conda Base Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-conda-base-environment">3.5 Understanding the Conda Base Environment</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activating-and-deactivating-environments">Activating and Deactivating Environments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-automatic-activation-of-base">Controlling Automatic Activation of Base</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-have-we-learned">What Have We Learned?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-exploring-conda-environments">3.6 Creating and Exploring Conda Environments</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-exploring-conda-environments">3.6 Creating and Exploring Conda Environments</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-first-conda-environment">3.6.1 Creating Our First Conda Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-jupyterlab-environment-jlab">3.6.2 Creating a JupyterLab Environment (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>)</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#switching-between-conda-environments">Switching between Conda environments</a></li>
@@ -455,7 +455,7 @@
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-pip-venv-and-conda">3.7 Working with pip, venv, and Conda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-pip-venv-and-conda">3.7 Working with pip, venv, and Conda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-packages-with-pip-inside-a-conda-environment">Installing Packages with pip Inside a Conda Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-would-we-use-venv-instead-of-conda">When Would We Use venv Instead of Conda?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-tools">Choosing the Right Tools</a></li>
@@ -1196,31 +1196,31 @@ pip<span class="w"> </span>install<span class="w"> </span>numpy
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-need-package-managers">3.1 Why Do We Need Package Managers?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-package-and-environment-management-pip-venv-and-conda">3.2 Python Package and Environment Management: pip, venv, and Conda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-package-and-environment-management-pip-venv-and-conda">3.2 Python Package and Environment Management: pip, venv, and Conda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pip-installing-python-packages">pip: Installing Python Packages</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#venv-creating-python-virtual-environments">venv: Creating Python Virtual Environments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conda-managing-packages-and-environments">conda: Managing Packages and Environments</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-conda-ecosystem">3.3 The Conda Ecosystem</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-conda-ecosystem">3.3 The Conda Ecosystem</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anaconda-distribution-and-graphical-interfaces">Anaconda Distribution and Graphical Interfaces</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miniconda-and-the-command-line-interface">Miniconda and the Command-Line Interface</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.4 Installing Miniconda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">3.4 Installing Miniconda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows-users-installing-miniconda-in-wsl-ubuntu">Windows Users: Installing Miniconda in WSL Ubuntu</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos-users-installing-miniconda">macOS Users: Installing Miniconda</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-installation">Verifying the Installation</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-have-we-installed">What Have We Installed?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-conda-base-environment">3.5 Understanding the Conda Base Environment</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-conda-base-environment">3.5 Understanding the Conda Base Environment</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activating-and-deactivating-environments">Activating and Deactivating Environments</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#controlling-automatic-activation-of-base">Controlling Automatic Activation of Base</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-have-we-learned">What Have We Learned?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-exploring-conda-environments">3.6 Creating and Exploring Conda Environments</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-exploring-conda-environments">3.6 Creating and Exploring Conda Environments</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-first-conda-environment">3.6.1 Creating Our First Conda Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-jupyterlab-environment-jlab">3.6.2 Creating a JupyterLab Environment (<code class="docutils literal notranslate"><span class="pre">jlab</span></code>)</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#switching-between-conda-environments">Switching between Conda environments</a></li>
@@ -1236,7 +1236,7 @@ pip<span class="w"> </span>install<span class="w"> </span>numpy
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-pip-venv-and-conda">3.7 Working with pip, venv, and Conda</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-pip-venv-and-conda">3.7 Working with pip, venv, and Conda</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-packages-with-pip-inside-a-conda-environment">Installing Packages with pip Inside a Conda Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#when-would-we-use-venv-instead-of-conda">When Would We Use venv Instead of Conda?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-right-tools">Choosing the Right Tools</a></li>
