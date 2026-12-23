@@ -612,7 +612,6 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-servers-kernels-and-sessions">4.5 Managing Servers, Kernels, and Sessions</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-startup-options">4.5.1 JupyterLab Startup Options</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-from-a-conda-environment">Starting JupyterLab from a Conda Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-the-starting-directory">Selecting the Starting Directory</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-without-opening-a-browser">Starting JupyterLab Without Opening a Browser</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-port-number">Selecting a Port Number</a></li>
@@ -635,6 +634,7 @@
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-jupyterlab-through-the-graphical-interface">Shutting Down JupyterLab Through the Graphical Interface</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-its-original-terminal">Shutting Down a Server from Its Original Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-another-terminal">Shutting Down a Server from Another Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#closing-shutting-down-and-restarting">Closing, Shutting Down, and Restarting</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happens-to-data-when-a-server-is-shut-down">What Happens to Data When a Server Is Shut Down?</a></li>
@@ -645,14 +645,10 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-kernel-specifications">4.5.3 Understanding Kernel Specifications</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-specifications-and-conda-environments">Kernel Specifications and Conda Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-available-kernel-specifications">Listing Available Kernel Specifications</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#where-kernel-specifications-are-stored">Where Kernel Specifications Are Stored</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-kernel-json-file">Understanding the kernel.json File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-a-python-kernel-specification">Registering a Python Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-names-display-names-and-environment-names">Kernel Names, Display Names, and Environment Names</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-and-changing-kernels">Selecting and Changing Kernels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-computational-environment-used-by-a-running-kernel">Identifying the Computational Environment Used by a Running Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-specifications-and-notebook-metadata">Kernel Specifications and Notebook Metadata</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-obsolete-kernel-specifications">Removing Obsolete Kernel Specifications</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-kernel-specifications">Troubleshooting Kernel Specifications</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-kernel-specification-commands">Summary of Kernel Specification Commands</a></li>
 </ul>
@@ -661,13 +657,11 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-an-environment-for-kernel-registration">Preparing an Environment for Kernel Registration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-a-kernel-specification">Registering a Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-a-kernel-registration">Verifying a Kernel Registration</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-multiple-computational-environments">Registering Multiple Computational Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-scope-of-a-kernel-registration">Understanding the Scope of a Kernel Registration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-an-existing-kernel-specification">Updating an Existing Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-a-kernel-specification">Removing a Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-kernel-specifications-and-computational-environments">Removing Kernel Specifications and Computational Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-conda-environments-and-jupyter-kernel-specifications">Comparing Conda Environments and Jupyter Kernel Specifications</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-kernels-on-local-and-remote-systems">Registering Kernels on Local and Remote Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-registration-and-removal-command-reference">Kernel Registration and Removal Command Reference</a></li>
 </ul>
 </li>
@@ -683,7 +677,6 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-shared-kernels">Managing Shared Kernels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-terminals">Managing Running Terminals</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-computational-resources">Managing Computational Resources</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-processes-on-remote-jupyter-servers">Managing Processes on Remote Jupyter Servers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-kernels-terminals-and-the-jupyter-server">Shutting Down Kernels, Terminals, and the Jupyter Server</a></li>
 </ul>
 </li>
@@ -965,6 +958,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#default-settings-and-user-overrides">Default Settings and User Overrides</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-jupyter-server-extensions">Configuring Jupyter Server Extensions</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-extensions-through-environment-variables">Configuring Extensions Through Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-configuring-jupyter-resource-usage">Example: Configuring Jupyter Resource Usage</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-configuring-jupyterlab-git">Case Study: Configuring JupyterLab Git</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-the-jupyterlab-git-interface">Configuring the JupyterLab Git Interface</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simplified-staging-versus-explicit-staging">Simplified Staging Versus Explicit Staging</a></li>
@@ -2354,6 +2348,7 @@ ure is important when installing and configuring additional software. An integra
 <h4>Working with Tabs<a class="headerlink" href="#working-with-tabs" title="Link to this heading">#</a></h4>
 <p>Each open document or activity is generally represented by a tab in the Main Work Area. Clicking a tab brings its associated document or activity into view.</p>
 <p><img alt="image.png" src="../../../_images/attachment-cdaaaaedd628049a.png" /></p>
+<p><em>figure: Panel 1 has tabs witha  notebook and md file while panel 2 is a terminal</em></p>
 <p>Tabs can be manipulated in several ways:</p>
 <ul class="simple">
 <li><p>Click a tab to activate its associated document or activity.</p></li>
@@ -2376,8 +2371,6 @@ Each panel can contain its own collection of tabs. This allows multiple document
 <li><p>Observe the highlighted region indicating where the document will be placed.</p></li>
 <li><p>Release the tab to create a new panel.</p></li>
 </ol>
-<!-- IMAGE PLACEHOLDER: Screenshot showing a tab being dragged toward the edge of the Main Work Area, including the highlighted docking region. -->
-<p><em>Figure: Creating a new panel by dragging a document tab to a different region of the Main Work Area.</em></p>
 <p>The location where you release the tab determines how the interface is subdivided.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -2409,7 +2402,7 @@ Each panel can contain its own collection of tabs. This allows multiple document
 <section id="resizing-and-rearranging-panels">
 <h4>Resizing and Rearranging Panels<a class="headerlink" href="#resizing-and-rearranging-panels" title="Link to this heading">#</a></h4>
 <p>Once the Main Work Area has been divided into multiple panels, their relative sizes can be adjusted by dragging the boundaries between them. Documents can also be moved between existing panels by dragging their tabs. When a panel no longer contains any documents or activities, it is removed from the layout.</p>
-<!-- IMAGE PLACEHOLDER: Screenshot of a divided Main Work Area containing a notebook, a terminal, and a CSV file. -->
+<p><img alt="image.png" src="../../../_images/attachment-6e576c1173de466f.png" /></p>
 <p><em>Figure: A customized Main Work Area displaying multiple computational activities simultaneously.</em></p>
 <p>Rearranging or resizing panels changes how documents and activities are displayed but does not modify their contents or restart their computational processes.</p>
 </section>
@@ -2555,8 +2548,7 @@ Each panel can contain its own collection of tabs. This allows multiple document
 <li><p>Select the Python (myenv) kernel from the Notebook category.</p></li>
 <li><p>Rename the newly created notebook.</p></li>
 </ol>
-<p>This provides a convenient way to organize documents within a scientific computing project.</p>
-<p>Terminals are an important exception. A newly launched terminal normally starts in the root directory of the JupyterLab File Browser rather than the currently selected subdirectory.</p>
+<p>This provides a convenient way to organize documents within a scientific computing project. Terminals are an important exception. A newly launched terminal normally starts in the root directory of the JupyterLab File Browser rather than the currently selected subdirectory.</p>
 <p>For additional information, see <a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/files.html">Working with Files in JupyterLab</a> in the official JupyterLab documentation.</p>
 </section>
 </section>
@@ -4255,25 +4247,16 @@ Note: Searching a Notebook Versus Searching a Webpage
 <li><p><strong>Sessions</strong>, which associate computational documents or interfaces with running kernels.</p></li>
 <li><p><strong>Workspaces</strong>, which maintain information about the organization of the JupyterLab user interface.</p></li>
 </ul>
-<p>Understanding how these components are started, managed, and terminated helps users troubleshoot problems and manage their computational resources.</p>
-<p>The following sections provide reference material for managing these components. Most users will not need to perform all of these operations routinely.</p>
+<p>Understanding how these components are started, managed, and terminated helps users troubleshoot problems and manage their computational resources. The following sections provide reference material for managing these components. Most users will not need to perform all of these operations routinely.</p>
 <section id="jupyterlab-startup-options">
 <h3>4.5.1 JupyterLab Startup Options<a class="headerlink" href="#jupyterlab-startup-options" title="Link to this heading">#</a></h3>
-<p>JupyterLab can be started from a terminal using the following command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
-</pre></div>
-</div>
-<p>This starts a Jupyter server with the JupyterLab application enabled and normally attempts to open the JupyterLab interface in a web browser. Although the default startup behavior is sufficient for most users, additional command-line options allow users to control how and where JupyterLab starts.</p>
-<section id="starting-jupyterlab-from-a-conda-environment">
-<h4>Starting JupyterLab from a Conda Environment<a class="headerlink" href="#starting-jupyterlab-from-a-conda-environment" title="Link to this heading">#</a></h4>
 <p>Recall that in this course we have installed JupyterLab in a dedicated Conda environment named <code class="docutils literal notranslate"><span class="pre">jlab</span></code>.</p>
 <p>Our normal startup procedure is therefore:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
 jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
-<p>The activated environment determines which installation of JupyterLab is used, including the software packages and extensions available to that installation. This does not require notebooks to use the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment as their computational environment. Notebooks can use other environments, such as <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, through their associated kernels. This separation allows us to manage the JupyterLab application and our scientific computing packages independently.</p>
-</section>
+<p>The activated environment determines which installation of JupyterLab is used. This does not require notebooks to use the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment as their computational environment. Notebooks can use other environments, such as <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, through their associated kernels. This separation allows us to manage the JupyterLab application and our scientific computing packages independently.</p>
 <section id="selecting-the-starting-directory">
 <h4>Selecting the Starting Directory<a class="headerlink" href="#selecting-the-starting-directory" title="Link to this heading">#</a></h4>
 <p>By default, <strong>JupyterLab normally uses the directory from which it was launched as the root directory for its File Browser.</strong></p>
@@ -4324,9 +4307,8 @@ project directory.
 </div>
 <p>If the requested port is already occupied, JupyterLab may automatically attempt to use another available port. The actual port being used is reported in the terminal startup messages.</p>
 <p>Selecting a different port can be useful when running multiple Jupyter servers simultaneously, such as when comparing different JupyterLab installations or extension configurations.</p>
-<!--
-TODO IMAGE: Diagram showing a web browser accessing two independently running Jupyter servers through localhost ports 8888 and 8889
--->
+<p><img alt="image.png" src="../../../_images/attachment-d5c3fcee47b443fb.png" /></p>
+<p><em>Diagram showing a web browser accessing two independently running Jupyter servers through localhost ports 8888 and 8889</em></p>
 </section>
 <section id="understanding-jupyterlab-startup-messages">
 <h4>Understanding JupyterLab Startup Messages<a class="headerlink" href="#understanding-jupyterlab-startup-messages" title="Link to this heading">#</a></h4>
@@ -4420,11 +4402,6 @@ TODO IMAGE: Diagram showing a web browser accessing two independently running Ju
 </tbody>
 </table>
 </div>
-<p>Some older Jupyter documentation and tutorials use the <code class="docutils literal notranslate"><span class="pre">--notebook-dir</span></code> option to specify the starting directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--notebook-dir<span class="o">=</span><span class="s2">&quot;/path/to/projects&quot;</span>
-</pre></div>
-</div>
-<p>Modern Jupyter Server configurations use <code class="docutils literal notranslate"><span class="pre">ServerApp.root_dir</span></code> for this purpose.</p>
 <p>Additional information is available in the following documentation:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/getting_started/starting.html">Starting JupyterLab</a></p></li>
@@ -4435,7 +4412,7 @@ TODO IMAGE: Diagram showing a web browser accessing two independently running Ju
 </section>
 <section id="managing-running-jupyter-servers">
 <h3>4.5.2 Managing Running Jupyter Servers<a class="headerlink" href="#managing-running-jupyter-servers" title="Link to this heading">#</a></h3>
-<p>When JupyterLab is started, a Jupyter server begins running as a process on the host computer. The web browser provides an interface to that server but is not responsible for maintaining the server process.Consequently, closing the browser or browser tab does not normally stop the Jupyter server.</p>
+<p>When JupyterLab is started, a Jupyter server begins running as a process on the host computer. The web browser provides an interface to that server but is not responsible for maintaining the server process. Consequently, closing the browser or browser tab does not normally stop the Jupyter server.</p>
 <p>Understanding how to identify, access, and shut down running Jupyter servers is useful when troubleshooting problems, managing computational resources, or working with multiple JupyterLab installations.</p>
 <section id="the-jupyter-server-lifecycle">
 <h4>The Jupyter Server Lifecycle<a class="headerlink" href="#the-jupyter-server-lifecycle" title="Link to this heading">#</a></h4>
@@ -4480,8 +4457,6 @@ http://localhost:8889/?token=... :: /home/student/experiments
 </ul>
 <p>The command displays information about servers discoverable through the current user’s Jupyter runtime directory. It is not a comprehensive list of all Jupyter servers running on the computer under other user accounts or runtime configurations.</p>
 <p>Authentication tokens displayed by this command should not be shared publicly.</p>
-<p>[Image Placeholder: Terminal displaying the results of jupyter server list, with the port numbers and server root directories highlighted and authentication tokens redacted.]</p>
-<p><em>Figure: The jupyter server list command identifies running Jupyter servers and provides information needed to reconnect to them.</em></p>
 </section>
 <section id="using-a-second-terminal">
 <h4>Using a Second Terminal<a class="headerlink" href="#using-a-second-terminal" title="Link to this heading">#</a></h4>
@@ -4504,10 +4479,9 @@ http://localhost:8889/?token=... :: /home/student/experiments
 </table>
 </div>
 <p>Commands entered in the second terminal do not automatically interrupt the process running in the first terminal.</p>
-<!--[Image Placeholder: Two Ubuntu terminal windows, one running JupyterLab and displaying server activity, and the other executing jupyter server list.]
-
-*Figure: A second terminal allows users to investigate and manage a running Jupyter server without interrupting it.*
--->
+<p><img alt="image.png" src="../../../_images/attachment-ee659fa14f7f0f95.png" /></p>
+<p><em>Figure: A second terminal allows users to investigate and manage a running Jupyter server without interrupting it.</em>
+–&gt;</p>
 </section>
 <section id="reconnecting-to-an-existing-server">
 <h4>Reconnecting to an Existing Server<a class="headerlink" href="#reconnecting-to-an-existing-server" title="Link to this heading">#</a></h4>
@@ -4543,9 +4517,7 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
 jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8889</span>
 </pre></div>
 </div>
-<p>In this example, <code class="docutils literal notranslate"><span class="pre">experimental</span></code> represents a separate, previously configured Conda environment. It is not one of the environments we have created for this course.</p>
-<p>Verify the actual port numbers assigned to the servers by examining the startup messages or executing <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">server</span> <span class="pre">list</span></code>.</p>
-<p>Each server manages its own kernels, terminals, and sessions. Depending on their configurations, both servers may also provide access to kernels associated with the same computational Conda environments.</p>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">experimental</span></code> represents a separate, previously configured Conda environment. It is not one of the environments we have created for this course. Verify the actual port numbers assigned to the servers by examining the startup messages or executing <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">server</span> <span class="pre">list</span></code>. Each server manages its own kernels, terminals, and sessions. Depending on their configurations, both servers may also provide access to kernels associated with the same computational Conda environments.</p>
 <section id="separate-servers-and-a-shared-file-system">
 <h5>Separate Servers and a Shared File System<a class="headerlink" href="#separate-servers-and-a-shared-file-system" title="Link to this heading">#</a></h5>
 <p>An important distinction is that <strong>Conda environments isolate software packages, but they do not isolate the user’s file system.</strong></p>
@@ -4590,17 +4562,12 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
 <li><p>Ensure that important computations have finished.</p></li>
 <li><p>Save any data or computational results that are still required.</p></li>
 </ol>
-<p>Then select <strong>File → Shut Down</strong> and confirm the operation if prompted.</p>
+<p>Then select <strong>File → Shut Down</strong> and confirm the operation if prompted. (It is as the bottom of the menu.)</p>
 <p>This terminates the Jupyter server and normally shuts down the kernels and terminals managed by that server.</p>
-<p>The browser may remain open, but it will no longer be connected to a running Jupyter server.</p>
-<p>In remotely hosted environments, the shutdown option may be unavailable or may be replaced by controls provided by the hosting platform.</p>
-<!--
-[Image Placeholder: JupyterLab File menu showing the Shut Down option and the associated confirmation dialog.]
-
-*Figure: The Shut Down command terminates the Jupyter server rather than simply closing the browser interface.*
-
-#### Shutting Down a Server from Its Original Terminal
--->
+<p>The browser may remain open, but it will no longer be connected to a running Jupyter server. In remotely hosted environments, the shutdown option may be unavailable or may be replaced by controls provided by the hosting platform.</p>
+</section>
+<section id="shutting-down-a-server-from-its-original-terminal">
+<h4>Shutting Down a Server from Its Original Terminal<a class="headerlink" href="#shutting-down-a-server-from-its-original-terminal" title="Link to this heading">#</a></h4>
 <p>If the terminal used to start JupyterLab is still available, the server can be stopped directly from that terminal.</p>
 <p>Press:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ctrl + C
@@ -4668,11 +4635,6 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">
 </tbody>
 </table>
 </div>
-<p>Restarting JupyterLab involves shutting down the existing server and starting a new instance using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
-</pre></div>
-</div>
-<p>This differs from simply refreshing the browser or restarting an individual notebook kernel. Restarting the server may be necessary after installing or updating certain JupyterLab extensions, modifying server configuration, or investigating persistent problems with the JupyterLab application. If a problem is limited to an individual notebook’s computations, restarting its kernel may be sufficient.</p>
 </section>
 <section id="what-happens-to-data-when-a-server-is-shut-down">
 <h4>What Happens to Data When a Server Is Shut Down?<a class="headerlink" href="#what-happens-to-data-when-a-server-is-shut-down" title="Link to this heading">#</a></h4>
@@ -4837,11 +4799,8 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </pre></div>
 </div>
 <p>The output might look similar to the following:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Available kernels:
-  python3    /home/student/miniconda3/envs/jlab/share/jupyter/kernels/python3
-  myenv      /home/student/.local/share/jupyter/kernels/myenv
-</pre></div>
-</div>
+<p><img alt="image.png" src="../../../_images/attachment-ad9b8c1ddc5a47ad.png" /></p>
+<p><em>List of available kernels</em></p>
 <p>The first column contains the internal name of each kernel specification, while the second column identifies the directory containing its configuration files.</p>
 <p>The actual names and directory paths will depend on your installation.</p>
 <p>This command lists available kernel specifications, not currently running kernels. To identify running kernels and sessions, use the Running Terminals and Kernels panel within JupyterLab.</p>
@@ -4850,130 +4809,6 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </pre></div>
 </div>
 <p>This displays information about the discovered kernel specifications in JSON format, including their locations and configuration settings.</p>
-</section>
-<section id="where-kernel-specifications-are-stored">
-<h4>Where Kernel Specifications Are Stored<a class="headerlink" href="#where-kernel-specifications-are-stored" title="Link to this heading">#</a></h4>
-<p>Kernel specifications are stored in directories that Jupyter searches when discovering available kernels.</p>
-<p>Common locations include:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Location</p></th>
-<th class="head"><p>Typical directory</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>User-specific (Linux and WSL)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/.local/share/jupyter/kernels/</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>User-specific (macOS)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">~/Library/Jupyter/kernels/</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>User-specific (native Windows)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">%APPDATA%\jupyter\kernels\</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Environment-specific</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&lt;environment-path&gt;/share/jupyter/kernels/</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>System-wide (Linux)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/usr/local/share/jupyter/kernels/</span></code> or <code class="docutils literal notranslate"><span class="pre">/usr/share/jupyter/kernels/</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Each kernel specification typically occupies its own subdirectory.</p>
-<p>For example, a user-specific kernel specification registered under the name <code class="docutils literal notranslate"><span class="pre">myenv</span></code> might have the following directory structure on Linux:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/.local/share/jupyter/kernels/
-└── myenv/
-    ├── kernel.json
-    ├── logo-32x32.png
-    ├── logo-64x64.png
-    └── logo-svg.svg
-</pre></div>
-</div>
-<p>The image files, when provided, are used to represent the kernel within Jupyter interfaces. The most important file is <code class="docutils literal notranslate"><span class="pre">kernel.json</span></code>.</p>
-<p>To examine the directories searched by your Jupyter installation, enter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>--paths
-</pre></div>
-</div>
-<p>Jupyter distinguishes between directories used for configuration files, data files, and runtime files. Kernel specifications are categorized as Jupyter data files.</p>
-<p>Additional information can be found in the <a class="reference external" href="https://docs.jupyter.org/en/stable/use/jupyter-directories.html">Jupyter documentation on common directories and file locations</a>.</p>
-</section>
-<section id="understanding-the-kernel-json-file">
-<h4>Understanding the kernel.json File<a class="headerlink" href="#understanding-the-kernel-json-file" title="Link to this heading">#</a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">kernel.json</span></code> file contains the instructions used by Jupyter to launch a kernel.</p>
-<p>For example, a simplified kernel specification for our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment might contain:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;argv&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="s2">&quot;/home/student/miniconda3/envs/myenv/bin/python&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;-m&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;ipykernel_launcher&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;-f&quot;</span><span class="p">,</span>
-<span class="w">        </span><span class="s2">&quot;{connection_file}&quot;</span>
-<span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">&quot;display_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Python (myenv)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;language&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python&quot;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>The principal components of this file are:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Entry</p></th>
-<th class="head"><p>Function</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">argv</span></code></p></td>
-<td><p>Specifies the program and command-line arguments used to launch the kernel.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display_name</span></code></p></td>
-<td><p>Specifies the kernel name displayed within JupyterLab.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
-<td><p>Identifies the programming language supported by the kernel.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Additional entries may provide metadata, environment variables, or instructions governing how the kernel responds to interrupts.</p>
-<p><strong>Understanding the launch arguments (<code class="docutils literal notranslate"><span class="pre">argv</span></code>)</strong></p>
-<p>The <code class="docutils literal notranslate"><span class="pre">argv</span></code> entry is particularly important because it determines which program will actually be executed.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Argument</p></th>
-<th class="head"><p>Function</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/home/student/miniconda3/envs/myenv/bin/python</span></code></p></td>
-<td><p>Identifies the Python interpreter to execute.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span></code></p></td>
-<td><p>Instructs Python to execute a module.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ipykernel_launcher</span></code></p></td>
-<td><p>Launches the Python kernel.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code></p></td>
-<td><p>Specifies the connection file to be used by the kernel.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">{connection_file}</span></code></p></td>
-<td><p>A placeholder that Jupyter replaces with the path to a generated connection file.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The connection file contains information required to establish communication with a particular running kernel, including network ports and authentication information.</p>
-<p>Unlike the kernel specification, which persists between Jupyter sessions, the connection file is associated with an individual kernel instance.</p>
-<p>When Jupyter starts a kernel using this specification, it launches the Python interpreter located in <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, even though the Jupyter Server itself is running from <code class="docutils literal notranslate"><span class="pre">jlab</span></code>.</p>
-<!--
-
-TODO IMAGE: An annotated kernel.json file showing how the executable path points to the Python interpreter in myenv, how the display_name appears in the JupyterLab Launcher, and how the connection_file enables communication with the running kernel.
-
-Caption: The kernel.json file connects the JupyterLab interface to a specific kernel executable and provides the instructions needed to launch it.
-
--->
-<p>Further information about the structure of these files can be found in the <a class="reference external" href="https://jupyter-client.readthedocs.io/en/stable/kernels.html#kernel-specs">Jupyter Client documentation on kernel specifications</a>.</p>
 </section>
 <section id="registering-a-python-kernel-specification">
 <h4>Registering a Python Kernel Specification<a class="headerlink" href="#registering-a-python-kernel-specification" title="Link to this heading">#</a></h4>
@@ -5051,13 +4886,8 @@ python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"
 <p>Selecting <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">(myenv)</span></code> instructs the Jupyter Server to launch a kernel using the corresponding specification.</p>
 <p>For an existing notebook, the currently selected kernel can be identified and changed using the kernel selector near the upper-right corner of the notebook.</p>
 <p>A different kernel can also be selected through the <strong>Kernel</strong> menu.</p>
-<!--
-
-TODO IMAGE: JupyterLab Launcher showing multiple available Python kernels, alongside an open notebook with its kernel selection dialog displayed.
-
-Caption: Kernel specifications determine the computational environments available when creating notebooks and selecting kernels for existing notebooks.
-
--->
+<p><img alt="image.png" src="../../../_images/attachment-6322fd221ec7d2e9.png" /></p>
+<p><em>Kernel specifications determine the computational environments available when creating notebooks and selecting kernels for existing notebooks.</em></p>
 <p>Changing a notebook’s kernel does not transfer the computational state of the previous kernel to the new one. Code cells may need to be executed again to recreate variables, functions, and other computational objects.</p>
 </section>
 <section id="identifying-the-computational-environment-used-by-a-running-kernel">
@@ -5097,52 +4927,7 @@ Caption: Kernel specifications determine the computational environments availabl
 </tbody>
 </table>
 </div>
-<p>These commands are particularly useful when a package appears to be installed in a Conda environment but cannot be imported from a notebook.</p>
-<p>The Conda environment activated in a terminal is not necessarily the computational environment being used by an open notebook.</p>
-<p>Activating a different Conda environment in a terminal does not change the interpreter associated with an already running notebook kernel.</p>
-</section>
-<section id="kernel-specifications-and-notebook-metadata">
-<h4>Kernel Specifications and Notebook Metadata<a class="headerlink" href="#kernel-specifications-and-notebook-metadata" title="Link to this heading">#</a></h4>
-<p>A Jupyter notebook (<code class="docutils literal notranslate"><span class="pre">.ipynb</span></code>) is a JSON document that contains cells, outputs, and metadata describing the notebook.</p>
-<p>Part of this metadata can identify the kernel specification associated with the notebook.</p>
-<p>For example:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;kernelspec&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;display_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Python (myenv)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;language&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;myenv&quot;</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>When a notebook is reopened, Jupyter uses this information to help identify an appropriate kernel.</p>
-<p>However, the notebook does not contain the complete kernel specification, Python interpreter, or installed software packages.</p>
-<p>If a notebook is transferred to another computer where the specified kernel is unavailable, Jupyter may select a compatible kernel or prompt the user to select one.</p>
-<p>Consequently, sharing a notebook does not automatically share its computational environment.</p>
-<p>For information on documenting and reproducing Conda environments, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
-</section>
-<section id="removing-obsolete-kernel-specifications">
-<h4>Removing Obsolete Kernel Specifications<a class="headerlink" href="#removing-obsolete-kernel-specifications" title="Link to this heading">#</a></h4>
-<p>Over time, we may remove or replace computational environments. Removing a Conda environment does not necessarily remove a separately registered kernel specification associated with it.</p>
-<p>As a result, JupyterLab may continue to display a kernel that points to a Python interpreter that no longer exists.</p>
-<p>To identify available kernel specifications, execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
-jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
-</pre></div>
-</div>
-<p>An unwanted kernel specification can be removed using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>kernelspec<span class="w"> </span>remove<span class="w"> </span>oldenv
-</pre></div>
-</div>
-<p>Here, <code class="docutils literal notranslate"><span class="pre">oldenv</span></code> represents the internal name of the kernel specification to be removed.</p>
-<p>Jupyter normally requests confirmation before removing the specification.</p>
-<p>Removing a kernel specification:</p>
-<ul class="simple">
-<li><p>Removes its registration from the Jupyter installation.</p></li>
-<li><p>Does not uninstall the associated Conda environment.</p></li>
-<li><p>Does not uninstall Python or its installed packages.</p></li>
-<li><p>Does not delete notebooks associated with that kernel.</p></li>
-<li><p>Does not itself shut down an already running kernel.</p></li>
-</ul>
-<p>Similarly, deleting a Conda environment and removing its associated kernel specification are separate operations.</p>
+<p>These commands are particularly useful when a package appears to be installed in a Conda environment but cannot be imported from a notebook. The Conda environment activated in a terminal is not necessarily the computational environment being used by an open notebook. Activating a different Conda environment in a terminal does not change the interpreter associated with an already running notebook kernel.</p>
 </section>
 <section id="troubleshooting-kernel-specifications">
 <h4>Troubleshooting Kernel Specifications<a class="headerlink" href="#troubleshooting-kernel-specifications" title="Link to this heading">#</a></h4>
@@ -5228,10 +5013,8 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </section>
 <section id="registering-and-removing-kernels">
 <h3>4.5.4 Registering and Removing Kernels<a class="headerlink" href="#registering-and-removing-kernels" title="Link to this heading">#</a></h3>
-<p>As we work with different scientific computing projects, we may create additional computational environments containing different versions of Python, specialized software packages, or different combinations of computational tools.</p>
-<p>Rather than installing a separate copy of JupyterLab in each environment, we can register kernel specifications that allow a single JupyterLab installation to access multiple computational environments.</p>
-<p>In this section, we examine how to register, verify, modify, and remove these kernel specifications.</p>
-<p>Although we commonly refer to these operations as registering and removing kernels, we are actually managing the kernel specifications that Jupyter uses to launch kernels, rather than the running computational processes themselves.</p>
+<p>As we work with different scientific computing projects, we may create additional computational environments containing different versions of Python, specialized software packages, or different combinations of computational tools. Rather than installing a separate copy of JupyterLab in each environment, we can register kernel specifications that allow a single JupyterLab installation to access multiple computational environments.</p>
+<p>In this section, we examine how to register, verify, modify, and remove these kernel specifications. Although we commonly refer to these operations as registering and removing kernels, we are actually managing the kernel specifications that Jupyter uses to launch kernels, rather than the running computational processes themselves.</p>
 <section id="preparing-an-environment-for-kernel-registration">
 <h4>Preparing an Environment for Kernel Registration<a class="headerlink" href="#preparing-an-environment-for-kernel-registration" title="Link to this heading">#</a></h4>
 <p>Before registering a Python kernel specification, the computational environment must contain:</p>
@@ -5240,10 +5023,7 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 <li><p>The <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> package.</p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> package provides the software that enables a Python process to communicate with Jupyter.</p>
-<p>In our course installation, we installed <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> when we created the <code class="docutils literal notranslate"><span class="pre">myenv</span></code> Conda environment.</p>
-<p>If we create an additional computational environment, we can install <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> during the creation of the environment or add it to an existing environment.</p>
-<p>For information on creating Conda environments and installing software packages, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
-<p>It is not necessary to install JupyterLab in the computational environment.</p>
+<p>In our course installation, we installed <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> when we created the <code class="docutils literal notranslate"><span class="pre">myenv</span></code> Conda environment. If we create an additional computational environment, we can install <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> during the creation of the environment or add it to an existing environment.  For information on creating Conda environments and installing software packages, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
 </section>
 <section id="registering-a-kernel-specification">
 <h4>Registering a Kernel Specification<a class="headerlink" href="#registering-a-kernel-specification" title="Link to this heading">#</a></h4>
@@ -5303,63 +5083,15 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </div>
 <p>The appearance of <code class="docutils literal notranslate"><span class="pre">myenv</span></code> indicates that the kernel specification has been discovered by the Jupyter installation.</p>
 <p>When JupyterLab is opened, <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">(myenv)</span></code> should be available within the Launcher and the kernel selection dialog.</p>
+<p><img alt="image.png" src="../../../_images/attachment-7800cc6a2a80d409.png" />
+<em>Kernels available through kernel selectioin dialog</em></p>
 <p>If JupyterLab was already running when the specification was registered, it may be necessary to refresh the browser interface or restart the Jupyter Server if the new kernel does not appear.</p>
 <p>A more complete verification can be performed by creating a notebook with the newly registered kernel and executing the following Python commands in a code cell:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The resulting path should identify the Python interpreter in the intended computational environment.</p>
-<p>This verifies not only that the kernel specification exists, but that Jupyter can successfully launch the associated Python kernel.</p>
-</section>
-<section id="registering-multiple-computational-environments">
-<h4>Registering Multiple Computational Environments<a class="headerlink" href="#registering-multiple-computational-environments" title="Link to this heading">#</a></h4>
-<p>The same procedure can be repeated for additional computational environments.</p>
-<p>For example, suppose we have three Conda environments that contain Python and <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code>:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Conda environment</p></th>
-<th class="head"><p>Intended use</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myenv</span></code></p></td>
-<td><p>General scientific computing.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">chem-env</span></code></p></td>
-<td><p>Cheminformatics and chemical data processing.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data-env</span></code></p></td>
-<td><p>Data analysis and visualization.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>We could register these environments using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
-python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>--name<span class="w"> </span>myenv<span class="w"> </span>--display-name<span class="w"> </span><span class="s2">&quot;Python (myenv)&quot;</span>
-
-conda<span class="w"> </span>activate<span class="w"> </span>chem-env
-python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>--name<span class="w"> </span>chem-env<span class="w"> </span>--display-name<span class="w"> </span><span class="s2">&quot;Python (Chemistry)&quot;</span>
-
-conda<span class="w"> </span>activate<span class="w"> </span>data-env
-python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>--name<span class="w"> </span>data-env<span class="w"> </span>--display-name<span class="w"> </span><span class="s2">&quot;Python (Data Analysis)&quot;</span>
-</pre></div>
-</div>
-<p>After registering these environments, return to <code class="docutils literal notranslate"><span class="pre">jlab</span></code>:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
-jupyter<span class="w"> </span>lab
-</pre></div>
-</div>
-<p>The three computational environments should now be available as selectable kernels within JupyterLab.</p>
-<p>Different notebooks can use different computational environments simultaneously, even though they are being managed by the same Jupyter Server.</p>
-<!--
-
-TODO IMAGE: JupyterLab Launcher showing several registered Python kernels with descriptive display names.
-
-Caption: Multiple registered computational environments are available through a single JupyterLab Launcher.
-
--->
+<p>The resulting path should identify the Python interpreter in the intended computational environment. This verifies not only that the kernel specification exists, but that Jupyter can successfully launch the associated Python kernel.</p>
 </section>
 <section id="understanding-the-scope-of-a-kernel-registration">
 <h4>Understanding the Scope of a Kernel Registration<a class="headerlink" href="#understanding-the-scope-of-a-kernel-registration" title="Link to this heading">#</a></h4>
@@ -5432,9 +5164,7 @@ python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"
 python<span class="w"> </span>-m<span class="w"> </span>ipykernel<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>--name<span class="w"> </span>myenv<span class="w"> </span>--display-name<span class="w"> </span><span class="s2">&quot;Python for Science&quot;</span>
 </pre></div>
 </div>
-<p>This changes the display name of the user-specific kernel specification from <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">(myenv)</span></code> to <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">for</span> <span class="pre">Science</span></code>.</p>
-<p>The internal kernel name remains <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, and the Conda environment itself has not been renamed or modified.</p>
-<p>Keeping the same internal name can be useful because existing notebooks may already reference that name in their metadata.</p>
+<p>This changes the display name of the user-specific kernel specification from <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">(myenv)</span></code> to <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">for</span> <span class="pre">Science</span></code>. The internal kernel name remains <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, and the Conda environment itself has not been renamed or modified. Keeping the same internal name can be useful because existing notebooks may already reference that name in their metadata.</p>
 <p>If specifications with the same internal name exist in different installation locations, Jupyter’s search order determines which specification is discovered. This can occasionally result in an unexpected specification being used.</p>
 <p>The following command can help identify the location of the discovered specification:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
@@ -5460,14 +5190,11 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>kernelspec<span class="w"> </span>remove<span class="w"> </span>oldenv
 </pre></div>
 </div>
-<p>Jupyter normally displays the location of the specification and requests confirmation before removing it.</p>
-<p>After removal, execute the following command again to verify the result:</p>
+<p>Jupyter normally displays the location of the specification and requests confirmation before removing it. After removal, execute the following command again to verify the result:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </pre></div>
 </div>
-<p>The removed specification should no longer appear, provided another specification with the same name is not available in a different search location.</p>
-<p>Removing a kernel specification does not remove the associated Conda environment or any of its installed packages.</p>
-<p>If the environment still exists and contains <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code>, its kernel specification can be registered again.</p>
+<p>The removed specification should no longer appear, provided another specification with the same name is not available in a different search location. Removing a kernel specification does not remove the associated Conda environment or any of its installed packages. If the environment still exists and contains <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code>, its kernel specification can be registered again.</p>
 </section>
 <section id="removing-kernel-specifications-and-computational-environments">
 <h4>Removing Kernel Specifications and Computational Environments<a class="headerlink" href="#removing-kernel-specifications-and-computational-environments" title="Link to this heading">#</a></h4>
@@ -5544,14 +5271,6 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </ul>
 <p>Comparing the output of these two commands is often a useful first step when troubleshooting the availability of computational environments within JupyterLab.</p>
 </section>
-<section id="registering-kernels-on-local-and-remote-systems">
-<h4>Registering Kernels on Local and Remote Systems<a class="headerlink" href="#registering-kernels-on-local-and-remote-systems" title="Link to this heading">#</a></h4>
-<p>Kernel specifications are associated with the computing system on which the Jupyter Server operates, not the computer on which the browser interface is displayed.</p>
-<p>For example, registering a kernel specification within Ubuntu on your personal computer does not make that specification available to a Jupyter Server running on nanoHUB.</p>
-<p>Likewise, a kernel registered on a remote server does not automatically become available to your local JupyterLab installation.</p>
-<p>Each computing system has its own installed computational environments, kernel specifications, and administrative policies.</p>
-<p>On shared computing systems, such as institutional JupyterHub installations, users may be restricted to computational environments and kernel specifications provided by the system administrators.</p>
-</section>
 <section id="kernel-registration-and-removal-command-reference">
 <h4>Kernel Registration and Removal Command Reference<a class="headerlink" href="#kernel-registration-and-removal-command-reference" title="Link to this heading">#</a></h4>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -5615,13 +5334,8 @@ jupyter<span class="w"> </span>kernelspec<span class="w"> </span>list
 </ul>
 <p>Unlike the kernel selection dialog in the Launcher, which displays available kernel specifications, the Running panel displays actual running kernel instances.</p>
 <p>For example, three notebooks using the <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">(myenv)</span></code> kernel specification may have three independently running Python kernels. Each kernel maintains its own computational state and consumes its own computing resources.</p>
-<!--
-
-TODO IMAGE: Annotated screenshot of the JupyterLab Running panel showing multiple Python kernels, associated notebooks and code consoles, running terminals, and shutdown controls.
-
-Caption: The Running panel provides access to the active kernels and terminal sessions managed by the connected Jupyter Server.
-
--->
+<p><img alt="image.png" src="../../../_images/attachment-57968bf0f6302a09.png" /></p>
+<p><em>The Running panel provides access to the active kernels and terminal sessions managed by the connected Jupyter Server.</em></p>
 </section>
 <section id="closing-interfaces-without-shutting-down-processes">
 <h4>Closing Interfaces Without Shutting Down Processes<a class="headerlink" href="#closing-interfaces-without-shutting-down-processes" title="Link to this heading">#</a></h4>
@@ -5635,8 +5349,7 @@ Caption: The Running panel provides access to the active kernels and terminal se
 <li><p>Work on another document within JupyterLab.</p></li>
 <li><p>Reopen the original notebook through the Running panel.</p></li>
 </ol>
-<p>Provided the kernel has not been terminated, the computational process can continue while its notebook interface is closed.</p>
-<p>Similarly, a terminal can continue executing a command after its tab has been closed.</p>
+<p>Provided the kernel has not been terminated, the computational process can continue while its notebook interface is closed. Similarly, a terminal can continue executing a command after its tab has been closed.</p>
 <p>Some versions of JupyterLab provide settings or commands that explicitly shut down kernels or terminals when their tabs are closed. When such options are enabled, closing a tab may also terminate its associated process.</p>
 <p><img alt="image.png" src="../../../_images/attachment-96263f6f5064b091.png" /></p>
 <p><em>Closing a notebook interface does not normally terminate its running kernel.</em></p>
@@ -5659,8 +5372,7 @@ Caption: The Running panel provides access to the active kernels and terminal se
 </section>
 <section id="understanding-kernel-status">
 <h4>Understanding Kernel Status<a class="headerlink" href="#understanding-kernel-status" title="Link to this heading">#</a></h4>
-<p>JupyterLab provides visual indicators that describe the current status of a kernel.</p>
-<p>Depending on the interface and version of JupyterLab, these indicators may appear in the notebook toolbar, the status bar, or the Running panel.</p>
+<p>JupyterLab provides visual indicators that describe the current status of a kernel. Depending on the interface and version of JupyterLab, these indicators may appear in the notebook toolbar, the status bar, or the Running panel.</p>
 <p>Common kernel states include:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -5687,8 +5399,7 @@ Caption: The Running panel provides access to the active kernels and terminal se
 </tbody>
 </table>
 </div>
-<p>The terminology and appearance of these indicators may vary between versions of JupyterLab.</p>
-<p>A busy kernel is not necessarily experiencing a problem. It may simply be performing a lengthy computation.</p>
+<p>The terminology and appearance of these indicators may vary between versions of JupyterLab. A busy kernel is not necessarily experiencing a problem. It may simply be performing a lengthy computation.</p>
 <p>For example, a kernel might remain busy while:</p>
 <ul class="simple">
 <li><p>Processing a large dataset.</p></li>
@@ -5699,18 +5410,10 @@ Caption: The Running panel provides access to the active kernels and terminal se
 <li><p>Executing an infinite loop.</p></li>
 </ul>
 <p>An idle kernel is not necessarily an unused kernel. It may contain computational objects that are required for subsequent calculations. Moreover, background threads or processes initiated by the kernel may continue performing work even when the kernel reports an idle status.</p>
-<!--
-
-TODO IMAGE: Screenshots of the kernel status indicator in JupyterLab showing idle and busy states.
-
-Caption: Kernel status indicators provide information about the execution state of the connected kernel.
-
--->
 </section>
 <section id="interrupting-a-running-kernel">
 <h4>Interrupting a Running Kernel<a class="headerlink" href="#interrupting-a-running-kernel" title="Link to this heading">#</a></h4>
-<p>If a computation is taking longer than expected, or if we accidentally execute an infinite loop, it may be desirable to interrupt the calculation without terminating the kernel.</p>
-<p>This can be accomplished using the <strong>Interrupt Kernel</strong> command, available through the Kernel menu or an appropriate toolbar control.</p>
+<p>If a computation is taking longer than expected, or if we accidentally execute an infinite loop, it may be desirable to interrupt the calculation without terminating the kernel. This can be accomplished using the <strong>Interrupt Kernel</strong> command, available through the Kernel menu or an appropriate toolbar control.</p>
 <p>For a Python kernel, an interruption commonly produces a <code class="docutils literal notranslate"><span class="pre">KeyboardInterrupt</span></code> exception.</p>
 <p>Interrupting a kernel generally:</p>
 <ul class="simple">
@@ -5719,8 +5422,7 @@ Caption: Kernel status indicators provide information about the execution state 
 <li><p>Preserves computational objects created before the interruption.</p></li>
 <li><p>Allows additional code to be executed.</p></li>
 </ul>
-<p>However, an interrupted computation may have partially modified variables, written incomplete data files, or changed other aspects of the computational state.</p>
-<p>Some operations may not respond immediately to an interruption, particularly when executing certain compiled libraries or external programs.</p>
+<p>However, an interrupted computation may have partially modified variables, written incomplete data files, or changed other aspects of the computational state. Some operations may not respond immediately to an interruption, particularly when executing certain compiled libraries or external programs.</p>
 <p>If interrupting a kernel is unsuccessful, it may be necessary to restart or shut down the kernel.</p>
 </section>
 <section id="restarting-a-kernel">
@@ -5735,15 +5437,12 @@ Caption: Kernel status indicators provide information about the execution state 
 <li><p>In-memory data structures and computational objects are lost.</p></li>
 <li><p>Code cells may need to be executed again to recreate the desired computational state.</p></li>
 </ul>
-<p>Restarting the kernel does not delete the notebook document, its code cells, or files that have already been saved to disk.</p>
-<p>Notebook cell outputs may remain visible after a kernel restart, even though the computational objects that produced those outputs no longer exist.</p>
-<p>JupyterLab also provides commands that combine restarting a kernel with other operations, such as clearing notebook outputs or running all notebook cells.</p>
-<p>Restarting a kernel and running all cells in sequence is particularly useful when evaluating whether a notebook can reproduce its results from a newly initialized computational state.</p>
+<p>Restarting the kernel does not delete the notebook document, its code cells, or files that have already been saved to disk.
+Notebook cell outputs may remain visible after a kernel restart, even though the computational objects that produced those outputs no longer exist.</p>
 </section>
 <section id="shutting-down-a-kernel">
 <h4>Shutting Down a Kernel<a class="headerlink" href="#shutting-down-a-kernel" title="Link to this heading">#</a></h4>
-<p>Shutting down a kernel terminates its computational process without immediately starting a replacement.</p>
-<p>A kernel can be shut down through the Kernel menu or the Running panel.</p>
+<p>Shutting down a kernel terminates its computational process without immediately starting a replacement. A kernel can be shut down through the Kernel menu or the Running panel.</p>
 <p>When a kernel is shut down:</p>
 <ul class="simple">
 <li><p>Its computational process is terminated.</p></li>
@@ -5751,8 +5450,7 @@ Caption: Kernel status indicators provide information about the execution state 
 <li><p>Associated interfaces can no longer execute code using that kernel.</p></li>
 <li><p>The operating system can reclaim resources allocated to the terminated process.</p></li>
 </ul>
-<p>Shutting down a kernel does not remove its kernel specification, computational environment, or associated notebook files.</p>
-<p>If we subsequently wish to execute code in a notebook whose kernel has been shut down, a new kernel must be started or an existing compatible kernel selected.</p>
+<p>Shutting down a kernel does not remove its kernel specification, computational environment, or associated notebook files. If we subsequently wish to execute code in a notebook whose kernel has been shut down, a new kernel must be started or an existing compatible kernel selected.</p>
 </section>
 <section id="comparing-kernel-management-operations">
 <h4>Comparing Kernel Management Operations<a class="headerlink" href="#comparing-kernel-management-operations" title="Link to this heading">#</a></h4>
@@ -5801,18 +5499,14 @@ Caption: Kernel status indicators provide information about the execution state 
 </section>
 <section id="managing-shared-kernels">
 <h4>Managing Shared Kernels<a class="headerlink" href="#managing-shared-kernels" title="Link to this heading">#</a></h4>
-<p>As discussed in Section 4.4, multiple interfaces can communicate with the same running kernel.</p>
-<p>For example, a notebook and an associated code console can share variables, imported modules, and other computational objects.</p>
-<p>When multiple interfaces share a kernel, operations that affect the kernel also affect the computational resources available through the other associated interfaces.</p>
+<p>As discussed in Section 4.4, multiple interfaces can communicate with the same running kernel. For example, a notebook and an associated code console can share variables, imported modules, and other computational objects. When multiple interfaces share a kernel, operations that affect the kernel also affect the computational resources available through the other associated interfaces.</p>
 <p>For example:</p>
 <ul class="simple">
 <li><p>Interrupting the kernel can interrupt a computation initiated from another interface.</p></li>
 <li><p>Restarting the kernel clears the computational state shared by all associated interfaces.</p></li>
 <li><p>Shutting down the kernel terminates the computational process used by all associated interfaces.</p></li>
 </ul>
-<p>Closing one of the interfaces does not necessarily affect the others.</p>
-<p>In contrast, notebooks connected to independently running kernels are normally unaffected by restarting or shutting down another kernel.</p>
-<p>The Running panel can help us determine which interfaces are associated with particular running kernels.</p>
+<p>Closing one of the interfaces does not necessarily affect the others. In contrast, notebooks connected to independently running kernels are normally unaffected by restarting or shutting down another kernel. The Running panel can help us determine which interfaces are associated with particular running kernels.</p>
 </section>
 <section id="managing-running-terminals">
 <h4>Managing Running Terminals<a class="headerlink" href="#managing-running-terminals" title="Link to this heading">#</a></h4>
@@ -5828,20 +5522,16 @@ Caption: Kernel status indicators provide information about the execution state 
 <p>The Running panel allows us to identify existing terminal sessions, return to them, or shut them down.</p>
 <p>There are several different ways to interact with a terminal and the programs running within it.</p>
 <p><strong>Interrupting a terminal command</strong></p>
-<p>In a typical Linux or macOS shell, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> sends an interrupt signal to the foreground process or process group.</p>
-<p>For example, this may allow us to stop a running Python script and return to the shell prompt without terminating the terminal session.</p>
+<p>In a typical Linux or macOS shell, pressing <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> sends an interrupt signal to the foreground process or process group. For example, this may allow us to stop a running Python script and return to the shell prompt without terminating the terminal session.</p>
 <p>Not all programs respond to an interrupt in the same manner. In addition, some versions and configurations of the JupyterLab terminal interpret <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> as a copy command when text is selected.</p>
 <p><strong>Exiting a terminal session</strong></p>
 <p>A shell session can normally be terminated by entering:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">exit</span>
 </pre></div>
 </div>
-<p>Depending on the terminal configuration and any running jobs, terminating the shell may also terminate its associated terminal session.</p>
-<p>Entering <code class="docutils literal notranslate"><span class="pre">exit</span></code> is different from closing the terminal tab because it requests termination of the shell itself.</p>
+<p>Depending on the terminal configuration and any running jobs, terminating the shell may also terminate its associated terminal session. Entering <code class="docutils literal notranslate"><span class="pre">exit</span></code> is different from closing the terminal tab because it requests termination of the shell itself.</p>
 <p><strong>Shutting down a terminal from the Running panel</strong></p>
-<p>A terminal session can also be terminated directly from the Running panel.</p>
-<p>This operation closes the managed terminal session and may terminate programs associated with it.</p>
-<p>Some programs specifically configured to run independently of the terminal may survive its termination.</p>
+<p>A terminal session can also be terminated directly from the Running panel. This operation closes the managed terminal session and may terminate programs associated with it. Some programs specifically configured to run independently of the terminal may survive its termination.</p>
 <p>For additional information about shells, foreground and background processes, and interrupting programs, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1: Linux Commands</a>.</p>
 </section>
 <section id="managing-computational-resources">
@@ -5855,34 +5545,14 @@ Caption: Kernel status indicators provide information about the execution state 
 <li><p>Open files and network connections.</p></li>
 <li><p>Resources allocated to additional processes launched by the kernel or terminal.</p></li>
 </ul>
-<p>A Python kernel can retain large datasets, molecular structures, arrays, and computational results in memory, even when it is not actively executing code.</p>
-<p>As a result, several idle kernels may collectively consume substantial amounts of memory.</p>
+<p>A Python kernel can retain large datasets, molecular structures, arrays, and computational results in memory, even when it is not actively executing code. As a result, several idle kernels may collectively consume substantial amounts of memory.</p>
 <p>Shutting down unused kernels can release their computational resources without requiring the Jupyter Server itself to be stopped.</p>
 <p>The Running panel is useful for identifying unnecessary kernels and terminal sessions, but it is not a comprehensive operating system resource monitor. Additional operating system tools may be required to determine how much memory or processor time individual processes are consuming.</p>
 <p>For information about examining and managing Linux processes, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1: Linux Commands</a>.</p>
 </section>
-<section id="managing-processes-on-remote-jupyter-servers">
-<h4>Managing Processes on Remote Jupyter Servers<a class="headerlink" href="#managing-processes-on-remote-jupyter-servers" title="Link to this heading">#</a></h4>
-<p>When working with a remote Jupyter Server, such as the JupyterLab installation provided through nanoHUB, the kernels and terminal sessions are running on the remote computing system rather than on the computer displaying the browser interface.</p>
-<p>Consequently, closing a browser window or disconnecting from the internet does not necessarily terminate the remote computational processes.</p>
-<p>This architecture can allow us to reconnect to a remote JupyterLab session from another computer and continue working with its existing kernels and terminal sessions, provided the remote session is still available.</p>
-<p>However, remote computing services may impose restrictions on:</p>
-<ul class="simple">
-<li><p>Maximum session duration.</p></li>
-<li><p>Idle session timeouts.</p></li>
-<li><p>Processor and memory usage.</p></li>
-<li><p>The number of running kernels.</p></li>
-<li><p>Background computations.</p></li>
-</ul>
-<p>A remote service may automatically shut down inactive kernels or terminate an entire user session according to its administrative policies.</p>
-<p>Running kernels should therefore not be relied upon as a permanent means of preserving scientific data. Important computational results should be saved to appropriate files.</p>
-</section>
 <section id="shutting-down-kernels-terminals-and-the-jupyter-server">
 <h4>Shutting Down Kernels, Terminals, and the Jupyter Server<a class="headerlink" href="#shutting-down-kernels-terminals-and-the-jupyter-server" title="Link to this heading">#</a></h4>
-<p>The Running panel provides controls for shutting down individual processes and, depending on the JupyterLab version, groups of kernels or terminal sessions.</p>
-<p>Before shutting down multiple processes, we should ensure that no important computations, package installations, or other operations are still running.</p>
-<p>Shutting down all managed kernels and terminal sessions does not necessarily shut down the Jupyter Server.</p>
-<p>The Jupyter Server can remain available to open documents, browse files, and launch new kernels or terminals.</p>
+<p>The Running panel provides controls for shutting down individual processes and, depending on the JupyterLab version, groups of kernels or terminal sessions. Shutting down all managed kernels and terminal sessions does not necessarily shut down the Jupyter Server. The Jupyter Server can remain available to open documents, browse files, and launch new kernels or terminals.</p>
 <p>When we have completed our work, a typical sequence is to:</p>
 <ol class="arabic simple">
 <li><p>Save open notebooks and other documents.</p></li>
@@ -5902,8 +5572,7 @@ Caption: Kernel status indicators provide information about the execution state 
 <section id="monitoring-computational-resources">
 <h3>4.5.6 Monitoring Computational Resources<a class="headerlink" href="#monitoring-computational-resources" title="Link to this heading">#</a></h3>
 <p>Scientific computations can require substantial amounts of computer memory, processor time, and disk space. As we work with larger datasets, molecular structures, simulations, and computational models, it becomes increasingly important to understand how our computing resources are being used.</p>
-<p>Although JupyterLab provides interfaces for performing scientific computations, the computational resources are consumed by processes running on the underlying computing system.</p>
-<p>Monitoring these resources can help us identify performance problems, determine whether computations are still active, and make more effective use of our computing environment.</p>
+<p>Although JupyterLab provides interfaces for performing scientific computations, the computational resources are consumed by processes running on the underlying computing system. Monitoring these resources can help us identify performance problems, determine whether computations are still active, and make more effective use of our computing environment.</p>
 <section id="understanding-computational-resources">
 <h4>Understanding Computational Resources<a class="headerlink" href="#understanding-computational-resources" title="Link to this heading">#</a></h4>
 <p>Several types of computational resources are particularly relevant when working with JupyterLab.</p>
@@ -5938,9 +5607,7 @@ Caption: Kernel status indicators provide information about the execution state 
 </tbody>
 </table>
 </div>
-<p>Different scientific applications place different demands on these resources.</p>
-<p>For example, a molecular simulation may require substantial processor time, while loading a large chemical database into memory may place greater demands on RAM.</p>
-<p>A program retrieving chemical information from PubChem may spend much of its execution time waiting for a network response rather than performing computations.</p>
+<p>Different scientific applications place different demands on these resources. For example, a molecular simulation may require substantial processor time, while loading a large chemical database into memory may place greater demands on RAM. A program retrieving chemical information from PubChem may spend much of its execution time waiting for a network response rather than performing computations.</p>
 </section>
 <section id="identifying-where-resources-are-being-used">
 <h4>Identifying Where Resources Are Being Used<a class="headerlink" href="#identifying-where-resources-are-being-used" title="Link to this heading">#</a></h4>
@@ -5954,19 +5621,13 @@ Caption: Kernel status indicators provide information about the execution state 
 <li><p>Additional processes initiated by computational libraries and applications.</p></li>
 </ul>
 <p>Each component can consume computing resources.</p>
-<p>For example, when we execute Python code in a notebook, the computational objects created by that code normally reside in the memory of the Python kernel, rather than the memory of the JupyterLab browser interface.</p>
-<p>Conversely, displaying a large interactive visualization may consume substantial resources within the browser itself.</p>
 <p><img alt="image.png" src="../../../_images/attachment-9a8d268f541c79ff.png" /></p>
 <p><em>Computing resources are distributed among the browser, Jupyter Server, kernels, terminals, and other processes associated with a JupyterLab session.</em></p>
 <p>In a local JupyterLab installation, these components normally operate on the same physical computer.</p>
-<p>When using a remote Jupyter Server, the browser operates on the local computer, while the Jupyter Server and its associated kernels and terminals operate on the remote computing system.</p>
-<p>Consequently, monitoring the resources of the local computer does not necessarily provide information about resources being consumed by remote scientific computations.</p>
 </section>
 <section id="monitoring-resources-through-the-running-panel">
 <h4>Monitoring Resources Through the Running Panel<a class="headerlink" href="#monitoring-resources-through-the-running-panel" title="Link to this heading">#</a></h4>
-<p>The Running panel, described in Section 4.5.5, provides a useful starting point for identifying active kernels and terminal sessions.</p>
-<p>For example, we may discover that several notebooks have independently running kernels even though we are currently working with only one notebook.</p>
-<p>Each of these kernels may contain imported modules, datasets, and computational objects that continue to occupy memory.</p>
+<p>The Running panel, described in Section 4.5.5, provides a useful starting point for identifying active kernels and terminal sessions. For example, we may discover that several notebooks have independently running kernels even though we are currently working with only one notebook. Each of these kernels may contain imported modules, datasets, and computational objects that continue to occupy memory.</p>
 <p>The Running panel allows us to identify and shut down unnecessary kernels and terminals.</p>
 <p>However, the standard Running panel is primarily a process management interface rather than a detailed resource monitoring tool. It does not normally provide comprehensive measurements of CPU or memory usage for each process.</p>
 <p>More detailed information can be obtained through operating system utilities or specialized JupyterLab extensions.</p>
@@ -5995,7 +5656,8 @@ conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> <
 <p>Installation of this extension is optional and is not required to execute Python code or use JupyterLab.</p>
 <p>For information about installing software packages and managing Conda environments, consult <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
 <p><strong>Monitoring Jupyter Server resource usage</strong></p>
-<p>Once installed, the extension can display memory consumption within the JupyterLab status bar.</p>
+<p>Once installed, the extension can display memory consumption within the JupyterLab status bar.
+<img alt="image.png" src="../../../_images/attachment-0ae88585c14a23d6.png" /></p>
 <p>The reported memory consumption generally represents the Jupyter Server and its associated child processes, including kernels and terminals.</p>
 <p>This is different from the total amount of memory being consumed by all applications running on the computer.</p>
 <p>CPU monitoring is also available but may need to be enabled through the extension’s configuration.</p>
@@ -6003,13 +5665,8 @@ conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> <
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--ResourceUseDisplay.track_cpu_percent<span class="o">=</span>True
 </pre></div>
 </div>
-<!--
-
-TODO IMAGE: JupyterLab status bar showing the memory and CPU indicators provided by the Jupyter Resource Usage extension.
-
-Caption: The Jupyter Resource Usage extension displays resource consumption associated with the Jupyter Server and its related processes.
-
--->
+<p>Caption: The Jupyter Resource Usage extension displays resource consumption associated with the Jupyter Server and its related processes.</p>
+<p>–&gt;</p>
 <p><strong>Monitoring individual kernels</strong></p>
 <p>Recent versions of the Jupyter Resource Usage extension can also display resource information for individual Python kernels through a panel in the right sidebar.</p>
 <p>This functionality requires a compatible version of <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> in the computational environment.</p>
@@ -13170,6 +12827,76 @@ Caption: Environment variables are associated with processes and are generally i
 -->
 <p>For additional information about environment variables and processes, see <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1: Linux Commands</a>.</p>
 <p>Environment variables can also be associated with particular Conda environments, as discussed in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
+</section>
+<section id="example-configuring-jupyter-resource-usage">
+<h4>Example: Configuring Jupyter Resource Usage<a class="headerlink" href="#example-configuring-jupyter-resource-usage" title="Link to this heading">#</a></h4>
+<p><a class="reference external" href="https://github.com/jupyter-server/jupyter-resource-usage">Jupyter Resource Usage</a> provides an example of an extension with both frontend and server-side configuration options.</p>
+<p><strong>Installing the extension</strong></p>
+<p>For our course installation, the extension is installed in the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment rather than the scientific computing environment (<code class="docutils literal notranslate"><span class="pre">myenv</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyter-resource-usage
+</pre></div>
+</div>
+<p>Restart the Jupyter server after installation. The extension can normally be used without manually enabling it.</p>
+<p><strong>Configuring the frontend</strong></p>
+<p>The optional resource usage indicators in the JupyterLab top bar can be enabled as follows:</p>
+<ol class="arabic simple">
+<li><p>Select <strong>Settings → Settings Editor</strong>.</p></li>
+<li><p>Select <strong>Resource Usage Indicator</strong>.</p></li>
+<li><p>Check <strong>Enable resource usage indicators</strong>.</p></li>
+<li><p>Refresh the browser page.</p></li>
+</ol>
+<p>This setting is stored persistently and does not need to be enabled each time JupyterLab is started.</p>
+<!-- IMAGE PLACEHOLDER: Settings Editor showing the Resource Usage Indicator configuration. -->
+<p><em>Figure: The Settings Editor controls the frontend presentation of the resource usage indicators.</em></p>
+<p><strong>Temporarily configuring the server</strong></p>
+<p>CPU monitoring for the server resource indicators is disabled by default. It can be enabled when launching JupyterLab using the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--ResourceUseDisplay.track_cpu_percent<span class="o">=</span>True
+</pre></div>
+</div>
+<p>This configuration applies only to the server started by this command.</p>
+<p><strong>Persistently configuring the server</strong></p>
+<p>To enable CPU monitoring automatically whenever the server starts, modify the Jupyter Server configuration file:</p>
+<p><code class="docutils literal notranslate"><span class="pre">~/.jupyter/jupyter_server_config.py</span></code></p>
+<p>If the file does not exist, generate it from a terminal with the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment activated:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>server<span class="w"> </span>--generate-config
+</pre></div>
+</div>
+<p>The generated file contains descriptions and commented-out default configuration settings. It can be edited using a text editor:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>~/.jupyter/jupyter_server_config.py
+</pre></div>
+</div>
+<p>Add the following lines to the end of the file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Enable CPU monitoring for Jupyter Resource Usage</span>
+<span class="n">c</span><span class="o">.</span><span class="n">ResourceUseDisplay</span><span class="o">.</span><span class="n">track_cpu_percent</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>Save the file and restart the Jupyter server. CPU monitoring should now be enabled when JupyterLab is launched normally.</p>
+<p><strong>Comparing configuration methods</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration Method</p></th>
+<th class="head"><p>Scope</p></th>
+<th class="head"><p>Persistent</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JupyterLab Settings Editor</p></td>
+<td><p>Frontend appearance and behavior</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Command-line arguments</p></td>
+<td><p>Individual server invocation</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Jupyter Server configuration file</p></td>
+<td><p>Server and server extension behavior</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This example illustrates why configuring some extensions requires more than modifying settings through the JupyterLab graphical interface.</p>
 </section>
 <section id="case-study-configuring-jupyterlab-git">
 <h4>Case Study: Configuring JupyterLab Git<a class="headerlink" href="#case-study-configuring-jupyterlab-git" title="Link to this heading">#</a></h4>
@@ -24145,7 +23872,7 @@ jupyter<span class="w"> </span>lab
 </table>
 </div>
 <p>For example, the following entry is commonly included in a project’s <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file:</p>
-<div class="highlight-gitignore notranslate"><div class="highlight"><pre><span></span>.ipynb_checkpoints/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.ipynb_checkpoints/
 </pre></div>
 </div>
 <p>Never include authentication tokens, passwords, API keys, kernel connection information, or other credentials in a public repository.</p>
@@ -26040,7 +25767,6 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-servers-kernels-and-sessions">4.5 Managing Servers, Kernels, and Sessions</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyterlab-startup-options">4.5.1 JupyterLab Startup Options</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-from-a-conda-environment">Starting JupyterLab from a Conda Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-the-starting-directory">Selecting the Starting Directory</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-without-opening-a-browser">Starting JupyterLab Without Opening a Browser</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-port-number">Selecting a Port Number</a></li>
@@ -26063,6 +25789,7 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 </ul>
 </li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-jupyterlab-through-the-graphical-interface">Shutting Down JupyterLab Through the Graphical Interface</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-its-original-terminal">Shutting Down a Server from Its Original Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-a-server-from-another-terminal">Shutting Down a Server from Another Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#closing-shutting-down-and-restarting">Closing, Shutting Down, and Restarting</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-happens-to-data-when-a-server-is-shut-down">What Happens to Data When a Server Is Shut Down?</a></li>
@@ -26073,14 +25800,10 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-kernel-specifications">4.5.3 Understanding Kernel Specifications</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-specifications-and-conda-environments">Kernel Specifications and Conda Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#listing-available-kernel-specifications">Listing Available Kernel Specifications</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#where-kernel-specifications-are-stored">Where Kernel Specifications Are Stored</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-kernel-json-file">Understanding the kernel.json File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-a-python-kernel-specification">Registering a Python Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-names-display-names-and-environment-names">Kernel Names, Display Names, and Environment Names</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-and-changing-kernels">Selecting and Changing Kernels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-computational-environment-used-by-a-running-kernel">Identifying the Computational Environment Used by a Running Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-specifications-and-notebook-metadata">Kernel Specifications and Notebook Metadata</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-obsolete-kernel-specifications">Removing Obsolete Kernel Specifications</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-kernel-specifications">Troubleshooting Kernel Specifications</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-kernel-specification-commands">Summary of Kernel Specification Commands</a></li>
 </ul>
@@ -26089,13 +25812,11 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-an-environment-for-kernel-registration">Preparing an Environment for Kernel Registration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-a-kernel-specification">Registering a Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-a-kernel-registration">Verifying a Kernel Registration</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-multiple-computational-environments">Registering Multiple Computational Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-scope-of-a-kernel-registration">Understanding the Scope of a Kernel Registration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-an-existing-kernel-specification">Updating an Existing Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-a-kernel-specification">Removing a Kernel Specification</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-kernel-specifications-and-computational-environments">Removing Kernel Specifications and Computational Environments</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-conda-environments-and-jupyter-kernel-specifications">Comparing Conda Environments and Jupyter Kernel Specifications</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#registering-kernels-on-local-and-remote-systems">Registering Kernels on Local and Remote Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-registration-and-removal-command-reference">Kernel Registration and Removal Command Reference</a></li>
 </ul>
 </li>
@@ -26111,7 +25832,6 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-shared-kernels">Managing Shared Kernels</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-running-terminals">Managing Running Terminals</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-computational-resources">Managing Computational Resources</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-processes-on-remote-jupyter-servers">Managing Processes on Remote Jupyter Servers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shutting-down-kernels-terminals-and-the-jupyter-server">Shutting Down Kernels, Terminals, and the Jupyter Server</a></li>
 </ul>
 </li>
@@ -26393,6 +26113,7 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#default-settings-and-user-overrides">Default Settings and User Overrides</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-jupyter-server-extensions">Configuring Jupyter Server Extensions</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-extensions-through-environment-variables">Configuring Extensions Through Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-configuring-jupyter-resource-usage">Example: Configuring Jupyter Resource Usage</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-configuring-jupyterlab-git">Case Study: Configuring JupyterLab Git</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-the-jupyterlab-git-interface">Configuring the JupyterLab Git Interface</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simplified-staging-versus-explicit-staging">Simplified Staging Versus Explicit Staging</a></li>
