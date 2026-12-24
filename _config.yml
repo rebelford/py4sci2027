@@ -65,7 +65,7 @@ html:
 
 
 launch_buttons:
-  jupyterhub_url: https://nanohub.org/tools/datachemolcc  # Optional
+  jupyterhub_url: https://nanohub.org/tools/py4sci  # Optional
   notebook_interface: "jupyterlab"  # or "classic"
   thebe: false
 
