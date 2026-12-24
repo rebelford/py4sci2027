@@ -17,9 +17,10 @@ execute:
 #  execute_notebooks: cache # was force
 #  nb_execution_show_tb: True  # <- Add this if it's not already present
 
-#exclude_patterns:
+exclude_patterns:
 #  - content/module1-setup/*.ipynb
 #  - content/module2-oop-data-structures/*.ipynb
+  - "**/wip_*"
 
 # Define the name of the latex output file for PDF builds
 latex:
@@ -55,10 +56,11 @@ html:
       editing, and refining instructional text, Python code,
       and Jupyter notebooks through an iterative, prompt-driven
       process. The author directs the content, structure, and
-      educational narrative and assumes full responsibility
-      for the final material.
+      educational narrative and assumes responsibility for the
+      reviewed instructional material. Preliminary material that
+      has not completed the author's review and refinement process
+      is identified accordingly.
     </p>
-
 
 
 
@@ -80,6 +82,7 @@ sphinx:
       - mystnb.unknown_mime_type
     exclude_patterns:
       - README.md
+      - "**wip_*"
     html_theme_options:
       show_toc_level: 2
 copyright: "CC 4.0 2026 Robert Belford, additional info on each notebook"
