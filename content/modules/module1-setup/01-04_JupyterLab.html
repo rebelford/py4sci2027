@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../../../_static/interactive.css?v=a92b8ad1" />
@@ -185,6 +185,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-95_Jupyter_Notebooks.html">Jupyter Notebookds</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -424,26 +425,26 @@
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-jupyterlab">1.4.2 What Is JupyterLab?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-jupyterlab">1.4.3 Starting and Stopping JupyterLab</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-jupyterlab">4.2 What Is JupyterLab?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-jupyterlab">4.3 Starting and Stopping JupyterLab</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab">Starting JupyterLab</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-from-different-directories">Starting JupyterLab from Different Directories</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping-jupyterlab">Stopping JupyterLab</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-servers-environments-and-kernels">1.4.4 Understanding Servers, Environments, and Kernels</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-servers-environments-and-kernels">4.4 Understanding Servers, Environments, and Kernels</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-jupyterlab-executes-python-code">How JupyterLab Executes Python Code</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#making-our-myenv-environment-available-as-a-kernel">Making Our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> Environment Available as a Kernel</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-and-changing-a-notebook-s-kernel">Viewing and Changing a Notebook’s Kernel</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-jupyterlab">1.4.5 Anatomy of JupyterLab</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-directories">1.4.6 Working with Files and Directories</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environments-and-your-personal-workspace">1.4.6.1 Python Environments and Your Personal Workspace</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-jupyterlab">4.5 Anatomy of JupyterLab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-directories">4.6 Working with Files and Directories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environments-and-your-personal-workspace">Python Environments and Your Personal Workspace</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-course-materials-and-our-personal-workspace">Organizing Course Materials and Our Personal Workspace</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-personal-workspace">1.4.6.2 Creating Our Personal Workspace</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-personal-workspace">4.6.2 Creating Our Personal Workspace</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories-using-the-command-line">Creating Directories Using the Command Line</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories-using-the-jupyterlab-file-browser">Creating Directories Using the JupyterLab File Browser</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-our-directory-structure">Verifying Our Directory Structure</a></li>
@@ -548,7 +549,7 @@
 </section>
 </section>
 <section id="what-is-jupyterlab">
-<h2>1.4.2 What Is JupyterLab?<a class="headerlink" href="#what-is-jupyterlab" title="Link to this heading">#</a></h2>
+<h2>4.2 What Is JupyterLab?<a class="headerlink" href="#what-is-jupyterlab" title="Link to this heading">#</a></h2>
 <p><a class="reference external" href="https://jupyterlab.readthedocs.io/">JupyterLab</a> is a browser-based interactive computing environment that provides a graphical interface for working with Jupyter notebooks, Python scripts, data files, and terminals. Unlike the published Jupyter Book, which is primarily used to read course materials, JupyterLab allows us to create, edit, execute, and organize our own scientific computing projects.</p>
 <p>One of the primary activities in JupyterLab is working with <strong>Jupyter notebooks</strong>. A notebook consists of individual <strong>cells</strong>, which can contain three types of content:</p>
 <ul class="simple">
@@ -556,13 +557,13 @@
 <li><p><strong>Markdown cells</strong> contain formatted text, headings, lists, links, and mathematical expressions. Markdown (MD) is a lightweight markup language that allows us to format text using simple symbols rather than a word processor.</p></li>
 <li><p><strong>Raw cells</strong> contain text that is not executed as code or rendered as Markdown. They are less commonly used and can be useful when exporting notebooks to other formats.</p></li>
 </ul>
-<p><img alt="image.png" src="../../../_images/attachment-935a2a45c7623ab5.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-6e8e00ddb04c6074.png" /></p>
 <p><em>Figure: A Markdown cell followed by a code cell with its associated output, and then another Markdown cell.</em></p>
 <p>JupyterLab can have multiple notebooks open simultaneously, each in its own tab. These notebooks can execute code independently using different <strong>kernels</strong>, which are processes that execute code within particular computing environments (<a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html#the-computational-kernel">App. 1.4.1: computational kernel</a>). For example, one notebook might use Python from our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment, while another uses Python from a different Conda environment. We will explore how kernels relate to Conda environments later in this lesson.</p>
 <p>Although JupyterLab runs in a web browser, that does not necessarily mean our calculations are performed on the internet. When we launch JupyterLab on our own computers, its server and Python processes run locally. The browser provides the interface through which we interact with them. Later, we may also use JupyterLab through remote services such as nanoHub, where the computations are actually run on another computer.</p>
 </section>
 <section id="starting-and-stopping-jupyterlab">
-<h2>1.4.3 Starting and Stopping JupyterLab<a class="headerlink" href="#starting-and-stopping-jupyterlab" title="Link to this heading">#</a></h2>
+<h2>4.3 Starting and Stopping JupyterLab<a class="headerlink" href="#starting-and-stopping-jupyterlab" title="Link to this heading">#</a></h2>
 <p>In <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html#sec-1-3-6-2">Section 1.3.6.2, Creating a JupyterLab Environment</a>, we created a Conda environment called <code class="docutils literal notranslate"><span class="pre">jlab</span></code> and installed JupyterLab. We will now activate that environment and launch JupyterLab for the first time.</p>
 <section id="starting-jupyterlab">
 <h3>Starting JupyterLab<a class="headerlink" href="#starting-jupyterlab" title="Link to this heading">#</a></h3>
@@ -597,14 +598,14 @@ http://127.0.0.1:8888/lab?token=...
 jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
-<p>JupyterLab will normally open with <code class="docutils literal notranslate"><span class="pre">~/projects</span></code> as its root directory. We can navigate through the files and subdirectories within <code class="docutils literal notranslate"><span class="pre">~/projects</span></code>, but we cannot use the JupyterLab file browser to move up to our home directory (<code class="docutils literal notranslate"><span class="pre">~</span></code>) or access other directories outside <code class="docutils literal notranslate"><span class="pre">~/projects</span></code>.</p>
+<p>JupyterLab will open with <code class="docutils literal notranslate"><span class="pre">~/projects</span></code> as its root directory. We can navigate through the files and subdirectories within <code class="docutils literal notranslate"><span class="pre">~/projects</span></code>, but we cannot use the JupyterLab file browser to move up to our home directory (<code class="docutils literal notranslate"><span class="pre">~</span></code>) or access other directories outside <code class="docutils literal notranslate"><span class="pre">~/projects</span></code>.</p>
 <p><strong>For this course, we recommend starting JupyterLab from your home directory</strong>, which is represented by <code class="docutils literal notranslate"><span class="pre">~</span></code> in Unix-like systems:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~
 conda<span class="w"> </span>activate<span class="w"> </span>jlab
 jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
-<p>We will explore the JupyterLab file browser and its navigation features later in this lesson.</p>
+<p>For futher information see app. 1.4.5.1: <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html#jupyterlab-startup-options">Jupyter Lab Startup Options</a>.</p>
 </section>
 <section id="stopping-jupyterlab">
 <h3>Stopping JupyterLab<a class="headerlink" href="#stopping-jupyterlab" title="Link to this heading">#</a></h3>
@@ -617,11 +618,11 @@ jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
 <p><strong>Try it yourself:</strong> Activate <code class="docutils literal notranslate"><span class="pre">jlab</span></code>, start JupyterLab, observe the browser address and terminal output, and then shut down the server using Ctrl+C. Restart it once more to verify that you can open and close JupyterLab independently.</p>
-<p>In the next section, we will examine what happens behind the scenes when JupyterLab runs, including the relationship between the Jupyter server, Python environments, and kernels.</p>
+<p>There are multiple ways to shut down Jupyter lab and further information can be found in app 1.4.5 <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html#shutting-down-jupyterlab-through-the-graphical-interface">Shutting Down Juypter Lab</a></p>
 </section>
 </section>
 <section id="understanding-servers-environments-and-kernels">
-<h2>1.4.4 Understanding Servers, Environments, and Kernels<a class="headerlink" href="#understanding-servers-environments-and-kernels" title="Link to this heading">#</a></h2>
+<h2>4.4 Understanding Servers, Environments, and Kernels<a class="headerlink" href="#understanding-servers-environments-and-kernels" title="Link to this heading">#</a></h2>
 <p>In the previous section, we launched JupyterLab from our <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment. However, in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/modules/module1-setup/01-03_Installing_Miniconda.html#sec-1-3-6">Section 1.3.6, Creating and Exploring Conda Environments</a>, we created two environments with different purposes:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">jlab</span></code></strong> contains JupyterLab and the software needed to run its interface.</p></li>
@@ -667,6 +668,7 @@ jupyter<span class="w"> </span>lab
 </div>
 <p>When we create or open a notebook, JupyterLab will allow us to select the <strong>Python (myenv)</strong> kernel. We can then execute Python code using the interpreter and packages installed in <code class="docutils literal notranslate"><span class="pre">myenv</span></code>.</p>
 <p>This separation is useful for scientific computing. We can maintain one JupyterLab installation while creating different Python environments for different projects. Each project can use the packages and versions it requires without unnecessarily changing the environment that runs JupyterLab.</p>
+<p>For more information see App 1.4.5 <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html#managing-servers-kernels-and-sessions">Managing Servers, Kernels and Sessions</a>.</p>
 </section>
 <section id="viewing-and-changing-a-notebook-s-kernel">
 <h3>Viewing and Changing a Notebook’s Kernel<a class="headerlink" href="#viewing-and-changing-a-notebook-s-kernel" title="Link to this heading">#</a></h3>
@@ -690,7 +692,7 @@ In this example, we select <strong>Python (myenv)</strong>, which is the kernel 
 </section>
 </section>
 <section id="anatomy-of-jupyterlab">
-<h2>1.4.5 Anatomy of JupyterLab<a class="headerlink" href="#anatomy-of-jupyterlab" title="Link to this heading">#</a></h2>
+<h2>4.5 Anatomy of JupyterLab<a class="headerlink" href="#anatomy-of-jupyterlab" title="Link to this heading">#</a></h2>
 <p>Now that we have launched JupyterLab and learned how it connects notebooks to different Python environments, let’s explore its graphical interface.</p>
 <p>JupyterLab provides a flexible workspace for working with notebooks, Python scripts, data files, terminals, and other scientific computing resources. Like many desktop applications, it contains menus, toolbars, sidebars, and a main work area where multiple documents can be opened and arranged.</p>
 <p>The following image illustrates the major components of the JupyterLab interface.</p>
@@ -708,15 +710,14 @@ In this example, we select <strong>Python (myenv)</strong>, which is the kernel 
 <p>JupyterLab also includes a <strong>right sidebar</strong> that provides access to additional tools, depending on the extensions and features installed.</p>
 <p><strong>Learning JupyterLab Throughout the Course</strong></p>
 <p>Our goal in this module is to establish a working scientific computing environment and become familiar with the tools we will use throughout the course. We do not need to master every feature of JupyterLab before we begin using it. As the course progresses, we will create our own Jupyter notebooks, obtain additional course materials by cloning a GitHub repository, and use JupyterLab to write Python code, work with scientific data, and organize our projects. Along the way, we will encounter new commands, menus, and features as they become relevant to the tasks we are performing.</p>
-<p>In addition to the activities embedded in our lessons, we will develop a series of <strong>appendices that serve as reference guides</strong> for JupyterLab, Conda, Unix commands, GitHub, and other computing tools introduced in this module. These resources will provide more detailed explanations and instructions that you can return to whenever you need them, without interrupting the progression of the main course.</p>
 <p>For now, take a few minutes to explore the JupyterLab interface. Identify the menu bar, sidebars, File Browser, document tabs, main work area, and status bar. Open a few menus and observe the available commands. You do not need to memorize them or create any files yet.</p>
 <p>The important thing is to become comfortable navigating JupyterLab and knowing where to look when you need a particular tool.</p>
 </section>
 <section id="working-with-files-and-directories">
-<h2>1.4.6 Working with Files and Directories<a class="headerlink" href="#working-with-files-and-directories" title="Link to this heading">#</a></h2>
+<h2>4.6 Working with Files and Directories<a class="headerlink" href="#working-with-files-and-directories" title="Link to this heading">#</a></h2>
 <p>In Section 1.1, we introduced files, directories, and file paths, and discussed how operating systems organize information in a hierarchical file system. In Section 1.2, we learned some basic terminal commands for navigating directories. Since then, we have installed Miniconda, created a Conda environment named <code class="docutils literal notranslate"><span class="pre">myenv</span></code>, and installed JupyterLab. But where is all this software located on our computer, and how does it relate to the files we will create as we learn Python?</p>
 <section id="python-environments-and-your-personal-workspace">
-<h3>1.4.6.1 Python Environments and Your Personal Workspace<a class="headerlink" href="#python-environments-and-your-personal-workspace" title="Link to this heading">#</a></h3>
+<h3>Python Environments and Your Personal Workspace<a class="headerlink" href="#python-environments-and-your-personal-workspace" title="Link to this heading">#</a></h3>
 <p>Recall that a <strong>Python environment</strong> provides a particular Python interpreter along with a collection of installed packages and dependencies. Our computer may now have several different Python interpreters:</p>
 <ol class="arabic simple">
 <li><p><strong>System Python:</strong> A Python interpreter provided or managed by the operating system.</p></li>
@@ -755,7 +756,7 @@ In this example, we select <strong>Python (myenv)</strong>, which is the kernel 
 <h4>Organizing Course Materials and Our Personal Workspace<a class="headerlink" href="#organizing-course-materials-and-our-personal-workspace" title="Link to this heading">#</a></h4>
 <p>Notice that the Python environments are located inside the <code class="docutils literal notranslate"><span class="pre">miniconda3</span></code> directory, while our course materials and personal workspace will be located elsewhere.</p>
 <p><strong>Python environments contain the software we use to run our programs, while our personal workspace contains the programs, data, and results we create.</strong> A Python program does not need to be stored in the same directory as the environment used to execute it. In fact, we may use different Python environments to run programs stored in the same workspace.</p>
-<p>Later in this module, we will use Git to <strong>clone the course repository from GitHub</strong> into a directory named <code class="docutils literal notranslate"><span class="pre">py4sci</span></code>. Cloning a repository downloads its files and reproduces its directory structure on our computer. This means that the notebooks, data files, and other course materials will already be organized into directories when we obtain them.</p>
+<p>Later in this course we will use Git to <strong>clone the course repository from GitHub</strong> into a directory named <code class="docutils literal notranslate"><span class="pre">py4sci</span></code>. Cloning a repository downloads its files and reproduces its directory structure on our computer. This means that the notebooks, data files, and other course materials will already be organized into directories when we obtain them.</p>
 <p>We will periodically update the course repository using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> to obtain new assignments, examples, and other materials from the instructor. <strong>We should not modify the original files in <code class="docutils literal notranslate"><span class="pre">py4sci</span></code>.</strong> Instead, we will copy the files we need into our personal workspace and work on those copies. This will allow us to update the course repository without interfering with our own work or creating conflicts with changes made by the instructor.</p>
 <p>Unlike the course repository, our personal workspace will not be downloaded from GitHub. <strong>We will create its directory structure ourselves</strong>, beginning in this activity. Our workspace will be named <code class="docutils literal notranslate"><span class="pre">my_work</span></code> and will contain two primary directories:</p>
 <ul class="simple">
@@ -775,9 +776,8 @@ In this example, we select <strong>Python (myenv)</strong>, which is the kernel 
 </section>
 </section>
 <section id="creating-our-personal-workspace">
-<h3>1.4.6.2 Creating Our Personal Workspace<a class="headerlink" href="#creating-our-personal-workspace" title="Link to this heading">#</a></h3>
-<p>We will now create the directory structure described in the previous section. We will use two different approaches: first, the command-line interface (CLI), and then the graphical file browser in JupyterLab.</p>
-<p>Both interfaces interact with the same file system, but they provide different ways of working with files and directories.</p>
+<h3>4.6.2 Creating Our Personal Workspace<a class="headerlink" href="#creating-our-personal-workspace" title="Link to this heading">#</a></h3>
+<p>We will now create the directory structure described in the previous section. We will use two different approaches: first, the command-line interface (CLI), and then the graphical file browser in JupyterLab. Both interfaces interact with the same file system, but they provide different ways of working with files and directories.</p>
 <section id="creating-directories-using-the-command-line">
 <h4>Creating Directories Using the Command Line<a class="headerlink" href="#creating-directories-using-the-command-line" title="Link to this heading">#</a></h4>
 <p>We will begin by creating the <code class="docutils literal notranslate"><span class="pre">my_work/notebooks/module1</span></code> directory structure using the terminal. Open a terminal in JupyterLab or use the Ubuntu terminal (Windows/WSL) or Terminal (macOS) and note, you are not using any packages and so do not need to activate a Conda environment.</p>
@@ -796,8 +796,7 @@ In this example, we select <strong>Python (myenv)</strong>, which is the kernel 
 <li><p><code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, where we will store our Jupyter notebooks.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">module1</span></code>, where we will store the notebooks associated with Module 1.</p></li>
 </ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> command stands for <em>make directory</em>. The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option tells the operating system to create any missing parent directories along the specified path.</p>
-<p>Without <code class="docutils literal notranslate"><span class="pre">-p</span></code>, we would need to create each directory separately, beginning with <code class="docutils literal notranslate"><span class="pre">my_work</span></code>, then <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, and finally <code class="docutils literal notranslate"><span class="pre">module1</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">mkdir</span></code> command stands for <em>make directory</em>. The <code class="docutils literal notranslate"><span class="pre">-p</span></code> option tells the operating system to create any missing parent directories along the specified path. Without <code class="docutils literal notranslate"><span class="pre">-p</span></code>, we would need to create each directory separately, beginning with <code class="docutils literal notranslate"><span class="pre">my_work</span></code>, then <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, and finally <code class="docutils literal notranslate"><span class="pre">module1</span></code>.</p>
 <p>We can verify that our directories were created by entering:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>my_work
 </pre></div>
@@ -951,26 +950,26 @@ You should now have the following directory structure:</p></li>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-jupyterlab">1.4.2 What Is JupyterLab?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-jupyterlab">1.4.3 Starting and Stopping JupyterLab</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-jupyterlab">4.2 What Is JupyterLab?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-and-stopping-jupyterlab">4.3 Starting and Stopping JupyterLab</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab">Starting JupyterLab</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-jupyterlab-from-different-directories">Starting JupyterLab from Different Directories</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping-jupyterlab">Stopping JupyterLab</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-servers-environments-and-kernels">1.4.4 Understanding Servers, Environments, and Kernels</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-servers-environments-and-kernels">4.4 Understanding Servers, Environments, and Kernels</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-jupyterlab-executes-python-code">How JupyterLab Executes Python Code</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#making-our-myenv-environment-available-as-a-kernel">Making Our <code class="docutils literal notranslate"><span class="pre">myenv</span></code> Environment Available as a Kernel</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-and-changing-a-notebook-s-kernel">Viewing and Changing a Notebook’s Kernel</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-jupyterlab">1.4.5 Anatomy of JupyterLab</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-directories">1.4.6 Working with Files and Directories</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environments-and-your-personal-workspace">1.4.6.1 Python Environments and Your Personal Workspace</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-jupyterlab">4.5 Anatomy of JupyterLab</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-files-and-directories">4.6 Working with Files and Directories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-environments-and-your-personal-workspace">Python Environments and Your Personal Workspace</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#organizing-course-materials-and-our-personal-workspace">Organizing Course Materials and Our Personal Workspace</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-personal-workspace">1.4.6.2 Creating Our Personal Workspace</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-our-personal-workspace">4.6.2 Creating Our Personal Workspace</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories-using-the-command-line">Creating Directories Using the Command Line</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-directories-using-the-jupyterlab-file-browser">Creating Directories Using the JupyterLab File Browser</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-our-directory-structure">Verifying Our Directory Structure</a></li>
