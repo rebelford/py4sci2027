@@ -24,7 +24,7 @@ chapters:
           - file: "content/appendices/module1-setup/A01-02_Conda"
           - file: "content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows"
           - file: "content/appendices/module1-setup/A01-04_JupyterLab"
-          - file: "content/appendices/module1-setup/A01-95_Jupyter_Notebooks"
+          - file: "content/appendices/module1-setup/A01-05_Jupyter_Notebooks"
 
   - file: "content/assignments/README"
     title: Assignments
