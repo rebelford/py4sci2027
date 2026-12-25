@@ -32,13 +32,8 @@ results/**/*.pdf
 # --------------------------------------------------
 # Jupyter Book static assets
 # --------------------------------------------------
-# Track custom CSS and documentation images
-_static/*
-!_static/custom.css
-!_static/**/*.png
-!_static/**/*.svg
-!_static/**/*.js
-!_static/**/*.woff*
+# Track source resources in _static/ for notebook use
+# and Jupyter Book publication.
 
 # Allow documentation images extracted from notebooks
 !content/**/images/**

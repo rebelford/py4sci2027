@@ -1,0 +1,17 @@
+/* Hide proxy images in the published book */
+@media screen {
+    .interactive-figure-proxy {
+        display: none;
+    }
+}
+
+/* Display static proxies when printing */
+@media print {
+    .interactive-figure {
+        display: none;
+    }
+
+    .interactive-figure-proxy {
+        display: block;
+    }
+}
