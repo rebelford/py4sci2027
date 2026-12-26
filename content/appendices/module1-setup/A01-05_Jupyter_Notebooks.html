@@ -694,15 +694,13 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-order-and-execution-counts">5.3.2 Execution Order and Execution Counts</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sequential-and-nonsequential-execution">Sequential and Nonsequential Execution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document-order-and-execution-order">Document Order and Execution Order</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-indicators">Execution Indicators</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-execution-counter">Understanding the Execution Counter</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-execution-counts-do-and-do-not-represent">What Execution Counts Do and Do Not Represent</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-are-not-a-complete-execution-history">Execution Counts Are Not a Complete Execution History</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-execution-counts">Interpreting Execution Counts</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-cell-identifiers">Execution Counts and Cell Identifiers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-multiple-computational-interfaces">Execution Counts Across Multiple Computational Interfaces</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-after-restarting-a-kernel">Execution Counts After Restarting a Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#demonstration-execution-order-and-the-beerlambert-law">Demonstration: Execution Order and the Beer–Lambert Law</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-computational-results">Examining the Computational Results</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-investigation-of-execution-order">Interactive Investigation of Execution Order</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imperative-versus-reactive-computational-behavior">Imperative Versus Reactive Computational Behavior</a></li>
@@ -10013,8 +10011,8 @@ m=10.25
 <li><p><strong>Computational state:</strong> The information maintained within the kernel as a consequence of previous computational operations.</p></li>
 </ul>
 <p>These aspects of notebook-based computing are closely related but are not equivalent. Understanding their relationships is essential when developing computational notebooks that produce reliable and reproducible scientific results.</p>
-<section id="sequential-and-nonsequential-execution">
-<h4>Sequential and Nonsequential Execution<a class="headerlink" href="#sequential-and-nonsequential-execution" title="Link to this heading">#</a></h4>
+<section id="document-order-and-execution-order">
+<h4>Document Order and Execution Order<a class="headerlink" href="#document-order-and-execution-order" title="Link to this heading">#</a></h4>
 <p>A conventional Python script is ordinarily executed according to the sequence of its instructions, subject to the control flow established by functions, loops, conditional statements, and other programming structures.</p>
 <p>A notebook provides additional flexibility by allowing individual code cells to be submitted independently and in an order different from their arrangement within the notebook document.</p>
 <p>The following activity demonstrates the consequences of sequential and nonsequential cell execution.</p>
@@ -10061,10 +10059,9 @@ The second cell uses the value of <code class="docutils literal notranslate"><sp
 <p><img src="images/attachment-7ea4457827b0fadb.png"
      alt="Screenshot of sequential notebook cell execution"
      style="max-width: 100%; height: auto;"></p>
-<p>Note the execution indicator for <strong>cell B reads 2</strong> and the returned value of y is 6</p>
+<p>Note the execution indicator for <strong>cell B</strong> reads <strong>2</strong> and the returned value of y is 6</p>
 </div>
 <p>Run <strong>Cell C</strong> to change the value of <code class="docutils literal notranslate"><span class="pre">x</span></code> to 4.</p>
-<p>The third cell displays the current values associated with both variables.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">4</span>
@@ -10078,121 +10075,39 @@ The second cell uses the value of <code class="docutils literal notranslate"><sp
 <p><img src="images/attachment-62fe64105e207b86.png"
      alt="Screenshot of sequential notebook cell execution"
      style="max-width: 100%; height: auto;"></p>
-<p>Note the execution indicator for <strong>cell B reads 4</strong> and the returned value of y is 12</p>
-</div>
-<p><img alt="image.png" src="../../../_images/attachment-62fe64105e207b86.png" /></p>
-<p><strong>Examining Sequential Execution</strong></p>
-<p>After executing the three code cells in sequence, the following output should be displayed:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x = 2
-y = 6
-</pre></div>
-</div>
-<p>The execution history can be represented as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cell A → Cell B → Cell C
-  [1]      [2]      [3]
-</pre></div>
-</div>
-<p>The computational state of the kernel now includes the variables <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, with their associated values.</p>
+<p>Note the execution indicator for <strong>cell B</strong> reads <strong>4</strong> and the returned value of y is 12</p>
+</div><p><strong>Examining Document Order and Execution Order</strong></p>
+<p>In the first screenshot, Cells A and B were executed in document order. Their execution counts are <code class="docutils literal notranslate"><span class="pre">[1]</span></code> and <code class="docutils literal notranslate"><span class="pre">[2]</span></code>, respectively, and the calculated value of <code class="docutils literal notranslate"><span class="pre">y</span></code> is 6.</p>
+<p>In the second screenshot, Cell C has been executed, changing the value of <code class="docutils literal notranslate"><span class="pre">x</span></code> to 4, and Cell B has subsequently been re-executed. Cell B now displays an execution count of <code class="docutils literal notranslate"><span class="pre">[4]</span></code> and a calculated value of <code class="docutils literal notranslate"><span class="pre">y</span></code> of 12.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Code Cell</p></th>
-<th class="head"><p>Computational Operation</p></th>
-<th class="head"><p>Execution Count</p></th>
+<tr class="row-odd"><th class="head"><p>Activity</p></th>
+<th class="head"><p>Document Order</p></th>
+<th class="head"><p>Execution Order</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>A</p></td>
-<td><p>Assign <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[1]</span></code></p></td>
+<tr class="row-even"><td><p>Initial execution</p></td>
+<td><p>A, B, C</p></td>
+<td><p>A → B</p></td>
 </tr>
-<tr class="row-odd"><td><p>B</p></td>
-<td><p>Calculate <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">x</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>C</p></td>
-<td><p>Display the values of <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[3]</span></code></p></td>
+<tr class="row-odd"><td><p>Subsequent execution</p></td>
+<td><p>A, B, C</p></td>
+<td><p>A → B → C → B</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Because the cells were executed in document order, the displayed execution counts increase sequentially from the beginning to the end of the notebook activity.</p>
-<!--
-
-TODO IMAGE: Screenshot of Cells A, B, and C following sequential execution, displaying execution counts [1], [2], and [3], respectively.
-
-Caption: Sequential execution of three notebook code cells results in execution counts that correspond to their document order.
-
--->
-<p><strong>Nonsequential Execution</strong></p>
-<p>Now investigate what happens when a code cell is modified and executed without re-executing all dependent cells.</p>
-<ol class="arabic simple">
-<li><p>Return to Cell A.</p></li>
-<li><p>Change the assignment from <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code> to <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">5</span></code>.</p></li>
-<li><p>Execute Cell A.</p></li>
-<li><p>Skip Cell B.</p></li>
-<li><p>Execute Cell C.</p></li>
-</ol>
-<p>The execution history can now be represented as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cell A → Cell B → Cell C → Cell A → Cell C
-  [1]      [2]      [3]      [4]      [5]
-</pre></div>
-</div>
-<p>The output of Cell C should now be:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>x = 5
-y = 6
-</pre></div>
-</div>
-<p>Although the value of <code class="docutils literal notranslate"><span class="pre">x</span></code> has changed, the value of <code class="docutils literal notranslate"><span class="pre">y</span></code> has not been recalculated.</p>
-<p>The current execution counts displayed in the notebook should be:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Code Cell</p></th>
-<th class="head"><p>Current Source Code</p></th>
-<th class="head"><p>Execution Count</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>A</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">5</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[4]</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>B</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">x</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>C</p></td>
-<td><p>Display the values of <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[5]</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The execution counts no longer increase sequentially according to the arrangement of the cells within the notebook.</p>
-<!--
-
-TODO IMAGE: Screenshot of the same three code cells following nonsequential execution, displaying execution counts [4], [2], and [5], with the output showing x = 5 and y = 6.
-
-Caption: Re-executing Cell A changes the computational state of the kernel but does not automatically repeat the calculation performed by Cell B.
-
--->
-<p><strong>Understanding the Computational State</strong></p>
-<p>The variable <code class="docutils literal notranslate"><span class="pre">y</span></code> contains the result of a previously executed calculation rather than a continuously evaluated mathematical relationship.</p>
-<p>Although the Python statement <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">x</span></code> remains present within the notebook document, it does not automatically cause <code class="docutils literal notranslate"><span class="pre">y</span></code> to be recalculated whenever the value of <code class="docutils literal notranslate"><span class="pre">x</span></code> changes.</p>
-<p>To obtain the updated value of <code class="docutils literal notranslate"><span class="pre">y</span></code>, Cell B must be executed again. Cell C must then be re-executed to display the updated result.</p>
-<p>This is one of the important differences between a conventional Jupyter notebook and a spreadsheet.</p>
-<p>A spreadsheet commonly maintains dependency relationships between formulas and automatically recalculates dependent values when their inputs change. A conventional Jupyter notebook does not ordinarily provide equivalent dependency-based recalculation of its code cells.</p>
-<p>Some specialized computational systems support reactive execution models, but this is not the ordinary behavior of the Jupyter notebooks used throughout Py4Sci.</p>
-<p>The following sections examine how execution indicators and execution counts provide information about these computational activities.</p>
+<p>Note that Cell A still contains the instruction <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code>, even though the current value of <code class="docutils literal notranslate"><span class="pre">x</span></code> within the kernel is 4.</p>
+<p>The kernel processes the execution requests sequentially, but their execution order does not necessarily correspond to their document order. This ability to execute cells out of document order is an important characteristic of notebook-based computing.</p>
 </section>
 <section id="execution-indicators">
 <h4>Execution Indicators<a class="headerlink" href="#execution-indicators" title="Link to this heading">#</a></h4>
-<p>Jupyter notebook interfaces commonly display an execution indicator alongside each executable code cell.</p>
-<p>The precise appearance depends upon the notebook application and its selected theme, but familiar representations include:</p>
+<p>Jupyter notebook interfaces display execution indicators alongside individual code cells.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Execution Indicator</p></th>
-<th class="head"><p>Typical Interpretation</p></th>
+<th class="head"><p>Interpretation</p></th>
 </tr>
 </thead>
 <tbody>
@@ -10200,142 +10115,110 @@ Caption: Re-executing Cell A changes the computational state of the kernel but d
 <td><p>No execution count is currently recorded for the cell</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[*]</span></code></p></td>
-<td><p>Execution has been requested and is running or awaiting completion</p></td>
+<td><p>Execution has been requested but has not yet completed</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[1]</span></code></p></td>
 <td><p>The cell retains execution count 1</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[12]</span></code></p></td>
-<td><p>The cell retains execution count 12</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[27]</span></code></p></td>
-<td><p>The cell retains execution count 27</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[n]</span></code></p></td>
+<td><p>The cell retains execution count n</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Some notebook interfaces use a more explicit prompt representation, such as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>In [12]:
-</pre></div>
+<p>An empty execution indicator does not necessarily mean that a cell has never been executed, since its previous execution information may have been cleared.</p>
+<p>Similarly, an asterisk does not necessarily indicate that the kernel is actively performing calculations. The cell may be waiting for user input, network communication, or completion of an earlier execution request.</p>
+<p>Some notebook interfaces use more explicit input and output prompts:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Prompt</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">In</span> <span class="pre">[12]:</span></code></p></td>
+<td><p>Input associated with execution count 12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Out[12]:</span></code></p></td>
+<td><p>Automatically displayed expression result associated with execution count 12</p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>When a suitable mathematical or Python expression produces an automatically displayed result, the corresponding output prompt may appear as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Out[12]:
-</pre></div>
-</div>
-<p>These indicators provide information about computational activities but must be interpreted carefully.</p>
-<p>For example, a code cell displaying <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code> may never have been executed, or its previously recorded execution information may have been cleared.</p>
-<p>Similarly, an asterisk does not necessarily establish that the computer is performing computationally intensive operations. A cell may be waiting for user input, network communication, or completion of an earlier execution request.</p>
-<p>Additional kernel and application status indicators may provide further information about the current computational activity.</p>
-<!--
-
-TODO IMAGE: Annotated screenshot of a Jupyter notebook containing an unexecuted code cell, a cell undergoing execution, and previously executed code cells. Identify the empty brackets, asterisk, numerical execution counts, and kernel status indicator.
-
-Caption: Notebook execution indicators communicate recorded execution information and the status of computational requests.
-
--->
+<p>Output generated using <code class="docutils literal notranslate"><span class="pre">print()</span></code> does not ordinarily receive an <code class="docutils literal notranslate"><span class="pre">Out[n]</span></code> prompt.</p>
 </section>
 <section id="understanding-the-execution-counter">
 <h4>Understanding the Execution Counter<a class="headerlink" href="#understanding-the-execution-counter" title="Link to this heading">#</a></h4>
-<p>The numerical execution count is ordinarily associated with the computational kernel rather than the position of a cell within the notebook document.</p>
-<p>Under the Jupyter communication protocol, the kernel maintains a common counter for execution requests that are recorded in its input history.</p>
-<p>In a newly started conventional IPython kernel, the first ordinary recorded execution is generally associated with execution count 1.</p>
-<p>Consider three code cells that are initially executed in their displayed order.</p>
+<p>The execution counter is associated with the computational kernel rather than the position of a cell within the notebook document. In a newly started IPython kernel, the first ordinary recorded execution receives an execution count of 1.</p>
+<p>Consider the execution counts from the preceding activity:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Cell Position</p></th>
-<th class="head"><p>Content</p></th>
-<th class="head"><p>Displayed Execution Count</p></th>
+<tr class="row-odd"><th class="head"><p>Code Cell</p></th>
+<th class="head"><p>Operation</p></th>
+<th class="head"><p>After Executing A, B, C</p></th>
+<th class="head"><p>After Re-executing B</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>First</p></td>
-<td><p>Define variables</p></td>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>Assign <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1]</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[1]</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Second</p></td>
-<td><p>Perform calculations</p></td>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>Calculate and display <code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[4]</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Third</p></td>
-<td><p>Display results</p></td>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>Assign <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[3]</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">[3]</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>If the first cell is executed again, it receives a new execution count.</p>
-<p>The displayed notebook may then contain:</p>
+<p>Re-executing Cell B changes its execution count without changing its position within the document. The execution counts of Cells A and C remain unchanged.</p>
+<p>Execution counts are therefore <strong>not cell numbers</strong>. They indicate the sequence of recorded computational operations within a kernel session.</p>
+</section>
+<section id="interpreting-execution-counts">
+<h4>Interpreting Execution Counts<a class="headerlink" href="#interpreting-execution-counts" title="Link to this heading">#</a></h4>
+<p>Execution counts provide useful information about computational activity but do not constitute a complete computational history.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Cell Position</p></th>
-<th class="head"><p>Content</p></th>
-<th class="head"><p>Displayed Execution Count</p></th>
+<tr class="row-odd"><th class="head"><p>An Execution Count Can Indicate</p></th>
+<th class="head"><p>An Execution Count Cannot Establish</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>First</p></td>
-<td><p>Define variables</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[4]</span></code></p></td>
+<tr class="row-even"><td><p>The most recently recorded execution count of a cell</p></td>
+<td><p>How many times that individual cell has been executed</p></td>
 </tr>
-<tr class="row-odd"><td><p>Second</p></td>
-<td><p>Perform calculations</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[2]</span></code></p></td>
+<tr class="row-odd"><td><p>Relative execution order within the same kernel session</p></td>
+<td><p>The complete history of computational operations</p></td>
 </tr>
-<tr class="row-even"><td><p>Third</p></td>
-<td><p>Display results</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">[3]</span></code></p></td>
+<tr class="row-even"><td><p>Whether execution information has been retained</p></td>
+<td><p>Whether the current source code matches the previously executed code</p></td>
+</tr>
+<tr class="row-odd"><td><p>That an execution was recorded</p></td>
+<td><p>Whether the execution completed successfully</p></td>
+</tr>
+<tr class="row-even"><td><p>The sequence of recorded execution requests</p></td>
+<td><p>The number of statements or loop iterations executed</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Whether the computational results are scientifically correct</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The cell remains in the first position within the notebook, but its newly recorded execution count identifies a later computational operation.</p>
-<p>The existing execution counts of the other cells are not automatically updated.</p>
-<p>Execution counts therefore provide evidence concerning the order of recorded computational operations, rather than the organizational position of cells within the document.</p>
-<p>They are not cell numbers.</p>
-</section>
-<section id="what-execution-counts-do-and-do-not-represent">
-<h4>What Execution Counts Do and Do Not Represent<a class="headerlink" href="#what-execution-counts-do-and-do-not-represent" title="Link to this heading">#</a></h4>
-<p>Execution counts can provide useful information about the computational history of a notebook. However, they do not constitute a complete record of the scientific investigation.</p>
-<p>An execution count does not ordinarily identify:</p>
-<ul class="simple">
-<li><p>The number of times that particular cell has been executed.</p></li>
-<li><p>The number of Python statements executed within the cell.</p></li>
-<li><p>The number of iterations performed by a loop.</p></li>
-<li><p>The time required to perform the computation.</p></li>
-<li><p>The physical position of the cell within the notebook.</p></li>
-<li><p>Whether the computational result is scientifically correct.</p></li>
-<li><p>Whether the current source code is identical to the source executed previously.</p></li>
-</ul>
-<p>For example, consider a code cell containing:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
-    <span class="n">squared_value</span> <span class="o">=</span> <span class="n">i</span><span class="o">**</span><span class="mi">2</span>
-</pre></div>
-</div>
-<p>The execution of this cell may involve one thousand loop iterations, but the ordinary recorded execution of the entire cell receives a single execution count.</p>
-<p>Similarly, a cell executed successfully without visible output can still receive an execution count.</p>
-<p>A cell that encounters a Python exception may also retain an execution count even though some or all of its intended computational operations failed.</p>
-<p>Execution counts are therefore not indicators of successful scientific validation.</p>
-</section>
-<section id="execution-counts-are-not-a-complete-execution-history">
-<h4>Execution Counts Are Not a Complete Execution History<a class="headerlink" href="#execution-counts-are-not-a-complete-execution-history" title="Link to this heading">#</a></h4>
-<p>A notebook cell ordinarily retains its most recently recorded execution count.</p>
-<p>For example, suppose a particular code cell has been executed at counts 2, 5, 7, and 12.</p>
-<p>After its latest execution, the notebook may display:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[12]
-</pre></div>
-</div>
-<p>The displayed count does not reveal all the earlier occasions on which that cell was executed.</p>
-<p>Similarly, editing an executed cell may leave its earlier execution count visible until the cell is executed again or its execution information is cleared.</p>
-<p>Execution counts alone therefore cannot establish the complete sequence of instructions responsible for the current computational state.</p>
-<p>The IPython kernel provides additional mechanisms for retaining and examining computational input history. These capabilities will be discussed further in Section 5.5.5.</p>
-<p>There is also a technical distinction between recorded execution requests and all possible operations performed by the kernel.</p>
-<p>The Jupyter messaging protocol allows execution requests that do not store input history. Such requests do not ordinarily advance the same execution counter.</p>
-<p>Consequently, even within a single computational session, the execution counter should not be treated as a comprehensive record of every operation affecting the kernel.</p>
+<p>A code cell containing a single assignment and a code cell performing thousands of loop iterations may each receive one execution count.</p>
+<p>Furthermore, a cell ordinarily retains only its most recent execution count. For example, Cell B from the preceding activity displays <code class="docutils literal notranslate"><span class="pre">[4]</span></code> after being re-executed, but no longer displays its earlier execution count of <code class="docutils literal notranslate"><span class="pre">[2]</span></code>. The IPython kernel provides additional mechanisms for examining computational input history, which are discussed further in Section 5.5.5.</p>
+<p>Some specialized execution requests do not store input history or advance the execution counter. Consequently, the counter should not be interpreted as a comprehensive record of every operation affecting the kernel.</p>
 </section>
 <section id="execution-counts-and-cell-identifiers">
 <h4>Execution Counts and Cell Identifiers<a class="headerlink" href="#execution-counts-and-cell-identifiers" title="Link to this heading">#</a></h4>
-<p>Modern notebook file formats support cell identifiers that distinguish individual cells within a notebook document.</p>
-<p>A cell identifier serves a different purpose from an execution count.</p>
+<p>Notebook cell positions, cell identifiers, and execution counts serve different purposes.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Property</p></th>
@@ -10347,7 +10230,7 @@ Caption: Notebook execution indicators communicate recorded execution informatio
 <td><p>Identifies the current location of a cell within the document</p></td>
 </tr>
 <tr class="row-odd"><td><p>Cell identifier</p></td>
-<td><p>Identifies the individual notebook cell</p></td>
+<td><p>Identifies an individual cell within the notebook document</p></td>
 </tr>
 <tr class="row-even"><td><p>Execution count</p></td>
 <td><p>Records information associated with the cell’s execution</p></td>
@@ -10355,21 +10238,17 @@ Caption: Notebook execution indicators communicate recorded execution informatio
 </tbody>
 </table>
 </div>
-<p>For example, moving a previously executed cell to another position in the notebook does not ordinarily cause its source code to be executed again.</p>
-<p>Similarly, re-executing a cell can change its execution count without changing its cell identifier.</p>
-<p>A notebook may therefore contain cells whose document positions, identifiers, and recorded execution counts provide different types of information.</p>
-<p>The underlying storage and purpose of cell identifiers will be examined further in Section 5.8.3.</p>
+<p>Moving a cell to another position does not ordinarily execute it again. Similarly, re-executing a cell changes its execution count without changing its cell identifier.</p>
+<p>Cell identifiers and their storage within notebook documents are discussed further in Section 5.8.3.</p>
 </section>
 <section id="execution-counts-across-multiple-computational-interfaces">
 <h4>Execution Counts Across Multiple Computational Interfaces<a class="headerlink" href="#execution-counts-across-multiple-computational-interfaces" title="Link to this heading">#</a></h4>
-<p>The execution counter belongs to the computational kernel rather than to an individual notebook view.</p>
-<p>As discussed in the JupyterLab appendix, a code console can be connected to the same kernel used by a notebook.</p>
-<p>Instructions submitted through that console may then contribute to the execution history of the shared kernel.</p>
-<p>For example, consider the following recorded computational activities:</p>
+<p>The execution counter belongs to the computational kernel, not to an individual notebook or computational interface.</p>
+<p>For example, a Jupyter notebook and a code console connected to the same kernel can contribute to a common execution history.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Computational Activity</p></th>
-<th class="head"><p>Interface Used</p></th>
+<th class="head"><p>Interface</p></th>
 <th class="head text-right"><p>Execution Count</p></th>
 </tr>
 </thead>
@@ -10379,15 +10258,15 @@ Caption: Notebook execution indicators communicate recorded execution informatio
 <td class="text-right"><p>1</p></td>
 </tr>
 <tr class="row-odd"><td><p>Inspect a variable</p></td>
-<td><p>Connected code console</p></td>
+<td><p>Code console</p></td>
 <td class="text-right"><p>2</p></td>
 </tr>
 <tr class="row-even"><td><p>Perform calculation</p></td>
 <td><p>Notebook</p></td>
 <td class="text-right"><p>3</p></td>
 </tr>
-<tr class="row-odd"><td><p>Test an alternative expression</p></td>
-<td><p>Connected code console</p></td>
+<tr class="row-odd"><td><p>Test an expression</p></td>
+<td><p>Code console</p></td>
 <td class="text-right"><p>4</p></td>
 </tr>
 <tr class="row-even"><td><p>Display results</p></td>
@@ -10397,93 +10276,44 @@ Caption: Notebook execution indicators communicate recorded execution informatio
 </tbody>
 </table>
 </div>
-<p>The notebook might display code cells with execution counts:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1]
-[3]
-[5]
-</pre></div>
-</div>
-<p>The missing intermediate counts do not indicate a malfunction. They may correspond to computational instructions submitted through another interface connected to the same kernel.</p>
-<p>Other possible reasons for gaps in the displayed execution counts include:</p>
+<p>In this example, the notebook displays execution counts <code class="docutils literal notranslate"><span class="pre">[1]</span></code>, <code class="docutils literal notranslate"><span class="pre">[3]</span></code>, and <code class="docutils literal notranslate"><span class="pre">[5]</span></code>, while the intermediate executions occurred within the connected code console.</p>
+<p>Other reasons for gaps in displayed execution counts include:</p>
 <ul class="simple">
 <li><p>Re-executing existing cells.</p></li>
 <li><p>Deleting previously executed cells.</p></li>
 <li><p>Clearing execution information.</p></li>
-<li><p>Executing temporary computational instructions.</p></li>
-<li><p>Receiving document content generated during a different session.</p></li>
 </ul>
-<p>By contrast, separate notebooks associated with independent kernels ordinarily maintain separate execution counters.</p>
-<p>Two independently running notebooks can therefore both contain a cell displaying <code class="docutils literal notranslate"><span class="pre">[1]</span></code> without sharing their computational state.</p>
-<!--
-
-TODO IMAGE: Diagram showing a Jupyter notebook and a linked code console communicating with a common Python kernel. Illustrate alternating execution counts generated by instructions submitted through the two interfaces.
-
-Caption: Computational interfaces connected to the same kernel share its recorded execution history, while independent kernels maintain independent execution counters.
-
--->
+<p>Independent kernels maintain independent execution counters and computational states. Two notebooks using separate kernels may therefore both display an execution count of <code class="docutils literal notranslate"><span class="pre">[1]</span></code>.</p>
 </section>
 <section id="execution-counts-after-restarting-a-kernel">
 <h4>Execution Counts After Restarting a Kernel<a class="headerlink" href="#execution-counts-after-restarting-a-kernel" title="Link to this heading">#</a></h4>
-<p>When a computational kernel is restarted, a new computational session is established.</p>
-<p>In a conventional IPython-based environment, the execution counter of the new session ordinarily begins again with the initial execution count.</p>
-<p>However, previously recorded execution counts and saved computational outputs may remain visible in the notebook document unless they are explicitly cleared or replaced by subsequent execution.</p>
-<p>For example, a notebook may initially display:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[12]
-[13]
-[14]
-</pre></div>
+<p>Restarting a kernel establishes a new computational session and resets its execution counter. However, previously displayed execution counts and outputs may remain within the notebook document unless they are explicitly cleared.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Code Cell</p></th>
+<th class="head"><p>Before Kernel Restart</p></th>
+<th class="head"><p>After Restart and Execution of Cell A Only</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[12]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[1]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[13]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[13]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[14]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[14]</span></code></p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>After restarting the kernel and executing only the first code cell, the notebook may display something resembling:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[1]
-[13]
-[14]
-</pre></div>
-</div>
-<p>The first cell now contains execution information from the newly started session, while the other cells may retain information from the previous session.</p>
-<p>Consequently, the visible execution counts cannot necessarily be interpreted as a continuous history belonging to the current kernel.</p>
-<p>A saved notebook can also be opened without an associated live computational state, even though its previously recorded execution counts and outputs remain visible.</p>
-<p>This reinforces the distinction between saved document content and live kernel information.</p>
-<!--
-
-TODO IMAGE: Three-stage comparison of a notebook before kernel restart, immediately after restarting without clearing the stored outputs, and after executing its first cell in the new session. Highlight the replacement of an earlier execution count with a new count.
-
-Caption: Restarting a kernel establishes a new computational session, but execution information retained within the notebook document may originate from an earlier session.
-
--->
-</section>
-<section id="demonstration-execution-order-and-the-beerlambert-law">
-<h4>Demonstration: Execution Order and the Beer–Lambert Law<a class="headerlink" href="#demonstration-execution-order-and-the-beerlambert-law" title="Link to this heading">#</a></h4>
-<p>The following example uses a simplified Beer–Lambert law calculation to investigate the relationship between document order, execution order, and computational state.</p>
-<p>The Beer–Lambert law relates absorbance to molar absorptivity, optical path length, and the concentration of an absorbing chemical species:</p>
-<div class="math notranslate nohighlight">
-\[
-A = \varepsilon bc
-\]</div>
-<p>where:</p>
-<ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(A\)</span> is absorbance.</p></li>
-<li><p><span class="math notranslate nohighlight">\(\varepsilon\)</span> is molar absorptivity.</p></li>
-<li><p><span class="math notranslate nohighlight">\(b\)</span> is optical path length.</p></li>
-<li><p><span class="math notranslate nohighlight">\(c\)</span> is molar concentration.</p></li>
-</ul>
-<p>For this illustrative calculation, assume a molar absorptivity of:</p>
-<div class="math notranslate nohighlight">
-\[
-\varepsilon = 100.0\,\mathrm{L\,mol^{-1}\,cm^{-1}}
-\]</div>
-<p>and an optical path length of:</p>
-<div class="math notranslate nohighlight">
-\[
-b = 1.00\,\mathrm{cm}
-\]</div>
-<p>We will initially calculate the absorbance corresponding to a concentration of:</p>
-<div class="math notranslate nohighlight">
-\[
-c = 0.00500\,\mathrm{mol\,L^{-1}}
-\]</div>
-<p>The computational investigation is divided into three code cells, identified as Cell A, Cell B, and Cell C.</p>
-<p>These labels identify their roles within this demonstration and should not be confused with the execution counts displayed by JupyterLab.</p>
-<p>Begin by executing Cell A.</p>
+<p>In this example, Cell A displays execution information from the new computational session, while Cells B and C retain information from the previous session.</p>
+<p>Consequently, execution counts and computational output stored within a notebook do not necessarily represent the current computational state of the kernel.</p>
+<p>Restarting the kernel and clearing all outputs before executing a notebook provides a useful starting point for establishing a new, consistent execution history.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">execution_demo_epsilon</span> <span class="o">=</span> <span class="mf">100.0</span>  <span class="c1"># L mol^-1 cm^-1</span>
@@ -24465,15 +24295,13 @@ Caption: Dynamic output updates can be observed during live notebook execution, 
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-order-and-execution-counts">5.3.2 Execution Order and Execution Counts</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sequential-and-nonsequential-execution">Sequential and Nonsequential Execution</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document-order-and-execution-order">Document Order and Execution Order</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-indicators">Execution Indicators</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-execution-counter">Understanding the Execution Counter</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-execution-counts-do-and-do-not-represent">What Execution Counts Do and Do Not Represent</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-are-not-a-complete-execution-history">Execution Counts Are Not a Complete Execution History</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-execution-counts">Interpreting Execution Counts</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-cell-identifiers">Execution Counts and Cell Identifiers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-multiple-computational-interfaces">Execution Counts Across Multiple Computational Interfaces</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-after-restarting-a-kernel">Execution Counts After Restarting a Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#demonstration-execution-order-and-the-beerlambert-law">Demonstration: Execution Order and the Beer–Lambert Law</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-computational-results">Examining the Computational Results</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-investigation-of-execution-order">Interactive Investigation of Execution Order</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imperative-versus-reactive-computational-behavior">Imperative Versus Reactive Computational Behavior</a></li>
