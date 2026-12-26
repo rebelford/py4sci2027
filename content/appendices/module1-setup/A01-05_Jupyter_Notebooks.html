@@ -698,17 +698,8 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-indicators">Execution Indicators</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-execution-counter">Understanding the Execution Counter</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-execution-counts">Interpreting Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-cell-identifiers">Execution Counts and Cell Identifiers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-multiple-computational-interfaces">Execution Counts Across Multiple Computational Interfaces</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-after-restarting-a-kernel">Execution Counts After Restarting a Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-computational-results">Examining the Computational Results</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-investigation-of-execution-order">Interactive Investigation of Execution Order</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imperative-versus-reactive-computational-behavior">Imperative Versus Reactive Computational Behavior</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-different-computational-interfaces">Execution Counts Across Different Computational Interfaces</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#history-recorded-and-silent-execution">History-Recorded and Silent Execution</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-reloading-execution-counts">Saving and Reloading Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restarting-a-kernel-and-execution-counts">Restarting a Kernel and Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-scientific-reproducibility">Execution Counts and Scientific Reproducibility</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Further Reading</a></li>
 </ul>
 </li>
@@ -720,6 +711,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imported-modules-and-the-namespace">Imported Modules and the Namespace</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-and-shared-object-references">Variables and Shared Object References</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mutable-objects-and-changes-to-computational-state">Mutable Objects and Changes to Computational State</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#name-binding-versus-object-copying">Name Binding Versus Object Copying</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-scope">Variable Scope</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-legb-model-of-python-name-resolution">The LEGB Model of Python Name Resolution</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-local-variables-and-the-notebook-namespace">Example: Local Variables and the Notebook Namespace</a></li>
@@ -10216,35 +10208,9 @@ The second cell uses the value of <code class="docutils literal notranslate"><sp
 <p>Furthermore, a cell ordinarily retains only its most recent execution count. For example, Cell B from the preceding activity displays <code class="docutils literal notranslate"><span class="pre">[4]</span></code> after being re-executed, but no longer displays its earlier execution count of <code class="docutils literal notranslate"><span class="pre">[2]</span></code>. The IPython kernel provides additional mechanisms for examining computational input history, which are discussed further in Section 5.5.5.</p>
 <p>Some specialized execution requests do not store input history or advance the execution counter. Consequently, the counter should not be interpreted as a comprehensive record of every operation affecting the kernel.</p>
 </section>
-<section id="execution-counts-and-cell-identifiers">
-<h4>Execution Counts and Cell Identifiers<a class="headerlink" href="#execution-counts-and-cell-identifiers" title="Link to this heading">#</a></h4>
-<p>Notebook cell positions, cell identifiers, and execution counts serve different purposes.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Property</p></th>
-<th class="head"><p>Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Cell position</p></td>
-<td><p>Identifies the current location of a cell within the document</p></td>
-</tr>
-<tr class="row-odd"><td><p>Cell identifier</p></td>
-<td><p>Identifies an individual cell within the notebook document</p></td>
-</tr>
-<tr class="row-even"><td><p>Execution count</p></td>
-<td><p>Records information associated with the cell’s execution</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Moving a cell to another position does not ordinarily execute it again. Similarly, re-executing a cell changes its execution count without changing its cell identifier.</p>
-<p>Cell identifiers and their storage within notebook documents are discussed further in Section 5.8.3.</p>
-</section>
 <section id="execution-counts-across-multiple-computational-interfaces">
 <h4>Execution Counts Across Multiple Computational Interfaces<a class="headerlink" href="#execution-counts-across-multiple-computational-interfaces" title="Link to this heading">#</a></h4>
-<p>The execution counter belongs to the computational kernel, not to an individual notebook or computational interface.</p>
-<p>For example, a Jupyter notebook and a code console connected to the same kernel can contribute to a common execution history.</p>
+<p>The execution counter belongs to the computational kernel, not to an individual notebook or computational interface. For example, a Jupyter notebook and a code console connected to the same kernel can contribute to a common execution history.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Computational Activity</p></th>
@@ -10311,302 +10277,8 @@ The second cell uses the value of <code class="docutils literal notranslate"><sp
 </tbody>
 </table>
 </div>
-<p>In this example, Cell A displays execution information from the new computational session, while Cells B and C retain information from the previous session.</p>
-<p>Consequently, execution counts and computational output stored within a notebook do not necessarily represent the current computational state of the kernel.</p>
+<p>In this example, Cell A displays execution information from the new computational session, while Cells B and C retain information from the previous session. Consequently, execution counts and computational output stored within a notebook do not necessarily represent the current computational state of the kernel.</p>
 <p>Restarting the kernel and clearing all outputs before executing a notebook provides a useful starting point for establishing a new, consistent execution history.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">execution_demo_epsilon</span> <span class="o">=</span> <span class="mf">100.0</span>  <span class="c1"># L mol^-1 cm^-1</span>
-<span class="n">execution_demo_path_length</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># cm</span>
-<span class="n">execution_demo_concentration</span> <span class="o">=</span> <span class="mf">0.005</span>  <span class="c1"># mol/L</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p><strong>Cell B: Calculate the absorbance</strong></p>
-<p>Execute the following cell to calculate the absorbance using the scientific parameters currently available within the kernel.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">execution_demo_absorbance</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">execution_demo_epsilon</span>
-    <span class="o">*</span> <span class="n">execution_demo_path_length</span>
-    <span class="o">*</span> <span class="n">execution_demo_concentration</span>
-<span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculated absorbance: </span><span class="si">{</span><span class="n">execution_demo_absorbance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<p>The expected result following the initial execution is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Calculated absorbance: 0.50
-</pre></div>
-</div>
-<p>The calculated absorbance has been assigned to the Python variable <code class="docutils literal notranslate"><span class="pre">execution_demo_absorbance</span></code>.</p>
-<p><strong>Cell C: Modify the concentration</strong></p>
-<p>The following cell changes the concentration without repeating the absorbance calculation.</p>
-<p>Execute the cell and examine the values currently associated with the concentration and absorbance variables.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">execution_demo_concentration</span> <span class="o">=</span> <span class="mf">0.010</span>  <span class="c1"># mol/L</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Current concentration: </span><span class="si">{</span><span class="n">execution_demo_concentration</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> mol/L&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Previously calculated absorbance: </span><span class="si">{</span><span class="n">execution_demo_absorbance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</section>
-<section id="examining-the-computational-results">
-<h4>Examining the Computational Results<a class="headerlink" href="#examining-the-computational-results" title="Link to this heading">#</a></h4>
-<p>After executing Cells A, B, and C in order, the expected output of Cell C is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Current concentration: 0.010 mol/L
-Previously calculated absorbance: 0.50
-</pre></div>
-</div>
-<p>The concentration has doubled, but the previously calculated absorbance remains unchanged.</p>
-<p>This occurs because changing the value associated with <code class="docutils literal notranslate"><span class="pre">execution_demo_concentration</span></code> does not automatically re-execute the computational instructions contained within Cell B.</p>
-<p>The assignment statement in Cell B performed a calculation using the values that existed within the kernel at the time of that execution.</p>
-<p>It did not establish a permanent computational relationship that automatically recalculates the result whenever one of its input variables changes.</p>
-<p>The expected absorbance according to the model and the updated concentration is now:</p>
-<div class="math notranslate nohighlight">
-\[
-A = (100.0\,\mathrm{L\,mol^{-1}\,cm^{-1}})
-(1.0\,\mathrm{cm})
-(0.010\,\mathrm{mol\,L^{-1}})
-\]</div>
-<div class="math notranslate nohighlight">
-\[
-A = 1.0
-\]</div>
-<p>However, the value currently stored in the absorbance variable is still 0.50.</p>
-</section>
-<section id="interactive-investigation-of-execution-order">
-<h4>Interactive Investigation of Execution Order<a class="headerlink" href="#interactive-investigation-of-execution-order" title="Link to this heading">#</a></h4>
-<p>The following activities illustrate the effects of re-executing selected cells.</p>
-<ol class="arabic simple">
-<li><p>Return to Cell B.</p></li>
-<li><p>Execute Cell B again without re-executing Cell A.</p></li>
-<li><p>Examine its newly calculated absorbance.</p></li>
-<li><p>Observe the change in its execution count.</p></li>
-<li><p>Examine the previously displayed output of Cell C.</p></li>
-<li><p>Execute Cell C again.</p></li>
-<li><p>Compare the resulting output and execution counts.</p></li>
-</ol>
-<p>Re-executing Cell B causes the absorbance to be calculated using the updated concentration.</p>
-<p>Its expected output is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Calculated absorbance: 1.00
-</pre></div>
-</div>
-<p>However, the previously displayed output associated with Cell C may still show an absorbance of 0.50 until that cell is also re-executed.</p>
-<p>This further illustrates that the current computational state and the previously displayed results within a notebook can change independently.</p>
-<p>Suppose the example was executed in an otherwise unused Python kernel.</p>
-<p>The following table illustrates the expected progression of execution indicators and computational values.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Operation</p></th>
-<th class="head text-right"><p>Cell A</p></th>
-<th class="head text-right"><p>Cell B</p></th>
-<th class="head text-right"><p>Cell C</p></th>
-<th class="head text-right"><p>Concentration in Kernel</p></th>
-<th class="head text-right"><p>Absorbance in Kernel</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Execute Cell A</p></td>
-<td class="text-right"><p>[1]</p></td>
-<td class="text-right"><p>[ ]</p></td>
-<td class="text-right"><p>[ ]</p></td>
-<td class="text-right"><p>0.005</p></td>
-<td class="text-right"><p>Not yet defined</p></td>
-</tr>
-<tr class="row-odd"><td><p>Execute Cell B</p></td>
-<td class="text-right"><p>[1]</p></td>
-<td class="text-right"><p>[2]</p></td>
-<td class="text-right"><p>[ ]</p></td>
-<td class="text-right"><p>0.005</p></td>
-<td class="text-right"><p>0.50</p></td>
-</tr>
-<tr class="row-even"><td><p>Execute Cell C</p></td>
-<td class="text-right"><p>[1]</p></td>
-<td class="text-right"><p>[2]</p></td>
-<td class="text-right"><p>[3]</p></td>
-<td class="text-right"><p>0.010</p></td>
-<td class="text-right"><p>0.50</p></td>
-</tr>
-<tr class="row-odd"><td><p>Re-execute Cell B</p></td>
-<td class="text-right"><p>[1]</p></td>
-<td class="text-right"><p>[4]</p></td>
-<td class="text-right"><p>[3]</p></td>
-<td class="text-right"><p>0.010</p></td>
-<td class="text-right"><p>1.00</p></td>
-</tr>
-<tr class="row-even"><td><p>Re-execute Cell C</p></td>
-<td class="text-right"><p>[1]</p></td>
-<td class="text-right"><p>[4]</p></td>
-<td class="text-right"><p>[5]</p></td>
-<td class="text-right"><p>0.010</p></td>
-<td class="text-right"><p>1.00</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The actual counts will differ when the example is executed within a larger notebook or an existing computational session.</p>
-<p>To restore the initial demonstration, execute Cells A, B, and C again in that order.</p>
-<!--
-
-TODO IMAGE: Sequence of notebook screenshots showing the initial execution of the Beer–Lambert law example, the concentration modification in Cell C, the re-execution of Cell B, and the subsequent updating of Cell C. Include annotations distinguishing current kernel values, stored cell output, and execution counts.
-
-Caption: Re-executing selected notebook cells can modify computational results without changing the document order. Previously displayed outputs may remain outdated until their associated cells are executed again.
-
--->
-</section>
-<section id="imperative-versus-reactive-computational-behavior">
-<h4>Imperative Versus Reactive Computational Behavior<a class="headerlink" href="#imperative-versus-reactive-computational-behavior" title="Link to this heading">#</a></h4>
-<p>The preceding example also illustrates a distinction between ordinary imperative programming and reactive computing.</p>
-<p>In a conventional Python notebook, an assignment such as:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">absorbance</span> <span class="o">=</span> <span class="n">epsilon</span> <span class="o">*</span> <span class="n">path_length</span> <span class="o">*</span> <span class="n">concentration</span>
-</pre></div>
-</div>
-<p>instructs Python to evaluate an expression using the values currently available and associate the resulting object with the name <code class="docutils literal notranslate"><span class="pre">absorbance</span></code>.</p>
-<p>It does not ordinarily establish an automatically maintained relationship between the variables.</p>
-<p>In a spreadsheet, by contrast, a formula referencing other cells is commonly recalculated automatically when the values in those cells change.</p>
-<p>For example, a spreadsheet formula might be represented as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=B2*B3*B4
-</pre></div>
-</div>
-<p>Changing one of the referenced spreadsheet cells may automatically update the calculated result.</p>
-<p>An ordinary Jupyter notebook does not provide equivalent automatic dependency-based recalculation simply because different Python instructions are located within different notebook cells.</p>
-<p>Reactive notebook systems, interactive widgets, event-driven applications, and other specialized computational tools may provide related capabilities.</p>
-<p>However, their behavior should be distinguished from the conventional execution model of Python code cells.</p>
-</section>
-<section id="execution-counts-across-different-computational-interfaces">
-<h4>Execution Counts Across Different Computational Interfaces<a class="headerlink" href="#execution-counts-across-different-computational-interfaces" title="Link to this heading">#</a></h4>
-<p>The execution counter belongs to the computational kernel rather than exclusively to a particular notebook document.</p>
-<p>For example, a JupyterLab code console can be connected to the same kernel used by a notebook.</p>
-<p>Suppose the notebook initially contains two executed cells:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Notebook Cell A    [1]
-Notebook Cell B    [2]
-</pre></div>
-</div>
-<p>If an additional history-recorded instruction is executed through the associated code console, that operation may receive execution count three.</p>
-<p>Executing another notebook cell may subsequently produce:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Notebook Cell C    [4]
-</pre></div>
-</div>
-<p>The absence of <code class="docutils literal notranslate"><span class="pre">[3]</span></code> among the notebook’s visible cells does not necessarily indicate that a cell has been lost or deleted.</p>
-<p>The corresponding computational activity may have occurred through another interface connected to the same kernel.</p>
-<p>Similarly, if two notebooks share a computational kernel, instructions originating from either notebook can potentially contribute to the same kernel execution history.</p>
-<p>Notebooks associated with different kernels, however, maintain independent computational states and execution histories.</p>
-<p>The mechanisms through which multiple computational interfaces can interact with a common kernel are discussed in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a>.</p>
-</section>
-<section id="history-recorded-and-silent-execution">
-<h4>History-Recorded and Silent Execution<a class="headerlink" href="#history-recorded-and-silent-execution" title="Link to this heading">#</a></h4>
-<p>The Jupyter messaging protocol distinguishes between execution requests that are recorded in the kernel’s interactive history and requests that are not.</p>
-<p>Ordinary interactive notebook execution generally uses history-recorded requests.</p>
-<p>However, notebook frontends, extensions, and other computational clients may also submit instructions without recording them in the ordinary execution history.</p>
-<p>For example, a computational client may request background information concerning the current environment.</p>
-<p>The Jupyter execution protocol includes parameters such as:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">store_history</span></code>, which identifies whether the execution should contribute to interactive history.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">silent</span></code>, which requests a quieter execution without ordinary displayed execution results.</p></li>
-</ul>
-<p>These advanced mechanisms help explain why an execution count is not necessarily a complete record of every operation performed by a kernel.</p>
-<p>For most routine notebook activities, execution counts remain useful indicators of relative execution order. However, they should not be regarded as a complete computational audit trail.</p>
-<p>The relevant protocol is documented in <a class="reference external" href="https://jupyter-client.readthedocs.io/en/stable/messaging.html">Messaging in Jupyter</a>.</p>
-</section>
-<section id="saving-and-reloading-execution-counts">
-<h4>Saving and Reloading Execution Counts<a class="headerlink" href="#saving-and-reloading-execution-counts" title="Link to this heading">#</a></h4>
-<p>Execution counts are among the pieces of information that may be stored within a saved notebook document.</p>
-<p>For example, a simplified JSON representation of a previously executed code cell might be:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;cell_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;code&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;execution_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;metadata&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-<span class="w">  </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;print(&#39;Scientific computing&#39;)&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;outputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>This simplified example illustrates the recorded execution count independently of any retained output content.</p>
-<p>For a cell without a recorded execution count, the corresponding JSON field ordinarily contains:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">&quot;execution_count&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-</pre></div>
-</div>
-<p>When a previously saved notebook is opened, its stored execution counts and outputs may be displayed even if the original computational kernel no longer exists.</p>
-<p>Consequently, a visible execution count does not necessarily establish that the corresponding source has been executed within the currently associated kernel.</p>
-<p>For example, a notebook might contain the following stored results:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[12]
-[13]
-[14]
-</pre></div>
-</div>
-<p>If the notebook is opened with a newly started kernel, the variables involved in those earlier calculations will not ordinarily be present in the new computational session.</p>
-<p>The stored execution counts describe information retained within the notebook document rather than proving the existence of a particular current computational state.</p>
-</section>
-<section id="restarting-a-kernel-and-execution-counts">
-<h4>Restarting a Kernel and Execution Counts<a class="headerlink" href="#restarting-a-kernel-and-execution-counts" title="Link to this heading">#</a></h4>
-<p>Restarting a Python kernel normally starts a new computational session with a new execution history and a reset execution counter.</p>
-<p>However, kernel restart operations do not necessarily remove previously retained notebook outputs or execution indicators unless an appropriate clearing operation is also performed.</p>
-<p>Consequently, a notebook may temporarily display execution counts originating from different computational sessions.</p>
-<p>For example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cell A    [1]
-Cell B    [15]
-Cell C    [16]
-</pre></div>
-</div>
-<p>Cell A may have been executed within a newly restarted kernel, while the indicators associated with Cells B and C may have been retained from the previous session.</p>
-<p>In this situation, comparing the numerical values alone would not establish the actual chronological relationship between the recorded executions.</p>
-<p>This further demonstrates why execution counts must be interpreted in the context of the computational session from which they originated.</p>
-<p>Kernel restart and output-clearing operations will be discussed further in Sections 5.3.7 and 5.3.8.</p>
-</section>
-<section id="execution-counts-and-scientific-reproducibility">
-<h4>Execution Counts and Scientific Reproducibility<a class="headerlink" href="#execution-counts-and-scientific-reproducibility" title="Link to this heading">#</a></h4>
-<p>A notebook displaying neatly sequential execution counts is not necessarily reproducible.</p>
-<p>For example, the notebook may have depended upon:</p>
-<ul class="simple">
-<li><p>Variables created earlier in another computational session.</p></li>
-<li><p>Python packages imported through a connected console.</p></li>
-<li><p>External files not included with the notebook.</p></li>
-<li><p>Undocumented changes to global variables.</p></li>
-<li><p>Previously generated computational results.</p></li>
-<li><p>Software or data dependencies unavailable to another user.</p></li>
-</ul>
-<p>Conversely, a notebook containing out-of-order execution counts may still be fully reproducible if its complete computational workflow can be reconstructed by executing its cells in the intended order within a fresh kernel.</p>
-<p>Execution counts are therefore diagnostic information rather than proof of reproducibility.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Observation</p></th>
-<th class="head"><p>Reasonable Interpretation</p></th>
-<th class="head"><p>What Cannot Be Concluded</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Sequential execution counts</p></td>
-<td><p>Cells may have been executed in document order</p></td>
-<td><p>The investigation is necessarily reproducible</p></td>
-</tr>
-<tr class="row-odd"><td><p>Out-of-order execution counts</p></td>
-<td><p>Cells may have been re-executed nonlinearly</p></td>
-<td><p>The results are necessarily incorrect</p></td>
-</tr>
-<tr class="row-even"><td><p>Missing execution counts</p></td>
-<td><p>No count is currently recorded or displayed</p></td>
-<td><p>No relevant computation has ever occurred</p></td>
-</tr>
-<tr class="row-odd"><td><p>High execution counts</p></td>
-<td><p>Substantial history-recorded execution has occurred</p></td>
-<td><p>The individual cell has been executed that many times</p></td>
-</tr>
-<tr class="row-even"><td><p>Previously retained outputs</p></td>
-<td><p>Results were stored or otherwise generated</p></td>
-<td><p>Results correspond to the current source and kernel state</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>An important practice in scientific notebook development is to verify that the intended computational workflow can be reconstructed from a well-defined starting state.</p>
-<p>The behavior of variables, namespaces, and kernel state will be examined in the following section.</p>
 </section>
 <section id="id14">
 <h4>Further Reading<a class="headerlink" href="#id14" title="Link to this heading">#</a></h4>
@@ -10622,12 +10294,7 @@ Cell C    [16]
 </section>
 <section id="variables-namespaces-and-kernel-state">
 <h3>5.3.3 Variables, Namespaces, and Kernel State<a class="headerlink" href="#variables-namespaces-and-kernel-state" title="Link to this heading">#</a></h3>
-<div style="background-color: #fff4d6; border-left: 4px solid #e0a126; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
-<p><strong>Work in Progress — Unreviewed Draft:</strong> This section represents a preliminary draft generated by ChatGPT (OpenAI) in response to the author’s prompts. It has been retained as a foundation for potential future instructional development but has not yet undergone substantive author review, technical validation, editorial refinement, or pedagogical curation. Readers should independently verify its content before relying upon it.</p>
-</div>
-<p>When Python instructions are executed within a Jupyter notebook, they may create, modify, or remove information maintained by the associated computational kernel.</p>
-<p>Unlike a conventional workflow in which a Python program may be started, executed, and terminated as a separate process, a notebook ordinarily interacts with a persistent computational kernel that remains available for successive computational activities.</p>
-<p>Information established during one code cell execution can therefore influence the behavior of subsequently executed cells.</p>
+<p>When Python instructions are executed within a Jupyter notebook, they may create, modify, or remove information maintained by the associated computational kernel. Unlike a conventional workflow in which a Python program may be started, executed, and terminated as a separate process, a notebook ordinarily interacts with a persistent computational kernel that remains available for successive computational activities. Information established during one code cell execution can therefore influence the behavior of subsequently executed cells.</p>
 <p>Understanding this behavior requires several related concepts:</p>
 <ul class="simple">
 <li><p>Python variables and objects.</p></li>
@@ -10639,46 +10306,44 @@ Cell C    [16]
 <p>These concepts are fundamental to understanding how notebook cells interact with one another and why the outcome of a computational procedure may depend upon instructions executed earlier in the same kernel session.</p>
 <section id="variables-and-python-objects">
 <h4>Variables and Python Objects<a class="headerlink" href="#variables-and-python-objects" title="Link to this heading">#</a></h4>
-<p>A Python variable can be understood as a name associated with a Python object.</p>
+<p>A Python variable is a name associated with a Python object stored in computer memory. A Python object may represent a simple numerical value, a text string, a collection of other objects, or a more complex computational structure. Depending upon its type and implementation, an object may occupy multiple regions of memory.</p>
 <p>For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temperature</span> <span class="o">=</span> <span class="mf">298.15</span>
 </pre></div>
 </div>
-<p>Executing this assignment associates the name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> with a floating-point object representing the numerical value 298.15.</p>
-<p>A useful introductory representation is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Variable name          Python object
+<p>Executing this assignment associates the variable name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> with a floating-point object representing the numerical value 298.15.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Variable name          Python object in memory
 
 temperature ──────────&gt; 298.15
 </pre></div>
 </div>
-<p>This relationship is sometimes described as a <strong>name binding</strong>.</p>
-<p>The name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> allows subsequent Python instructions to access the associated object.</p>
+<p>This association is referred to as <strong>name binding</strong>. The name provides a means of accessing the associated object without requiring the programmer to know where or how the object is stored in memory.</p>
 <p>For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">temperature</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>requests that Python obtain the object associated with the name and display its value.</p>
-<p>Although variables are frequently introduced as containers holding numerical or textual values, the name-binding model provides a more complete representation of Python behavior.</p>
-<p>In particular, multiple names can refer to the same object, and a previously established name can subsequently be associated with a different object.</p>
-<p>For example:</p>
+<p>requests that Python access the object associated with the name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> and display its value.</p>
+<p>Although variables are frequently described as containers holding values, the name-binding model provides a more complete representation of Python behavior:</p>
+<ul class="simple">
+<li><p>Multiple names can refer to the same object.</p></li>
+<li><p>A name can be reassigned to a different object.</p></li>
+<li><p>Objects can contain references to other objects.</p></li>
+<li><p>Objects can remain accessible through references other than directly bound variable names.</p></li>
+</ul>
+<p>Consider the following sequence of assignments:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temperature</span> <span class="o">=</span> <span class="mf">298.15</span>
 <span class="n">temperature</span> <span class="o">=</span> <span class="mf">310.15</span>
 </pre></div>
 </div>
-<p>The second assignment associates the name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> with an object representing the new numerical value.</p>
-<p>It does not necessarily modify the original floating-point object.</p>
-<!--
-
-TODO IMAGE: Diagram illustrating a Python variable name associated with a floating-point object, followed by reassignment of the same name to a different floating-point object. Distinguish rebinding a name from modifying an existing object.
-
-Caption: Python assignment associates a name with an object. Reassignment can change which object is associated with that name.
-
--->
+<p>The second assignment changes the name binding so that <code class="docutils literal notranslate"><span class="pre">temperature</span></code> now refers to an object representing the value 310.15, which is held in a new location in memory. It does not modify the original floating-point object because Python floating-point objects are immutable.</p>
+<p><img alt="image.png" src="../../../_images/attachment-1cf93913385bf291.png" /></p>
+<p><em>Reassignment changes the object associated with a Python variable name without modifying the original object. The diagram illustrates name binding rather than memory allocation or object lifetime.</em></p>
+<p>Following reassignment, the name <code class="docutils literal notranslate"><span class="pre">temperature</span></code> no longer provides access to the original object.  If another accessible reference to the original object exists, the object can still be accessed through that reference. However, once all accessible references have been lost, the original object cannot ordinarily be recovered through subsequent Python instructions, and its memory becomes eligible for reclamation.</p>
+<p>In a Jupyter notebook, the original numerical value may still be recoverable from previously entered source code or retained cell output. This represents recovery of information from the notebook document rather than recovery of the original computational object from the kernel.</p>
 </section>
 <section id="understanding-namespaces">
 <h4>Understanding Namespaces<a class="headerlink" href="#understanding-namespaces" title="Link to this heading">#</a></h4>
-<p>A namespace is a mechanism through which names are associated with computational objects.</p>
-<p>Conceptually, a namespace can be regarded as a mapping between names and the objects they identify.</p>
+<p>A namespace is a mechanism through which names are associated with computational objects. Conceptually, a namespace can be regarded as a mapping between names and the objects they identify.</p>
 <p>Consider the following illustrative Python instructions:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">temperature</span> <span class="o">=</span> <span class="mf">298.15</span>
 <span class="n">pressure</span> <span class="o">=</span> <span class="mf">101.325</span>
@@ -10709,8 +10374,7 @@ Caption: Python assignment associates a name with an object. Reassignment can ch
 </tbody>
 </table>
 </div>
-<p>When Python encounters a reference to one of these names, it uses the relevant namespace and name-resolution rules to determine the associated object.</p>
-<p>Namespaces can contain references to many types of computational objects, including:</p>
+<p>When Python encounters a reference to one of these names, it uses the relevant namespace and name-resolution rules to determine the associated object. Namespaces can contain references to many types of computational objects, including:</p>
 <ul class="simple">
 <li><p>Numerical values.</p></li>
 <li><p>Strings.</p></li>
@@ -10723,23 +10387,14 @@ Caption: Python assignment associates a name with an object. Reassignment can ch
 <li><p>Molecular objects.</p></li>
 <li><p>Open files and other computational resources.</p></li>
 </ul>
-<p>A namespace is therefore not restricted to numerical variables.</p>
-<p>For introductory purposes, a namespace can often be visualized as a directory of names and their associated objects, although the underlying implementation involves additional Python language mechanisms.</p>
+<p>A namespace is therefore not restricted to numerical variables. For introductory purposes, a namespace can often be visualized as a directory of names and their associated objects, although the underlying implementation involves additional Python language mechanisms.</p>
 </section>
 <section id="the-notebook-s-interactive-namespace">
 <h4>The Notebook’s Interactive Namespace<a class="headerlink" href="#the-notebook-s-interactive-namespace" title="Link to this heading">#</a></h4>
-<p>When working within a Python notebook, ordinary code cells generally execute within a shared interactive user namespace maintained by the associated IPython kernel.</p>
-<p>For example, a variable established within one cell may be accessed within another cell connected to that same computational session.</p>
-<p>The boundary between notebook cells does not ordinarily establish a new Python variable scope.</p>
-<p>This is an important distinction between the document structure and the computational structure of a notebook.</p>
-<p>A notebook may contain hundreds of separate code cells, yet those cells can interact with the same collection of variables, functions, modules, and other computational objects.</p>
-<!--
-
-TODO IMAGE: Diagram showing three separate notebook code cells submitting instructions to a common Python kernel. Within the kernel, show a shared namespace containing variables and objects created by the different cells.
-
-Caption: Separate notebook code cells ordinarily interact with a shared interactive namespace maintained by their associated computational kernel.
-
--->
+<p>When working within a Python notebook, ordinary code cells generally execute within a shared interactive user namespace maintained by the associated IPython kernel. For example, a variable established within one cell may be accessed within another cell connected to that same computational session. The boundary between notebook cells does not ordinarily establish a new Python variable scope.</p>
+<p>This is an important distinction between the document structure and the computational structure of a notebook. A notebook may contain hundreds of separate code cells, yet those cells can interact with the same collection of variables, functions, modules, and other computational objects.</p>
+<p><img alt="image.png" src="../../../_images/attachment-2c22256eb454effe.png" /></p>
+<p><em>Separate notebook code cells interact with a shared interactive namespace maintained by the associated Python kernel. Variables established in the first two cells remain accessible when the third cell is executed.</em></p>
 </section>
 <section id="imported-modules-and-the-namespace">
 <h4>Imported Modules and the Namespace<a class="headerlink" href="#imported-modules-and-the-namespace" title="Link to this heading">#</a></h4>
@@ -10748,13 +10403,11 @@ Caption: Separate notebook code cells ordinarily interact with a shared interact
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </pre></div>
 </div>
-<p>associates the name <code class="docutils literal notranslate"><span class="pre">np</span></code> with the imported NumPy module.</p>
-<p>A subsequently executed notebook cell can ordinarily access that name:</p>
+<p>associates the name <code class="docutils literal notranslate"><span class="pre">np</span></code> with the imported NumPy module. A subsequently executed notebook cell can ordinarily access that name:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The name <code class="docutils literal notranslate"><span class="pre">np</span></code> does not need to be redefined within every code cell as long as it remains available within the associated computational namespace.</p>
-<p>Similarly, executing a function definition establishes a name associated with a function object:</p>
+<p>The name <code class="docutils literal notranslate"><span class="pre">np</span></code> does not need to be redefined within every code cell as long as it remains available within the associated computational namespace. Similarly, executing a function definition establishes a name associated with a function object:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_density</span><span class="p">(</span><span class="n">mass</span><span class="p">,</span> <span class="n">volume</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">mass</span> <span class="o">/</span> <span class="n">volume</span>
 </pre></div>
@@ -10772,15 +10425,12 @@ Caption: Separate notebook code cells ordinarily interact with a shared interact
 <li><p>Data-processing operations.</p></li>
 <li><p>Visualization procedures.</p></li>
 </ul>
-<p>However, such an organization introduces dependencies between cells. A cell using a function or an imported module may depend upon the earlier execution of the cell that established the corresponding name.</p>
-<p>Dependencies between notebook cells will be examined further in Section 5.3.4.</p>
+<p>However, such an organization introduces dependencies between cells. A cell using a function or an imported module may depend upon the earlier execution of the cell that established the corresponding name. Dependencies between notebook cells will be examined further in Section 5.3.4.</p>
 </section>
 <section id="variables-and-shared-object-references">
 <h4>Variables and Shared Object References<a class="headerlink" href="#variables-and-shared-object-references" title="Link to this heading">#</a></h4>
-<p>Multiple Python variable names can refer to the same underlying object.</p>
-<p>This characteristic is particularly important when working with mutable objects such as lists, dictionaries, and many scientific data structures.</p>
-<p>For example, suppose a list contains three experimental measurements.</p>
-<p>The following code cell creates that list and then establishes two names referring to the same object.</p>
+<p>Multiple Python variable names can refer to the same underlying object. This characteristic is particularly important when working with mutable objects such as lists, dictionaries, and many scientific data structures.</p>
+<p>For example, suppose a list contains three experimental measurements. The following code cell creates that list and then establishes two names referring to the same object.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">namespace_demo_measurements</span> <span class="o">=</span> <span class="p">[</span><span class="mf">10.2</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">,</span> <span class="mf">10.3</span><span class="p">]</span>
@@ -10797,6 +10447,13 @@ Caption: Separate notebook code cells ordinarily interact with a shared interact
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original name: [10.2, 10.4, 10.3]
+Second name:   [10.2, 10.4, 10.3]
+Same underlying object: True
+</pre></div>
+</div>
+</div>
 </div>
 <p>The expected output is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Original name: [10.2, 10.4, 10.3]
@@ -10808,43 +10465,69 @@ Same underlying object: True
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">namespace_demo_alias</span> <span class="o">=</span> <span class="n">namespace_demo_measurements</span>
 </pre></div>
 </div>
-<p>does not create an independent copy of the list.</p>
-<p>Instead, it establishes another name associated with the existing list object.</p>
-<p>The Python <code class="docutils literal notranslate"><span class="pre">is</span></code> operator tests whether two expressions refer to the same object.</p>
+<p>does not create an independent copy of the list. Instead, it establishes another name associated with the existing list object. The Python <code class="docutils literal notranslate"><span class="pre">is</span></code> operator tests whether two expressions refer to the same object.</p>
 <p>The relationship can be represented conceptually as:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>namespace_demo_measurements ─────┐
                                  ├──&gt; [10.2, 10.4, 10.3]
 namespace_demo_alias ────────────┘
 </pre></div>
 </div>
-<p>Both names provide access to the same underlying object.</p>
+<p>Both names provide access to the same underlying object.  This can be verified using the Bolean `is`` operator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">temperature</span> <span class="o">=</span> <span class="mf">298.15</span>
+<span class="n">initial_temperature</span> <span class="o">=</span> <span class="n">temperature</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">temperature</span> <span class="ow">is</span> <span class="n">initial_temperature</span><span class="p">)</span>
+
+<span class="n">temperature</span> <span class="o">=</span> <span class="mf">310.15</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">temperature</span> <span class="ow">is</span> <span class="n">initial_temperature</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+False
+</pre></div>
+</div>
+</div>
+</div>
+<p>Initially, both names refer to the same Python object, and the identity comparison returns <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<p>Reassigning <code class="docutils literal notranslate"><span class="pre">temperature</span></code> associates it with a different object, while <code class="docutils literal notranslate"><span class="pre">initial_temperature</span></code> remains associated with the original object. Consequently, the second identity comparison returns <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The identity operator <code class="docutils literal notranslate"><span class="pre">is</span></code> compares object identity, whereas the equality operator <code class="docutils literal notranslate"><span class="pre">==</span></code> compares object values.</p>
 </section>
 <section id="mutable-objects-and-changes-to-computational-state">
 <h4>Mutable Objects and Changes to Computational State<a class="headerlink" href="#mutable-objects-and-changes-to-computational-state" title="Link to this heading">#</a></h4>
-<p>Python objects can be broadly distinguished according to whether their internal contents can be modified after their creation.</p>
-<p><strong>Mutable objects</strong></p>
-<p>Mutable objects can be modified without necessarily replacing the original object.</p>
+<p>Python objects can be broadly distinguished according to whether their contents can be modified after their creation.</p>
+<ul>
+<li><p><strong>Mutable objects</strong></p>
+<p>Mutable objects can be modified without replacing the original object.</p>
 <p>Examples include:</p>
 <ul class="simple">
-<li><p>Lists.</p></li>
-<li><p>Dictionaries.</p></li>
-<li><p>Sets.</p></li>
-<li><p>Many NumPy arrays.</p></li>
-<li><p>Many objects provided by scientific computing libraries.</p></li>
+<li><p>Lists (<code class="docutils literal notranslate"><span class="pre">list</span></code>)</p></li>
+<li><p>Dictionaries (<code class="docutils literal notranslate"><span class="pre">dict</span></code>)</p></li>
+<li><p>Sets (<code class="docutils literal notranslate"><span class="pre">set</span></code>)</p></li>
+<li><p>NumPy arrays (<code class="docutils literal notranslate"><span class="pre">ndarray</span></code>)</p></li>
+<li><p>Pandas DataFrames (<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>)</p></li>
 </ul>
-<p><strong>Immutable objects</strong></p>
-<p>Immutable objects cannot have their value modified after creation. Operations producing different values instead create or obtain other objects.</p>
+</li>
+<li><p><strong>Immutable objects</strong></p>
+<p>Immutable objects cannot be modified after their creation.</p>
 <p>Examples include:</p>
 <ul class="simple">
-<li><p>Integers.</p></li>
-<li><p>Floating-point numbers.</p></li>
-<li><p>Strings.</p></li>
-<li><p>Tuples, with respect to their own sequence of object references.</p></li>
+<li><p>Integers (<code class="docutils literal notranslate"><span class="pre">int</span></code>)</p></li>
+<li><p>Floating-point numbers (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</p></li>
+<li><p>Complex numbers (<code class="docutils literal notranslate"><span class="pre">complex</span></code>)</p></li>
+<li><p>Boolean values (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</p></li>
+<li><p>Strings (<code class="docutils literal notranslate"><span class="pre">str</span></code>)</p></li>
+<li><p>Tuples (<code class="docutils literal notranslate"><span class="pre">tuple</span></code>)</p></li>
+<li><p>Frozen sets (<code class="docutils literal notranslate"><span class="pre">frozenset</span></code>)</p></li>
 </ul>
-<p>A tuple may contain references to mutable objects, so its immutability does not necessarily imply that every object it references is immutable.</p>
-<p>These distinctions affect how assignments and modifications influence the computational state of a notebook.</p>
-<p>Consider the list created in the preceding example.</p>
-<p>The following code cell adds a fourth experimental measurement using the second name associated with the list.</p>
+</li>
+</ul>
+<p>A tuple may contain references to mutable objects, so its immutability does not necessarily imply that every object it references is immutable. These distinctions affect how assignments and modifications influence the computational state of a notebook.</p>
+<p>Consider the list created in the preceding example. The following code cell adds a fourth experimental measurement using the second name associated with the list.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">namespace_demo_alias</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mf">10.5</span><span class="p">)</span>
@@ -10854,126 +10537,199 @@ namespace_demo_alias ────────────┘
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original name: [10.2, 10.4, 10.3, 10.5]
+Second name:   [10.2, 10.4, 10.3, 10.5]
+</pre></div>
 </div>
-<p>Following one execution of each example cell in order, the expected result is:</p>
+</div>
+</div>
+<p>The expected result is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Original name: [10.2, 10.4, 10.3, 10.5]
 Second name:   [10.2, 10.4, 10.3, 10.5]
 </pre></div>
 </div>
-<p>Although the operation was performed using <code class="docutils literal notranslate"><span class="pre">namespace_demo_alias</span></code>, the modification is also visible when accessing the object through <code class="docutils literal notranslate"><span class="pre">namespace_demo_measurements</span></code>.</p>
-<p>This occurs because both names refer to the same mutable list object.</p>
+<p>Although the operation was performed using <code class="docutils literal notranslate"><span class="pre">namespace_demo_alias</span></code>, the modification is also visible when accessing the object through <code class="docutils literal notranslate"><span class="pre">namespace_demo_measurements</span></code>. This occurs because both names refer to the same mutable list object.</p>
 <p>The operation modifies the object rather than creating a new binding for one of the names.</p>
-<!--
-
-TODO IMAGE: Two-stage diagram showing two Python variable names referring to the same list object. In the second stage, an append operation performed through one name changes the list visible through both names.
-
-Caption: Multiple Python names can refer to the same mutable object. Modifying that object through either name affects the data accessible through both references.
-
--->
+<p><img alt="image.png" src="../../../_images/attachment-bdf44ea93c61dd41.png" /></p>
+<p><em>Multiple Python names can refer to the same mutable list object. Appending a value through one name modifies the shared object without changing either name binding.</em></p>
 <p>This behavior has important implications in scientific computing.</p>
-<p>For example, a researcher might believe that an original dataset has been preserved by assigning it to a second variable before performing data-cleaning operations.</p>
-<p>If both variables refer to the same mutable object, modifications to one may also affect the data accessed through the other.</p>
-<p>Creating an independent copy requires an operation appropriate for the particular type of object.</p>
-<p>For a Python list, a shallow copy can be created using:</p>
+<div style="background-color: #eaf4ff; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
+<p><strong>Concept in Practice — Preserving Original Scientific Data</strong></p>
+<p>When processing experimental data, a scientist may wish to preserve the original dataset while modifying a working copy. However, assigning a second variable name to a mutable data object does not create an independent copy. Modifications made through either name affect the same underlying object.</p>
+<p>Simply assigning another name to a dataset is therefore not a means of preserving the original data. The following section examines how to create a separate copy.</p>
+</div>
+</section>
+<section id="name-binding-versus-object-copying">
+<h4>Name Binding Versus Object Copying<a class="headerlink" href="#name-binding-versus-object-copying" title="Link to this heading">#</a></h4>
+<p>An important distinction when working with mutable Python objects is the difference between binding another name to an existing object and creating a separate copy of that object. This distinction is particularly important in scientific computing, where original experimental data may need to be preserved while performing data-cleaning, transformation, and analysis operations.</p>
+<p><strong>Binding a Second Name</strong></p>
+<p>Consider the assignment:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">namespace_demo_alias</span> <span class="o">=</span> <span class="n">namespace_demo_measurements</span>
+</pre></div>
+</div>
+<p>This assignment does not create a new list object. Instead, it binds a second name to the existing list. Consequently, modifying the shared list through either name affects the data accessible through both names.</p>
+<p><strong>Creating a Copy</strong></p>
+<p>A separate list object can be created using the Python list method <code class="docutils literal notranslate"><span class="pre">copy()</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">independent_measurements</span> <span class="o">=</span> <span class="n">namespace_demo_measurements</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>For NumPy arrays, Pandas DataFrames, and other scientific data structures, the distinction between references, copies, and views requires additional consideration.</p>
-<p>Even an explicitly created copy may contain references to other shared mutable objects, depending upon the type of copying operation performed.</p>
-<p>These topics will be examined in greater detail when working with scientific data structures.</p>
-<p><strong>Interactive investigation</strong></p>
-<p>Execute the cell containing the <code class="docutils literal notranslate"><span class="pre">append()</span></code> operation a second time.</p>
-<p>The value <code class="docutils literal notranslate"><span class="pre">10.5</span></code> will ordinarily be appended again because the list retains its modified state between executions.</p>
-<p>To restore the initial state of this example, re-execute the first cell, which creates a new list, and then execute the second cell again.</p>
-<p>This illustrates the relationship between persistent object state and repeated notebook cell execution.</p>
-</section>
-<section id="variable-scope">
-<h4>Variable Scope<a class="headerlink" href="#variable-scope" title="Link to this heading">#</a></h4>
-<p>A namespace describes associations between names and objects. The related concept of <strong>scope</strong> describes the region of a program within which a particular name is directly accessible.</p>
-<p>Python distinguishes between names associated with different computational contexts.</p>
-<p>For example, a name established within a function is not necessarily accessible outside that function.</p>
-<p>Consider the following illustrative function:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_density</span><span class="p">(</span><span class="n">mass_g</span><span class="p">,</span> <span class="n">volume_ml</span><span class="p">):</span>
-    <span class="n">density_g_ml</span> <span class="o">=</span> <span class="n">mass_g</span> <span class="o">/</span> <span class="n">volume_ml</span>
-    <span class="k">return</span> <span class="n">density_g_ml</span>
-</pre></div>
-</div>
-<p>The names <code class="docutils literal notranslate"><span class="pre">mass_g</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_ml</span></code>, and <code class="docutils literal notranslate"><span class="pre">density_g_ml</span></code> ordinarily belong to the local scope associated with an individual invocation of the function.</p>
-<p>The function can return the calculated value to its calling environment, where it can be associated with another name.</p>
-<p>Notebook cell boundaries do not ordinarily create this kind of local scope. Function definitions, however, introduce their own rules for name resolution and local variable assignment.</p>
-<p>It is therefore important to distinguish:</p>
-<ul class="simple">
-<li><p>The scope of names within ordinary notebook source.</p></li>
-<li><p>The local scope of names established during function execution.</p></li>
-<li><p>The scope of names within other computational modules or contexts.</p></li>
-</ul>
-</section>
-<section id="the-legb-model-of-python-name-resolution">
-<h4>The LEGB Model of Python Name Resolution<a class="headerlink" href="#the-legb-model-of-python-name-resolution" title="Link to this heading">#</a></h4>
-<p>Python’s ordinary lexical name-resolution behavior is commonly introduced using the <strong>LEGB</strong> model.</p>
-<p>LEGB identifies four general categories of scope.</p>
+<p>Two operations occur in this statement:</p>
+<ol class="arabic simple">
+<li><p>The list method <code class="docutils literal notranslate"><span class="pre">copy()</span></code> creates and returns a new list object.</p></li>
+<li><p>The assignment operator <code class="docutils literal notranslate"><span class="pre">=</span></code> binds the name <code class="docutils literal notranslate"><span class="pre">independent_measurements</span></code> to the newly created object.</p></li>
+</ol>
+<p>Both statements perform name binding, but only the second creates a new list object.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Scope</p></th>
-<th class="head"><p>Meaning</p></th>
-<th class="head"><p>Typical Example</p></th>
+<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
+<th class="head"><p>Assignment to an Existing List</p></th>
+<th class="head"><p>Copying a List</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>L</p></td>
-<td><p>Local</p></td>
-<td><p>Names established within the current function</p></td>
+<tr class="row-even"><td><p>Syntax</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a.copy()</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>E</p></td>
-<td><p>Enclosing</p></td>
-<td><p>Names within lexically enclosing functions</p></td>
+<tr class="row-odd"><td><p>Creates a new list object</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p>G</p></td>
-<td><p>Global</p></td>
-<td><p>Names within the relevant module or interactive global namespace</p></td>
+<tr class="row-even"><td><p>Number of list objects following the operation</p></td>
+<td><p>One</p></td>
+<td><p>Two</p></td>
 </tr>
-<tr class="row-odd"><td><p>B</p></td>
-<td><p>Built-in</p></td>
-<td><p>Standard names made available by Python</p></td>
+<tr class="row-odd"><td><p>Object identity (<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">is</span> <span class="pre">b</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Appending an element through <code class="docutils literal notranslate"><span class="pre">b</span></code> modifies the list accessed through <code class="docutils literal notranslate"><span class="pre">a</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>When resolving an ordinary unqualified name within a function, Python generally considers these scopes according to the LEGB model.</p>
-<p>This is a useful introductory description, although specialized language constructs and Python’s rules concerning name binding introduce additional details.</p>
-<p>For example, an assignment within a function can cause Python to treat a name as local throughout that function unless the name has been explicitly declared otherwise.</p>
-<p><strong>Local scope</strong></p>
-<p>Local names are associated with a particular function execution.</p>
-<p><strong>Enclosing scope</strong></p>
-<p>A function defined within another function may access names associated with its lexically enclosing function.</p>
-<p><strong>Global scope</strong></p>
-<p>Global names are established within the relevant module or interactive user namespace.</p>
-<p>In the ordinary Python notebook environment, names defined at the top level of a code cell are commonly accessible from subsequently executed cells and may also be accessed by functions defined within that environment.</p>
-<p>However, a Python module imported from a separate file maintains its own global namespace.</p>
-<p><strong>Built-in scope</strong></p>
-<p>Python makes a collection of standard built-in names available, including:</p>
+<p><strong>Shallow Copies and Deep Copies</strong></p>
+<p>A <strong>shallow copy</strong> creates a new container object without recursively copying the objects contained within it. The new container retains references to the original container’s elements. The term <em>shallow</em> indicates that the copying operation does not extend into the nested object structure.</p>
+<p>For example, the Python list method <code class="docutils literal notranslate"><span class="pre">copy()</span></code> creates a shallow copy:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The lists <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> are separate objects, but their elements initially refer to the same Python objects.</p>
+<p>A shallow copy is sufficient when:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">print</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">len</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sum</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">range</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code></p></li>
+<li><p>The elements are immutable objects, such as integers, floating-point numbers, or strings.</p></li>
+<li><p>Operations involve adding, removing, or replacing elements in the copied list.</p></li>
+<li><p>Sharing the objects contained within the two lists is intentional.</p></li>
 </ul>
-<p>These names can commonly be accessed without explicitly importing a separate Python module.</p>
-<!--
+<p>A shallow copy may be insufficient when:</p>
+<ul class="simple">
+<li><p>The list contains other mutable objects, such as nested lists or dictionaries.</p></li>
+<li><p>Operations modify the contents of those shared mutable objects.</p></li>
+<li><p>The objective is to create an independently modifiable copy of an entire nested data structure.</p></li>
+</ul>
+<p>Python’s standard library provides the <code class="docutils literal notranslate"><span class="pre">copy</span></code> module, which includes the <code class="docutils literal notranslate"><span class="pre">deepcopy()</span></code> function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 
-TODO IMAGE: Nested scope diagram illustrating the LEGB model. Show a local function scope, an enclosing function scope, the notebook's global namespace, and Python's built-in namespace. Include an arrow indicating the conceptual name-resolution sequence.
-
-Caption: Python resolves names using scope rules commonly summarized by the LEGB model: local, enclosing, global, and built-in.
-
--->
+<span class="n">b</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A <strong>deep copy</strong> extends the copying operation recursively into the nested object structure, creating copies of contained objects where appropriate rather than retaining references to the original mutable objects..</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
+<th class="head"><p>Name Binding</p></th>
+<th class="head"><p>Shallow Copy</p></th>
+<th class="head"><p>Deep Copy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">a.copy()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">copy.deepcopy(a)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Creates a separate outer list</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Shares references to nested mutable objects</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Generally no</p></td>
+</tr>
+<tr class="row-odd"><td><p>Suitable for independently modifying a list of numerical values</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Suitable for independently modifying nested mutable data</p></td>
+<td><p>No</p></td>
+<td><p>Generally no</p></td>
+<td><p>Generally yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Relative computational overhead</p></td>
+<td><p>Minimal</p></td>
+<td><p>Lower</p></td>
+<td><p>Potentially substantial</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Deep copying is not always necessary or desirable, particularly when working with large scientific datasets.</p>
+<p>Scientific libraries such as NumPy and Pandas provide their own mechanisms for creating copies and views. Their behavior depends upon the particular data structure and copying operation used..</p>
+</section>
+<section id="variable-scope">
+<h4>Variable Scope<a class="headerlink" href="#variable-scope" title="Link to this heading">#</a></h4>
+<p>A namespace describes associations between names and objects, whereas <strong>scope</strong> describes the region of a program within which a name is directly accessible. Python programs may contain multiple namespaces associated with different computational contexts. For example, a name established within a function may be accessible only within that function, while a name established at the module level may be accessible throughout the module.</p>
+<p>Notebook cell boundaries do not ordinarily create separate variable scopes. Names established at the top level of one code cell are accessible from other code cells executing within the same interactive namespace.</p>
+<p>Functions defined within a notebook, however, introduce their own local scopes. Similarly, Python modules imported from separate files maintain their own global namespaces.</p>
+<p>When a Python instruction references a name, Python uses its scope rules to determine which namespace should be searched for the associated object. This process is known as <strong>name resolution</strong>.</p>
+</section>
+<section id="the-legb-model-of-python-name-resolution">
+<h4>The LEGB Model of Python Name Resolution<a class="headerlink" href="#the-legb-model-of-python-name-resolution" title="Link to this heading">#</a></h4>
+<p>Python’s ordinary lexical name-resolution behavior within functions is commonly described using the <strong>LEGB</strong> model. The acronym identifies four categories of scope in their usual search order.</p>
+<ul class="simple">
+<li><p><strong>L — Local Scope</strong></p>
+<ul>
+<li><p>Names established within the current function.</p></li>
+<li><p>Includes function parameters and local variables.</p></li>
+<li><p>Associated with a particular function execution.</p></li>
+</ul>
+</li>
+<li><p><strong>E — Enclosing Scope</strong></p>
+<ul>
+<li><p>Names established within lexically enclosing functions.</p></li>
+<li><p>Relevant when one function is defined within another function.</p></li>
+<li><p>If multiple enclosing function scopes exist, they are searched from the innermost to the outermost.</p></li>
+</ul>
+</li>
+<li><p><strong>G — Global Scope</strong></p>
+<ul>
+<li><p>Names established at the top level of a Python module.</p></li>
+<li><p>In a notebook, includes names established within the interactive global namespace.</p></li>
+<li><p>Imported Python modules maintain their own global namespaces.</p></li>
+</ul>
+</li>
+<li><p><strong>B — Built-in Scope</strong></p>
+<ul>
+<li><p>Standard names made available by Python.</p></li>
+<li><p>Examples include <code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">len</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">range</span></code>, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, and <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p></li>
+<li><p>These names are ordinarily accessible without importing additional modules.</p></li>
+</ul>
+</li>
+</ul>
+<p><img alt="image.png" src="../../../_images/attachment-8e800279e9bd6b9e.png" /></p>
+<p><em>The LEGB model illustrates the ordinary sequence of Python name resolution within a function, proceeding from local and enclosing scopes to global and built-in scopes.</em></p>
+<p>Python ordinarily searches these scopes in the indicated order until the referenced name is found. If no accessible binding exists, Python generally raises a <code class="docutils literal notranslate"><span class="pre">NameError</span></code>.</p>
+<p>The rules governing name assignment must be distinguished from those governing name lookup. An assignment within a function ordinarily causes Python to treat that name as local throughout the function unless it is declared otherwise using <code class="docutils literal notranslate"><span class="pre">global</span></code> or <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code>.</p>
 </section>
 <section id="example-local-variables-and-the-notebook-namespace">
 <h4>Example: Local Variables and the Notebook Namespace<a class="headerlink" href="#example-local-variables-and-the-notebook-namespace" title="Link to this heading">#</a></h4>
-<p>The following code cell defines a function that calculates density.</p>
-<p>The function creates a local variable named <code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code> and returns its value.</p>
+<p>The following code cell defines a function that calculates density. The function creates a local variable named <code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code> and returns its value.</p>
 <p>The calling statement stores the returned value in the name <code class="docutils literal notranslate"><span class="pre">namespace_demo_result</span></code>, which is established within the notebook’s interactive namespace.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -10998,17 +10754,28 @@ Caption: Python resolves names using scope rules commonly summarized by the LEGB
 </pre></div>
 </div>
 </div>
-</div>
-<p>The expected result in an ordinary notebook session is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Returned density: 2.05
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Returned density: 2.05
 Result in global namespace: True
 Local variable in global namespace: False
 </pre></div>
 </div>
-<p>The object returned by the function remains accessible through the name <code class="docutils literal notranslate"><span class="pre">namespace_demo_result</span></code>, which has been established in the interactive namespace.</p>
-<p>However, the local name <code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code> is not ordinarily established as a global variable simply because the function has been executed.</p>
-<p>This distinction is particularly important when using the debugger. A variable may be visible within the local scope of a function during its execution without being available through an ordinary notebook code cell outside that function.</p>
-<p>The identification of global and local variables within an active function execution was introduced in the debugger discussion in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a>.</p>
+</div>
+</div>
+<p>The function calculates a density of 2.05 and returns the resulting Python object. Within the function, this object is associated with the local name <code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code>. When the function returns the object, the assignment statement associates it with the global name <code class="docutils literal notranslate"><span class="pre">namespace_demo_result</span></code>.</p>
+<p>The output of the preceding code cell confirms that:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace_demo_result</span></code> exists in the notebook’s global namespace.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code> does not exist in the notebook’s global namespace.</p></li>
+</ul>
+<p>Attempting to access the local variable from another notebook cell using:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">namespace_demo_local_density</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>produces the following error:</p>
+<p><img alt="NameError when accessing a local variable" src="../../../_images/attachment-c06e8a083dd83ffd.png" /></p>
+<p><em>Attempting to access a function’s local variable from outside the function produces a <code class="docutils literal notranslate"><span class="pre">NameError</span></code>.</em></p>
+<p>Although the calculated density is accessible outside the function through the global name <code class="docutils literal notranslate"><span class="pre">namespace_demo_result</span></code>, the local name <code class="docutils literal notranslate"><span class="pre">namespace_demo_local_density</span></code> is not. A function can return a Python object without transferring its local variable names to the calling environment.</p>
 </section>
 <section id="accessing-and-modifying-global-variables-from-functions">
 <h4>Accessing and Modifying Global Variables From Functions<a class="headerlink" href="#accessing-and-modifying-global-variables-from-functions" title="Link to this heading">#</a></h4>
@@ -11083,6 +10850,12 @@ Local variable in global namespace: False
 </section>
 <section id="ipython-namespace-inspection-commands">
 <h4>IPython Namespace Inspection Commands<a class="headerlink" href="#ipython-namespace-inspection-commands" title="Link to this heading">#</a></h4>
+<div style="background-color: #eaf4ff; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
+<p><strong>Python Versus IPython:</strong></p>
+<p>The Python kernels used throughout Py4Sci provide an enhanced interactive computing environment through IPython. IPython supports additional capabilities, including magic commands, that are not part of the standard Python language.</p>
+<p>Where practical, Py4Sci uses standard Python instructions rather than IPython-specific syntax. This allows students to develop computational skills that are applicable to both Jupyter notebooks (<code>.ipynb</code>) and standalone Python programs (<code>.py</code>).</p>
+<p>Readers interested in exploring these additional capabilities are referred to the <a href="https://ipython.readthedocs.io/en/stable/">IPython documentation</a>.</p>
+</div>
 <p>In addition to ordinary Python functions, IPython provides magic commands designed for interactive computing.</p>
 <p>Several of these commands are useful for examining the interactive user namespace.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -24299,17 +24072,8 @@ Caption: Dynamic output updates can be observed during live notebook execution, 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-indicators">Execution Indicators</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-execution-counter">Understanding the Execution Counter</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-execution-counts">Interpreting Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-cell-identifiers">Execution Counts and Cell Identifiers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-multiple-computational-interfaces">Execution Counts Across Multiple Computational Interfaces</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-after-restarting-a-kernel">Execution Counts After Restarting a Kernel</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-computational-results">Examining the Computational Results</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-investigation-of-execution-order">Interactive Investigation of Execution Order</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imperative-versus-reactive-computational-behavior">Imperative Versus Reactive Computational Behavior</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-across-different-computational-interfaces">Execution Counts Across Different Computational Interfaces</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#history-recorded-and-silent-execution">History-Recorded and Silent Execution</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-reloading-execution-counts">Saving and Reloading Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restarting-a-kernel-and-execution-counts">Restarting a Kernel and Execution Counts</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#execution-counts-and-scientific-reproducibility">Execution Counts and Scientific Reproducibility</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">Further Reading</a></li>
 </ul>
 </li>
@@ -24321,6 +24085,7 @@ Caption: Dynamic output updates can be observed during live notebook execution, 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#imported-modules-and-the-namespace">Imported Modules and the Namespace</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-and-shared-object-references">Variables and Shared Object References</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mutable-objects-and-changes-to-computational-state">Mutable Objects and Changes to Computational State</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#name-binding-versus-object-copying">Name Binding Versus Object Copying</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-scope">Variable Scope</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-legb-model-of-python-name-resolution">The LEGB Model of Python Name Resolution</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-local-variables-and-the-notebook-namespace">Example: Local Variables and the Notebook Namespace</a></li>

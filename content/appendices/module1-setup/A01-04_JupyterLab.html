@@ -1079,14 +1079,12 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-jupyterlab-version-numbers">Understanding JupyterLab Version Numbers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-versus-upgrading">Updating Versus Upgrading</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#deciding-when-to-update">Deciding When to Update</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-update-jupyterlab">Preparing to Update JupyterLab</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-installed-jupyterlab-version">Identifying the Installed JupyterLab Version</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-available-jupyterlab-versions">Determining Available JupyterLab Versions</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-update-jupyterlab">Preparing to Update JupyterLab</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-an-update-using-a-conda-dry-run">Previewing an Update Using a Conda Dry Run</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-using-conda">Updating JupyterLab Using Conda</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-a-specific-version-of-jupyterlab">Installing a Specific Version of JupyterLab</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-versus-updating-the-entire-environment">Updating JupyterLab Versus Updating the Entire Environment</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-an-update-in-a-separate-environment">Testing an Update in a Separate Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-resolving-dependency-conflicts-during-a-jupyterlab-upgrade">Case Study: Resolving Dependency Conflicts During a JupyterLab Upgrade</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-using-pip">Updating JupyterLab Using pip</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-extensions">Updating JupyterLab Extensions</a></li>
@@ -14565,7 +14563,20 @@ conda<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </sp
 <li><p><a class="reference external" href="https://github.com/jupyterlab/jupyterlab/releases">JupyterLab GitHub Releases</a></p></li>
 <li><p><a class="reference external" href="https://github.com/jupyterlab/jupyterlab/issues">JupyterLab GitHub Issues</a></p></li>
 <li><p>Documentation for individual JupyterLab extensions.</p></li>
+<li></li>
 </ul>
+</section>
+<section id="preparing-to-update-jupyterlab">
+<h4>Preparing to Update JupyterLab<a class="headerlink" href="#preparing-to-update-jupyterlab" title="Link to this heading">#</a></h4>
+<p>Before modifying an existing JupyterLab environment:</p>
+<ol class="arabic simple">
+<li><p>Save all open notebooks and other documents.</p></li>
+<li><p>Allow important computational tasks to finish.</p></li>
+<li><p>Identify the installed JupyterLab version.</p></li>
+<li><p>Review the compatibility requirements of important extensions.</p></li>
+<li><p>Record the existing environment configuration.</p></li>
+<li><p>Shut down Jupyter servers operating from the environment being updated.</p></li>
+</ol>
 </section>
 <section id="identifying-the-installed-jupyterlab-version">
 <h4>Identifying the Installed JupyterLab Version<a class="headerlink" href="#identifying-the-installed-jupyterlab-version" title="Link to this heading">#</a></h4>
@@ -14579,14 +14590,8 @@ jupyter<span class="w"> </span>lab<span class="w"> </span>--version
 </pre></div>
 </div>
 <p>The resulting information includes the installed package version, build, and associated package channel.</p>
-<!--
-
-TODO IMAGE: Screenshot showing activation of the jlab environment and identification of the installed JupyterLab version using jupyter lab --version and conda list jupyterlab.
-
-Caption: Identifying the installed JupyterLab version before performing an update or upgrade.
-
--->
-<p>The version of a running JupyterLab application can also be examined through <strong>Help → About JupyterLab</strong>.</p>
+<p><img alt="image.png" src="../../../_images/attachment-ca78e680aea75030.png" /></p>
+<p><em>Caption: Identifying the installed JupyterLab version before performing an update or upgrade.</em></p>
 </section>
 <section id="determining-available-jupyterlab-versions">
 <h4>Determining Available JupyterLab Versions<a class="headerlink" href="#determining-available-jupyterlab-versions" title="Link to this heading">#</a></h4>
@@ -14594,44 +14599,49 @@ Caption: Identifying the installed JupyterLab version before performing an updat
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>search<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab
 </pre></div>
 </div>
-<p>The newest version available in a package repository is not necessarily the newest version that can be installed into an existing environment.</p>
-<p>Compatibility may depend upon:</p>
-<ul class="simple">
-<li><p>The installed Python version.</p></li>
-<li><p>Other installed packages.</p></li>
-<li><p>Previously requested version constraints.</p></li>
-<li><p>Package channels and channel priorities.</p></li>
-<li><p>Extension compatibility.</p></li>
-</ul>
-<p>Conda’s dependency solver evaluates recorded package requirements when preparing an installation or update.</p>
-</section>
-<section id="preparing-to-update-jupyterlab">
-<h4>Preparing to Update JupyterLab<a class="headerlink" href="#preparing-to-update-jupyterlab" title="Link to this heading">#</a></h4>
-<p>Before modifying an existing JupyterLab environment:</p>
-<ol class="arabic simple">
-<li><p>Save all open notebooks and other documents.</p></li>
-<li><p>Allow important computational tasks to finish.</p></li>
-<li><p>Identify the installed JupyterLab version.</p></li>
-<li><p>Review the compatibility requirements of important extensions.</p></li>
-<li><p>Record the existing environment configuration.</p></li>
-<li><p>Shut down Jupyter servers operating from the environment being updated.</p></li>
-</ol>
-<p>The following commands can provide useful information about the existing installation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
-
-jupyter<span class="w"> </span>lab<span class="w"> </span>--version
-conda<span class="w"> </span>list
-jupyter<span class="w"> </span>labextension<span class="w"> </span>list
+<p>The search may return an extensive list of historical releases and package builds. The Linux pipe (<code class="docutils literal notranslate"><span class="pre">|</span></code>) and <code class="docutils literal notranslate"><span class="pre">tail</span></code> command can be used to display only the last five entries: To display only the final entry:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>search<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p><img alt="image.png" src="../../../_images/attachment-ad74c48f24a5b388.png" /></p>
+<p><em>Using the Linux pipe (<code class="docutils literal notranslate"><span class="pre">|</span></code>) and <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-n</span> <span class="pre">5</span></code> to display the last five entries of a Conda package search. The results identify JupyterLab 4.7.0 as the newest available release and illustrate that package versions and builds may differ between channels.</em></p>
+<p>The search results are ordinarily ordered by version and build. However, the newest available release is not necessarily the newest release compatible with an existing Conda environment. Compatibility can be evaluated by performing a Conda dry run.</p>
+<p><strong>Examining Installed Extensions</strong></p>
+<p>Before upgrading JupyterLab, it may be useful to record the installed frontend and configured server extensions and their validation status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>labextension<span class="w"> </span>list
 jupyter<span class="w"> </span>server<span class="w"> </span>extension<span class="w"> </span>list
 </pre></div>
 </div>
-<p>The environment’s Conda transaction history can also be examined before making changes:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Information Provided</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">labextension</span> <span class="pre">list</span></code></p></td>
+<td><p>Installed JupyterLab frontend extensions, their versions, and their status</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">server</span> <span class="pre">extension</span> <span class="pre">list</span></code></p></td>
+<td><p>Configured Jupyter server extensions, their versions when available, and their validation status</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Frontend and server extension status" src="../../../_images/attachment-aa5a2afd17711d02.png" /></p>
+<p><em>Frontend and server extension status before upgrading JupyterLab 4.6.6. All listed extensions are enabled and report an <code class="docutils literal notranslate"><span class="pre">OK</span></code> status.</em></p>
+<p>Recording this information establishes a baseline against which the updated installation can be compared. These commands do not predict extension compatibility with a newer JupyterLab release, nor does an <code class="docutils literal notranslate"><span class="pre">OK</span></code> status guarantee that every feature functions correctly. Important extensions should be tested after restarting the updated application.</p>
+<p><strong>Optional: Recording the Conda Environment Revision</strong></p>
+<p>Conda maintains a revision history of package transactions performed within each environment.</p>
+<p>The complete revision history can be examined using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>--revisions
 </pre></div>
 </div>
-<p>Updates should preferably be performed from an independent operating system terminal rather than from a terminal within the JupyterLab session being updated.</p>
-<p>Remember that closing a browser tab does not necessarily shut down the Jupyter server.</p>
-<p>For additional information about managing running Jupyter servers, refer to Section 4.5.2.</p>
+<p>This command may produce extensive output, particularly for the initial revision, which records the packages installed during environment creation. An abbreviated revision history can be obtained using the Linux pipe and <code class="docutils literal notranslate"><span class="pre">grep</span></code> command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>--revisions<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;(rev&#39;</span>
+</pre></div>
+</div>
+<p>The most recent revision number identifies the current Conda-managed package configuration. Recording this revision number before an update provides a restoration point should the update introduce problems. Restoring an earlier environment revision is commonly referred to as a rollback and is discussed later in this section.</p>
 </section>
 <section id="previewing-an-update-using-a-conda-dry-run">
 <h4>Previewing an Update Using a Conda Dry Run<a class="headerlink" href="#previewing-an-update-using-a-conda-dry-run" title="Link to this heading">#</a></h4>
@@ -14645,8 +14655,19 @@ conda<span class="w"> </span>update<span class="w"> </span>-c<span class="w"> </
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>update<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab<span class="w"> </span>--dry-run
 </pre></div>
 </div>
-<p>Conda performs dependency resolution and displays the proposed package transaction without installing, updating, or removing packages in the target environment.</p>
-<p>A proposed transaction may include several types of changes:</p>
+<p>Conda performs dependency resolution and displays a proposed package transaction without installing, updating, or removing packages in the target environment. The following example illustrates the output generated when previewing an upgrade of JupyterLab from version 4.6.6 to version 4.7.0.</p>
+<p><strong>Package Metadata and Dependency Resolution</strong></p>
+<p>Conda identifies the package channels, retrieves package metadata, and uses its dependency solver to determine whether a compatible package configuration can be established.</p>
+<p><img alt="image.png" src="../../../_images/attachment-f0e52dcaa603092f.png" /></p>
+<p><em>Conda retrieves package metadata from the available channels and successfully resolves the dependency requirements of the proposed JupyterLab upgrade.</em></p>
+<p>The message <code class="docutils literal notranslate"><span class="pre">Solving</span> <span class="pre">environment:</span> <span class="pre">done</span></code> indicates that Conda has identified a package configuration satisfying the recorded dependency requirements.</p>
+<p><strong>The Proposed Package Plan</strong></p>
+<p>Once dependency resolution is complete, Conda presents a package plan identifying the target environment, requested package specifications, and required package downloads.</p>
+<p><img alt="image.png" src="../../../_images/attachment-a185eed126ba33c0.png" /></p>
+<p><em>The proposed package plan identifies the jlab environment and indicates that approximately 13.2 MB of package downloads will be required.</em></p>
+<p>Note that the warning concerning a newer version of Conda refers to the package manager itself, not the JupyterLab application being updated. Updating Conda is a separate maintenance operation.</p>
+<p><strong>Examining the Proposed Package Changes</strong></p>
+<p>Updating JupyterLab may require changes to other packages upon which it depends. A proposed Conda transaction may include several types of changes:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Package Change</p></th>
@@ -14672,53 +14693,112 @@ conda<span class="w"> </span>update<span class="w"> </span>-c<span class="w"> </
 </tbody>
 </table>
 </div>
-<p>Updating JupyterLab may require changes to other packages upon which it depends.</p>
-<p>Consequently, the proposed transaction should be examined before proceeding.</p>
-<!--
-
-TODO IMAGE: Screenshot showing the Conda dry run for the JupyterLab update.
-
-Caption: A Conda dry run allows the proposed package changes to be evaluated before the installed environment is modified.
-
--->
-<p>The <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option can also be used with other Conda installation and update commands.</p>
+<p><img alt="image.png" src="../../../_images/attachment-55d496947576ad66.png" /></p>
+<p><em>The proposed JupyterLab upgrade requires the installation of three packages, the removal of seven packages, and the updating of three packages. The DryRunExit message indicates that the dry run has completed without modifying the installed packages.</em></p>
+<p>The proposed updates to existing packages are summarized below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Package</p></th>
+<th class="head"><p>Installed Version</p></th>
+<th class="head"><p>Proposed Version</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JupyterLab</p></td>
+<td><p>4.6.6</p></td>
+<td><p>4.7.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>JupyterLab Server</p></td>
+<td><p>2.28.1</p></td>
+<td><p>2.29.0</p></td>
+</tr>
+<tr class="row-even"><td><p>Jupyter Builder</p></td>
+<td><p>1.3.0</p></td>
+<td><p>1.4.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although only JupyterLab was explicitly requested for updating, Conda determined that several additional package changes were necessary. The removal of packages does not necessarily indicate a problem. Changes in software dependencies may cause previously required packages to become unnecessary or to be replaced by other packages.</p>
+<p><strong>Evaluating the Dry Run</strong></p>
+<p>A successful dry run indicates that Conda has identified a compatible configuration according to its recorded package requirements. It does not guarantee that every application or extension will function correctly after the update.</p>
+<p>If the proposed changes are acceptable, the update can be performed by repeating the command without the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option. The <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option can also be used with other Conda installation and update commands.</p>
 </section>
 <section id="updating-jupyterlab-using-conda">
 <h4>Updating JupyterLab Using Conda<a class="headerlink" href="#updating-jupyterlab-using-conda" title="Link to this heading">#</a></h4>
-<p>If the proposed package transaction is acceptable, the update can be performed by repeating the command without the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>update<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab
+<p>If the proposed package transaction identified during the dry run is acceptable, the update can be performed by repeating the command without the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option.</p>
+<p>With the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment activated, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>update<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab
 </pre></div>
 </div>
-<p>Conda will present the proposed package transaction and ordinarily request confirmation before proceeding.</p>
-<p>Review the transaction and, if acceptable, enter <code class="docutils literal notranslate"><span class="pre">y</span></code> to proceed.</p>
-<!--
-
-TODO IMAGE: Screenshot showing the proposed Conda package transaction and confirmation prompt.
-
-Caption: Conda requests confirmation before applying the proposed changes to the JupyterLab environment.
-
--->
-<p>Once the transaction has been completed, the installed version can be determined using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
-jupyter<span class="w"> </span>lab<span class="w"> </span>--version
+<p>Conda performs dependency resolution and presents the proposed package transaction. Review the package plan again to ensure that the proposed changes are acceptable. When prompted to proceed, enter <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+<p><img alt="image.png" src="../../../_images/attachment-9f145fc43c102dfe.png" /></p>
+<p><em>Reviewing and approving the Conda transaction to upgrade JupyterLab from version 4.6.6 to 4.7.0.</em></p>
+<p>Unlike the preceding dry run, approving this transaction authorizes Conda to modify the installed packages within the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment.</p>
+<p><strong>Executing the Package Transaction</strong></p>
+<p>After receiving confirmation, Conda obtains the required packages and performs the installation, removal, and updating operations identified in the package plan.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Transaction Stage</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Downloading and Extracting Packages</p></td>
+<td><p>Obtains and extracts the required package files</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preparing transaction</p></td>
+<td><p>Prepares the proposed changes to the environment</p></td>
+</tr>
+<tr class="row-even"><td><p>Verifying transaction</p></td>
+<td><p>Performs checks before applying the transaction</p></td>
+</tr>
+<tr class="row-odd"><td><p>Executing transaction</p></td>
+<td><p>Applies the package changes to the environment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="image.png" src="../../../_images/attachment-279dfc7276bfda8b.png" /></p>
+<p><em>Successful completion of the Conda transaction upgrading JupyterLab from version 4.6.6 to 4.7.0. Additional package channel notices are displayed following the transaction.</em></p>
+<p><strong>Interpreting Warnings and Informational Notices</strong></p>
+<p>Conda may display warnings, maintenance recommendations, and informational notices during an otherwise successful package transaction. In this example, three notices were encountered:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Notice</p></th>
+<th class="head"><p>Significance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A newer version of Conda is available</p></td>
+<td><p>The package manager itself can be updated independently of JupyterLab</p></td>
+</tr>
+<tr class="row-odd"><td><p>Discontinuation of Python 3.10 support in Anaconda’s main channel</p></td>
+<td><p>A general software maintenance notice that does not affect this installation, which uses Python 3.12</p></td>
+</tr>
+<tr class="row-even"><td><p>Availability of the Anaconda main-x channel</p></td>
+<td><p>An informational announcement concerning an additional package channel</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These notices should be distinguished from errors that prevent a package transaction from being completed. In this example, all stages of the package transaction completed successfully.</p>
+<p><strong>Verifying the Installed Version</strong></p>
+<p>Once the transaction has been completed, the installed version of JupyterLab can be determined using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab<span class="w"> </span>--version
 </pre></div>
 </div>
-<!--
-
-TODO IMAGE: Screenshot showing the JupyterLab version following a successful Conda update.
-
-Caption: The installed JupyterLab version is examined following completion of the update.
-
--->
-<p>JupyterLab can then be restarted from the updated environment.</p>
+<p><img alt="image.png" src="../../../_images/attachment-e16651b443907738.png" /></p>
+<p><em>Verification of the newly installed JupyterLab version following the Conda upgrade.</em></p>
+<p>JupyterLab can then be restarted from the updated environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jupyter<span class="w"> </span>lab
 </pre></div>
 </div>
+<p>Although the successful transaction and version check confirm that the requested software has been installed, the functionality of the application, its extensions, and its associated computational kernels should also be verified.</p>
 </section>
 <section id="installing-a-specific-version-of-jupyterlab">
 <h4>Installing a Specific Version of JupyterLab<a class="headerlink" href="#installing-a-specific-version-of-jupyterlab" title="Link to this heading">#</a></h4>
-<p>Rather than requesting the newest compatible version of JupyterLab, a user may wish to install a particular version or release series.</p>
-<p>This can be accomplished using the <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span></code> command, even when JupyterLab is already installed.</p>
+<p>Rather than requesting the newest compatible version of JupyterLab, a user may wish to install a particular version or release series. This can be accomplished using the <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span></code> command, even when JupyterLab is already installed.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -14743,74 +14823,12 @@ Caption: The installed JupyterLab version is examined following completion of th
 </pre></div>
 </div>
 <p>The quotation marks prevent the shell from interpreting wildcard characters or comparison operators.</p>
-<p>Depending upon the currently installed version, a <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span></code> command specifying a version can result in either an upgrade or a downgrade.</p>
-<p>It is also possible to preview the proposed transaction:</p>
+<p>Depending upon the currently installed version, a <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span></code> command specifying a version can result in either an upgrade or a downgrade. It is also possible to preview the proposed transaction:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="s2">&quot;jupyterlab=4.7.*&quot;</span><span class="w"> </span>--dry-run
 </pre></div>
 </div>
 <p>Version specifications are particularly useful when maintaining consistent software installations across multiple computers or when working with extensions that support only particular JupyterLab releases.</p>
-<p>A version specification in an installation command should not necessarily be interpreted as a permanent package pin.</p>
 <p>For additional information about package versions and dependency management, refer to <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
-</section>
-<section id="updating-jupyterlab-versus-updating-the-entire-environment">
-<h4>Updating JupyterLab Versus Updating the Entire Environment<a class="headerlink" href="#updating-jupyterlab-versus-updating-the-entire-environment" title="Link to this heading">#</a></h4>
-<p>Updating JupyterLab is not equivalent to updating every package in its Conda environment.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Scope</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">update</span> <span class="pre">-n</span> <span class="pre">jlab</span> <span class="pre">jupyterlab</span></code></p></td>
-<td><p>JupyterLab and necessary dependency changes</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">update</span> <span class="pre">-n</span> <span class="pre">jlab</span> <span class="pre">jupyter_server</span></code></p></td>
-<td><p>Jupyter Server and necessary dependency changes</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">update</span> <span class="pre">-n</span> <span class="pre">jlab</span> <span class="pre">--all</span></code></p></td>
-<td><p>All eligible Conda-managed packages in the jlab environment</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">update</span> <span class="pre">-n</span> <span class="pre">base</span> <span class="pre">conda</span></code></p></td>
-<td><p>The Conda package manager and necessary dependency changes</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Updating an entire environment may affect Python, extensions, supporting libraries, and other applications installed within that environment.</p>
-<p>Packages installed independently through pip are not individually updated to their newest versions by <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">update</span> <span class="pre">--all</span></code>.</p>
-<p>Targeted updates are often preferable when addressing a particular software requirement or troubleshooting a specific problem.</p>
-</section>
-<section id="testing-an-update-in-a-separate-environment">
-<h4>Testing an Update in a Separate Environment<a class="headerlink" href="#testing-an-update-in-a-separate-environment" title="Link to this heading">#</a></h4>
-<p>For significant upgrades, or when maintaining compatibility with important extensions, it may be desirable to test the new release before modifying the working environment.</p>
-<p>The existing <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment can be cloned:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>jlab-test<span class="w"> </span>--clone<span class="w"> </span>jlab
-</pre></div>
-</div>
-<p>The cloned environment can then be updated independently:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>update<span class="w"> </span>-n<span class="w"> </span>jlab-test<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>jupyterlab
-</pre></div>
-</div>
-<p>Alternatively, a specific release series can be requested:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>jlab-test<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="s2">&quot;jupyterlab=4.7.*&quot;</span>
-</pre></div>
-</div>
-<p>The test installation can then be launched:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab-test
-jupyter<span class="w"> </span>lab<span class="w"> </span>--port<span class="o">=</span><span class="m">8890</span>
-</pre></div>
-</div>
-<p>Using a different available port allows the test installation to operate alongside the original JupyterLab server if desired.</p>
-<!--
-
-TODO IMAGE: Diagram showing the jlab environment being cloned into jlab-test, followed by an independent upgrade of the test environment while the original environment remains unchanged.
-
-Caption: A cloned Conda environment can be used to evaluate a JupyterLab upgrade without modifying the original installation.
-
--->
-<p>Cloning a Conda environment does not necessarily isolate all Jupyter resources. User-level settings, registered computational kernels, and project files may still be shared between installations.</p>
-<p>Avoid simultaneously editing the same notebook from separate Jupyter servers.</p>
 </section>
 <section id="case-study-resolving-dependency-conflicts-during-a-jupyterlab-upgrade">
 <h4>Case Study: Resolving Dependency Conflicts During a JupyterLab Upgrade<a class="headerlink" href="#case-study-resolving-dependency-conflicts-during-a-jupyterlab-upgrade" title="Link to this heading">#</a></h4>
@@ -14987,8 +15005,7 @@ jupyter<span class="w"> </span>notebook<span class="w"> </span>--version
 </section>
 <section id="updating-jupyterlab-extensions">
 <h4>Updating JupyterLab Extensions<a class="headerlink" href="#updating-jupyterlab-extensions" title="Link to this heading">#</a></h4>
-<p>Updating JupyterLab does not necessarily update its installed extensions.</p>
-<p>JupyterLab extensions may have independent release schedules and compatibility requirements.</p>
+<p>Updating JupyterLab does not necessarily update its installed extensions. JupyterLab extensions may have independent release schedules and compatibility requirements.</p>
 <p>Following an upgrade:</p>
 <ul class="simple">
 <li><p>Existing extensions may continue functioning without modification.</p></li>
@@ -14996,8 +15013,7 @@ jupyter<span class="w"> </span>notebook<span class="w"> </span>--version
 <li><p>Some extensions may not yet support the new JupyterLab release.</p></li>
 <li><p>Some extensions may become unnecessary as functionality is incorporated into JupyterLab itself.</p></li>
 </ul>
-<p>Extensions should ordinarily be maintained using the package manager or extension management mechanism through which they were installed.</p>
-<p>For additional information about JupyterLab extensions, refer to Section 4.7.</p>
+<p>Extensions should ordinarily be maintained using the package manager or extension management mechanism through which they were installed. For additional information about JupyterLab extensions, refer to Section 4.7.</p>
 </section>
 <section id="verifying-an-updated-jupyterlab-installation">
 <h4>Verifying an Updated JupyterLab Installation<a class="headerlink" href="#verifying-an-updated-jupyterlab-installation" title="Link to this heading">#</a></h4>
@@ -24796,14 +24812,12 @@ jupyter<span class="w"> </span>server<span class="w"> </span>extension<span clas
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-jupyterlab-version-numbers">Understanding JupyterLab Version Numbers</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-versus-upgrading">Updating Versus Upgrading</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#deciding-when-to-update">Deciding When to Update</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-update-jupyterlab">Preparing to Update JupyterLab</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-installed-jupyterlab-version">Identifying the Installed JupyterLab Version</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-available-jupyterlab-versions">Determining Available JupyterLab Versions</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-to-update-jupyterlab">Preparing to Update JupyterLab</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-an-update-using-a-conda-dry-run">Previewing an Update Using a Conda Dry Run</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-using-conda">Updating JupyterLab Using Conda</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-a-specific-version-of-jupyterlab">Installing a Specific Version of JupyterLab</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-versus-updating-the-entire-environment">Updating JupyterLab Versus Updating the Entire Environment</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-an-update-in-a-separate-environment">Testing an Update in a Separate Environment</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-resolving-dependency-conflicts-during-a-jupyterlab-upgrade">Case Study: Resolving Dependency Conflicts During a JupyterLab Upgrade</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-using-pip">Updating JupyterLab Using pip</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-jupyterlab-extensions">Updating JupyterLab Extensions</a></li>
