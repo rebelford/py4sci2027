@@ -83,5 +83,5 @@ sphinx:
       - README.md
       - "**wip_*"
     html_theme_options:
-      show_toc_level: 2
+      show_toc_level: 3
 copyright: "CC 4.0 2026 Robert Belford, additional info on each notebook"
