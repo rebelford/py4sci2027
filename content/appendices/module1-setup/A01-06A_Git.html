@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Appendix 1.6A: Git &#8212; 2027 Python for Scientists</title>
+    <title>Appendix 1.6: Git &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -66,8 +66,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/A01-06A_Git';</script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Appendix 1.6C: Git Integration in JupyterLab" href="A01-06C_Git-Extension.html" />
-    <link rel="prev" title="Appendix 1.6B: GitHub" href="A01-06B_GitHub.html" />
+    <link rel="next" title="Appendix 1.6: Git Integration in JupyterLab" href="A01-06C_Git-Extension.html" />
+    <link rel="prev" title="Appendix 1.6: GitHub" href="A01-06B_GitHub.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -186,12 +186,13 @@
 <li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
-<li class="toctree-l2"><a class="reference internal" href="A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
-<li class="toctree-l2"><a class="reference internal" href="A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6A: Git</a></li>
-<li class="toctree-l2"><a class="reference internal" href="A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-04%28P1%29_JupyterLab.html">App. 1.4(P1): JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-04%28P2%29_JupyterLab.html">App. 1.4(P2): JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05%28P1%29_Jupyter_Notebooks.html">Appendix 1.5(P1): Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05%28P2%29_Jupyter_Notebooks.html">Appendix 1.5(P2): Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06B_GitHub.html">Appendix 1.6: GitHub</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06C_Git-Extension.html">Appendix 1.6: Git Integration in JupyterLab</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -411,7 +412,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Appendix 1.6A: Git</h1>
+    <h1>Appendix 1.6: Git</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -429,7 +430,6 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-versions">Comparing Versions</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recovering-previous-work">Recovering Previous Work</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-alternative-approaches">Investigating Alternative Approaches</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#from-file-management-to-project-history">From File Management to Project History</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-centralized-and-distributed-version-control">1.2 Local, Centralized, and Distributed Version Control</a><ul class="visible nav section-nav flex-column">
@@ -437,16 +437,12 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#local-version-control-systems">Local Version Control Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#centralized-version-control-systems">Centralized Version Control Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-version-control-systems">Distributed Version Control Systems</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-version-control-architectures">Comparing Version Control Architectures</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-architecture-and-centralized-collaboration">Distributed Architecture and Centralized Collaboration</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-are-relative-terms">Local and Remote Are Relative Terms</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution-and-data-preservation">Distribution and Data Preservation</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-as-a-distributed-version-control-system">Git as a Distributed Version Control System</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-and-github">1.3 Git and GitHub</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origins-of-git-and-github">Origins of Git and GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-as-a-local-software-application">Git as a Local Software Application</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#github-as-a-repository-hosting-platform">GitHub as a Repository Hosting Platform</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-git-and-github">Comparing Git and GitHub</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-local-repository-to-a-remote-repository">From a Local Repository to a Remote Repository</a></li>
@@ -1313,8 +1309,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6a-git">
-<h1>Appendix 1.6A: Git<a class="headerlink" href="#appendix-1-6a-git" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6-git">
+<h1>Appendix 1.6: Git<a class="headerlink" href="#appendix-1-6-git" title="Link to this heading">#</a></h1>
+<p>Appendix Development Note: The appendices contain reference material, supplementary explanations, and advanced topics that extend beyond the course learning objectives. Some sections are included to support independent exploration and future instructional development. Sections identified as work in progress represent preliminary drafts generated by ChatGPT (OpenAI) under the author’s direction and intended to serve as a foundation for subsequent review, technical validation, editorial refinement, and pedagogical curation.</p>
 <section id="introduction-to-version-control">
 <h2>6.1 Introduction to Version Control<a class="headerlink" href="#introduction-to-version-control" title="Link to this heading">#</a></h2>
 <p>Version control is a systematic approach to recording, organizing, and managing changes to digital files and projects over time. Although version control systems were originally developed primarily to support software development, their applications extend to scientific computing, data analysis, computational research, technical documentation, and the collaborative resource development.</p>
@@ -1323,8 +1320,7 @@
 <p>Although Git is frequently associated with GitHub, the two are distinct technologies. This appendix focuses primarily on Git itself. Subsequent appendices examine GitHub as a platform for hosting and collaborating on Git repositories and the JupyterLab Git extension as a graphical interface for interacting with Git.</p>
 <section id="managing-changes-to-digital-projects">
 <h3>1.1 Managing Changes to Digital Projects<a class="headerlink" href="#managing-changes-to-digital-projects" title="Link to this heading">#</a></h3>
-<p>Digital projects rarely remain static. As a project develops, files are created, modified, renamed, reorganized, and sometimes deleted. New approaches may be investigated, errors may be corrected, and previously completed work may need to be revisited.</p>
-<p>Managing these changes becomes increasingly important as a project grows in size, complexity, duration, and number of contributors.</p>
+<p>Digital projects rarely remain static. As a project develops, files are created, modified, renamed, reorganized, and sometimes deleted. New approaches may be investigated, errors may be corrected, and previously completed work may need to be revisited. Managing these changes becomes increasingly important as a project grows in size, complexity, duration, and number of contributors.</p>
 <section id="manual-version-management">
 <h4>Manual Version Management<a class="headerlink" href="#manual-version-management" title="Link to this heading">#</a></h4>
 <p>A common approach to preserving previous versions of a file is to create additional copies with different filenames.</p>
@@ -1353,7 +1349,6 @@ spectroscopy_final_revised.ipynb
 └── calibration.png
 </pre></div>
 </div>
-<p>A modification to one component may consequently require modifications to several other components. Simply maintaining numbered copies of the notebook would not necessarily preserve corresponding versions of the other files.</p>
 <p>A version control system provides a mechanism for recording related changes to multiple files as part of a single project revision. The history of the project can consequently represent the development of the computational workflow rather than merely the development of an individual file.</p>
 </section>
 <section id="saving-files-creating-backups-and-recording-versions">
@@ -1379,7 +1374,7 @@ spectroscopy_final_revised.ipynb
 </table>
 </div>
 <p>A version control system records revisions and provides mechanisms for examining the relationships between those revisions. A recorded revision may include information about when the revision was created, who created it, which files were changed, and why the changes were made. These operations are complementary. A version control system does not eliminate the need for a backup strategy, particularly when the project and its version history are stored on the same physical device.</p>
-<p><img alt="image.png" src="../../../_images/attachment-81a3efee94148d8b.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-2c97ac7976106d4e.png" /></p>
 <p><em>Figure: Saving preserves the current contents of a file, backing up protects information against loss, and version control preserves identifiable project states within an organized development history. These operations are complementary rather than interchangeable.</em></p>
 </section>
 <section id="comparing-versions">
@@ -1399,11 +1394,6 @@ spectroscopy_final_revised.ipynb
 <p><img alt="image.png" src="../../../_images/attachment-07ec9314cb753301.png" /></p>
 <p><em>Figure: Branching allows alternative computational approaches to be investigated independently. In this example, Alternative A is merged into the main project, while Alternative B remains separate.</em></p>
 </section>
-<section id="from-file-management-to-project-history">
-<h4>From File Management to Project History<a class="headerlink" href="#from-file-management-to-project-history" title="Link to this heading">#</a></h4>
-<p>Traditional file management is primarily concerned with organizing and accessing the current collection of files associated with a project. Version control introduces an additional dimension: the history of those files and their relationships over time.</p>
-<p>A version-controlled project can consequently be investigated not only in terms of its current contents, but also in terms of how those contents developed, how alternative approaches were investigated, and how contributions were incorporated. This historical dimension is one of the fundamental characteristics that distinguishes version control from conventional file management.</p>
-</section>
 </section>
 <section id="local-centralized-and-distributed-version-control">
 <h3>1.2 Local, Centralized, and Distributed Version Control<a class="headerlink" href="#local-centralized-and-distributed-version-control" title="Link to this heading">#</a></h3>
@@ -1413,8 +1403,7 @@ spectroscopy_final_revised.ipynb
 <li><p>Centralized version control systems (CVCS).</p></li>
 <li><p>Distributed version control systems (DVCS).</p></li>
 </ul>
-<p>These architectures differ primarily in where version histories are maintained, how users interact with those histories, and how changes are exchanged among collaborators.</p>
-<p>Understanding these differences provides a foundation for understanding Git and its relationship to network-based services such as GitHub.</p>
+<p>These architectures differ primarily in where version histories are maintained, how users interact with those histories, and how changes are exchanged among collaborators. Understanding these differences provides a foundation for understanding Git and its relationship to network-based services such as GitHub.</p>
 <section id="working-files-and-repositories">
 <h4>Working Files and Repositories<a class="headerlink" href="#working-files-and-repositories" title="Link to this heading">#</a></h4>
 <p>Before examining these architectures, it is useful to distinguish between two fundamental components of a version-controlled project.</p>
@@ -1422,99 +1411,29 @@ spectroscopy_final_revised.ipynb
 <li><p><strong>Working files:</strong> The files that users directly access, edit, and use while working on a project.</p></li>
 <li><p><strong>Repository:</strong> An organized collection of version control data that maintains the recorded history of a project, together with associated information used by the version control system.</p></li>
 </ul>
-<p>For example, a scientist may open a Jupyter notebook, modify a computational procedure, execute code, and save the notebook. These operations involve the working files. The repository, in contrast, contains information about the recorded versions of the project and provides mechanisms for accessing and managing those versions. Depending on the architecture of the version control system, the repository may reside on the user’s computer, on a remote server, or in multiple locations.</p>
-<!--
-
-TODO IMAGE: A conceptual diagram distinguishing a project's working files, including a notebook, Python script, and data file, from a repository containing an organized history of recorded versions.
-
-Caption: Working files are directly accessed and modified by users, while a repository maintains the recorded history and associated version control information of a project.
-
--->
+<p><img alt="image.png" src="../../../_images/attachment-9e1b02f662fe34d9.png" /></p>
+<p><em>Figure: Working files are directly accessed, modified, and used by the scientist, while the repository maintains an organized history of recorded project versions and associated metadata.</em></p>
 </section>
 <section id="local-version-control-systems">
 <h4>Local Version Control Systems<a class="headerlink" href="#local-version-control-systems" title="Link to this heading">#</a></h4>
-<p>A local version control system maintains version history on a single computer. Both the working files and the repository containing their recorded history are accessible within the local computing environment.</p>
-<p>Early local version control systems were developed to provide a more systematic alternative to manually creating copies of files. Some maintained histories of individual files by recording differences between successive versions.</p>
-<p>Examples of historically important local version control systems include:</p>
-<ul class="simple">
-<li><p>Source Code Control System (SCCS).</p></li>
-<li><p>Revision Control System (RCS).</p></li>
-</ul>
-<p>A simplified local version control architecture consists of a user, working files, a version control application, and a locally stored version history.</p>
-<!--
-
-TODO IMAGE: A local version control architecture showing a single computer containing a working directory and a local version database. Show the recording and retrieval of file versions without communication with another computer.
-
-Caption: A local version control system maintains working files and their recorded version history within the same computing environment.
-
--->
-<p><strong>Advantages of local version control include:</strong></p>
-<ul class="simple">
-<li><p>Version control operations can be performed without a network connection.</p></li>
-<li><p>A remote server is not required.</p></li>
-<li><p>Users can examine and recover recorded versions locally.</p></li>
-<li><p>Project development can be organized independently of other users.</p></li>
-</ul>
-<p><strong>Limitations of traditional local version control include:</strong></p>
-<ul class="simple">
-<li><p>Collaboration across multiple computers is not directly supported by the architecture.</p></li>
-<li><p>Version histories may exist in only one location.</p></li>
-<li><p>Hardware failure may result in the loss of both working files and version history unless appropriate backups exist.</p></li>
-</ul>
+<p>A local version control system maintains version history on a single computer. Both the working files and the repository containing their recorded history are accessible within the local computing environment. A simplified local version control architecture consists of a user, working files, a version control application, and a locally stored version history.</p>
+<p><img alt="image.png" src="../../../_images/attachment-3ee9db0d166426f7.png" /></p>
+<p><em>Figure: In a local version control system, the working directory, version control application, and repository reside on the same computer. Versions can be recorded and retrieved without communicating with another computer.</em></p>
 <p>It is important to distinguish a traditional local version control system from the local use of a distributed version control system such as Git. Although Git can operate entirely on one computer, its underlying architecture supports the exchange and integration of project histories among multiple repositories.</p>
 </section>
 <section id="centralized-version-control-systems">
 <h4>Centralized Version Control Systems<a class="headerlink" href="#centralized-version-control-systems" title="Link to this heading">#</a></h4>
-<p>Centralized version control systems were developed to facilitate collaboration among users working on different computers. In a centralized architecture, a central repository maintains the shared version history of a project. Individual users obtain working copies of project files from that repository. Users modify their working copies and communicate with the central repository to retrieve updates or submit changes.</p>
-<p>Historically important examples of centralized version control systems include:</p>
-<ul class="simple">
-<li><p>Concurrent Versions System (CVS).</p></li>
-<li><p>Apache Subversion (SVN).</p></li>
-</ul>
-<p>A typical centralized architecture involves several client computers communicating with a common repository hosted on a central server.</p>
-<!--
-
-TODO IMAGE: A centralized version control architecture showing three client computers, each containing a working copy of a project, connected to a single central server containing the shared project history.
-
-Caption: In centralized version control, collaborators maintain working copies of project files while the authoritative version history is maintained in a central repository.
-
--->
-<p><strong>Advantages of centralized version control include:</strong></p>
-<ul class="simple">
-<li><p>A common repository facilitates coordination among collaborators.</p></li>
-<li><p>Administrators can centrally manage repository access and permissions.</p></li>
-<li><p>Contributors can obtain updates from a shared project history.</p></li>
-<li><p>The architecture establishes a clearly identifiable central location for recorded revisions.</p></li>
-</ul>
-<p><strong>Limitations of centralized version control include:</strong></p>
-<ul class="simple">
-<li><p>Operations that require access to the central repository depend on its availability.</p></li>
-<li><p>Committing changes to the shared repository generally requires a network connection when the repository is hosted remotely.</p></li>
-<li><p>The central repository may represent a single point of failure.</p></li>
-<li><p>Working copies do not necessarily contain the complete recorded project history.</p></li>
-</ul>
-<p>Users may still edit and save their working files when disconnected from the central server. Some version control operations, such as examining local modifications, may also remain available. However, operations requiring access to the central project history must wait until communication with the repository is restored.</p>
+<p>In a centralized architecture, a central repository maintains the shared version history of a project. Individual users obtain working copies of project files from that repository. Users modify their working copies and communicate with the central repository to retrieve updates or submit changes. A typical centralized architecture involves several client computers communicating with a common repository hosted on a central server.</p>
+<p><img alt="image.png" src="../../../_images/attachment-fd0f91ca36ca8aa7.png" /></p>
+<p><em>Figure: In a centralized version control system, collaborators maintain working copies on their individual computers, while the authoritative version history resides in a shared repository on a central server. Users communicate with the server to retrieve updates and submit changes.</em></p>
+<p>Users may still edit and save their working files when disconnected from the central server. Some version control operations, such as examining local modifications, may also remain available.</p>
 </section>
 <section id="distributed-version-control-systems">
 <h4>Distributed Version Control Systems<a class="headerlink" href="#distributed-version-control-systems" title="Link to this heading">#</a></h4>
 <p>A distributed version control system allows multiple repositories to maintain project histories independently of one another. Instead of obtaining only a working copy from a central repository, a user typically obtains a local repository containing the project’s recorded history, together with a working copy of the project files.</p>
-<p>The process of creating a new repository from an existing repository is known as <em>cloning</em>.</p>
-<p>Each collaborator can consequently maintain a repository on their own computer and perform many version control operations independently of other collaborators.</p>
-<p>Examples of distributed version control systems include:</p>
-<ul class="simple">
-<li><p>Git.</p></li>
-<li><p>Mercurial.</p></li>
-<li><p>Bazaar.</p></li>
-<li><p>Fossil.</p></li>
-</ul>
-<p>Git is the distributed version control system examined throughout this appendix.</p>
-<!--
-
-TODO IMAGE: A distributed version control architecture showing three computers, each containing both a working directory and a repository with its own copy of the project history. Show communication between repositories through bidirectional arrows.
-
-Caption: Distributed version control allows multiple computers to maintain local repositories and exchange recorded project changes with one another.
-
--->
+<p>The process of creating a new repository from an existing repository is known as <strong>cloning</strong>. Git is the distributed version control system examined throughout this appendix.</p>
+<p><img alt="image.png" src="../../../_images/attachment-9911868ba30ba7b8.png" /></p>
+<p><em>Figure: In a distributed version control system, each collaborator maintains a working directory and a local repository. Versions can be recorded and retrieved independently, while communication between repositories allows collaborators to exchange recorded changes.</em></p>
 <p>A user working with a distributed version control system can typically perform the following operations without communicating with another repository:</p>
 <ul class="simple">
 <li><p>Examine recorded project history.</p></li>
@@ -1525,140 +1444,13 @@ Caption: Distributed version control allows multiple computers to maintain local
 <li><p>Access previous recorded versions.</p></li>
 </ul>
 <p>When communication with another repository becomes available, users can exchange and integrate changes.</p>
-<p><strong>Advantages of distributed version control include:</strong></p>
-<ul class="simple">
-<li><p>Many version control operations can be performed offline.</p></li>
-<li><p>Collaborators can independently record changes.</p></li>
-<li><p>Multiple repositories may preserve copies of project history.</p></li>
-<li><p>Alternative development workflows are supported.</p></li>
-<li><p>Users are not technically dependent on a single central repository for routine local version control operations.</p></li>
-</ul>
-<p><strong>Potential limitations of distributed version control include:</strong></p>
-<ul class="simple">
-<li><p>Users must understand the distinction between local and remote repositories.</p></li>
-<li><p>Repositories may temporarily contain different project histories.</p></li>
-<li><p>Independently developed changes may require reconciliation.</p></li>
-<li><p>The flexibility of the architecture can introduce additional conceptual complexity.</p></li>
-<li><p>Maintaining multiple copies of project history may require additional local storage.</p></li>
-</ul>
-<p>Although an ordinary Git clone generally includes the accessible history of the cloned repository, specialized cloning methods can restrict the amount of history or file content initially transferred. These approaches, which include shallow and partial clones, may be useful when working with particularly large repositories.</p>
-</section>
-<section id="comparing-version-control-architectures">
-<h4>Comparing Version Control Architectures<a class="headerlink" href="#comparing-version-control-architectures" title="Link to this heading">#</a></h4>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
-<th class="head"><p>Local</p></th>
-<th class="head"><p>Centralized</p></th>
-<th class="head"><p>Distributed</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Repository location</p></td>
-<td><p>Local computer</p></td>
-<td><p>Shared central location</p></td>
-<td><p>Multiple repositories</p></td>
-</tr>
-<tr class="row-odd"><td><p>Working files</p></td>
-<td><p>Local</p></td>
-<td><p>Typically local</p></td>
-<td><p>Typically local</p></td>
-</tr>
-<tr class="row-even"><td><p>Local project history</p></td>
-<td><p>Yes</p></td>
-<td><p>Generally limited</p></td>
-<td><p>Usually available</p></td>
-</tr>
-<tr class="row-odd"><td><p>Recording revisions offline</p></td>
-<td><p>Yes</p></td>
-<td><p>Generally no</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Collaboration across computers</p></td>
-<td><p>Limited</p></td>
-<td><p>Through central repository</p></td>
-<td><p>Through exchange of repository data</p></td>
-</tr>
-<tr class="row-odd"><td><p>Central server required</p></td>
-<td><p>No</p></td>
-<td><p>Required for shared repository operations</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Examples</p></td>
-<td><p>SCCS, RCS</p></td>
-<td><p>CVS, Subversion</p></td>
-<td><p>Git, Mercurial</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The architectural differences become particularly apparent when a central server is temporarily unavailable.</p>
-<p>A user of a traditional local version control system can continue recording changes locally. A user of a centralized system can generally continue editing working files but may be unable to record changes in the central repository. A user of a distributed system can continue editing files, recording revisions, and examining locally available project history.</p>
-<!--
-
-TODO IMAGE: A side-by-side comparison of three version control architectures. Panel A shows one computer with working files and a repository. Panel B shows several computers containing working files connected to one central repository. Panel C shows several computers, each containing working files and a repository. Use consistent colors to distinguish working files from repositories.
-
-Caption: Local, centralized, and distributed version control systems differ primarily in the location and distribution of recorded project histories.
-
--->
 </section>
 <section id="distributed-architecture-and-centralized-collaboration">
 <h4>Distributed Architecture and Centralized Collaboration<a class="headerlink" href="#distributed-architecture-and-centralized-collaboration" title="Link to this heading">#</a></h4>
-<p>Although Git is a distributed version control system, many collaborative Git projects are organized around a shared remote repository. For example, several researchers may maintain independent Git repositories on their own computers while using a common repository hosted on GitHub to exchange their contributions.</p>
-<p>Such a workflow may appear similar to centralized version control because collaborators regularly communicate with a common server. However, there is an important architectural distinction: each researcher maintains a local repository and can record project revisions independently of the shared remote repository.</p>
-<p>Consider a research group consisting of three contributors:</p>
-<ul class="simple">
-<li><p>Researcher A develops a computational model.</p></li>
-<li><p>Researcher B analyzes experimental data.</p></li>
-<li><p>Researcher C maintains project documentation.</p></li>
-</ul>
-<p>Each researcher can maintain an independent local project history. Changes can subsequently be exchanged through a shared GitHub repository and integrated into the developing project. If GitHub becomes temporarily unavailable, the researchers can continue many aspects of their work using their local repositories. Communication and integration through GitHub can resume when access is restored.</p>
-<!--
-
-TODO IMAGE: Three researchers, each with a computer containing working files and a local Git repository, connected to a shared GitHub repository. Distinguish local revision histories from the shared remote history.
-
-Caption: Git supports distributed version control even when collaborators adopt a centralized collaboration workflow using a shared repository hosted on GitHub.
-
--->
-<p>Thus, a project may use a distributed version control architecture while adopting a centralized organizational workflow.</p>
-<p>The distinction between architecture and workflow is important. Git does not require a central repository, even though a research group, software development team, or educational project may choose to establish one.</p>
-</section>
-<section id="local-and-remote-are-relative-terms">
-<h4>Local and Remote Are Relative Terms<a class="headerlink" href="#local-and-remote-are-relative-terms" title="Link to this heading">#</a></h4>
-<p>In Git, the terms <em>local</em> and <em>remote</em> describe repositories relative to the computing environment in which Git is operating. A local repository is the repository with which a user is currently working directly. A remote repository is another repository that has been identified as a location with which changes may be exchanged.</p>
-<p>A remote repository does not necessarily reside on a cloud-based hosting platform. It may reside:</p>
-<ul class="simple">
-<li><p>On another computer within a local network.</p></li>
-<li><p>On an institutional research server.</p></li>
-<li><p>On a high-performance computing system.</p></li>
-<li><p>On a Git hosting platform such as GitHub or GitLab.</p></li>
-<li><p>In another directory on the same computer.</p></li>
-</ul>
-<p>This distinction is particularly important when using browser-based computational environments such as JupyterLab. For example, a student may access JupyterLab through a web browser on a laptop, while the JupyterLab server and Git repository reside on a university server. From the perspective of Git running on the university server, that repository is local, even though the server is geographically remote from the student.</p>
-<!--
-
-TODO IMAGE: A student using a laptop browser to access JupyterLab on a university server. Show a local Git repository relative to the university server and a separate remote Git repository hosted on GitHub. Clearly distinguish the browser-to-server connection from communication between Git repositories.
-
-Caption: In a browser-based computational environment, a Git repository may be local to the computer running Git even though that computer is remotely accessed by the user.
-
--->
-<p>Consequently, the physical location of the user, the location of the computational environment, and the location of a Git repository are not necessarily the same.</p>
-</section>
-<section id="distribution-and-data-preservation">
-<h4>Distribution and Data Preservation<a class="headerlink" href="#distribution-and-data-preservation" title="Link to this heading">#</a></h4>
-<p>Distributed version control provides a degree of redundancy because multiple repositories may contain copies of the same recorded project history. For example, if a computer fails, it may be possible to recover recorded project information from another repository that contains the relevant revisions. However, this redundancy should not be confused with a comprehensive backup strategy.</p>
-<p>Another repository may not contain:</p>
-<ul class="simple">
-<li><p>Changes that have not been recorded.</p></li>
-<li><p>Recorded revisions that have not been exchanged.</p></li>
-<li><p>Untracked files.</p></li>
-<li><p>Files intentionally excluded from version control.</p></li>
-<li><p>External scientific datasets.</p></li>
-<li><p>Installed software environments.</p></li>
-<li><p>The state of running computational processes.</p></li>
-<li><p>All repository-specific configuration or supplementary data.</p></li>
-</ul>
-<p>Distributed version control improves opportunities for preserving and recovering recorded project information, but the extent of that protection depends on what has been recorded and which information has been transferred to other repositories.</p>
+<p>Although Git is a distributed version control system, many collaborative Git projects are organized around a shared remote repository. Such a workflow may appear similar to centralized version control because collaborators regularly communicate with a common server. However, there is an important architectural distinction: each researcher maintains a local repository and can record project revisions independently of the shared remote repository.</p>
+<p><img alt="image.png" src="../../../_images/attachment-f1edf19e37acced7.png" /></p>
+<p><em>Figure: Git maintains a distributed version control architecture even when collaborators adopt a centralized collaboration workflow using GitHub. Each researcher maintains an independent local repository and exchanges recorded changes through a shared remote repository.</em></p>
+<p>Thus, a project may use a distributed version control architecture while adopting a centralized organizational workflow. The distinction between architecture and workflow is important. Git does not require a central repository, even though a research group, software development team, or educational project may choose to establish one.</p>
 </section>
 <section id="git-as-a-distributed-version-control-system">
 <h4>Git as a Distributed Version Control System<a class="headerlink" href="#git-as-a-distributed-version-control-system" title="Link to this heading">#</a></h4>
@@ -1671,8 +1463,7 @@ Caption: In a browser-based computational environment, a Git repository may be l
 <li><p>Collaborating through a shared remote repository.</p></li>
 <li><p>Maintaining separate repositories for experimental development and published work.</p></li>
 </ul>
-<p>The same underlying version control system supports each of these approaches.</p>
-<p>Although Git is commonly used in conjunction with online repository hosting services, neither an Internet connection nor a GitHub account is required to begin using Git.</p>
+<p>The same underlying version control system supports each of these approaches. Although Git is commonly used in conjunction with online repository hosting services, neither an Internet connection nor a GitHub account is required to begin using Git.</p>
 </section>
 </section>
 <section id="git-and-github">
@@ -1682,88 +1473,13 @@ Caption: In a browser-based computational environment, a Git repository may be l
 <li><p><strong>Git</strong> is a distributed version control system that manages the recorded history of digital projects.</p></li>
 <li><p><strong>GitHub</strong> is an online platform that provides hosting for Git repositories together with additional services for collaboration, project management, software development, and publication.</p></li>
 </ul>
-<p>Although GitHub uses Git as an underlying technology, Git is an independent software application that can be used without GitHub.</p>
 <section id="origins-of-git-and-github">
 <h4>Origins of Git and GitHub<a class="headerlink" href="#origins-of-git-and-github" title="Link to this heading">#</a></h4>
-<p>Git was initially developed in 2005 under the leadership of Linus Torvalds to support the collaborative development of the Linux kernel. The development of Git was motivated by the need for a version control system capable of supporting a large distributed development community, maintaining extensive project histories, and efficiently integrating contributions from numerous developers.</p>
-<p>Git was designed around several important characteristics:</p>
-<ul class="simple">
-<li><p>Distributed management of project history.</p></li>
-<li><p>Efficient version control operations.</p></li>
-<li><p>Support for independent lines of development.</p></li>
-<li><p>Integration of changes from multiple contributors.</p></li>
-<li><p>Mechanisms for maintaining the integrity of recorded project information.</p></li>
-</ul>
-<p>Git subsequently became widely adopted beyond Linux kernel development.</p>
-<p>GitHub was launched in 2008 as a web-based platform built around Git repositories. It provided developers with mechanisms for hosting repositories, discovering other projects, exchanging contributions, and participating in collaborative software development. GitHub was acquired by Microsoft in 2018. Git itself remains an independent, open-source software project.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Year</p></th>
-<th class="head"><p>Development</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>2005</p></td>
-<td><p>Initial development of Git.</p></td>
-</tr>
-<tr class="row-odd"><td><p>2008</p></td>
-<td><p>Launch of GitHub.</p></td>
-</tr>
-<tr class="row-even"><td><p>2018</p></td>
-<td><p>Acquisition of GitHub by Microsoft.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The distinction between Git and GitHub is consequently not simply a distinction between two versions of the same software. They represent different technologies that interact with one another.</p>
-</section>
-<section id="git-as-a-local-software-application">
-<h4>Git as a Local Software Application<a class="headerlink" href="#git-as-a-local-software-application" title="Link to this heading">#</a></h4>
-<p>Git is a software application that can be installed and executed within a computing environment.</p>
-<p>For example, Git can be installed in Ubuntu running:</p>
-<ul class="simple">
-<li><p>Directly on a Linux computer.</p></li>
-<li><p>Within Windows Subsystem for Linux (WSL).</p></li>
-<li><p>Within a virtual machine.</p></li>
-<li><p>On a remote research server.</p></li>
-<li><p>Within a container.</p></li>
-<li><p>On a system hosting a JupyterLab or JupyterHub server.</p></li>
-</ul>
-<p>Once Git is installed, a user can interact with repositories associated with the files accessible to that computing environment.</p>
-<p>Git provides mechanisms for:</p>
-<ul class="simple">
-<li><p>Creating repositories.</p></li>
-<li><p>Recording project revisions.</p></li>
-<li><p>Examining project history.</p></li>
-<li><p>Comparing different versions of files.</p></li>
-<li><p>Recovering previously recorded versions.</p></li>
-<li><p>Creating and managing branches.</p></li>
-<li><p>Merging changes.</p></li>
-<li><p>Exchanging repository information with other repositories.</p></li>
-</ul>
-<p>Many of these operations can be performed without an Internet connection, a GitHub account, or access to any external service.</p>
-<p>For example, a student developing a Python program for processing experimental measurements could use Git to record the development of that program entirely within their local Ubuntu environment.</p>
-<!--
-
-TODO IMAGE: A computer containing a scientific computing project, a locally installed Git application, and a local Git repository. Show a user interacting with Git through a terminal. Do not include a remote server or Internet connection.
-
-Caption: Git can manage the recorded history of a computational project entirely within a local computing environment without requiring GitHub or an Internet connection.
-
--->
+<p>Git was initially developed in 2005 under the leadership of Linus Torvalds to support the collaborative development of the Linux kernel. GitHub was launched in 2008 as a web-based platform built around Git repositories. It provided developers with mechanisms for hosting repositories, discovering other projects, exchanging contributions, and participating in collaborative software development. GitHub was acquired by Microsoft in 2018. Git itself remains an independent, open-source software project.</p>
 </section>
 <section id="github-as-a-repository-hosting-platform">
 <h4>GitHub as a Repository Hosting Platform<a class="headerlink" href="#github-as-a-repository-hosting-platform" title="Link to this heading">#</a></h4>
-<p>GitHub provides infrastructure for storing and accessing Git repositories through a network. A repository hosted on GitHub can serve as a shared location through which contributors exchange recorded changes to a project.</p>
-<p>For example, a researcher may maintain a local Git repository on a university computer and a corresponding remote repository hosted on GitHub. After recording changes locally, the researcher may transfer those changes to the remote repository. Other authorized contributors may subsequently retrieve and integrate those changes into their own local repositories.</p>
-<p>GitHub also provides a web interface through which users can examine repository contents, inspect project histories, compare revisions, and perform certain modifications without directly using a local Git command-line interface.</p>
-<!--
-
-TODO IMAGE: A local scientific computing project containing working files and a Git repository connected through the Internet to a remote repository hosted on GitHub. Distinguish the local Git application from the GitHub hosting platform.
-
-Caption: GitHub can host a remote Git repository that exchanges recorded project information with a local Git repository.
-
--->
-<p>GitHub is therefore more than a remote storage location. It provides a collection of services that facilitate the organization, development, distribution, and publication of digital projects.</p>
+<p>GitHub provides infrastructure for storing and accessing Git repositories through a network. A repository hosted on GitHub can serve as a shared location through which contributors exchange recorded changes to a project. GitHub also provides a web interface through which users can examine repository contents, inspect project histories, compare revisions, and perform certain modifications without directly using a local Git command-line interface.</p>
 </section>
 <section id="comparing-git-and-github">
 <h4>Comparing Git and GitHub<a class="headerlink" href="#comparing-git-and-github" title="Link to this heading">#</a></h4>
@@ -1826,20 +1542,20 @@ Caption: GitHub can host a remote Git repository that exchanges recorded project
 </tbody>
 </table>
 </div>
-<p>Git provides the underlying version control mechanisms, while GitHub provides infrastructure and additional services built around those mechanisms.</p>
 </section>
 <section id="from-a-local-repository-to-a-remote-repository">
 <h4>From a Local Repository to a Remote Repository<a class="headerlink" href="#from-a-local-repository-to-a-remote-repository" title="Link to this heading">#</a></h4>
-<p>A common Git and GitHub workflow involves maintaining a local repository that can exchange changes with a remote repository hosted on GitHub. For example, consider a student developing a Jupyter notebook containing a Python program for calculating the concentration of a chemical species.</p>
-<p>The student may:</p>
+<p>A common Git and GitHub workflow involves maintaining a local repository that can exchange changes with a remote repository hosted on GitHub.
+The student may:</p>
 <ol class="arabic simple">
 <li><p>Open and modify the notebook in JupyterLab.</p></li>
 <li><p>Save the modified notebook to the filesystem.</p></li>
 <li><p>Record the selected modifications in the local Git repository.</p></li>
 <li><p>Transfer the recorded changes to a remote repository hosted on GitHub.</p></li>
 </ol>
-<p>These are distinct operations.</p>
-<p>Saving the notebook modifies the working files. Recording a revision modifies the local repository. Transferring that revision to GitHub communicates repository information to another computing environment.</p>
+<p>These are distinct operations. Saving the notebook modifies the working files. Recording a revision modifies the local repository. Transferring that revision to GitHub communicates repository information to another computing environment.</p>
+<p><img alt="image.png" src="../../../_images/attachment-68453b40c984aa6e.png" /></p>
+<p><em>Figure: Saving a notebook writes its contents to the working directory, staging selects contents for the next commit, committing records a revision in the local Git repository, and pushing transfers recorded changes to the remote repository hosted on GitHub.</em></p>
 <p>The terminology associated with these operations is summarized below.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -1873,13 +1589,6 @@ Caption: GitHub can host a remote Git repository that exchanges recorded project
 </table>
 </div>
 <p>These operations will be examined in detail throughout this appendix. At this stage, it is sufficient to recognize that modifying a file, recording a project revision, and exchanging revisions with another repository are separate actions.</p>
-<!--
-
-TODO IMAGE: A scientific computing workflow illustrating four successive operations. Show a Jupyter notebook being edited, the notebook being saved to a working directory, selected changes being staged and committed to a local Git repository, and committed changes being pushed to GitHub. Use different visual representations for working files, Git staging area, local repository, and remote repository.
-
-Caption: Saving a file, staging changes, creating a commit, and pushing repository information are distinct operations in a Git and GitHub workflow.
-
--->
 </section>
 <section id="github-services-beyond-version-control">
 <h4>GitHub Services Beyond Version Control<a class="headerlink" href="#github-services-beyond-version-control" title="Link to this heading">#</a></h4>
@@ -1921,9 +1630,7 @@ Caption: Saving a file, staging changes, creating a commit, and pushing reposito
 </tbody>
 </table>
 </div>
-<p>These services build upon or complement Git’s distributed version control capabilities.</p>
-<p>For example, Git provides the mechanisms for comparing and integrating changes between branches. GitHub adds a pull request interface through which collaborators can propose changes, discuss them, review differences, and coordinate their integration.</p>
-<p>GitHub consequently provides both technical infrastructure and organizational mechanisms for collaborative project development. These capabilities will be examined in Appendix 6B, which focuses on GitHub.</p>
+<p>These services build upon or complement Git’s distributed version control capabilities. For example, Git provides the mechanisms for comparing and integrating changes between branches. GitHub adds a pull request interface through which collaborators can propose changes, discuss them, review differences, and coordinate their integration.</p>
 </section>
 <section id="github-is-not-the-only-git-hosting-platform">
 <h4>GitHub Is Not the Only Git Hosting Platform<a class="headerlink" href="#github-is-not-the-only-git-hosting-platform" title="Link to this heading">#</a></h4>
@@ -6349,7 +6056,7 @@ Caption: Text files that appear identical in an editor may contain different und
 <p>For example, one researcher may use a Linux environment while another uses native Windows.</p>
 <p>Rather than requiring each collaborator to establish identical global Git settings, a project can define file-specific handling rules through a tracked <code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code> file.</p>
 <p>A project might contain the following illustrative attributes:</p>
-<div class="highlight-gitattributes notranslate"><div class="highlight"><pre><span></span>*.py text eol=lf
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>*.py text eol=lf
 *.sh text eol=lf
 *.md text eol=lf
 *.png binary
@@ -6389,7 +6096,7 @@ Caption: Text files that appear identical in an editor may contain different und
 <p>The file name is a convention selected for this example, not a mandatory Git filename.</p>
 <p>The command configures the location of an exclusion file but does not populate that file with exclusion patterns.</p>
 <p>An illustrative exclusion file might contain:</p>
-<div class="highlight-gitignore notranslate"><div class="highlight"><pre><span></span>__pycache__/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>__pycache__/
 *.pyc
 .ipynb_checkpoints/
 </pre></div>
@@ -11556,7 +11263,7 @@ Caption: Scientific computations can create and modify project working files, wh
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file might contain:</p>
-<div class="highlight-gitignore notranslate"><div class="highlight"><pre><span></span>.ipynb_checkpoints/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.ipynb_checkpoints/
 __pycache__/
 </pre></div>
 </div>
@@ -11893,7 +11600,7 @@ Caption: Adding empty subdirectories changes the physical organization of a work
 </pre></div>
 </div>
 <p>Enter the following contents:</p>
-<div class="highlight-csv notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
 0.0000,0.000
 0.0001,0.102
 0.0002,0.198
@@ -13084,7 +12791,7 @@ A  data/measurements.csv
 </pre></div>
 </div>
 <p>The returned CSV contents should resemble:</p>
-<div class="highlight-csv notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
 0.0000,0.000
 0.0001,0.102
 0.0002,0.198
@@ -31322,7 +31029,7 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Appendix 1.6B: GitHub</p>
+        <p class="prev-next-title">Appendix 1.6: GitHub</p>
       </div>
     </a>
     <a class="right-next"
@@ -31330,7 +31037,7 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Appendix 1.6C: Git Integration in JupyterLab</p>
+        <p class="prev-next-title">Appendix 1.6: Git Integration in JupyterLab</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -31360,7 +31067,6 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-versions">Comparing Versions</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recovering-previous-work">Recovering Previous Work</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-alternative-approaches">Investigating Alternative Approaches</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#from-file-management-to-project-history">From File Management to Project History</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#local-centralized-and-distributed-version-control">1.2 Local, Centralized, and Distributed Version Control</a><ul class="visible nav section-nav flex-column">
@@ -31368,16 +31074,12 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#local-version-control-systems">Local Version Control Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#centralized-version-control-systems">Centralized Version Control Systems</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-version-control-systems">Distributed Version Control Systems</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-version-control-architectures">Comparing Version Control Architectures</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distributed-architecture-and-centralized-collaboration">Distributed Architecture and Centralized Collaboration</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#local-and-remote-are-relative-terms">Local and Remote Are Relative Terms</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#distribution-and-data-preservation">Distribution and Data Preservation</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-as-a-distributed-version-control-system">Git as a Distributed Version Control System</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#git-and-github">1.3 Git and GitHub</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origins-of-git-and-github">Origins of Git and GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-as-a-local-software-application">Git as a Local Software Application</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#github-as-a-repository-hosting-platform">GitHub as a Repository Hosting Platform</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-git-and-github">Comparing Git and GitHub</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-local-repository-to-a-remote-repository">From a Local Repository to a Remote Repository</a></li>
