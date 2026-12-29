@@ -1,0 +1,3458 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Pandas &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap7/Pandas (1)';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap7/Pandas+%281%29.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap7/Pandas (1).html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap7/Pandas (1).ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Pandas</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-subsets-of-data-in-the-dataframe">Accessing Subsets of Data in the DataFrame</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-data">Sorting Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-data-files">Working with data files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-two-dataframes">Joining two DataFrames</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-pandas">
+<h1>Introduction to Pandas<a class="headerlink" href="#introduction-to-pandas" title="Link to this heading">#</a></h1>
+<div class="alert alert-block alert-info">
+<Strong>Objectives</strong>
+<ul class="simple">
+<li><p>Become familiar with the Pandas data analysis library in python</p></li>
+<li><p>Read data into pandas DataFrames from files</p></li>
+<li><p>Manipulate data in the DataFrame</p></li>
+<li><p>Export data as CSV</p></li>
+</ul>
+<p>Pandas is a flexible open-source data analysis and manipulation library for Python. It provides data structures in series and DataFrames. A series is like a list and a DataFrame is like a spreadsheet. The key is that this library allows users to easily load, explore, clean, transform and analyzed structured data. It is widely used in data science, machine learning and statitical analysis.</p>
+<p>This activity is intended to give you a brief overview of DataFrames and introduce you to pandas concepts we are using in the next notebook.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># load the pandas library </span>
+<span class="c1"># the pandas community as agreed that the alias for pandas is &#39;pd&#39;. </span>
+<span class="c1"># Loading pandas with this alias allows us to use its functions and classes with a shorter name.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Much of the data we will be using is availabe as comma separated values files from PubChem or other resources. Pandas has the ability to read in csv data either locally from a downloaded file or as a request if we know the source of the file. In the code cell below, we will download the <a href = https://pubchem.ncbi.nlm.nih.gov/periodic-table/> periodic table from PubChem </a> and store it into a DataFrame variable call <code class="docutils literal notranslate"><span class="pre">df</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># load the periodic table data from a URL into a pandas DataFrame. </span>
+<span class="c1"># We do not need to use the `requests` library here because pandas can directly read from URLs.</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV&quot;</span> <span class="c1">#url for the periodic table data in CSV format</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="c1"># read the CSV data from the URL into a pandas DataFrame</span>
+<span class="n">df</span> <span class="c1"># display the DataFrame to see its contents</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">HTTPError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">4</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># load the periodic table data from a URL into a pandas DataFrame. </span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="c1"># We do not need to use the `requests` library here because pandas can directly read from URLs.</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV&quot;</span> <span class="c1">#url for the periodic table data in CSV format</span>
+<span class="ne">----&gt; </span><span class="mi">4</span> <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">)</span> <span class="c1"># read the CSV data from the URL into a pandas DataFrame</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="n">df</span> <span class="c1"># display the DataFrame to see its contents</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1026,</span> in <span class="ni">read_csv</span><span class="nt">(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, verbose, skip_blank_lines, parse_dates, infer_datetime_format, keep_date_col, date_parser, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, delim_whitespace, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1013</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1014</span>     <span class="n">dialect</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1015</span>     <span class="n">delimiter</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1022</span>     <span class="n">dtype_backend</span><span class="o">=</span><span class="n">dtype_backend</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1023</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1024</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1026</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/parsers/readers.py:620,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
+<span class="g g-Whitespace">    </span><span class="mi">617</span> <span class="n">_validate_names</span><span class="p">(</span><span class="n">kwds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">619</span> <span class="c1"># Create the parser.</span>
+<span class="ne">--&gt; </span><span class="mi">620</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">TextFileReader</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">622</span> <span class="k">if</span> <span class="n">chunksize</span> <span class="ow">or</span> <span class="n">iterator</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">623</span>     <span class="k">return</span> <span class="n">parser</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1620,</span> in <span class="ni">TextFileReader.__init__</span><span class="nt">(self, f, engine, **kwds)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1617</span>     <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwds</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1619</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="p">:</span> <span class="n">IOHandles</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="ne">-&gt; </span><span class="mi">1620</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_engine</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/parsers/readers.py:1880,</span> in <span class="ni">TextFileReader._make_engine</span><span class="nt">(self, f, engine)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1878</span>     <span class="k">if</span> <span class="s2">&quot;b&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mode</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1879</span>         <span class="n">mode</span> <span class="o">+=</span> <span class="s2">&quot;b&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1880</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="o">=</span> <span class="n">get_handle</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1881</span>     <span class="n">f</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1882</span>     <span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1883</span>     <span class="n">encoding</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1884</span>     <span class="n">compression</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;compression&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1885</span>     <span class="n">memory_map</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;memory_map&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1886</span>     <span class="n">is_text</span><span class="o">=</span><span class="n">is_text</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1887</span>     <span class="n">errors</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding_errors&quot;</span><span class="p">,</span> <span class="s2">&quot;strict&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1888</span>     <span class="n">storage_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;storage_options&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1889</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1890</span> <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="g g-Whitespace">   </span><span class="mi">1891</span> <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="o">.</span><span class="n">handle</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/common.py:728,</span> in <span class="ni">get_handle</span><span class="nt">(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)</span>
+<span class="g g-Whitespace">    </span><span class="mi">725</span>     <span class="n">codecs</span><span class="o">.</span><span class="n">lookup_error</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">727</span> <span class="c1"># open URLs</span>
+<span class="ne">--&gt; </span><span class="mi">728</span> <span class="n">ioargs</span> <span class="o">=</span> <span class="n">_get_filepath_or_buffer</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">729</span>     <span class="n">path_or_buf</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">730</span>     <span class="n">encoding</span><span class="o">=</span><span class="n">encoding</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">731</span>     <span class="n">compression</span><span class="o">=</span><span class="n">compression</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">732</span>     <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">733</span>     <span class="n">storage_options</span><span class="o">=</span><span class="n">storage_options</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">734</span> <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">736</span> <span class="n">handle</span> <span class="o">=</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">filepath_or_buffer</span>
+<span class="g g-Whitespace">    </span><span class="mi">737</span> <span class="n">handles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">BaseBuffer</span><span class="p">]</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/common.py:384,</span> in <span class="ni">_get_filepath_or_buffer</span><span class="nt">(filepath_or_buffer, encoding, compression, mode, storage_options)</span>
+<span class="g g-Whitespace">    </span><span class="mi">382</span> <span class="c1"># assuming storage_options is to be interpreted as headers</span>
+<span class="g g-Whitespace">    </span><span class="mi">383</span> <span class="n">req_info</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">storage_options</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">384</span> <span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">req_info</span><span class="p">)</span> <span class="k">as</span> <span class="n">req</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">385</span>     <span class="n">content_encoding</span> <span class="o">=</span> <span class="n">req</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Content-Encoding&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">386</span>     <span class="k">if</span> <span class="n">content_encoding</span> <span class="o">==</span> <span class="s2">&quot;gzip&quot;</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">387</span>         <span class="c1"># Override compression based on Content-Encoding header</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/site-packages/pandas/io/common.py:289,</span> in <span class="ni">urlopen</span><span class="nt">(*args, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">283</span><span class="w"> </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="g g-Whitespace">    </span><span class="mi">284</span><span class="sd"> Lazy-import wrapper for stdlib urlopen, as that imports a big chunk of</span>
+<span class="g g-Whitespace">    </span><span class="mi">285</span><span class="sd"> the stdlib.</span>
+<span class="g g-Whitespace">    </span><span class="mi">286</span><span class="sd"> &quot;&quot;&quot;</span>
+<span class="g g-Whitespace">    </span><span class="mi">287</span> <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="ne">--&gt; </span><span class="mi">289</span> <span class="k">return</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:216,</span> in <span class="ni">urlopen</span><span class="nt">(url, data, timeout, cafile, capath, cadefault, context)</span>
+<span class="g g-Whitespace">    </span><span class="mi">214</span> <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">215</span>     <span class="n">opener</span> <span class="o">=</span> <span class="n">_opener</span>
+<span class="ne">--&gt; </span><span class="mi">216</span> <span class="k">return</span> <span class="n">opener</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">timeout</span><span class="p">)</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:525,</span> in <span class="ni">OpenerDirector.open</span><span class="nt">(self, fullurl, data, timeout)</span>
+<span class="g g-Whitespace">    </span><span class="mi">523</span> <span class="k">for</span> <span class="n">processor</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">process_response</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">protocol</span><span class="p">,</span> <span class="p">[]):</span>
+<span class="g g-Whitespace">    </span><span class="mi">524</span>     <span class="n">meth</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">processor</span><span class="p">,</span> <span class="n">meth_name</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">525</span>     <span class="n">response</span> <span class="o">=</span> <span class="n">meth</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">527</span> <span class="k">return</span> <span class="n">response</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:634,</span> in <span class="ni">HTTPErrorProcessor.http_response</span><span class="nt">(self, request, response)</span>
+<span class="g g-Whitespace">    </span><span class="mi">631</span> <span class="c1"># According to RFC 2616, &quot;2xx&quot; code indicates that the client&#39;s</span>
+<span class="g g-Whitespace">    </span><span class="mi">632</span> <span class="c1"># request was successfully received, understood, and accepted.</span>
+<span class="g g-Whitespace">    </span><span class="mi">633</span> <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">200</span> <span class="o">&lt;=</span> <span class="n">code</span> <span class="o">&lt;</span> <span class="mi">300</span><span class="p">):</span>
+<span class="ne">--&gt; </span><span class="mi">634</span>     <span class="n">response</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">635</span>         <span class="s1">&#39;http&#39;</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">response</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">hdrs</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">637</span> <span class="k">return</span> <span class="n">response</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:563,</span> in <span class="ni">OpenerDirector.error</span><span class="nt">(self, proto, *args)</span>
+<span class="g g-Whitespace">    </span><span class="mi">561</span> <span class="k">if</span> <span class="n">http_err</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">562</span>     <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="nb">dict</span><span class="p">,</span> <span class="s1">&#39;default&#39;</span><span class="p">,</span> <span class="s1">&#39;http_error_default&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">orig_args</span>
+<span class="ne">--&gt; </span><span class="mi">563</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_call_chain</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:496,</span> in <span class="ni">OpenerDirector._call_chain</span><span class="nt">(self, chain, kind, meth_name, *args)</span>
+<span class="g g-Whitespace">    </span><span class="mi">494</span> <span class="k">for</span> <span class="n">handler</span> <span class="ow">in</span> <span class="n">handlers</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">495</span>     <span class="n">func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">handler</span><span class="p">,</span> <span class="n">meth_name</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">496</span>     <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">497</span>     <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">498</span>         <span class="k">return</span> <span class="n">result</span>
+
+<span class="nn">File ~/miniconda3/envs/datachem/lib/python3.10/urllib/request.py:643,</span> in <span class="ni">HTTPDefaultErrorHandler.http_error_default</span><span class="nt">(self, req, fp, code, msg, hdrs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">642</span> <span class="k">def</span><span class="w"> </span><span class="nf">http_error_default</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">hdrs</span><span class="p">):</span>
+<span class="ne">--&gt; </span><span class="mi">643</span>     <span class="k">raise</span> <span class="n">HTTPError</span><span class="p">(</span><span class="n">req</span><span class="o">.</span><span class="n">full_url</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">hdrs</span><span class="p">,</span> <span class="n">fp</span><span class="p">)</span>
+
+<span class="ne">HTTPError</span>: HTTP Error 503: PUGREST.ServerBusy
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice that the DataFrame output indicates it has 118 rows and 17 columns. There are a few ways to get information about rows and columns in our DataFrame(named <code class="docutils literal notranslate"><span class="pre">df</span></code>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>  
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>  
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(118, 17)
+118
+118
+17
+17
+</pre></div>
+</div>
+</div>
+</div>
+<div class="alert alert-block alert-warning">
+<strong>Check your understanding</strong>
+<p>Write comments next to each line in the code above to indicate what the code is doing.</p>
+<p>Run the next four code cells to explore the columns property and head, tail and info methods of a DataFrame.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="c1"># display the columns of the DataFrame to understand its structure</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Index([&#39;AtomicNumber&#39;, &#39;Symbol&#39;, &#39;Name&#39;, &#39;AtomicMass&#39;, &#39;CPKHexColor&#39;,
+       &#39;ElectronConfiguration&#39;, &#39;Electronegativity&#39;, &#39;AtomicRadius&#39;,
+       &#39;IonizationEnergy&#39;, &#39;ElectronAffinity&#39;, &#39;OxidationStates&#39;,
+       &#39;StandardState&#39;, &#39;MeltingPoint&#39;, &#39;BoilingPoint&#39;, &#39;Density&#39;,
+       &#39;GroupBlock&#39;, &#39;YearDiscovered&#39;],
+      dtype=&#39;object&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># display the first 3 rows of the DataFrame to get a glimpse of the data</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>CPKHexColor</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>H</td>
+      <td>Hydrogen</td>
+      <td>1.0080</td>
+      <td>FFFFFF</td>
+      <td>1s1</td>
+      <td>2.20</td>
+      <td>120.0</td>
+      <td>13.598</td>
+      <td>0.754</td>
+      <td>+1, -1</td>
+      <td>Gas</td>
+      <td>13.81</td>
+      <td>20.28</td>
+      <td>0.000090</td>
+      <td>Nonmetal</td>
+      <td>1766</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>He</td>
+      <td>Helium</td>
+      <td>4.0026</td>
+      <td>D9FFFF</td>
+      <td>1s2</td>
+      <td>NaN</td>
+      <td>140.0</td>
+      <td>24.587</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>0.95</td>
+      <td>4.22</td>
+      <td>0.000179</td>
+      <td>Noble gas</td>
+      <td>1868</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Li</td>
+      <td>Lithium</td>
+      <td>7.0000</td>
+      <td>CC80FF</td>
+      <td>[He]2s1</td>
+      <td>0.98</td>
+      <td>182.0</td>
+      <td>5.392</td>
+      <td>0.618</td>
+      <td>+1</td>
+      <td>Solid</td>
+      <td>453.65</td>
+      <td>1615.00</td>
+      <td>0.534000</td>
+      <td>Alkali metal</td>
+      <td>1817</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># display the last 5 rows of the DataFrame to see the end of the data</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>CPKHexColor</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>113</th>
+      <td>114</td>
+      <td>Fl</td>
+      <td>Flerovium</td>
+      <td>290.192</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p2 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6, 4,2, 1, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>1998</td>
+    </tr>
+    <tr>
+      <th>114</th>
+      <td>115</td>
+      <td>Mc</td>
+      <td>Moscovium</td>
+      <td>290.196</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p3 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3, 1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2003</td>
+    </tr>
+    <tr>
+      <th>115</th>
+      <td>116</td>
+      <td>Lv</td>
+      <td>Livermorium</td>
+      <td>293.205</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p4 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+4, +2, -2</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>117</td>
+      <td>Ts</td>
+      <td>Tennessine</td>
+      <td>294.211</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p5 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+5, +3, +1, -1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Halogen</td>
+      <td>2010</td>
+    </tr>
+    <tr>
+      <th>117</th>
+      <td>118</td>
+      <td>Og</td>
+      <td>Oganesson</td>
+      <td>295.216</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p6 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+6, +4, +2, +1, 0, -1</td>
+      <td>Expected to be a Gas</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Noble gas</td>
+      <td>2006</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span> <span class="c1"># display information about the DataFrame, such as the number of entries, column names, and data types</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 118 entries, 0 to 117
+Data columns (total 17 columns):
+ #   Column                 Non-Null Count  Dtype  
+---  ------                 --------------  -----  
+ 0   AtomicNumber           118 non-null    int64  
+ 1   Symbol                 118 non-null    object 
+ 2   Name                   118 non-null    object 
+ 3   AtomicMass             118 non-null    float64
+ 4   CPKHexColor            108 non-null    object 
+ 5   ElectronConfiguration  118 non-null    object 
+ 6   Electronegativity      95 non-null     float64
+ 7   AtomicRadius           99 non-null     float64
+ 8   IonizationEnergy       102 non-null    float64
+ 9   ElectronAffinity       57 non-null     float64
+ 10  OxidationStates        117 non-null    object 
+ 11  StandardState          118 non-null    object 
+ 12  MeltingPoint           103 non-null    float64
+ 13  BoilingPoint           93 non-null     float64
+ 14  Density                96 non-null     float64
+ 15  GroupBlock             118 non-null    object 
+ 16  YearDiscovered         118 non-null    object 
+dtypes: float64(8), int64(1), object(8)
+memory usage: 15.8+ KB
+</pre></div>
+</div>
+</div>
+</div>
+<div class="alert alert-block alert-warning">
+<strong>Check your understanding</strong>
+<ul class="simple">
+<li><p>When displaying a DataFrame, what is the default display?</p></li>
+<li><p>If you only want to see the first 4 lines of the DataFrame, what command would you type?</p></li>
+<li><p>If you want to see the last line only of the DataFrame, what command would you type?</p></li>
+<li><p>Why is hydrogen, atomic number 1, listed as row 0?</p></li>
+<li><p>Why might some of the data be null for these elements?</p></li>
+</ul>
+<section id="accessing-subsets-of-data-in-the-dataframe">
+<h2>Accessing Subsets of Data in the DataFrame<a class="headerlink" href="#accessing-subsets-of-data-in-the-dataframe" title="Link to this heading">#</a></h2>
+<p>Now that our data is in a DataFrame, we can access a subset of the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># display the row with index 17 to see the details of the element at that index</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">17</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AtomicNumber                      18
+Symbol                            Ar
+Name                           Argon
+AtomicMass                      39.9
+CPKHexColor                   80D1E3
+ElectronConfiguration    [Ne]3s2 3p6
+Electronegativity                NaN
+AtomicRadius                   188.0
+IonizationEnergy               15.76
+ElectronAffinity                 NaN
+OxidationStates                    0
+StandardState                    Gas
+MeltingPoint                    83.8
+BoilingPoint                    87.3
+Density                     0.001784
+GroupBlock                 Noble gas
+YearDiscovered                  1894
+Name: 17, dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will show the symbol of the element at index 17</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">17</span><span class="p">,</span> <span class="s2">&quot;Symbol&quot;</span><span class="p">]</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;Ar&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># this code cell will display the name and Atomic Radius of the element at index 17</span>
+<span class="c1"># it uses the `loc` method to access specific rows and columns in the DataFrame</span>
+<span class="c1"># this require the name of the columns to be specified as a list</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">17</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;AtomicRadius&quot;</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Name            Argon
+AtomicRadius    188.0
+Name: 17, dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display the name and atomic radius of the element at index 17 using column indexing</span>
+<span class="c1"># it uses the `iloc` method to access specific rows and columns by their integer index</span>
+<span class="c1"># you do not need to specify the column names, just their integer positions</span>
+<span class="c1"># This can be useful when you know the position of the columns but not their names or the names are long.</span>
+<span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">17</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AtomicNumber       18
+AtomicRadius    188.0
+Name: 17, dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<p>Sometimes we want to have a subset of the data. This is achieved by identifying which columns we want.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[[</span><span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;GroupBlock&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># display the first 3 rows of the &quot;Name&quot; and &quot;GroupBlock&quot; columns    </span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Name</th>
+      <th>GroupBlock</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Hydrogen</td>
+      <td>Nonmetal</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Helium</td>
+      <td>Noble gas</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Lithium</td>
+      <td>Alkali metal</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>We can also filter the data when we only want a subset of the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;AtomicNumber&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">10.0</span> <span class="p">]</span><span class="c1"># display the rows where the &quot;AtomicNumber&quot; is less than 10.0</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>CPKHexColor</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>H</td>
+      <td>Hydrogen</td>
+      <td>1.008000</td>
+      <td>FFFFFF</td>
+      <td>1s1</td>
+      <td>2.20</td>
+      <td>120.0</td>
+      <td>13.598</td>
+      <td>0.754</td>
+      <td>+1, -1</td>
+      <td>Gas</td>
+      <td>13.81</td>
+      <td>20.28</td>
+      <td>0.000090</td>
+      <td>Nonmetal</td>
+      <td>1766</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>He</td>
+      <td>Helium</td>
+      <td>4.002600</td>
+      <td>D9FFFF</td>
+      <td>1s2</td>
+      <td>NaN</td>
+      <td>140.0</td>
+      <td>24.587</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>0.95</td>
+      <td>4.22</td>
+      <td>0.000179</td>
+      <td>Noble gas</td>
+      <td>1868</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Li</td>
+      <td>Lithium</td>
+      <td>7.000000</td>
+      <td>CC80FF</td>
+      <td>[He]2s1</td>
+      <td>0.98</td>
+      <td>182.0</td>
+      <td>5.392</td>
+      <td>0.618</td>
+      <td>+1</td>
+      <td>Solid</td>
+      <td>453.65</td>
+      <td>1615.00</td>
+      <td>0.534000</td>
+      <td>Alkali metal</td>
+      <td>1817</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>Be</td>
+      <td>Beryllium</td>
+      <td>9.012183</td>
+      <td>C2FF00</td>
+      <td>[He]2s2</td>
+      <td>1.57</td>
+      <td>153.0</td>
+      <td>9.323</td>
+      <td>NaN</td>
+      <td>+2</td>
+      <td>Solid</td>
+      <td>1560.00</td>
+      <td>2744.00</td>
+      <td>1.850000</td>
+      <td>Alkaline earth metal</td>
+      <td>1798</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>B</td>
+      <td>Boron</td>
+      <td>10.810000</td>
+      <td>FFB5B5</td>
+      <td>[He]2s2 2p1</td>
+      <td>2.04</td>
+      <td>192.0</td>
+      <td>8.298</td>
+      <td>0.277</td>
+      <td>+3</td>
+      <td>Solid</td>
+      <td>2348.00</td>
+      <td>4273.00</td>
+      <td>2.370000</td>
+      <td>Metalloid</td>
+      <td>1808</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>6</td>
+      <td>C</td>
+      <td>Carbon</td>
+      <td>12.011000</td>
+      <td>909090</td>
+      <td>[He]2s2 2p2</td>
+      <td>2.55</td>
+      <td>170.0</td>
+      <td>11.260</td>
+      <td>1.263</td>
+      <td>+4, +2, -4</td>
+      <td>Solid</td>
+      <td>3823.00</td>
+      <td>4098.00</td>
+      <td>2.267000</td>
+      <td>Nonmetal</td>
+      <td>Ancient</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>7</td>
+      <td>N</td>
+      <td>Nitrogen</td>
+      <td>14.007000</td>
+      <td>3050F8</td>
+      <td>[He] 2s2 2p3</td>
+      <td>3.04</td>
+      <td>155.0</td>
+      <td>14.534</td>
+      <td>NaN</td>
+      <td>+5, +4, +3, +2, +1, -1, -2, -3</td>
+      <td>Gas</td>
+      <td>63.15</td>
+      <td>77.36</td>
+      <td>0.001251</td>
+      <td>Nonmetal</td>
+      <td>1772</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>8</td>
+      <td>O</td>
+      <td>Oxygen</td>
+      <td>15.999000</td>
+      <td>FF0D0D</td>
+      <td>[He]2s2 2p4</td>
+      <td>3.44</td>
+      <td>152.0</td>
+      <td>13.618</td>
+      <td>1.461</td>
+      <td>-2</td>
+      <td>Gas</td>
+      <td>54.36</td>
+      <td>90.20</td>
+      <td>0.001429</td>
+      <td>Nonmetal</td>
+      <td>1774</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>9</td>
+      <td>F</td>
+      <td>Fluorine</td>
+      <td>18.998403</td>
+      <td>90E050</td>
+      <td>[He]2s2 2p5</td>
+      <td>3.98</td>
+      <td>135.0</td>
+      <td>17.423</td>
+      <td>3.339</td>
+      <td>-1</td>
+      <td>Gas</td>
+      <td>53.53</td>
+      <td>85.03</td>
+      <td>0.001696</td>
+      <td>Halogen</td>
+      <td>1670</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># display rows where AtomicNumber is greater than 10 and less than 20</span>
+<span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;AtomicNumber&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;AtomicNumber&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">20</span><span class="p">)]</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>CPKHexColor</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>10</th>
+      <td>11</td>
+      <td>Na</td>
+      <td>Sodium</td>
+      <td>22.989769</td>
+      <td>AB5CF2</td>
+      <td>[Ne]3s1</td>
+      <td>0.93</td>
+      <td>227.0</td>
+      <td>5.139</td>
+      <td>0.548</td>
+      <td>+1</td>
+      <td>Solid</td>
+      <td>370.950</td>
+      <td>1156.00</td>
+      <td>0.970000</td>
+      <td>Alkali metal</td>
+      <td>1807</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>12</td>
+      <td>Mg</td>
+      <td>Magnesium</td>
+      <td>24.305000</td>
+      <td>8AFF00</td>
+      <td>[Ne]3s2</td>
+      <td>1.31</td>
+      <td>173.0</td>
+      <td>7.646</td>
+      <td>NaN</td>
+      <td>+2</td>
+      <td>Solid</td>
+      <td>923.000</td>
+      <td>1363.00</td>
+      <td>1.740000</td>
+      <td>Alkaline earth metal</td>
+      <td>1808</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>13</td>
+      <td>Al</td>
+      <td>Aluminum</td>
+      <td>26.981538</td>
+      <td>BFA6A6</td>
+      <td>[Ne]3s2 3p1</td>
+      <td>1.61</td>
+      <td>184.0</td>
+      <td>5.986</td>
+      <td>0.441</td>
+      <td>+3</td>
+      <td>Solid</td>
+      <td>933.437</td>
+      <td>2792.00</td>
+      <td>2.700000</td>
+      <td>Post-transition metal</td>
+      <td>Ancient</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>14</td>
+      <td>Si</td>
+      <td>Silicon</td>
+      <td>28.085000</td>
+      <td>F0C8A0</td>
+      <td>[Ne]3s2 3p2</td>
+      <td>1.90</td>
+      <td>210.0</td>
+      <td>8.152</td>
+      <td>1.385</td>
+      <td>+4, +2, -4</td>
+      <td>Solid</td>
+      <td>1687.000</td>
+      <td>3538.00</td>
+      <td>2.329600</td>
+      <td>Metalloid</td>
+      <td>1854</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>15</td>
+      <td>P</td>
+      <td>Phosphorus</td>
+      <td>30.973762</td>
+      <td>FF8000</td>
+      <td>[Ne]3s2 3p3</td>
+      <td>2.19</td>
+      <td>180.0</td>
+      <td>10.487</td>
+      <td>0.746</td>
+      <td>+5, +3, -3</td>
+      <td>Solid</td>
+      <td>317.300</td>
+      <td>553.65</td>
+      <td>1.820000</td>
+      <td>Nonmetal</td>
+      <td>1669</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>16</td>
+      <td>S</td>
+      <td>Sulfur</td>
+      <td>32.070000</td>
+      <td>FFFF30</td>
+      <td>[Ne]3s2 3p4</td>
+      <td>2.58</td>
+      <td>180.0</td>
+      <td>10.360</td>
+      <td>2.077</td>
+      <td>+6, +4, -2</td>
+      <td>Solid</td>
+      <td>388.360</td>
+      <td>717.75</td>
+      <td>2.067000</td>
+      <td>Nonmetal</td>
+      <td>Ancient</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>17</td>
+      <td>Cl</td>
+      <td>Chlorine</td>
+      <td>35.450000</td>
+      <td>1FF01F</td>
+      <td>[Ne]3s2 3p5</td>
+      <td>3.16</td>
+      <td>175.0</td>
+      <td>12.968</td>
+      <td>3.617</td>
+      <td>+7, +5, +1, -1</td>
+      <td>Gas</td>
+      <td>171.650</td>
+      <td>239.11</td>
+      <td>0.003214</td>
+      <td>Halogen</td>
+      <td>1774</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>18</td>
+      <td>Ar</td>
+      <td>Argon</td>
+      <td>39.900000</td>
+      <td>80D1E3</td>
+      <td>[Ne]3s2 3p6</td>
+      <td>NaN</td>
+      <td>188.0</td>
+      <td>15.760</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>83.800</td>
+      <td>87.30</td>
+      <td>0.001784</td>
+      <td>Noble gas</td>
+      <td>1894</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>19</td>
+      <td>K</td>
+      <td>Potassium</td>
+      <td>39.098300</td>
+      <td>8F40D4</td>
+      <td>[Ar]4s1</td>
+      <td>0.82</td>
+      <td>275.0</td>
+      <td>4.341</td>
+      <td>0.501</td>
+      <td>+1</td>
+      <td>Solid</td>
+      <td>336.530</td>
+      <td>1032.00</td>
+      <td>0.890000</td>
+      <td>Alkali metal</td>
+      <td>1807</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Notice in the series called GroupBlock has repeating values. If we want to display how many different values are in that column, we can identify how many are <code class="docutils literal notranslate"><span class="pre">.unique</span></code>, and then show how many elements in the DataFrame are classified as Noble gasses using different methods.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># display the unique values in the &quot;GroupBlock&quot; column</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unique values in &#39;GroupBlock&#39;:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">GroupBlock</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span> 
+<span class="nb">print</span><span class="p">()</span>
+<span class="c1"># display the total count of unique values in the &quot;GroupBlock&quot; column</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total unique values in &#39;GroupBlock&#39;:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span> <span class="c1"># nunique(): Returns the count of unique values.</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span> <span class="c1"># len(): Returns the count of unique values in the Series.</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="c1"># display the total count of rows where the &quot;GroupBlock&quot; is &quot;Noble Gas&quot; using the `shape` attribute</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total count of rows where &#39;GroupBlock&#39; is &#39;Noble gas&#39;:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Noble gas&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="c1"># display the total count of rows where the &quot;GroupBlock&quot; is &quot;Noble Gas&quot; using the length function</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Noble gas&quot;</span><span class="p">]))</span>
+<span class="c1"># display the total count of rows where the &quot;GroupBlock&quot; is &quot;Noble Gas&quot; using the .sum()` method</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">&quot;Noble gas&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1">#create a list of elements that are Noble Gases</span>
+<span class="n">noble_gases</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Noble gas&quot;</span><span class="p">][</span><span class="s2">&quot;Name&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="c1"># display the list of Noble Gases</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The noble gases are:&quot;</span><span class="p">,</span> <span class="n">noble_gases</span><span class="p">)</span>
+<span class="c1"># display the DataFrame filtered to show only rows where the &quot;GroupBlock&quot; is &quot;Noble gas&quot;</span>
+<span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;GroupBlock&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">&quot;Noble gas&quot;</span><span class="p">))]</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Unique values in &#39;GroupBlock&#39;:
+[&#39;Nonmetal&#39; &#39;Noble gas&#39; &#39;Alkali metal&#39; &#39;Alkaline earth metal&#39; &#39;Metalloid&#39;
+ &#39;Halogen&#39; &#39;Post-transition metal&#39; &#39;Transition metal&#39; &#39;Lanthanide&#39;
+ &#39;Actinide&#39;]
+
+Total unique values in &#39;GroupBlock&#39;:
+10
+10
+
+Total count of rows where &#39;GroupBlock&#39; is &#39;Noble gas&#39;:
+7
+7
+7
+
+The noble gases are: [&#39;Helium&#39;, &#39;Neon&#39;, &#39;Argon&#39;, &#39;Krypton&#39;, &#39;Xenon&#39;, &#39;Radon&#39;, &#39;Oganesson&#39;]
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>CPKHexColor</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>He</td>
+      <td>Helium</td>
+      <td>4.00260</td>
+      <td>D9FFFF</td>
+      <td>1s2</td>
+      <td>NaN</td>
+      <td>140.0</td>
+      <td>24.587</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>0.95</td>
+      <td>4.22</td>
+      <td>0.000179</td>
+      <td>Noble gas</td>
+      <td>1868</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>10</td>
+      <td>Ne</td>
+      <td>Neon</td>
+      <td>20.18000</td>
+      <td>B3E3F5</td>
+      <td>[He]2s2 2p6</td>
+      <td>NaN</td>
+      <td>154.0</td>
+      <td>21.565</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>24.56</td>
+      <td>27.07</td>
+      <td>0.000900</td>
+      <td>Noble gas</td>
+      <td>1898</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>18</td>
+      <td>Ar</td>
+      <td>Argon</td>
+      <td>39.90000</td>
+      <td>80D1E3</td>
+      <td>[Ne]3s2 3p6</td>
+      <td>NaN</td>
+      <td>188.0</td>
+      <td>15.760</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>83.80</td>
+      <td>87.30</td>
+      <td>0.001784</td>
+      <td>Noble gas</td>
+      <td>1894</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>36</td>
+      <td>Kr</td>
+      <td>Krypton</td>
+      <td>83.80000</td>
+      <td>5CB8D1</td>
+      <td>[Ar]4s2 3d10 4p6</td>
+      <td>3.0</td>
+      <td>202.0</td>
+      <td>14.000</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>115.79</td>
+      <td>119.93</td>
+      <td>0.003733</td>
+      <td>Noble gas</td>
+      <td>1898</td>
+    </tr>
+    <tr>
+      <th>53</th>
+      <td>54</td>
+      <td>Xe</td>
+      <td>Xenon</td>
+      <td>131.29000</td>
+      <td>429EB0</td>
+      <td>[Kr]5s2 4d10 5p6</td>
+      <td>2.6</td>
+      <td>216.0</td>
+      <td>12.130</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>161.36</td>
+      <td>165.03</td>
+      <td>0.005887</td>
+      <td>Noble gas</td>
+      <td>1898</td>
+    </tr>
+    <tr>
+      <th>85</th>
+      <td>86</td>
+      <td>Rn</td>
+      <td>Radon</td>
+      <td>222.01758</td>
+      <td>428296</td>
+      <td>[Xe]6s2 4f14 5d10 6p6</td>
+      <td>NaN</td>
+      <td>220.0</td>
+      <td>10.745</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>202.00</td>
+      <td>211.45</td>
+      <td>0.009730</td>
+      <td>Noble gas</td>
+      <td>1900</td>
+    </tr>
+    <tr>
+      <th>117</th>
+      <td>118</td>
+      <td>Og</td>
+      <td>Oganesson</td>
+      <td>295.21600</td>
+      <td>NaN</td>
+      <td>[Rn]7s2 7p6 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+6, +4, +2, +1, 0, -1</td>
+      <td>Expected to be a Gas</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Noble gas</td>
+      <td>2006</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Sometimes we find that there is data in columns that may be irrelevant to your data analysis. This column can be removed using the <code class="docutils literal notranslate"><span class="pre">.drop()</span></code> method. Looking at the data in the DataFrame above, we probably don’t need CPKHexColor column. Let’s remove that data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;CPKHexColor&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># drop the &#39;CPKHexColor&#39; column from the DataFrame</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>H</td>
+      <td>Hydrogen</td>
+      <td>1.008</td>
+      <td>1s1</td>
+      <td>2.2</td>
+      <td>120.0</td>
+      <td>13.598</td>
+      <td>0.754</td>
+      <td>+1, -1</td>
+      <td>Gas</td>
+      <td>13.81</td>
+      <td>20.28</td>
+      <td>0.00009</td>
+      <td>Nonmetal</td>
+      <td>1766</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="sorting-data">
+<h2>Sorting Data<a class="headerlink" href="#sorting-data" title="Link to this heading">#</a></h2>
+<p>Pandas provides the <code class="docutils literal notranslate"><span class="pre">sort_values</span></code> method to sort data in your series. The default is to sort by ascending value in a column. We can use a keyword argument in the <code class="docutils literal notranslate"><span class="pre">sort_values</span></code> method to set optional parameters. In this case using <code><i>ascending</i>=False</code> sorts in desending order and <code><i>ascending</i>=True</code> sorts in ascending order.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># sort the DataFrame by &quot;AtomicNumber&quot; in descending order (acending=True will sort in ascending order)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;AtomicNumber&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>117</th>
+      <td>118</td>
+      <td>Og</td>
+      <td>Oganesson</td>
+      <td>295.216000</td>
+      <td>[Rn]7s2 7p6 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+6, +4, +2, +1, 0, -1</td>
+      <td>Expected to be a Gas</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Noble gas</td>
+      <td>2006</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>117</td>
+      <td>Ts</td>
+      <td>Tennessine</td>
+      <td>294.211000</td>
+      <td>[Rn]7s2 7p5 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+5, +3, +1, -1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Halogen</td>
+      <td>2010</td>
+    </tr>
+    <tr>
+      <th>115</th>
+      <td>116</td>
+      <td>Lv</td>
+      <td>Livermorium</td>
+      <td>293.205000</td>
+      <td>[Rn]7s2 7p4 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+4, +2, -2</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <th>114</th>
+      <td>115</td>
+      <td>Mc</td>
+      <td>Moscovium</td>
+      <td>290.196000</td>
+      <td>[Rn]7s2 7p3 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3, 1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2003</td>
+    </tr>
+    <tr>
+      <th>113</th>
+      <td>114</td>
+      <td>Fl</td>
+      <td>Flerovium</td>
+      <td>290.192000</td>
+      <td>[Rn]7s2 7p2 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6, 4,2, 1, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>1998</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>B</td>
+      <td>Boron</td>
+      <td>10.810000</td>
+      <td>[He]2s2 2p1</td>
+      <td>2.04</td>
+      <td>192.0</td>
+      <td>8.298</td>
+      <td>0.277</td>
+      <td>+3</td>
+      <td>Solid</td>
+      <td>2348.00</td>
+      <td>4273.00</td>
+      <td>2.370000</td>
+      <td>Metalloid</td>
+      <td>1808</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>Be</td>
+      <td>Beryllium</td>
+      <td>9.012183</td>
+      <td>[He]2s2</td>
+      <td>1.57</td>
+      <td>153.0</td>
+      <td>9.323</td>
+      <td>NaN</td>
+      <td>+2</td>
+      <td>Solid</td>
+      <td>1560.00</td>
+      <td>2744.00</td>
+      <td>1.850000</td>
+      <td>Alkaline earth metal</td>
+      <td>1798</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>Li</td>
+      <td>Lithium</td>
+      <td>7.000000</td>
+      <td>[He]2s1</td>
+      <td>0.98</td>
+      <td>182.0</td>
+      <td>5.392</td>
+      <td>0.618</td>
+      <td>+1</td>
+      <td>Solid</td>
+      <td>453.65</td>
+      <td>1615.00</td>
+      <td>0.534000</td>
+      <td>Alkali metal</td>
+      <td>1817</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>He</td>
+      <td>Helium</td>
+      <td>4.002600</td>
+      <td>1s2</td>
+      <td>NaN</td>
+      <td>140.0</td>
+      <td>24.587</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>0.95</td>
+      <td>4.22</td>
+      <td>0.000179</td>
+      <td>Noble gas</td>
+      <td>1868</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>H</td>
+      <td>Hydrogen</td>
+      <td>1.008000</td>
+      <td>1s1</td>
+      <td>2.20</td>
+      <td>120.0</td>
+      <td>13.598</td>
+      <td>0.754</td>
+      <td>+1, -1</td>
+      <td>Gas</td>
+      <td>13.81</td>
+      <td>20.28</td>
+      <td>0.000090</td>
+      <td>Nonmetal</td>
+      <td>1766</td>
+    </tr>
+  </tbody>
+</table>
+<p>118 rows × 16 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;AtomicRadius&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>H</td>
+      <td>Hydrogen</td>
+      <td>1.008000</td>
+      <td>1s1</td>
+      <td>2.20</td>
+      <td>120.0</td>
+      <td>13.598</td>
+      <td>0.754</td>
+      <td>+1, -1</td>
+      <td>Gas</td>
+      <td>13.81</td>
+      <td>20.28</td>
+      <td>0.000090</td>
+      <td>Nonmetal</td>
+      <td>1766</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>9</td>
+      <td>F</td>
+      <td>Fluorine</td>
+      <td>18.998403</td>
+      <td>[He]2s2 2p5</td>
+      <td>3.98</td>
+      <td>135.0</td>
+      <td>17.423</td>
+      <td>3.339</td>
+      <td>-1</td>
+      <td>Gas</td>
+      <td>53.53</td>
+      <td>85.03</td>
+      <td>0.001696</td>
+      <td>Halogen</td>
+      <td>1670</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>30</td>
+      <td>Zn</td>
+      <td>Zinc</td>
+      <td>65.400000</td>
+      <td>[Ar]4s2 3d10</td>
+      <td>1.65</td>
+      <td>139.0</td>
+      <td>9.394</td>
+      <td>NaN</td>
+      <td>+2</td>
+      <td>Solid</td>
+      <td>692.68</td>
+      <td>1180.00</td>
+      <td>7.134000</td>
+      <td>Transition metal</td>
+      <td>1746</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>He</td>
+      <td>Helium</td>
+      <td>4.002600</td>
+      <td>1s2</td>
+      <td>NaN</td>
+      <td>140.0</td>
+      <td>24.587</td>
+      <td>NaN</td>
+      <td>0</td>
+      <td>Gas</td>
+      <td>0.95</td>
+      <td>4.22</td>
+      <td>0.000179</td>
+      <td>Noble gas</td>
+      <td>1868</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>29</td>
+      <td>Cu</td>
+      <td>Copper</td>
+      <td>63.550000</td>
+      <td>[Ar]4s1 3d10</td>
+      <td>1.90</td>
+      <td>140.0</td>
+      <td>7.726</td>
+      <td>1.228</td>
+      <td>+2, +1</td>
+      <td>Solid</td>
+      <td>1357.77</td>
+      <td>2835.00</td>
+      <td>8.933000</td>
+      <td>Transition metal</td>
+      <td>Ancient</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>113</th>
+      <td>114</td>
+      <td>Fl</td>
+      <td>Flerovium</td>
+      <td>290.192000</td>
+      <td>[Rn]7s2 7p2 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6, 4,2, 1, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>1998</td>
+    </tr>
+    <tr>
+      <th>114</th>
+      <td>115</td>
+      <td>Mc</td>
+      <td>Moscovium</td>
+      <td>290.196000</td>
+      <td>[Rn]7s2 7p3 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3, 1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2003</td>
+    </tr>
+    <tr>
+      <th>115</th>
+      <td>116</td>
+      <td>Lv</td>
+      <td>Livermorium</td>
+      <td>293.205000</td>
+      <td>[Rn]7s2 7p4 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+4, +2, -2</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>117</td>
+      <td>Ts</td>
+      <td>Tennessine</td>
+      <td>294.211000</td>
+      <td>[Rn]7s2 7p5 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+5, +3, +1, -1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Halogen</td>
+      <td>2010</td>
+    </tr>
+    <tr>
+      <th>117</th>
+      <td>118</td>
+      <td>Og</td>
+      <td>Oganesson</td>
+      <td>295.216000</td>
+      <td>[Rn]7s2 7p6 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+6, +4, +2, +1, 0, -1</td>
+      <td>Expected to be a Gas</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Noble gas</td>
+      <td>2006</td>
+    </tr>
+  </tbody>
+</table>
+<p>118 rows × 16 columns</p>
+</div></div></div>
+</div>
+<p>Notice in the above DataFrame display that after sorting by Atomic Radius, the tail 5 entries have <code class="docutils literal notranslate"><span class="pre">NaN</span></code> displayed. This is Not a Number (NaN) and in pandas represents missing data.</p>
+<p>If you want to identify NaN values, you can use the <code class="docutils literal notranslate"><span class="pre">isna()</span></code> method. Identifying the NaN values then allows us to remove them from the DataFrame. This is accomplished through the <code class="docutils literal notranslate"><span class="pre">dropna()</span></code> method. It drops any rows that contain <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values. This looks for values that are <code class="docutils literal notranslate"><span class="pre">False</span></code> or <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">True</span></code>.</p>
+<p>Alternatively, you could identify only <code class="docutils literal notranslate"><span class="pre">True</span></code> values by using the <code class="docutils literal notranslate"><span class="pre">notna()</span></code> method.</p>
+<p>In the following code cells identify which Rows have NaN values for Atomic Radius and then we will create a new DataFrame that has only Atomic Number and Atomic Radii without with NaN values.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span> <span class="c1"># display the number of NaN values in each column</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> 
+<span class="nb">print</span><span class="p">()</span>
+<span class="c1"># display the number of NaN values in only the &quot;Atomic Radius&quot; column</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The number of rows where Atomic Radius is NaN is:&quot;</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">AtomicRadius</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AtomicNumber              0
+Symbol                    0
+Name                      0
+AtomicMass                0
+ElectronConfiguration     0
+Electronegativity        23
+AtomicRadius             19
+IonizationEnergy         16
+ElectronAffinity         61
+OxidationStates           1
+StandardState             0
+MeltingPoint             15
+BoilingPoint             25
+Density                  22
+GroupBlock                0
+YearDiscovered            0
+dtype: int64
+
+The number of rows where Atomic Radius is NaN is: 19
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>  <span class="c1"># display the number of non-NaN values in each column</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AtomicNumber             118
+Symbol                   118
+Name                     118
+AtomicMass               118
+ElectronConfiguration    118
+Electronegativity         95
+AtomicRadius              99
+IonizationEnergy         102
+ElectronAffinity          57
+OxidationStates          117
+StandardState            118
+MeltingPoint             103
+BoilingPoint              93
+Density                   96
+GroupBlock               118
+YearDiscovered           118
+dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Identify and print all rows where AtomicRadius is NaN</span>
+<span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;AtomicRadius&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>Symbol</th>
+      <th>Name</th>
+      <th>AtomicMass</th>
+      <th>ElectronConfiguration</th>
+      <th>Electronegativity</th>
+      <th>AtomicRadius</th>
+      <th>IonizationEnergy</th>
+      <th>ElectronAffinity</th>
+      <th>OxidationStates</th>
+      <th>StandardState</th>
+      <th>MeltingPoint</th>
+      <th>BoilingPoint</th>
+      <th>Density</th>
+      <th>GroupBlock</th>
+      <th>YearDiscovered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>99</th>
+      <td>100</td>
+      <td>Fm</td>
+      <td>Fermium</td>
+      <td>257.09511</td>
+      <td>[Rn] 5f12 7s2</td>
+      <td>1.3</td>
+      <td>NaN</td>
+      <td>6.50</td>
+      <td>NaN</td>
+      <td>+3</td>
+      <td>Solid</td>
+      <td>1800.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Actinide</td>
+      <td>1952</td>
+    </tr>
+    <tr>
+      <th>100</th>
+      <td>101</td>
+      <td>Md</td>
+      <td>Mendelevium</td>
+      <td>258.09843</td>
+      <td>[Rn]7s2 5f13</td>
+      <td>1.3</td>
+      <td>NaN</td>
+      <td>6.58</td>
+      <td>NaN</td>
+      <td>+3, +2</td>
+      <td>Solid</td>
+      <td>1100.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Actinide</td>
+      <td>1955</td>
+    </tr>
+    <tr>
+      <th>101</th>
+      <td>102</td>
+      <td>No</td>
+      <td>Nobelium</td>
+      <td>259.10100</td>
+      <td>[Rn]7s2 5f14</td>
+      <td>1.3</td>
+      <td>NaN</td>
+      <td>6.65</td>
+      <td>NaN</td>
+      <td>+3, +2</td>
+      <td>Solid</td>
+      <td>1100.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Actinide</td>
+      <td>1957</td>
+    </tr>
+    <tr>
+      <th>102</th>
+      <td>103</td>
+      <td>Lr</td>
+      <td>Lawrencium</td>
+      <td>266.12000</td>
+      <td>[Rn]7s2 5f14 6d1</td>
+      <td>1.3</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+3</td>
+      <td>Solid</td>
+      <td>1900.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Actinide</td>
+      <td>1961</td>
+    </tr>
+    <tr>
+      <th>103</th>
+      <td>104</td>
+      <td>Rf</td>
+      <td>Rutherfordium</td>
+      <td>267.12200</td>
+      <td>[Rn]7s2 5f14 6d2</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+4</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1964</td>
+    </tr>
+    <tr>
+      <th>104</th>
+      <td>105</td>
+      <td>Db</td>
+      <td>Dubnium</td>
+      <td>268.12600</td>
+      <td>[Rn]7s2 5f14 6d3</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5, 4, 3</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1967</td>
+    </tr>
+    <tr>
+      <th>105</th>
+      <td>106</td>
+      <td>Sg</td>
+      <td>Seaborgium</td>
+      <td>269.12800</td>
+      <td>[Rn]7s2 5f14 6d4</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6, 5, 4, 3, 0</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1974</td>
+    </tr>
+    <tr>
+      <th>106</th>
+      <td>107</td>
+      <td>Bh</td>
+      <td>Bohrium</td>
+      <td>270.13300</td>
+      <td>[Rn]7s2 5f14 6d5</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>7, 5, 4, 3</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1976</td>
+    </tr>
+    <tr>
+      <th>107</th>
+      <td>108</td>
+      <td>Hs</td>
+      <td>Hassium</td>
+      <td>269.13360</td>
+      <td>[Rn]7s2 5f14 6d6</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8, 6, 5, 4, 3, 2</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1984</td>
+    </tr>
+    <tr>
+      <th>108</th>
+      <td>109</td>
+      <td>Mt</td>
+      <td>Meitnerium</td>
+      <td>277.15400</td>
+      <td>[Rn]7s2 5f14 6d7 (calculated)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>9, 8, 6, 4, 3, 1</td>
+      <td>Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1982</td>
+    </tr>
+    <tr>
+      <th>109</th>
+      <td>110</td>
+      <td>Ds</td>
+      <td>Darmstadtium</td>
+      <td>282.16600</td>
+      <td>[Rn]7s2 5f14 6d8 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>8, 6, 4, 2, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1994</td>
+    </tr>
+    <tr>
+      <th>110</th>
+      <td>111</td>
+      <td>Rg</td>
+      <td>Roentgenium</td>
+      <td>282.16900</td>
+      <td>[Rn]7s2 5f14 6d9 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>5, 3, 1, -1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1994</td>
+    </tr>
+    <tr>
+      <th>111</th>
+      <td>112</td>
+      <td>Cn</td>
+      <td>Copernicium</td>
+      <td>286.17900</td>
+      <td>[Rn]7s2 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>2, 1, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Transition metal</td>
+      <td>1996</td>
+    </tr>
+    <tr>
+      <th>112</th>
+      <td>113</td>
+      <td>Nh</td>
+      <td>Nihonium</td>
+      <td>286.18200</td>
+      <td>[Rn]5f14 6d10 7s2 7p1 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2004</td>
+    </tr>
+    <tr>
+      <th>113</th>
+      <td>114</td>
+      <td>Fl</td>
+      <td>Flerovium</td>
+      <td>290.19200</td>
+      <td>[Rn]7s2 7p2 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>6, 4,2, 1, 0</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>1998</td>
+    </tr>
+    <tr>
+      <th>114</th>
+      <td>115</td>
+      <td>Mc</td>
+      <td>Moscovium</td>
+      <td>290.19600</td>
+      <td>[Rn]7s2 7p3 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3, 1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2003</td>
+    </tr>
+    <tr>
+      <th>115</th>
+      <td>116</td>
+      <td>Lv</td>
+      <td>Livermorium</td>
+      <td>293.20500</td>
+      <td>[Rn]7s2 7p4 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+4, +2, -2</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Post-transition metal</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <th>116</th>
+      <td>117</td>
+      <td>Ts</td>
+      <td>Tennessine</td>
+      <td>294.21100</td>
+      <td>[Rn]7s2 7p5 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+5, +3, +1, -1</td>
+      <td>Expected to be a Solid</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Halogen</td>
+      <td>2010</td>
+    </tr>
+    <tr>
+      <th>117</th>
+      <td>118</td>
+      <td>Og</td>
+      <td>Oganesson</td>
+      <td>295.21600</td>
+      <td>[Rn]7s2 7p6 5f14 6d10 (predicted)</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>+6, +4, +2, +1, 0, -1</td>
+      <td>Expected to be a Gas</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Noble gas</td>
+      <td>2006</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a new DataFrame with AtomicNumber and AtomicRadius, dropping rows where AtomicRadius is NaN</span>
+<span class="n">df_atomic_radius_dropped</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;AtomicNumber&#39;</span><span class="p">,</span> <span class="s1">&#39;AtomicRadius&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;AtomicRadius&#39;</span><span class="p">])</span>
+<span class="n">df_atomic_radius_dropped</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>AtomicRadius</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>120.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>182.0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>153.0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>192.0</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>94</th>
+      <td>95</td>
+      <td>244.0</td>
+    </tr>
+    <tr>
+      <th>95</th>
+      <td>96</td>
+      <td>245.0</td>
+    </tr>
+    <tr>
+      <th>96</th>
+      <td>97</td>
+      <td>244.0</td>
+    </tr>
+    <tr>
+      <th>97</th>
+      <td>98</td>
+      <td>245.0</td>
+    </tr>
+    <tr>
+      <th>98</th>
+      <td>99</td>
+      <td>245.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>99 rows × 2 columns</p>
+</div></div></div>
+</div>
+<div class="alert alert-block alert-warning">
+<Strong>Check Your Understanding</strong>
+<p>In the cell block below, write code to generate a new DataFrame called <strong>df_drop_density</strong> that only has Names and Density values that have values.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#write your Check your Understanding code here</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="working-with-data-files">
+<h2>Working with data files<a class="headerlink" href="#working-with-data-files" title="Link to this heading">#</a></h2>
+<p>Once you have maninpulated your data, it is a good idea to save this data as a comma separated values (.csv) file. This can be accessed later and has all of your data cleaned for the next project. For example, you now have a DataFrame that is just atomic number and atomic radius. You can write that data to a new csv file using the <code class="docutils literal notranslate"><span class="pre">to_csv()</span></code> method.</p>
+<p>Your DataFrame not only has columns(series) of data, but also index numbers. Those index numbers may not be meaningful in other contexts. When you save the data as csv, you can choose to include the index value. The default is to include index, but setting an argument to index=False, you will exclude the index an only include the column data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_atomic_radius_dropped</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;atomic_radius.csv&#39;</span><span class="p">)</span> 
+<span class="n">df_atomic_radius_dropped</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;atomic_radius_noindex.csv&#39;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<p>You can also upload that data from your file into a new DataFrame. One thing to note is that you need to specify its location. In this example, you wrote the csv file into the same directory as the original jupyter notebook, so you don’t need to specify where it is located.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_fromfile</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;atomic_radius_noindex.csv&quot;</span><span class="p">)</span>
+<span class="n">df_fromfile</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>AtomicNumber</th>
+      <th>AtomicRadius</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>120.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>140.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>182.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="alert alert-block alert-warning">
+<Strong>Check Your Understanding</strong>
+<p>You have a DataFrame that loaded in your saved atomic_radius_noindex.csv file.</p>
+<ul class="simple">
+<li><p>Load the atomic_radius.csv file into another DataFrame called df_index.</p></li>
+<li><p>Display the first three rows of data.</p></li>
+<li><p>If there is an unnamed column, remove that column from df_index in another code cell.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="alert alert-block alert-danger">
+<details>
+<summary >Solution</summary>
+<div style="text-align: left">
+<pre style="color: black;">
+df_index = pd.read_csv("atomic_radius.csv")
+df_index.head(3) 
+</pre>
+<br> 
+New Code cell
+<pre style="color: black;">
+df_index = df_index.drop(columns=["Unnamed: 0"], axis =1) 
+</pre><p>In the next notebook, we will be accessing data from a website. The data is provided as space delimited file meaning the column data is separted by spaces rather than commas. When we load the data we can specify the separation of data with the <code class="docutils literal notranslate"><span class="pre">sep</span> <span class="pre">=</span> <span class="pre">&quot;</span> <span class="pre">&quot;</span></code> argument.</p>
+<p>The data from this website also does not have column names for the data. We can specify those names as we bring the data in.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">colnames</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;smiles&#39;</span><span class="p">,</span><span class="s1">&#39;dat&#39;</span><span class="p">,</span> <span class="s1">&#39;id&#39;</span><span class="p">]</span>
+<span class="n">df_act</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;https://dude.docking.org/targets/aa2ar/actives_final.ism&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">colnames</span><span class="p">)</span>
+<span class="n">df_act</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>smiles</th>
+      <th>dat</th>
+      <th>id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>C#CCOc3nc(c1ccccc1)nc4sc2CCCc2c34</td>
+      <td>630004</td>
+      <td>CHEMBL1087078</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>OC[C@H]3OC(n1cnc2c(NCCS(O)(=O)=O)ncnc12)[C@H](...</td>
+      <td>607385</td>
+      <td>CHEMBL610435</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>CCNC(=O)[C@H]4OC(n2cnc3c(N)nc(C#Cc1ccc(CCC(O)=...</td>
+      <td>605505</td>
+      <td>CHEMBL605065</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Ic5cccc(n1c(=S)sc3c1ncn4nc(c2ccco2)nc34)c5</td>
+      <td>623098</td>
+      <td>CHEMBL1093479</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>C=CCn1c(=S)sc3c1ncn4nc(c2ccco2)nc34</td>
+      <td>623027</td>
+      <td>CHEMBL1092271</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>477</th>
+      <td>CCNC(=O)[C@H]4OC(n2cnc3c(N)nc(C#Cc1nccs1)nc23)...</td>
+      <td>605440</td>
+      <td>CHEMBL605265</td>
+    </tr>
+    <tr>
+      <th>478</th>
+      <td>CCCn4c(=O)n(CCC)c3cc(c2ccc(COC(=O)Nc1ccccc1)cc...</td>
+      <td>479497</td>
+      <td>CHEMBL466021</td>
+    </tr>
+    <tr>
+      <th>479</th>
+      <td>Nc4nc(N2CCN(c1c(F)cc(F)cc1F)CC2)nc5nc(c3ccco3)...</td>
+      <td>309346</td>
+      <td>CHEMBL360619</td>
+    </tr>
+    <tr>
+      <th>480</th>
+      <td>Cc4ccc(\C=N\Nc3nc(N)c2ncn(C1O[C@H](CO)[C@@H](O...</td>
+      <td>606942</td>
+      <td>CHEMBL611571</td>
+    </tr>
+    <tr>
+      <th>481</th>
+      <td>Cc3sc2nc(c1ccccc1)n(CC#C)c(=O)c2c3C</td>
+      <td>629987</td>
+      <td>CHEMBL1088398</td>
+    </tr>
+  </tbody>
+</table>
+<p>482 rows × 3 columns</p>
+</div></div></div>
+</div>
+<p>Once we have a DataFrame, we can also save that DataFrame locally as a csv file to load later.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#write the DataFrame to a CSV file named &#39;aa2ar_actives.csv&#39;</span>
+<span class="n">df_act</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;aa2ar_actives.csv&#39;</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="joining-two-dataframes">
+<h2>Joining two DataFrames<a class="headerlink" href="#joining-two-dataframes" title="Link to this heading">#</a></h2>
+<p>A common operation when working with data is joining two DataFrames together. This is especially useful when information about a common set of molecules is stored in two different datasets. For example, you might have one DataFrame that has SMILES strings and names and a second that has names and experimental data. The <code class="docutils literal notranslate"><span class="pre">.join()</span></code> method combines the two DataFrames together using an index value that allows you to analyze all relevant data in a single DataFrame.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">DataFrame1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;xLogP3&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">],</span>
+    <span class="s1">&#39;MolecularWeight&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">180.16</span><span class="p">,</span> <span class="mf">206.28</span><span class="p">,</span> <span class="mf">230.26</span><span class="p">]</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Aspirin&#39;</span><span class="p">,</span> <span class="s1">&#39;Ibuprofen&#39;</span><span class="p">,</span> <span class="s1">&#39;Naproxen&#39;</span><span class="p">])</span>
+
+<span class="n">DataFrame2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;TPSA&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">63.6</span><span class="p">,</span> <span class="mf">37.3</span><span class="p">,</span> <span class="mf">46.5</span><span class="p">],</span>
+    <span class="s1">&#39;SMILES&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;CC(=O)OC1=CC=CC=C1C(=O)O&#39;</span><span class="p">,</span> <span class="s1">&#39;CC(C)CC1=CC=C(C=C1)C(C)C(=O)O&#39;</span><span class="p">,</span> <span class="s1">&#39;C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O&#39;</span><span class="p">]</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Aspirin&#39;</span><span class="p">,</span> <span class="s1">&#39;Ibuprofen&#39;</span><span class="p">,</span> <span class="s1">&#39;Naproxen&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># since these are small DataFrames, we can display them side by side in a Jupyter Notebook using HTML</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span><span class="p">,</span> <span class="n">HTML</span>
+
+<span class="n">df1_html</span> <span class="o">=</span> <span class="n">DataFrame1</span><span class="o">.</span><span class="n">to_html</span><span class="p">()</span>
+<span class="n">df2_html</span> <span class="o">=</span> <span class="n">DataFrame2</span><span class="o">.</span><span class="n">to_html</span><span class="p">()</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">&lt;table&gt;</span>
+<span class="s2">&lt;tr&gt;</span>
+<span class="s2">    &lt;th&gt;&lt;H3&gt;DataFrame1&lt;/H3&gt;&lt;/th&gt;</span>
+<span class="s2">    &lt;th&gt;&lt;H3&gt;DataFrame2&lt;/H3&gt;&lt;/th&gt;</span>
+<span class="s2">&lt;/tr&gt;</span>
+<span class="s2">&lt;tr&gt;</span>
+<span class="s2">    &lt;td&gt;</span><span class="si">{</span><span class="n">df1_html</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">    &lt;td style=&quot;padding-left: 30px;&quot;&gt;</span><span class="si">{</span><span class="n">df2_html</span><span class="si">}</span><span class="s2">&lt;/td&gt;</span>
+<span class="s2">&lt;/tr&gt;</span>
+<span class="s2">&lt;/table&gt;</span>
+<span class="s2">&quot;&quot;&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+<table>
+<tr>
+    <th><H3>DataFrame1</H3></th>
+    <th><H3>DataFrame2</H3></th>
+</tr>
+<tr>
+    <td><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>xLogP3</th>
+      <th>MolecularWeight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Aspirin</th>
+      <td>1.2</td>
+      <td>180.16</td>
+    </tr>
+    <tr>
+      <th>Ibuprofen</th>
+      <td>3.5</td>
+      <td>206.28</td>
+    </tr>
+    <tr>
+      <th>Naproxen</th>
+      <td>3.3</td>
+      <td>230.26</td>
+    </tr>
+  </tbody>
+</table></td>
+    <td style="padding-left: 30px;"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>TPSA</th>
+      <th>SMILES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Aspirin</th>
+      <td>63.6</td>
+      <td>CC(=O)OC1=CC=CC=C1C(=O)O</td>
+    </tr>
+    <tr>
+      <th>Ibuprofen</th>
+      <td>37.3</td>
+      <td>CC(C)CC1=CC=C(C=C1)C(C)C(=O)O</td>
+    </tr>
+    <tr>
+      <th>Naproxen</th>
+      <td>46.5</td>
+      <td>C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O</td>
+    </tr>
+  </tbody>
+</table></td>
+</tr>
+</table>
+</div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">DataFramecombined</span> <span class="o">=</span> <span class="n">DataFrame1</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DataFrame2</span><span class="p">)</span>
+<span class="n">DataFramecombined</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>xLogP3</th>
+      <th>MolecularWeight</th>
+      <th>TPSA</th>
+      <th>SMILES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Aspirin</th>
+      <td>1.2</td>
+      <td>180.16</td>
+      <td>63.6</td>
+      <td>CC(=O)OC1=CC=CC=C1C(=O)O</td>
+    </tr>
+    <tr>
+      <th>Ibuprofen</th>
+      <td>3.5</td>
+      <td>206.28</td>
+      <td>37.3</td>
+      <td>CC(C)CC1=CC=C(C=C1)C(C)C(=O)O</td>
+    </tr>
+    <tr>
+      <th>Naproxen</th>
+      <td>3.3</td>
+      <td>230.26</td>
+      <td>46.5</td>
+      <td>C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Pandas is quite powerful and we have only scratched the surface. To get more savvy with pandas, you can access tutorials available at https://pandas.pydata.org/pandas-docs/version/0.15/tutorials.html</p>
+<div class="alert alert-block alert-success">
+<center><H1>Homework</H1></center><p>Familiarize yourself with the DUD-E (Directory of Useful Decoys, Enhanced) data sets (http://dude.docking.org/), which contain known actives and inactives for 102 protein targets.The DUD-E sets are widely used in benchmarking studies that compare the performance of different virtual screening approaches (https://doi.org/10.1021/jm300687e).</p>
+<p>Go to the DUD-E target page (http://dude.docking.org/targets) and find muscle glycogen phosphorylase (Target Name: PYGM, PDB ID: 1c8k) from the target list.  Clicking the target name “PYGM” directs you to the page that lists various files (http://dude.docking.org/targets/pygm).  Download file “<strong>actives_final.ism</strong>”, which contains the SMILES strings of known actives.  Rename the file name as “<strong>pygm_1c8k_actives.ism</strong>”.  [Open the file in a text viewer/editor to check the format of this file].</p>
+<p>Identify the data what appropriate column names should be.</p>
+<ol class="arabic simple">
+<li><p>Load the pygm_1c8k_actives.ism data into a DataFrame with appropriate column labels.</p></li>
+<li><p>Create a variable that has the number of rows in the DataFrame.</p></li>
+<li><p>Create a variable that has the number of columns in the DataFrame.</p></li>
+<li><p>Identify how many different structures are included in the dataset.</p></li>
+<li><p>Save this file locally as a .csv file with name: pygm_1c8k_actives_clean.csv without DataFrame index values.</p></li>
+</ol>
+<p>You will be using this .csv file in the next activity.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code here.</span>
+
+<span class="n">colnames</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;smiles&#39;</span><span class="p">,</span><span class="s1">&#39;DUD-E ID&#39;</span><span class="p">,</span> <span class="s1">&#39;CHEMBL_ID&#39;</span><span class="p">]</span>
+<span class="n">df_pygm_actives</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;https://dude.docking.org/targets/pygm/actives_final.ism&quot;</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">colnames</span><span class="p">)</span>
+<span class="c1"># Create a variable that has the number of rows in the DataFrame.</span>
+<span class="n">num_rows</span> <span class="o">=</span> <span class="n">df_pygm_actives</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># or len(df_pygm_actives)</span>
+<span class="c1"># Create a variable that has the number of columns in the DataFrame.</span>
+<span class="n">num_cols</span> <span class="o">=</span> <span class="n">df_pygm_actives</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># or df_pygm_actives.columns.size</span>
+
+<span class="c1"># Identify number of unique SMILES strings in the df_pygm_actives DataFrame</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df_pygm_actives</span><span class="o">.</span><span class="n">smiles</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+<span class="c1"># Save this file locally as a .csv file with name: pygm_1c8k_actives_clean.csv</span>
+<span class="n">df_pygm_actives</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;pygm_1c8k_actives_clean.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>77
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "datachem"
+        },
+        kernelOptions: {
+            name: "datachem",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap7"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'datachem'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-subsets-of-data-in-the-dataframe">Accessing Subsets of Data in the DataFrame</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-data">Sorting Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-data-files">Working with data files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-two-dataframes">Joining two DataFrames</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

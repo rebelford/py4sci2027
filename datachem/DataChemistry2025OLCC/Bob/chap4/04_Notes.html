@@ -1,0 +1,1329 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🧩 Step-by-Step Explanation &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap4/04_Notes';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap4/04_Notes.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap4/04_Notes.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap4/04_Notes.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🧩 Step-by-Step Explanation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">🧩 Step-by-Step Explanation</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">🧠 Summary</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <p>Absolutely — let’s go line by line so you can see exactly what each part of that RDKit + SVG snippet is doing and why it’s the <strong>preferred way</strong> to draw molecules with atom indices in a Jupyter environment.</p>
+<hr class="docutils" />
+<section id="step-by-step-explanation">
+<h1>🧩 Step-by-Step Explanation<a class="headerlink" href="#step-by-step-explanation" title="Link to this heading">#</a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem.Draw</span><span class="w"> </span><span class="kn">import</span> <span class="n">rdMolDraw2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVG</span><span class="p">,</span> <span class="n">display</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Imports</strong> the main RDKit chemistry module (<code class="docutils literal notranslate"><span class="pre">Chem</span></code>) and the <code class="docutils literal notranslate"><span class="pre">rdMolDraw2D</span></code> submodule, which handles high-quality 2D chemical drawings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SVG</span></code> and <code class="docutils literal notranslate"><span class="pre">display</span></code> from IPython allow inline rendering in a Jupyter Notebook — RDKit can return drawings as SVG text.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">smiles</span> <span class="o">=</span> <span class="s2">&quot;[N+]([H])([H])([H])[C@H](CCC=CC1=NC=C[N]1[H])C(=O)[O-]&quot;</span>
+<span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Defines a <strong>SMILES</strong> string (a text representation of a molecule).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Chem.MolFromSmiles()</span></code> converts the SMILES into an RDKit <strong>molecule object</strong>.</p>
+<ul>
+<li><p>This step adds hydrogen positions, stereochemistry (<code class="docutils literal notranslate"><span class="pre">&#64;</span></code>), and connectivity information.</p></li>
+<li><p>If the SMILES is invalid, this returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawer</span> <span class="o">=</span> <span class="n">rdMolDraw2D</span><span class="o">.</span><span class="n">MolDraw2DSVG</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Creates an <strong>SVG drawing canvas</strong> that is 300×300 pixels.</p></li>
+<li><p>RDKit supports several backends:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">MolDraw2DSVG</span></code> → SVG text (vector graphics)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MolDraw2DCairo</span></code> → PNG or bitmap graphics</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MolDraw2DQt</span></code> → GUI-based (less common in Jupyter)</p></li>
+</ul>
+</li>
+<li><p>The object <code class="docutils literal notranslate"><span class="pre">drawer</span></code> will be used to draw one or more molecules.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">opts</span> <span class="o">=</span> <span class="n">drawer</span><span class="o">.</span><span class="n">drawOptions</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Retrieves the <strong>drawing options object</strong>, which holds visual customization flags (bond lengths, colors, labels, etc.).</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">opts</span><span class="o">.</span><span class="n">addAtomIndices</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Turns on <strong>atom index labeling</strong>.</p></li>
+<li><p>Each atom will be annotated with its index (0-based, the same as <code class="docutils literal notranslate"><span class="pre">atom.GetIdx()</span></code> in RDKit).</p></li>
+<li><p>Example: the nitrogen might be labeled “0”, carbon “1”, etc.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Optional niceties:</span>
+<span class="n">opts</span><span class="o">.</span><span class="n">addStereoAnnotation</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">opts</span><span class="o">.</span><span class="n">fixedBondLength</span> <span class="o">=</span> <span class="mi">25</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">addStereoAnnotation=True</span></code> adds small <code class="docutils literal notranslate"><span class="pre">R</span></code> or <code class="docutils literal notranslate"><span class="pre">S</span></code> labels next to chiral centers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fixedBondLength=25</span></code> controls the visual bond spacing (in pixels per bond) — helpful for larger molecules.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rdMolDraw2D</span><span class="o">.</span><span class="n">PrepareAndDrawMolecule</span><span class="p">(</span><span class="n">drawer</span><span class="p">,</span> <span class="n">mol</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>This is a <strong>helper function</strong> that:</p>
+<ol class="arabic simple">
+<li><p>Computes 2D coordinates for the molecule (if they don’t already exist).</p></li>
+<li><p>Applies wedge/dash bond conventions for stereochemistry.</p></li>
+<li><p>Draws the molecule onto the canvas using your chosen options.</p></li>
+</ol>
+</li>
+</ul>
+<blockquote>
+<div><p>Without <code class="docutils literal notranslate"><span class="pre">PrepareAndDrawMolecule</span></code>, you’d have to separately call <code class="docutils literal notranslate"><span class="pre">Compute2DCoords()</span></code> and <code class="docutils literal notranslate"><span class="pre">drawer.DrawMolecule()</span></code>.</p>
+</div></blockquote>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawer</span><span class="o">.</span><span class="n">FinishDrawing</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Tells RDKit to <strong>complete</strong> the SVG file and flush all pending drawing commands.</p></li>
+<li><p>Until you call this, the image isn’t finalized or viewable.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span> <span class="o">=</span> <span class="n">drawer</span><span class="o">.</span><span class="n">GetDrawingText</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Retrieves the <strong>SVG markup</strong> (as a string) representing your molecule drawing.</p></li>
+<li><p>You could save this string to a <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file or display it directly in Jupyter.</p></li>
+</ul>
+<hr class="docutils" />
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">SVG</span><span class="p">(</span><span class="n">svg</span><span class="p">))</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Renders the SVG in-line in the Jupyter Notebook.</p></li>
+<li><p>You’ll see:</p>
+<ul>
+<li><p>The 2D structure,</p></li>
+<li><p>Stereochemistry wedges,</p></li>
+<li><p>And the atom indices labeled in blue.</p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="summary">
+<h1>🧠 Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Function</p></th>
+<th class="head"><p>What It Does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Chem.MolFromSmiles()</span></code></p></td>
+<td><p>Build molecule object</p></td>
+<td><p>Parses connectivity</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MolDraw2DSVG()</span></code></p></td>
+<td><p>Create canvas</p></td>
+<td><p>Sets drawing size and backend</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">opts.addAtomIndices=True</span></code></p></td>
+<td><p>Enable labeling</p></td>
+<td><p>Adds atom numbers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PrepareAndDrawMolecule()</span></code></p></td>
+<td><p>Render</p></td>
+<td><p>Draws the molecule with 2D layout</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FinishDrawing()</span></code> + <code class="docutils literal notranslate"><span class="pre">GetDrawingText()</span></code></p></td>
+<td><p>Finalize output</p></td>
+<td><p>Returns SVG text</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">display(SVG(...))</span></code></p></td>
+<td><p>Show in Jupyter</p></td>
+<td><p>Inline visualization</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+<p>Would you like me to show a variant that displays <strong>both atom and bond indices</strong> on the same drawing? (It’s great for debugging atom mapping or reaction SMILES.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Descriptors</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mols2grid</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">antihistamines</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;chlorpheniramine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C16H19ClN2/c1-19(2)12-10-15(16-5-3-4-11-18-16)13-6-8-14(17)9-7-13/h3-9,11,15H,10,12H2,1-2H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;diphenhydramine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C17H21NO/c1-18(2)13-14-19-17(15-9-5-3-6-10-15)16-11-7-4-8-12-16/h3-12,17H,13-14H2,1-2H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;ketotifen&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C19H19NOS/c1-20-9-6-13(7-10-20)18-15-5-3-2-4-14(15)12-17(21)19-16(18)8-11-22-19/h2-5,8,11H,6-7,9-10,12H2,1H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;promethazine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C17H20N2S/c1-13(18(2)3)12-19-14-8-4-6-10-16(14)20-17-11-7-5-9-15(17)19/h4-11,13H,12H2,1-3H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;ebastine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C32H39NO2/c1-32(2,3)28-18-16-25(17-19-28)30(34)15-10-22-33-23-20-29(21-24-33)35-31(26-11-6-4-7-12-26)27-13-8-5-9-14-27/h4-9,11-14,16-19,29,31H,10,15,20-24H2,1-3H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;loratidine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C22H23ClN2O2/c1-2-27-22(26)25-12-9-15(10-13-25)20-19-8-7-18(23)14-17(19)6-5-16-4-3-11-24-21(16)20/h3-4,7-8,11,14H,2,5-6,9-10,12-13H2,1H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;cyproheptadine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C21H21N/c1-22-14-12-18(13-15-22)21-19-8-4-2-6-16(19)10-11-17-7-3-5-9-20(17)21/h2-11H,12-15H2,1H3&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;triprolidine&#39;</span><span class="p">:</span> <span class="s1">&#39;InChI=1S/C19H22N2/c1-16-7-9-17(10-8-16)18(19-6-2-3-12-20-19)11-15-21-13-4-5-14-21/h2-3,6-12H,4-5,13-15H2,1H3/b18-11+&#39;</span>
+<span class="p">}</span>
+
+<span class="c1"># Convert to RDKit Mol objects and also generate SMILES strings</span>
+<span class="n">mols</span><span class="p">,</span> <span class="n">smiles</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">inchi</span> <span class="ow">in</span> <span class="n">antihistamines</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromInchi</span><span class="p">(</span><span class="n">inchi</span><span class="p">)</span>
+    <span class="n">mols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="n">smiles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Chem</span><span class="o">.</span><span class="n">MolToSmiles</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+
+<span class="c1"># Create DataFrame with expected columns</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Name&quot;</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">antihistamines</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>
+    <span class="s2">&quot;SMILES&quot;</span><span class="p">:</span> <span class="n">smiles</span><span class="p">,</span>     <span class="c1"># mols2grid needs this</span>
+    <span class="s2">&quot;ROMol&quot;</span><span class="p">:</span> <span class="n">mols</span>         <span class="c1"># RDKit molecules</span>
+<span class="p">})</span>
+
+<span class="c1"># Optional: add basic descriptors</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">&quot;MW&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Descriptors</span><span class="o">.</span><span class="n">MolWt</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mols</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">&quot;HBA&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Descriptors</span><span class="o">.</span><span class="n">NumHAcceptors</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mols</span><span class="p">]</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">&quot;HBD&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">Descriptors</span><span class="o">.</span><span class="n">NumHDonors</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mols</span><span class="p">]</span>
+
+<span class="c1"># Display in mols2grid</span>
+<span class="n">mols2grid</span><span class="o">.</span><span class="n">display</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;img&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;MW&quot;</span><span class="p">,</span> <span class="s2">&quot;HBA&quot;</span><span class="p">,</span> <span class="s2">&quot;HBD&quot;</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">250</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><script>
+    function fit_height(obj) {
+        obj.style.height = 0;
+        var height = obj.contentDocument.body.scrollHeight + 18 + 'px';
+        obj.style.height = height;
+    }
+</script>
+<iframe class="mols2grid-iframe" frameborder="0" width="100%"
+
+height="200"
+
+
+allow="clipboard-write"
+
+srcdoc="&lt;html&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;head&gt;
+    &lt;style&gt;
+    #mols2grid.gridcontainer {
+    display: block;
+    padding-left: 1em;
+    max-width: 1270px;
+    width: 1270px;
+}
+#mols2grid .cell {
+    border: 1px solid #cccccc;
+    text-align: center;
+    vertical-align: top;
+    max-width: 250px;
+    width: 250px;
+    font-family: &#x27;DejaVu&#x27;, sans-serif;
+    font-size: 12pt;
+    padding: 0;
+    margin: 0px;
+    float: left;
+}
+#mols2grid .cell:hover {
+    background-color: #e7e7e7 !important;
+}
+#mols2grid .cell .data-img {
+    padding: 0;
+    margin: 0;
+}
+#mols2grid .cell img, #mols2grid .cell svg {
+    max-width: 100%;
+    height: auto;
+    padding: 0;
+}
+#mols2grid .data {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+}
+#mols2grid .arrow-asc:after {
+    content: &#x27;↑&#x27;;
+    text-align: right;
+    float:right;
+}
+#mols2grid .arrow-desc:after {
+    content: &#x27;↓&#x27;;
+    text-align: right;
+    float:right;
+}
+    /* custom CSS */
+    
+    &lt;/style&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/list.js/2.3.1/list.min.js&quot;&gt;&lt;/script&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css&quot; integrity=&quot;sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l&quot; crossorigin=&quot;anonymous&quot;&gt;
+&lt;script src=&quot;https://code.jquery.com/jquery-3.6.0.min.js&quot; integrity=&quot;sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js&quot; integrity=&quot;sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@rdkit/rdkit@2022.3.1/Code/MinimalLib/dist/RDKit_minimal.js&quot;&gt;&lt;/script&gt;
+    &lt;!-- custom header --&gt;
+    
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;mols2grid&quot; class=&quot;gridcontainer grid-default&quot;&gt;
+      &lt;div class=&quot;row mb-3&quot;&gt;
+        &lt;div class=&quot;list&quot;&gt;&lt;div class=&quot;cell&quot; data-mols2grid-id=&quot;0&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;position-relative float-left cached_checkbox&quot;&gt;&lt;div class=&quot;data data-img&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-Name&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-MW&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-HBA&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-HBD&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-SMILES&quot; style=&quot;display: none;&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;d-inline&quot;&gt;
+        &lt;ul class=&quot;pagination float-left&quot;&gt;&lt;/ul&gt;
+        &lt;div id=&quot;controls&quot; class=&quot;d-flex flex-row float-right&quot;&gt;
+          
+          &lt;div id=&quot;chkbox-dropdown&quot; class=&quot;dropdown&quot;&gt;
+    &lt;button class=&quot;btn btn-light dropdown-toggle&quot; type=&quot;button&quot; id=&quot;chkboxDropdown&quot; data-toggle=&quot;dropdown&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;&gt;☑&lt;/button&gt;
+    &lt;div class=&quot;dropdown-menu&quot; aria-labelledby=&quot;checkboxDropdownMenu&quot;&gt;
+        &lt;button id=&quot;btn-chkbox-all&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Check all&lt;/button&gt;
+        &lt;button id=&quot;btn-chkbox-match&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Check matching&lt;/button&gt;
+        &lt;button id=&quot;btn-chkbox-none&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Uncheck all&lt;/button&gt;
+        &lt;button id=&quot;btn-chkbox-invert&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Invert&lt;/button&gt;
+        &lt;div class=&quot;dropdown-divider&quot;&gt;&lt;/div&gt;
+        &lt;button id=&quot;btn-chkbox-copy&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Copy to clipboard&lt;/button&gt;
+        &lt;button id=&quot;btn-chkbox-dlsmi&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Save SMILES&lt;/button&gt;
+        &lt;button id=&quot;btn-chkbox-dlcsv&quot; class=&quot;dropdown-item&quot; type=&quot;button&quot;&gt;Save CSV&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+          
+          &lt;div id=&quot;sort-dropdown&quot; class=&quot;dropdown pl-2&quot;&gt;
+            &lt;button class=&quot;btn btn-light dropdown-toggle&quot; type=&quot;button&quot; id=&quot;sortDropdown&quot; data-toggle=&quot;dropdown&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;&gt;
+              Sort by
+            &lt;/button&gt;
+            &lt;div class=&quot;dropdown-menu&quot; aria-labelledby=&quot;sortDropdownMenu&quot;&gt;
+              
+              
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn arrow-asc active&quot; type=&quot;button&quot; data-name=&quot;mols2grid-id&quot;&gt;Index&lt;/button&gt;
+              
+              
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn &quot; type=&quot;button&quot; data-name=&quot;data-Name&quot;&gt;Name&lt;/button&gt;
+              
+              
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn &quot; type=&quot;button&quot; data-name=&quot;data-MW&quot;&gt;MW&lt;/button&gt;
+              
+              
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn &quot; type=&quot;button&quot; data-name=&quot;data-HBA&quot;&gt;HBA&lt;/button&gt;
+              
+              
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn &quot; type=&quot;button&quot; data-name=&quot;data-HBD&quot;&gt;HBD&lt;/button&gt;
+              
+              
+              
+              &lt;button class=&quot;dropdown-item sort-btn&quot; type=&quot;button&quot; data-name=&quot;checkbox&quot;&gt;Selected&lt;/button&gt;
+              
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;input-group row pl-4&quot;&gt;
+            &lt;input type=&quot;text&quot; id=&quot;searchbar&quot; class=&quot;form-control&quot; placeholder=&quot;Search&quot; aria-label=&quot;Search&quot; aria-describedby=&quot;basic-addon1&quot;&gt;
+            &lt;div class=&quot;input-group-append&quot;&gt;
+              &lt;button id=&quot;searchBtn&quot; class=&quot;btn btn-light dropdown-toggle&quot; type=&quot;button&quot; data-toggle=&quot;dropdown&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;&gt;🔎&lt;/button&gt;
+              &lt;div class=&quot;dropdown-menu dropdown-menu-right&quot;&gt;
+                &lt;button id=&quot;txtSearch&quot; class=&quot;search-btn dropdown-item active&quot;&gt;Text&lt;/button&gt;
+                &lt;button id=&quot;smartsSearch&quot; class=&quot;search-btn dropdown-item&quot;&gt;SMARTS&lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;script&gt;
+    // list.js
+var listObj = new List(&#x27;mols2grid&#x27;, {
+    valueNames: [{data: [&#x27;mols2grid-id&#x27;]}, &#x27;data-MW&#x27;, &#x27;data-img&#x27;, &#x27;data-SMILES&#x27;, &#x27;data-HBA&#x27;, &#x27;data-Name&#x27;, &#x27;data-HBD&#x27;],
+    item: &#x27;&lt;div class=&quot;cell&quot; data-mols2grid-id=&quot;0&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;position-relative float-left cached_checkbox&quot;&gt;&lt;div class=&quot;data data-img&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-Name&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-MW&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-HBA&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-HBD&quot;&gt;&lt;/div&gt;&lt;div class=&quot;data data-SMILES&quot; style=&quot;display: none;&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#x27;,
+    page: 15,
+    pagination: {
+        name: &quot;pagination&quot;,
+        item: &#x27;&lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page page-link&quot; href=&quot;#&quot; onclick=&quot;event.preventDefault()&quot;&gt;&lt;/a&gt;&lt;/li&gt;&#x27;,
+        innerWindow: 1,
+        outerWindow: 1,
+    },
+});
+listObj.remove(&quot;mols2grid-id&quot;, &quot;0&quot;);
+listObj.add([{&quot;data-MW&quot;: 274.79499999999996, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CN(C)CCC(c1ccc(Cl)cc1)c1ccccn1&quot;, &quot;data-HBA&quot;: 2, &quot;data-Name&quot;: &quot;chlorpheniramine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 0}, {&quot;data-MW&quot;: 255.36099999999996, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CN(C)CCOC(c1ccccc1)c1ccccc1&quot;, &quot;data-HBA&quot;: 2, &quot;data-Name&quot;: &quot;diphenhydramine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 1}, {&quot;data-MW&quot;: 309.43399999999997, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1&quot;, &quot;data-HBA&quot;: 3, &quot;data-Name&quot;: &quot;ketotifen&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 2}, {&quot;data-MW&quot;: 284.42799999999994, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CC(CN1c2ccccc2Sc2ccccc21)N(C)C&quot;, &quot;data-HBA&quot;: 3, &quot;data-Name&quot;: &quot;promethazine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 3}, {&quot;data-MW&quot;: 469.6690000000004, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CC(C)(C)c1ccc(C(=O)CCCN2CCC(OC(c3ccccc3)c3ccccc3)CC2)cc1&quot;, &quot;data-HBA&quot;: 3, &quot;data-Name&quot;: &quot;ebastine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 4}, {&quot;data-MW&quot;: 382.8910000000001, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1&quot;, &quot;data-HBA&quot;: 3, &quot;data-Name&quot;: &quot;loratidine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 5}, {&quot;data-MW&quot;: 287.40599999999995, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;CN1CCC(=C2c3ccccc3C=Cc3ccccc32)CC1&quot;, &quot;data-HBA&quot;: 1, &quot;data-Name&quot;: &quot;cyproheptadine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 6}, {&quot;data-MW&quot;: 278.39899999999994, &quot;data-img&quot;: null, &quot;data-SMILES&quot;: &quot;Cc1ccc(/C(=C\\CN2CCCC2)c2ccccn2)cc1&quot;, &quot;data-HBA&quot;: 2, &quot;data-Name&quot;: &quot;triprolidine&quot;, &quot;data-HBD&quot;: 0, &quot;mols2grid-id&quot;: 7}]);
+// filter
+if (window.parent.mols2grid_lists === undefined) {
+    window.parent.mols2grid_lists = {};
+}
+window.parent.mols2grid_lists[&quot;default&quot;] = listObj;
+
+
+// selection
+class MolStorage extends Map {
+    multi_set(_id, _smiles) {
+        for (let i=0; i &lt; _id.length; i++) {
+            this.set(_id[i], _smiles[i]);
+        }
+    }
+    multi_del(_id) {
+        for (let i=0; i &lt; _id.length; i++) {
+            this.delete(_id[i]);
+        };
+    }
+    to_dict() {
+        var content = &quot;{&quot;;
+        for (let [key, value] of this) {
+            content += key + &quot;:&quot; + JSON.stringify(value) + &quot;,&quot;;
+        }
+        content = content.length &gt; 1 ? content.slice(0, -1) : content;
+        content += &quot;}&quot;;
+        return content
+    }
+    download_smi(fileName) {
+        var content = &quot;SMILES index\n&quot;;
+        for (let [key, value] of this) {
+            content += value + &quot; &quot; + key + &quot;\n&quot;;
+        }
+        var a = document.createElement(&quot;a&quot;);
+        var file = new Blob([content], {type: &quot;text/plain&quot;});
+        a.href = URL.createObjectURL(file);
+        a.download = fileName;
+        a.click();
+        a.remove();
+    }
+}
+var SELECTION = new MolStorage();
+
+
+
+// kernel
+var kernel_env = null;
+if (window.parent.IPython !== undefined) {
+    // Jupyter notebook
+    kernel_env = &quot;jupyter&quot;;
+    var kernel = window.parent.IPython.notebook.kernel;
+    kernel.execute(&#x27;from mols2grid.select import register as _m2g_reg&#x27;)
+    function add_selection(grid_id, _id, smiles) {
+        SELECTION.multi_set(_id, smiles);
+        kernel.execute(&quot;_m2g_reg.add_selection(&#x27;&quot;+grid_id+&quot;&#x27;, &quot;+JSON.stringify(_id)+&quot;,&quot;+JSON.stringify(smiles)+&quot;)&quot;);
+    }
+    function del_selection(grid_id, _id) {
+        SELECTION.multi_del(_id);
+        kernel.execute(&quot;_m2g_reg.del_selection(&#x27;&quot;+grid_id+&quot;&#x27;, &quot;+JSON.stringify(_id)+&quot;)&quot;);
+    }
+} else if (window.parent.google !== undefined) {
+    // Google colab
+    kernel_env = &quot;colab&quot;;
+    var kernel = window.parent.google.colab.kernel;
+    function add_selection(grid_id, _id, smiles) {
+        SELECTION.multi_set(_id, smiles);
+        (async function() {
+        const result = await kernel.invokeFunction(&#x27;_m2g_reg.add_selection&#x27;,
+                                                   [grid_id, _id, smiles], {});
+        })();
+    }
+    function del_selection(grid_id, _id) {
+        SELECTION.multi_del(_id);
+        (async function() {
+        const result = await kernel.invokeFunction(&#x27;_m2g_reg.del_selection&#x27;,
+                                                   [grid_id, _id], {});
+        })();
+    }
+} else {
+    function add_selection(grid_id, _id, smiles) {
+        SELECTION.multi_set(_id, smiles);
+    }
+    function del_selection(grid_id, _id) {
+        SELECTION.multi_del(_id);
+    }
+}
+
+
+
+
+// sort
+var sort_field = &quot;mols2grid-id&quot;;
+var sort_order = &quot;asc&quot;;
+function mols2gridSortFunction(itemA, itemB, options) {
+    var x = itemA.values()[options.valueName];
+    var y = itemB.values()[options.valueName];
+    if (typeof x === &quot;number&quot;) {
+        if (isFinite(x - y)) {
+            return x - y; 
+        } else {
+            return isFinite(x) ? -1 : 1;
+        }
+    } else {
+        x = x.toLowerCase();
+        y = y.toLowerCase();
+        return (x &lt; y) ? -1: (x &gt; y) ? 1: 0;
+    }
+}
+function checkboxSort(itemA, itemB, options) {
+    if (itemA.elm !== undefined) {
+        var checkedA = itemA.elm.firstChild.checked;
+        if (itemB.elm !== undefined) {
+            var checkedB = itemB.elm.firstChild.checked;
+            if (checkedA &amp;&amp; !checkedB) {
+                return -1;
+            } else if (!checkedA &amp;&amp; checkedB) {
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            return -1;
+        }
+    } else if (itemB.elm !== undefined) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+$(&#x27;#mols2grid button.sort-btn&#x27;).click(function(e) {
+    var _field = $(this).attr(&quot;data-name&quot;);
+    if (_field == sort_field) {
+        $(this).removeClass(&quot;arrow-&quot; + sort_order)
+        sort_order = (sort_order === &quot;desc&quot;) ? &quot;asc&quot; : &quot;desc&quot;;
+    } else {
+        $(&#x27;#mols2grid button.sort-btn.active&#x27;).removeClass(&quot;active arrow-&quot; + sort_order);
+        sort_order = &quot;asc&quot;;
+        sort_field = _field;
+        $(this).addClass(&quot;active&quot;);
+    }
+    $(this).addClass(&quot;arrow-&quot; + sort_order)
+    if (sort_field == &quot;checkbox&quot;) {
+        listObj.sort(&quot;mols2grid-id&quot;, {order: sort_order, sortFunction: checkboxSort});
+    } else {
+        listObj.sort(_field, {order: sort_order, sortFunction: mols2gridSortFunction});
+    }
+});
+
+
+
+
+
+
+// selection modifyers and export options
+// check all
+$(&#x27;#btn-chkbox-all&#x27;).click(function (e) {
+    var _id = [];
+    var _smiles = [];
+    listObj.items.forEach(function (item) {
+        if (item.elm) {
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = true;
+        } else {
+            item.show()
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = true;
+            item.hide()
+        }
+        _id.push(item.values()[&quot;mols2grid-id&quot;]);
+        _smiles.push(item.values()[&quot;data-SMILES&quot;]);
+    });
+    add_selection(&quot;default&quot;, _id, _smiles);
+});
+// check matching
+$(&#x27;#btn-chkbox-match&#x27;).click(function (e) {
+    var _id = [];
+    var _smiles = [];
+    listObj.matchingItems.forEach(function (item) {
+        if (item.elm) {
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = true;
+        } else {
+            item.show()
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = true;
+            item.hide()
+        }
+        _id.push(item.values()[&quot;mols2grid-id&quot;]);
+        _smiles.push(item.values()[&quot;data-SMILES&quot;]);
+    });
+    add_selection(&quot;default&quot;, _id, _smiles);
+});
+// uncheck all
+$(&#x27;#btn-chkbox-none&#x27;).click(function (e) {
+    var _id = [];
+    listObj.items.forEach(function (item) {
+        if (item.elm) {
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = false;
+        } else {
+            item.show()
+            item.elm.getElementsByTagName(&quot;input&quot;)[0].checked = false;
+            item.hide()
+        }
+        _id.push(item.values()[&quot;mols2grid-id&quot;]);
+    });
+    del_selection(&quot;default&quot;, _id);
+});
+// invert
+$(&#x27;#btn-chkbox-invert&#x27;).click(function (e) {
+    var _id_add = [];
+    var _id_del = [];
+    var _smiles = [];
+    listObj.items.forEach(function (item) {
+        if (item.elm) {
+            var chkbox = item.elm.getElementsByTagName(&quot;input&quot;)[0]
+            chkbox.checked = !chkbox.checked;
+        } else {
+            item.show()
+            var chkbox = item.elm.getElementsByTagName(&quot;input&quot;)[0]
+            chkbox.checked = !chkbox.checked;
+            item.hide()
+        }
+        if (chkbox.checked) {
+            _id_add.push(item.values()[&quot;mols2grid-id&quot;]);
+            _smiles.push(item.values()[&quot;data-SMILES&quot;]);
+        } else {
+            _id_del.push(item.values()[&quot;mols2grid-id&quot;]);
+        }
+    });
+    del_selection(&quot;default&quot;, _id_del);
+    add_selection(&quot;default&quot;, _id_add, _smiles);
+});
+// copy to clipboard
+$(&quot;#btn-chkbox-copy&quot;).click(function(e) {
+    navigator.clipboard.writeText(SELECTION.to_dict());
+});
+// export smiles
+$(&quot;#btn-chkbox-dlsmi&quot;).click(function(e) {
+    SELECTION.download_smi(&quot;selection.smi&quot;);
+});
+// export CSV
+$(&quot;#btn-chkbox-dlcsv&quot;).click(function(e) {
+    var sep = &quot;\t&quot;
+    // same order as subset + tooltip
+    var columns = Array.from(listObj.items[0].elm.querySelectorAll(&quot;div.data&quot;))
+                       .map(elm =&gt; elm.classList[1]);
+    // remove &#x27;data-&#x27;
+    var header = columns.map(name =&gt; name.slice(5));
+    // csv content
+    header = [&quot;index&quot;].concat(header).join(sep);
+    var content = header + &quot;\n&quot;;
+    for (let [index, smiles] of SELECTION.entries()) {
+        var data = listObj.items[index].values();
+        content += index;
+        columns.forEach((key) =&gt; {
+            content += sep + data[key];
+        })
+        content += &quot;\n&quot;;
+    }
+    var a = document.createElement(&quot;a&quot;);
+    var file = new Blob([content], {type: &quot;text/csv&quot;});
+    a.href = URL.createObjectURL(file);
+    a.download = &quot;selection.csv&quot;;
+    a.click();
+    a.remove();
+});
+// update selection on checkbox click
+listObj.on(&quot;updated&quot;, function (list) {
+    $(&quot;input:checkbox&quot;).change(function() {
+        var _id = parseInt($(this).closest(&quot;.cell&quot;).attr(&quot;data-mols2grid-id&quot;));
+        if (this.checked) {
+            var _smiles = $($(this).siblings(&quot;.data-SMILES&quot;)[0]).text();
+            add_selection(&quot;default&quot;, [_id], [_smiles]);
+        } else {
+            del_selection(&quot;default&quot;, [_id]);
+        }
+    }); 
+});
+
+
+
+
+
+// generate images for the currently displayed molecules
+var draw_opts = {&quot;width&quot;: 250, &quot;height&quot;: 250};
+var json_draw_opts = JSON.stringify(draw_opts);
+
+var smarts_matches = {};
+
+// Load RDKit
+window
+.initRDKitModule()
+.then(function(RDKit) {
+    console.log(&#x27;RDKit version: &#x27;, RDKit.version());
+    window.RDKit = RDKit;
+    window.RDKitModule = RDKit;
+
+    // search bar
+    function SmartsSearch(query, columns) {
+    var smiles_col = columns[0];
+    smarts_matches = {};
+    var query = $(&#x27;#mols2grid #searchbar&#x27;).val();
+    var qmol = RDKit.get_qmol(query);
+    if (qmol.is_valid()) {
+        listObj.items.forEach(function (item) {
+            var smiles = item.values()[smiles_col]
+            var mol = RDKit.get_mol(smiles, &#x27;{&quot;removeHs&quot;: false }&#x27;);
+            if (mol.is_valid()) {
+                var results = mol.get_substruct_matches(qmol);
+                if (results === &quot;\{\}&quot;) {
+                    item.found = false;
+                } else {
+                    item.found = true;
+                    
+                    results = JSON.parse(results);
+                    
+                    var highlights = {&quot;atoms&quot;: [], &quot;bonds&quot;: []};
+                    results.forEach(function (match) {
+                        highlights[&quot;atoms&quot;].push(...match.atoms)
+                        highlights[&quot;bonds&quot;].push(...match.bonds)
+                    });
+                    
+                    var index = item.values()[&quot;mols2grid-id&quot;];
+                    smarts_matches[index] = highlights;
+                    
+                }
+            } else {
+                item.found = false;
+            }
+            mol.delete();
+        });
+    }
+    qmol.delete();
+}
+var search_type = &quot;Text&quot;;
+$(&#x27;#mols2grid .search-btn&#x27;).click(function() {
+    search_type = $(this).text();
+    $(&#x27;#mols2grid button.search-btn.active&#x27;).removeClass(&quot;active&quot;);
+    $(this).addClass(&quot;active&quot;);
+});
+$(&#x27;#mols2grid #searchbar&#x27;).on(&quot;keyup&quot;, function(e) {
+    var query = e.target.value;
+    if (search_type === &quot;Text&quot;) {
+        smarts_matches = {};
+        listObj.search(query, [&#x27;data-Name&#x27;, &#x27;data-MW&#x27;, &#x27;data-HBA&#x27;, &#x27;data-HBD&#x27;]);
+    } else {
+        listObj.search(query, [&quot;data-SMILES&quot;], SmartsSearch);
+    }
+});
+
+    
+    // generate images for the currently displayed molecules
+RDKit.prefer_coordgen(true);
+function draw_mol(smiles, index, template_mol) {
+    var mol = RDKit.get_mol(smiles, &#x27;{&quot;removeHs&quot;: false }&#x27;);
+    var svg = &quot;&quot;;
+    if (mol.is_valid()) {
+        var highlights = smarts_matches[index];
+        if (highlights) {
+            var details = Object.assign({}, draw_opts, highlights);
+            details = JSON.stringify(details);
+            mol.generate_aligned_coords(template_mol, true);
+        } else {
+            var details = json_draw_opts;
+        }
+        svg = mol.get_svg_with_highlights(details);
+    }
+    mol.delete();
+    if (svg == &quot;&quot;) {
+        return &#x27;&lt;svg width=&quot;250&quot; height=&quot;250&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; version=&quot;1.1&quot; viewBox=&quot;0 0 250 250&quot;&gt;&lt;/svg&gt;&#x27;;
+    }
+    return svg;
+}
+listObj.on(&quot;updated&quot;, function (list) {
+    var query = $(&#x27;#mols2grid #searchbar&#x27;).val();
+    var template_mol;
+    if (query === &quot;&quot;) {
+        smarts_matches = {};
+        template_mol = null;
+    } else {
+        template_mol = RDKit.get_qmol(query);
+        template_mol.set_new_coords(true);
+    }
+    $(&#x27;#mols2grid .cell&#x27;).each(function() {
+        var $t = $(this);
+        var smiles = $t.children(&quot;.data-SMILES&quot;).first().text();
+        var index = parseInt(this.getAttribute(&quot;data-mols2grid-id&quot;));
+        var svg = draw_mol(smiles, index, template_mol);
+        $t.children(&quot;.data-img&quot;).html(svg);
+    });
+    if (template_mol) {
+        template_mol.delete();
+    }
+});
+    
+
+    // trigger update to activate tooltips, draw images, setup callbacks...
+    listObj.update();
+    // resize iframe to fit content
+    if (window.frameElement) {
+        window.parent.fit_height(window.frameElement);
+    }
+});
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;">
+</iframe></div></div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "datachem"
+        },
+        kernelOptions: {
+            name: "datachem",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'datachem'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">🧩 Step-by-Step Explanation</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">🧠 Summary</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Appendix 1.6B: GitHub &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/A01-06B_GitHub';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Appendix 1.6A: Git" href="A01-06A_Git.html" />
+    <link rel="prev" title="Appendix 1.5A: Jupyter Notebooks" href="A01-05A_Jupyter_Notebooks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/content/appendices/module1-setup/A01-06B_GitHub.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fcontent/appendices/module1-setup/A01-06B_GitHub.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/appendices/module1-setup/A01-06B_GitHub.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Appendix 1.6B: GitHub</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-introduction-to-github">6B.1 Introduction to GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-1-github-as-a-repository-hosting-platform">6B.1.1 GitHub as a Repository Hosting Platform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-2-the-relationship-between-git-and-github">6B.1.2 The Relationship Between Git and GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-3-github-as-a-collaborative-development-environment">6B.1.3 GitHub as a Collaborative Development Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-4-understanding-github-users-and-organizations">6B.1.4 Understanding GitHub Users and Organizations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-5-github-and-the-open-source-software-ecosystem">6B.1.5 GitHub and the Open-Source Software Ecosystem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-6-github-in-scientific-computing-and-research">6B.1.6 GitHub in Scientific Computing and Research</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-github-accounts-authentication-and-security">6B.2 GitHub Accounts, Authentication, and Security</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-1-creating-and-managing-a-github-account">6B.2.1 Creating and Managing a GitHub Account</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-2-configuring-your-github-profile">6B.2.2 Configuring Your GitHub Profile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-3-understanding-authentication-and-authorization">6B.2.3 Understanding Authentication and Authorization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-4-two-factor-authentication-and-passkeys">6B.2.4 Two-Factor Authentication and Passkeys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-5-understanding-https-and-ssh-authentication">6B.2.5 Understanding HTTPS and SSH Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-6-generating-and-managing-ssh-keys">6B.2.6 Generating and Managing SSH Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-7-connecting-to-github-using-ssh">6B.2.7 Connecting to GitHub Using SSH</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-8-personal-access-tokens-and-credential-management">6B.2.8 Personal Access Tokens and Credential Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-9-authentication-across-multiple-computers">6B.2.9 Authentication Across Multiple Computers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-10-github-security-and-privacy-practices">6B.2.10 GitHub Security and Privacy Practices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-creating-and-managing-github-repositories">6B.3 Creating and Managing GitHub Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-1-creating-a-github-repository">6B.3.1 Creating a GitHub Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-2-public-and-private-repositories">6B.3.2 Public and Private Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-3-initializing-repositories-with-readme-license-and-gitignore-files">6B.3.3 Initializing Repositories with README, License, and .gitignore Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-4-repository-ownership-and-access-permissions">6B.3.4 Repository Ownership and Access Permissions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-5-repository-settings">6B.3.5 Repository Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-6-managing-repository-names-and-descriptions">6B.3.6 Managing Repository Names and Descriptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-7-repository-topics-and-discoverability">6B.3.7 Repository Topics and Discoverability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-8-repository-templates">6B.3.8 Repository Templates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-9-archiving-transferring-and-deleting-repositories">6B.3.9 Archiving, Transferring, and Deleting Repositories</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-connecting-local-and-remote-repositories">6B.4 Connecting Local and Remote Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1-understanding-local-and-github-repository-relationships">6B.4.1 Understanding Local and GitHub Repository Relationships</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2-cloning-a-github-repository">6B.4.2 Cloning a GitHub Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3-publishing-an-existing-local-repository">6B.4.3 Publishing an Existing Local Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-4-connecting-an-existing-local-repository-to-github">6B.4.4 Connecting an Existing Local Repository to GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-5-understanding-github-repository-urls">6B.4.5 Understanding GitHub Repository URLs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-6-switching-between-https-and-ssh-connections">6B.4.6 Switching Between HTTPS and SSH Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-7-working-with-multiple-remote-repositories">6B.4.7 Working with Multiple Remote Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-8-connecting-multiple-computers-to-a-github-repository">6B.4.8 Connecting Multiple Computers to a GitHub Repository</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-synchronizing-repositories">6B.5 Synchronizing Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-1-understanding-repository-synchronization">6B.5.1 Understanding Repository Synchronization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-2-retrieving-changes-from-github">6B.5.2 Retrieving Changes from GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-3-publishing-local-changes-to-github">6B.5.3 Publishing Local Changes to GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-4-publishing-and-tracking-branches">6B.5.4 Publishing and Tracking Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-5-identifying-unsynchronized-changes">6B.5.5 Identifying Unsynchronized Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-6-handling-divergent-local-and-remote-histories">6B.5.6 Handling Divergent Local and Remote Histories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-7-synchronizing-work-across-multiple-computers">6B.5.7 Synchronizing Work Across Multiple Computers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-8-developing-safe-synchronization-workflows">6B.5.8 Developing Safe Synchronization Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-navigating-and-working-with-repositories-on-github">6B.6 Navigating and Working with Repositories on GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-1-the-github-repository-interface">6B.6.1 The GitHub Repository Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-2-navigating-repository-files-and-directories">6B.6.2 Navigating Repository Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-3-viewing-and-rendering-file-contents">6B.6.3 Viewing and Rendering File Contents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-4-navigating-branches-commits-and-tags">6B.6.4 Navigating Branches, Commits, and Tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-5-exploring-repository-and-file-history">6B.6.5 Exploring Repository and File History</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-6-comparing-branches-and-commits">6B.6.6 Comparing Branches and Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-7-searching-repository-contents">6B.6.7 Searching Repository Contents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-8-editing-files-through-the-github-web-interface">6B.6.8 Editing Files Through the GitHub Web Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-9-downloading-files-and-repository-archives">6B.6.9 Downloading Files and Repository Archives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-10-viewing-jupyter-notebooks-on-github">6B.6.10 Viewing Jupyter Notebooks on GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-11-understanding-repository-and-file-urls">6B.6.11 Understanding Repository and File URLs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-discovering-forking-and-reusing-repositories">6B.7 Discovering, Forking, and Reusing Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-1-finding-scientific-software-and-computational-resources">6B.7.1 Finding Scientific Software and Computational Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-2-evaluating-repository-quality-and-activity">6B.7.2 Evaluating Repository Quality and Activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-3-stars-watches-and-repository-notifications">6B.7.3 Stars, Watches, and Repository Notifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-4-understanding-forks">6B.7.4 Understanding Forks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-5-forking-a-repository">6B.7.5 Forking a Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-6-comparing-forking-cloning-and-downloading">6B.7.6 Comparing Forking, Cloning, and Downloading</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-7-understanding-origin-and-upstream-repositories">6B.7.7 Understanding Origin and Upstream Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-8-synchronizing-forks-with-upstream-repositories">6B.7.8 Synchronizing Forks with Upstream Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-9-reusing-existing-scientific-code-and-notebooks">6B.7.9 Reusing Existing Scientific Code and Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-10-preparing-to-contribute-to-an-existing-project">6B.7.10 Preparing to Contribute to an Existing Project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-branches-pull-requests-and-collaborative-development">6B.8 Branches, Pull Requests, and Collaborative Development</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-1-collaborative-branching-models">6B.8.1 Collaborative Branching Models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-2-shared-repository-and-fork-based-workflows">6B.8.2 Shared Repository and Fork-Based Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-3-understanding-pull-requests">6B.8.3 Understanding Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-4-creating-pull-requests">6B.8.4 Creating Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-5-reviewing-proposed-changes">6B.8.5 Reviewing Proposed Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-6-discussing-changes-and-requesting-revisions">6B.8.6 Discussing Changes and Requesting Revisions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-7-updating-pull-requests">6B.8.7 Updating Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-8-merging-pull-requests">6B.8.8 Merging Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-9-understanding-pull-request-merge-strategies">6B.8.9 Understanding Pull Request Merge Strategies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-10-handling-merge-conflicts-in-pull-requests">6B.8.10 Handling Merge Conflicts in Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-11-branch-protection-and-repository-rulesets">6B.8.11 Branch Protection and Repository Rulesets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-12-maintaining-a-collaborative-development-workflow">6B.8.12 Maintaining a Collaborative Development Workflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-issues-discussions-and-project-management">6B.9 Issues, Discussions, and Project Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-1-understanding-github-issues">6B.9.1 Understanding GitHub Issues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-2-creating-bug-reports-and-feature-requests">6B.9.2 Creating Bug Reports and Feature Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-3-managing-issues-with-labels-assignees-and-milestones">6B.9.3 Managing Issues with Labels, Assignees, and Milestones</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-4-connecting-issues-commits-and-pull-requests">6B.9.4 Connecting Issues, Commits, and Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-5-issue-and-pull-request-templates">6B.9.5 Issue and Pull Request Templates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-6-using-github-discussions">6B.9.6 Using GitHub Discussions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-7-organizing-work-with-github-projects">6B.9.7 Organizing Work with GitHub Projects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-8-managing-scientific-software-development-activities">6B.9.8 Managing Scientific Software Development Activities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-repository-documentation-licensing-and-citation">6B.10 Repository Documentation, Licensing, and Citation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-1-understanding-repository-documentation">6B.10.1 Understanding Repository Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-2-developing-effective-readme-files">6B.10.2 Developing Effective README Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-3-github-flavored-markdown">6B.10.3 GitHub Flavored Markdown</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-4-organizing-documentation-and-repository-wikis">6B.10.4 Organizing Documentation and Repository Wikis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-5-understanding-copyright-and-open-source-licensing">6B.10.5 Understanding Copyright and Open-Source Licensing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-6-software-data-and-educational-resource-licenses">6B.10.6 Software, Data, and Educational Resource Licenses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-7-contributor-guidelines-and-community-standards">6B.10.7 Contributor Guidelines and Community Standards</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-8-documenting-computational-environments">6B.10.8 Documenting Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-9-software-citation-and-citation-cff">6B.10.9 Software Citation and CITATION.cff</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-10-documenting-scientific-methods-and-computational-provenance">6B.10.10 Documenting Scientific Methods and Computational Provenance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-releases-tags-and-software-distribution">6B.11 Releases, Tags, and Software Distribution</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-1-understanding-software-versions">6B.11.1 Understanding Software Versions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-2-semantic-versioning">6B.11.2 Semantic Versioning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-3-git-tags-and-github-releases">6B.11.3 Git Tags and GitHub Releases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-4-creating-and-managing-releases">6B.11.4 Creating and Managing Releases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-5-release-notes-and-changelogs">6B.11.5 Release Notes and Changelogs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-6-distributing-software-and-release-assets">6B.11.6 Distributing Software and Release Assets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-7-introduction-to-github-packages">6B.11.7 Introduction to GitHub Packages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-8-archiving-scientific-software-and-obtaining-persistent-identifiers">6B.11.8 Archiving Scientific Software and Obtaining Persistent Identifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-9-reproducing-previous-computational-investigations">6B.11.9 Reproducing Previous Computational Investigations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-github-pages-and-publishing-scientific-content">6B.12 GitHub Pages and Publishing Scientific Content</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-1-introduction-to-static-website-hosting">6B.12.1 Introduction to Static Website Hosting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-2-understanding-github-pages">6B.12.2 Understanding GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-3-user-organization-and-project-websites">6B.12.3 User, Organization, and Project Websites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-4-configuring-github-pages">6B.12.4 Configuring GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-5-understanding-source-content-and-published-content">6B.12.5 Understanding Source Content and Published Content</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-6-publishing-from-branches-and-directories">6B.12.6 Publishing from Branches and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-7-publishing-jupyter-books-and-computational-documentation">6B.12.7 Publishing Jupyter Books and Computational Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-8-managing-images-data-and-other-website-resources">6B.12.8 Managing Images, Data, and Other Website Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-9-updating-and-maintaining-published-content">6B.12.9 Updating and Maintaining Published Content</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-10-limitations-of-static-scientific-websites">6B.12.10 Limitations of Static Scientific Websites</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-github-actions-and-automated-workflows">6B.13 GitHub Actions and Automated Workflows</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-1-introduction-to-workflow-automation">6B.13.1 Introduction to Workflow Automation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-2-understanding-continuous-integration-and-continuous-delivery">6B.13.2 Understanding Continuous Integration and Continuous Delivery</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-3-github-actions-architecture">6B.13.3 GitHub Actions Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-4-workflows-events-jobs-steps-and-runners">6B.13.4 Workflows, Events, Jobs, Steps, and Runners</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-5-understanding-yaml-workflow-files">6B.13.5 Understanding YAML Workflow Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-6-automating-python-testing">6B.13.6 Automating Python Testing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-7-automating-documentation-builds">6B.13.7 Automating Documentation Builds</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-8-automating-jupyter-book-publication">6B.13.8 Automating Jupyter Book Publication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-9-monitoring-workflows-and-examining-logs">6B.13.9 Monitoring Workflows and Examining Logs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-10-workflow-permissions-secrets-and-resource-limitations">6B.13.10 Workflow Permissions, Secrets, and Resource Limitations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-github-tools-and-computing-environments">6B.14 GitHub Tools and Computing Environments</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-1-the-github-web-interface-and-local-development">6B.14.1 The GitHub Web Interface and Local Development</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-2-introduction-to-the-github-command-line-interface">6B.14.2 Introduction to the GitHub Command-Line Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-3-introduction-to-github-desktop">6B.14.3 Introduction to GitHub Desktop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-4-introduction-to-github-codespaces">6B.14.4 Introduction to GitHub Codespaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-5-github-integration-in-development-environments">6B.14.5 GitHub Integration in Development Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-6-github-integration-with-jupyterlab">6B.14.6 GitHub Integration with JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-7-connecting-github-to-remote-scientific-computing-platforms">6B.14.7 Connecting GitHub to Remote Scientific Computing Platforms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-github-workflows-for-scientific-computing">6B.15 GitHub Workflows for Scientific Computing</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-1-developing-a-scientific-computing-repository">6B.15.1 Developing a Scientific Computing Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-2-sharing-computational-notebooks-and-scientific-code">6B.15.2 Sharing Computational Notebooks and Scientific Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-3-collaborating-on-scientific-investigations">6B.15.3 Collaborating on Scientific Investigations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-4-managing-scientific-data-and-external-resources">6B.15.4 Managing Scientific Data and External Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-5-maintaining-reproducible-computational-environments">6B.15.5 Maintaining Reproducible Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-6-contributing-to-open-source-scientific-software">6B.15.6 Contributing to Open-Source Scientific Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-7-publishing-and-citing-computational-research">6B.15.7 Publishing and Citing Computational Research</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-8-understanding-the-scientific-software-development-lifecycle">6B.15.8 Understanding the Scientific Software Development Lifecycle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-9-limitations-of-github-as-a-scientific-research-platform">6B.15.9 Limitations of GitHub as a Scientific Research Platform</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-troubleshooting-github">6B.16 Troubleshooting GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-1-diagnosing-local-versus-remote-repository-problems">6B.16.1 Diagnosing Local Versus Remote Repository Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-2-troubleshooting-authentication-and-ssh-connections">6B.16.2 Troubleshooting Authentication and SSH Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-3-troubleshooting-repository-access-and-permissions">6B.16.3 Troubleshooting Repository Access and Permissions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-4-troubleshooting-remote-repository-connections">6B.16.4 Troubleshooting Remote Repository Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-5-troubleshooting-push-and-pull-operations">6B.16.5 Troubleshooting Push and Pull Operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-6-troubleshooting-forks-and-pull-requests">6B.16.6 Troubleshooting Forks and Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-7-troubleshooting-github-pages">6B.16.7 Troubleshooting GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-8-troubleshooting-github-actions">6B.16.8 Troubleshooting GitHub Actions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-9-responding-to-accidentally-published-sensitive-information">6B.16.9 Responding to Accidentally Published Sensitive Information</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-github-reference-and-additional-resources">6B.17 GitHub Reference and Additional Resources</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-1-github-repository-structure-reference">6B.17.1 GitHub Repository Structure Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-2-special-repository-files-and-directories">6B.17.2 Special Repository Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-3-github-command-line-reference">6B.17.3 GitHub Command-Line Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-4-github-url-and-link-reference">6B.17.4 GitHub URL and Link Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-5-github-terminology-and-glossary">6B.17.5 GitHub Terminology and Glossary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-6-common-github-workflows">6B.17.6 Common GitHub Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-7-documentation-and-additional-resources">6B.17.7 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6b-github">
+<h1>Appendix 1.6B: GitHub<a class="headerlink" href="#appendix-1-6b-github" title="Link to this heading">#</a></h1>
+<section id="b-1-introduction-to-github">
+<h2>6B.1 Introduction to GitHub<a class="headerlink" href="#b-1-introduction-to-github" title="Link to this heading">#</a></h2>
+<section id="b-1-1-github-as-a-repository-hosting-platform">
+<h3>6B.1.1 GitHub as a Repository Hosting Platform<a class="headerlink" href="#b-1-1-github-as-a-repository-hosting-platform" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-1-2-the-relationship-between-git-and-github">
+<h3>6B.1.2 The Relationship Between Git and GitHub<a class="headerlink" href="#b-1-2-the-relationship-between-git-and-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-1-3-github-as-a-collaborative-development-environment">
+<h3>6B.1.3 GitHub as a Collaborative Development Environment<a class="headerlink" href="#b-1-3-github-as-a-collaborative-development-environment" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-1-4-understanding-github-users-and-organizations">
+<h3>6B.1.4 Understanding GitHub Users and Organizations<a class="headerlink" href="#b-1-4-understanding-github-users-and-organizations" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-1-5-github-and-the-open-source-software-ecosystem">
+<h3>6B.1.5 GitHub and the Open-Source Software Ecosystem<a class="headerlink" href="#b-1-5-github-and-the-open-source-software-ecosystem" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-1-6-github-in-scientific-computing-and-research">
+<h3>6B.1.6 GitHub in Scientific Computing and Research<a class="headerlink" href="#b-1-6-github-in-scientific-computing-and-research" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-2-github-accounts-authentication-and-security">
+<h2>6B.2 GitHub Accounts, Authentication, and Security<a class="headerlink" href="#b-2-github-accounts-authentication-and-security" title="Link to this heading">#</a></h2>
+<section id="b-2-1-creating-and-managing-a-github-account">
+<h3>6B.2.1 Creating and Managing a GitHub Account<a class="headerlink" href="#b-2-1-creating-and-managing-a-github-account" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-2-configuring-your-github-profile">
+<h3>6B.2.2 Configuring Your GitHub Profile<a class="headerlink" href="#b-2-2-configuring-your-github-profile" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-3-understanding-authentication-and-authorization">
+<h3>6B.2.3 Understanding Authentication and Authorization<a class="headerlink" href="#b-2-3-understanding-authentication-and-authorization" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-4-two-factor-authentication-and-passkeys">
+<h3>6B.2.4 Two-Factor Authentication and Passkeys<a class="headerlink" href="#b-2-4-two-factor-authentication-and-passkeys" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-5-understanding-https-and-ssh-authentication">
+<h3>6B.2.5 Understanding HTTPS and SSH Authentication<a class="headerlink" href="#b-2-5-understanding-https-and-ssh-authentication" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-6-generating-and-managing-ssh-keys">
+<h3>6B.2.6 Generating and Managing SSH Keys<a class="headerlink" href="#b-2-6-generating-and-managing-ssh-keys" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-7-connecting-to-github-using-ssh">
+<h3>6B.2.7 Connecting to GitHub Using SSH<a class="headerlink" href="#b-2-7-connecting-to-github-using-ssh" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-8-personal-access-tokens-and-credential-management">
+<h3>6B.2.8 Personal Access Tokens and Credential Management<a class="headerlink" href="#b-2-8-personal-access-tokens-and-credential-management" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-9-authentication-across-multiple-computers">
+<h3>6B.2.9 Authentication Across Multiple Computers<a class="headerlink" href="#b-2-9-authentication-across-multiple-computers" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-2-10-github-security-and-privacy-practices">
+<h3>6B.2.10 GitHub Security and Privacy Practices<a class="headerlink" href="#b-2-10-github-security-and-privacy-practices" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-3-creating-and-managing-github-repositories">
+<h2>6B.3 Creating and Managing GitHub Repositories<a class="headerlink" href="#b-3-creating-and-managing-github-repositories" title="Link to this heading">#</a></h2>
+<section id="b-3-1-creating-a-github-repository">
+<h3>6B.3.1 Creating a GitHub Repository<a class="headerlink" href="#b-3-1-creating-a-github-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-2-public-and-private-repositories">
+<h3>6B.3.2 Public and Private Repositories<a class="headerlink" href="#b-3-2-public-and-private-repositories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-3-initializing-repositories-with-readme-license-and-gitignore-files">
+<h3>6B.3.3 Initializing Repositories with README, License, and .gitignore Files<a class="headerlink" href="#b-3-3-initializing-repositories-with-readme-license-and-gitignore-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-4-repository-ownership-and-access-permissions">
+<h3>6B.3.4 Repository Ownership and Access Permissions<a class="headerlink" href="#b-3-4-repository-ownership-and-access-permissions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-5-repository-settings">
+<h3>6B.3.5 Repository Settings<a class="headerlink" href="#b-3-5-repository-settings" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-6-managing-repository-names-and-descriptions">
+<h3>6B.3.6 Managing Repository Names and Descriptions<a class="headerlink" href="#b-3-6-managing-repository-names-and-descriptions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-7-repository-topics-and-discoverability">
+<h3>6B.3.7 Repository Topics and Discoverability<a class="headerlink" href="#b-3-7-repository-topics-and-discoverability" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-8-repository-templates">
+<h3>6B.3.8 Repository Templates<a class="headerlink" href="#b-3-8-repository-templates" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-3-9-archiving-transferring-and-deleting-repositories">
+<h3>6B.3.9 Archiving, Transferring, and Deleting Repositories<a class="headerlink" href="#b-3-9-archiving-transferring-and-deleting-repositories" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-4-connecting-local-and-remote-repositories">
+<h2>6B.4 Connecting Local and Remote Repositories<a class="headerlink" href="#b-4-connecting-local-and-remote-repositories" title="Link to this heading">#</a></h2>
+<section id="b-4-1-understanding-local-and-github-repository-relationships">
+<h3>6B.4.1 Understanding Local and GitHub Repository Relationships<a class="headerlink" href="#b-4-1-understanding-local-and-github-repository-relationships" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-2-cloning-a-github-repository">
+<h3>6B.4.2 Cloning a GitHub Repository<a class="headerlink" href="#b-4-2-cloning-a-github-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-3-publishing-an-existing-local-repository">
+<h3>6B.4.3 Publishing an Existing Local Repository<a class="headerlink" href="#b-4-3-publishing-an-existing-local-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-4-connecting-an-existing-local-repository-to-github">
+<h3>6B.4.4 Connecting an Existing Local Repository to GitHub<a class="headerlink" href="#b-4-4-connecting-an-existing-local-repository-to-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-5-understanding-github-repository-urls">
+<h3>6B.4.5 Understanding GitHub Repository URLs<a class="headerlink" href="#b-4-5-understanding-github-repository-urls" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-6-switching-between-https-and-ssh-connections">
+<h3>6B.4.6 Switching Between HTTPS and SSH Connections<a class="headerlink" href="#b-4-6-switching-between-https-and-ssh-connections" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-7-working-with-multiple-remote-repositories">
+<h3>6B.4.7 Working with Multiple Remote Repositories<a class="headerlink" href="#b-4-7-working-with-multiple-remote-repositories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-4-8-connecting-multiple-computers-to-a-github-repository">
+<h3>6B.4.8 Connecting Multiple Computers to a GitHub Repository<a class="headerlink" href="#b-4-8-connecting-multiple-computers-to-a-github-repository" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-5-synchronizing-repositories">
+<h2>6B.5 Synchronizing Repositories<a class="headerlink" href="#b-5-synchronizing-repositories" title="Link to this heading">#</a></h2>
+<section id="b-5-1-understanding-repository-synchronization">
+<h3>6B.5.1 Understanding Repository Synchronization<a class="headerlink" href="#b-5-1-understanding-repository-synchronization" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-2-retrieving-changes-from-github">
+<h3>6B.5.2 Retrieving Changes from GitHub<a class="headerlink" href="#b-5-2-retrieving-changes-from-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-3-publishing-local-changes-to-github">
+<h3>6B.5.3 Publishing Local Changes to GitHub<a class="headerlink" href="#b-5-3-publishing-local-changes-to-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-4-publishing-and-tracking-branches">
+<h3>6B.5.4 Publishing and Tracking Branches<a class="headerlink" href="#b-5-4-publishing-and-tracking-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-5-identifying-unsynchronized-changes">
+<h3>6B.5.5 Identifying Unsynchronized Changes<a class="headerlink" href="#b-5-5-identifying-unsynchronized-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-6-handling-divergent-local-and-remote-histories">
+<h3>6B.5.6 Handling Divergent Local and Remote Histories<a class="headerlink" href="#b-5-6-handling-divergent-local-and-remote-histories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-7-synchronizing-work-across-multiple-computers">
+<h3>6B.5.7 Synchronizing Work Across Multiple Computers<a class="headerlink" href="#b-5-7-synchronizing-work-across-multiple-computers" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-5-8-developing-safe-synchronization-workflows">
+<h3>6B.5.8 Developing Safe Synchronization Workflows<a class="headerlink" href="#b-5-8-developing-safe-synchronization-workflows" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-6-navigating-and-working-with-repositories-on-github">
+<h2>6B.6 Navigating and Working with Repositories on GitHub<a class="headerlink" href="#b-6-navigating-and-working-with-repositories-on-github" title="Link to this heading">#</a></h2>
+<section id="b-6-1-the-github-repository-interface">
+<h3>6B.6.1 The GitHub Repository Interface<a class="headerlink" href="#b-6-1-the-github-repository-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-2-navigating-repository-files-and-directories">
+<h3>6B.6.2 Navigating Repository Files and Directories<a class="headerlink" href="#b-6-2-navigating-repository-files-and-directories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-3-viewing-and-rendering-file-contents">
+<h3>6B.6.3 Viewing and Rendering File Contents<a class="headerlink" href="#b-6-3-viewing-and-rendering-file-contents" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-4-navigating-branches-commits-and-tags">
+<h3>6B.6.4 Navigating Branches, Commits, and Tags<a class="headerlink" href="#b-6-4-navigating-branches-commits-and-tags" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-5-exploring-repository-and-file-history">
+<h3>6B.6.5 Exploring Repository and File History<a class="headerlink" href="#b-6-5-exploring-repository-and-file-history" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-6-comparing-branches-and-commits">
+<h3>6B.6.6 Comparing Branches and Commits<a class="headerlink" href="#b-6-6-comparing-branches-and-commits" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-7-searching-repository-contents">
+<h3>6B.6.7 Searching Repository Contents<a class="headerlink" href="#b-6-7-searching-repository-contents" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-8-editing-files-through-the-github-web-interface">
+<h3>6B.6.8 Editing Files Through the GitHub Web Interface<a class="headerlink" href="#b-6-8-editing-files-through-the-github-web-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-9-downloading-files-and-repository-archives">
+<h3>6B.6.9 Downloading Files and Repository Archives<a class="headerlink" href="#b-6-9-downloading-files-and-repository-archives" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-10-viewing-jupyter-notebooks-on-github">
+<h3>6B.6.10 Viewing Jupyter Notebooks on GitHub<a class="headerlink" href="#b-6-10-viewing-jupyter-notebooks-on-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-6-11-understanding-repository-and-file-urls">
+<h3>6B.6.11 Understanding Repository and File URLs<a class="headerlink" href="#b-6-11-understanding-repository-and-file-urls" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-7-discovering-forking-and-reusing-repositories">
+<h2>6B.7 Discovering, Forking, and Reusing Repositories<a class="headerlink" href="#b-7-discovering-forking-and-reusing-repositories" title="Link to this heading">#</a></h2>
+<section id="b-7-1-finding-scientific-software-and-computational-resources">
+<h3>6B.7.1 Finding Scientific Software and Computational Resources<a class="headerlink" href="#b-7-1-finding-scientific-software-and-computational-resources" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-2-evaluating-repository-quality-and-activity">
+<h3>6B.7.2 Evaluating Repository Quality and Activity<a class="headerlink" href="#b-7-2-evaluating-repository-quality-and-activity" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-3-stars-watches-and-repository-notifications">
+<h3>6B.7.3 Stars, Watches, and Repository Notifications<a class="headerlink" href="#b-7-3-stars-watches-and-repository-notifications" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-4-understanding-forks">
+<h3>6B.7.4 Understanding Forks<a class="headerlink" href="#b-7-4-understanding-forks" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-5-forking-a-repository">
+<h3>6B.7.5 Forking a Repository<a class="headerlink" href="#b-7-5-forking-a-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-6-comparing-forking-cloning-and-downloading">
+<h3>6B.7.6 Comparing Forking, Cloning, and Downloading<a class="headerlink" href="#b-7-6-comparing-forking-cloning-and-downloading" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-7-understanding-origin-and-upstream-repositories">
+<h3>6B.7.7 Understanding Origin and Upstream Repositories<a class="headerlink" href="#b-7-7-understanding-origin-and-upstream-repositories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-8-synchronizing-forks-with-upstream-repositories">
+<h3>6B.7.8 Synchronizing Forks with Upstream Repositories<a class="headerlink" href="#b-7-8-synchronizing-forks-with-upstream-repositories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-9-reusing-existing-scientific-code-and-notebooks">
+<h3>6B.7.9 Reusing Existing Scientific Code and Notebooks<a class="headerlink" href="#b-7-9-reusing-existing-scientific-code-and-notebooks" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-7-10-preparing-to-contribute-to-an-existing-project">
+<h3>6B.7.10 Preparing to Contribute to an Existing Project<a class="headerlink" href="#b-7-10-preparing-to-contribute-to-an-existing-project" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-8-branches-pull-requests-and-collaborative-development">
+<h2>6B.8 Branches, Pull Requests, and Collaborative Development<a class="headerlink" href="#b-8-branches-pull-requests-and-collaborative-development" title="Link to this heading">#</a></h2>
+<section id="b-8-1-collaborative-branching-models">
+<h3>6B.8.1 Collaborative Branching Models<a class="headerlink" href="#b-8-1-collaborative-branching-models" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-2-shared-repository-and-fork-based-workflows">
+<h3>6B.8.2 Shared Repository and Fork-Based Workflows<a class="headerlink" href="#b-8-2-shared-repository-and-fork-based-workflows" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-3-understanding-pull-requests">
+<h3>6B.8.3 Understanding Pull Requests<a class="headerlink" href="#b-8-3-understanding-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-4-creating-pull-requests">
+<h3>6B.8.4 Creating Pull Requests<a class="headerlink" href="#b-8-4-creating-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-5-reviewing-proposed-changes">
+<h3>6B.8.5 Reviewing Proposed Changes<a class="headerlink" href="#b-8-5-reviewing-proposed-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-6-discussing-changes-and-requesting-revisions">
+<h3>6B.8.6 Discussing Changes and Requesting Revisions<a class="headerlink" href="#b-8-6-discussing-changes-and-requesting-revisions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-7-updating-pull-requests">
+<h3>6B.8.7 Updating Pull Requests<a class="headerlink" href="#b-8-7-updating-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-8-merging-pull-requests">
+<h3>6B.8.8 Merging Pull Requests<a class="headerlink" href="#b-8-8-merging-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-9-understanding-pull-request-merge-strategies">
+<h3>6B.8.9 Understanding Pull Request Merge Strategies<a class="headerlink" href="#b-8-9-understanding-pull-request-merge-strategies" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-10-handling-merge-conflicts-in-pull-requests">
+<h3>6B.8.10 Handling Merge Conflicts in Pull Requests<a class="headerlink" href="#b-8-10-handling-merge-conflicts-in-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-11-branch-protection-and-repository-rulesets">
+<h3>6B.8.11 Branch Protection and Repository Rulesets<a class="headerlink" href="#b-8-11-branch-protection-and-repository-rulesets" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-8-12-maintaining-a-collaborative-development-workflow">
+<h3>6B.8.12 Maintaining a Collaborative Development Workflow<a class="headerlink" href="#b-8-12-maintaining-a-collaborative-development-workflow" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-9-issues-discussions-and-project-management">
+<h2>6B.9 Issues, Discussions, and Project Management<a class="headerlink" href="#b-9-issues-discussions-and-project-management" title="Link to this heading">#</a></h2>
+<section id="b-9-1-understanding-github-issues">
+<h3>6B.9.1 Understanding GitHub Issues<a class="headerlink" href="#b-9-1-understanding-github-issues" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-2-creating-bug-reports-and-feature-requests">
+<h3>6B.9.2 Creating Bug Reports and Feature Requests<a class="headerlink" href="#b-9-2-creating-bug-reports-and-feature-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-3-managing-issues-with-labels-assignees-and-milestones">
+<h3>6B.9.3 Managing Issues with Labels, Assignees, and Milestones<a class="headerlink" href="#b-9-3-managing-issues-with-labels-assignees-and-milestones" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-4-connecting-issues-commits-and-pull-requests">
+<h3>6B.9.4 Connecting Issues, Commits, and Pull Requests<a class="headerlink" href="#b-9-4-connecting-issues-commits-and-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-5-issue-and-pull-request-templates">
+<h3>6B.9.5 Issue and Pull Request Templates<a class="headerlink" href="#b-9-5-issue-and-pull-request-templates" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-6-using-github-discussions">
+<h3>6B.9.6 Using GitHub Discussions<a class="headerlink" href="#b-9-6-using-github-discussions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-7-organizing-work-with-github-projects">
+<h3>6B.9.7 Organizing Work with GitHub Projects<a class="headerlink" href="#b-9-7-organizing-work-with-github-projects" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-9-8-managing-scientific-software-development-activities">
+<h3>6B.9.8 Managing Scientific Software Development Activities<a class="headerlink" href="#b-9-8-managing-scientific-software-development-activities" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-10-repository-documentation-licensing-and-citation">
+<h2>6B.10 Repository Documentation, Licensing, and Citation<a class="headerlink" href="#b-10-repository-documentation-licensing-and-citation" title="Link to this heading">#</a></h2>
+<section id="b-10-1-understanding-repository-documentation">
+<h3>6B.10.1 Understanding Repository Documentation<a class="headerlink" href="#b-10-1-understanding-repository-documentation" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-2-developing-effective-readme-files">
+<h3>6B.10.2 Developing Effective README Files<a class="headerlink" href="#b-10-2-developing-effective-readme-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-3-github-flavored-markdown">
+<h3>6B.10.3 GitHub Flavored Markdown<a class="headerlink" href="#b-10-3-github-flavored-markdown" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-4-organizing-documentation-and-repository-wikis">
+<h3>6B.10.4 Organizing Documentation and Repository Wikis<a class="headerlink" href="#b-10-4-organizing-documentation-and-repository-wikis" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-5-understanding-copyright-and-open-source-licensing">
+<h3>6B.10.5 Understanding Copyright and Open-Source Licensing<a class="headerlink" href="#b-10-5-understanding-copyright-and-open-source-licensing" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-6-software-data-and-educational-resource-licenses">
+<h3>6B.10.6 Software, Data, and Educational Resource Licenses<a class="headerlink" href="#b-10-6-software-data-and-educational-resource-licenses" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-7-contributor-guidelines-and-community-standards">
+<h3>6B.10.7 Contributor Guidelines and Community Standards<a class="headerlink" href="#b-10-7-contributor-guidelines-and-community-standards" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-8-documenting-computational-environments">
+<h3>6B.10.8 Documenting Computational Environments<a class="headerlink" href="#b-10-8-documenting-computational-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-9-software-citation-and-citation-cff">
+<h3>6B.10.9 Software Citation and CITATION.cff<a class="headerlink" href="#b-10-9-software-citation-and-citation-cff" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-10-10-documenting-scientific-methods-and-computational-provenance">
+<h3>6B.10.10 Documenting Scientific Methods and Computational Provenance<a class="headerlink" href="#b-10-10-documenting-scientific-methods-and-computational-provenance" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-11-releases-tags-and-software-distribution">
+<h2>6B.11 Releases, Tags, and Software Distribution<a class="headerlink" href="#b-11-releases-tags-and-software-distribution" title="Link to this heading">#</a></h2>
+<section id="b-11-1-understanding-software-versions">
+<h3>6B.11.1 Understanding Software Versions<a class="headerlink" href="#b-11-1-understanding-software-versions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-2-semantic-versioning">
+<h3>6B.11.2 Semantic Versioning<a class="headerlink" href="#b-11-2-semantic-versioning" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-3-git-tags-and-github-releases">
+<h3>6B.11.3 Git Tags and GitHub Releases<a class="headerlink" href="#b-11-3-git-tags-and-github-releases" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-4-creating-and-managing-releases">
+<h3>6B.11.4 Creating and Managing Releases<a class="headerlink" href="#b-11-4-creating-and-managing-releases" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-5-release-notes-and-changelogs">
+<h3>6B.11.5 Release Notes and Changelogs<a class="headerlink" href="#b-11-5-release-notes-and-changelogs" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-6-distributing-software-and-release-assets">
+<h3>6B.11.6 Distributing Software and Release Assets<a class="headerlink" href="#b-11-6-distributing-software-and-release-assets" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-7-introduction-to-github-packages">
+<h3>6B.11.7 Introduction to GitHub Packages<a class="headerlink" href="#b-11-7-introduction-to-github-packages" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-8-archiving-scientific-software-and-obtaining-persistent-identifiers">
+<h3>6B.11.8 Archiving Scientific Software and Obtaining Persistent Identifiers<a class="headerlink" href="#b-11-8-archiving-scientific-software-and-obtaining-persistent-identifiers" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-11-9-reproducing-previous-computational-investigations">
+<h3>6B.11.9 Reproducing Previous Computational Investigations<a class="headerlink" href="#b-11-9-reproducing-previous-computational-investigations" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-12-github-pages-and-publishing-scientific-content">
+<h2>6B.12 GitHub Pages and Publishing Scientific Content<a class="headerlink" href="#b-12-github-pages-and-publishing-scientific-content" title="Link to this heading">#</a></h2>
+<section id="b-12-1-introduction-to-static-website-hosting">
+<h3>6B.12.1 Introduction to Static Website Hosting<a class="headerlink" href="#b-12-1-introduction-to-static-website-hosting" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-2-understanding-github-pages">
+<h3>6B.12.2 Understanding GitHub Pages<a class="headerlink" href="#b-12-2-understanding-github-pages" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-3-user-organization-and-project-websites">
+<h3>6B.12.3 User, Organization, and Project Websites<a class="headerlink" href="#b-12-3-user-organization-and-project-websites" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-4-configuring-github-pages">
+<h3>6B.12.4 Configuring GitHub Pages<a class="headerlink" href="#b-12-4-configuring-github-pages" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-5-understanding-source-content-and-published-content">
+<h3>6B.12.5 Understanding Source Content and Published Content<a class="headerlink" href="#b-12-5-understanding-source-content-and-published-content" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-6-publishing-from-branches-and-directories">
+<h3>6B.12.6 Publishing from Branches and Directories<a class="headerlink" href="#b-12-6-publishing-from-branches-and-directories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-7-publishing-jupyter-books-and-computational-documentation">
+<h3>6B.12.7 Publishing Jupyter Books and Computational Documentation<a class="headerlink" href="#b-12-7-publishing-jupyter-books-and-computational-documentation" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-8-managing-images-data-and-other-website-resources">
+<h3>6B.12.8 Managing Images, Data, and Other Website Resources<a class="headerlink" href="#b-12-8-managing-images-data-and-other-website-resources" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-9-updating-and-maintaining-published-content">
+<h3>6B.12.9 Updating and Maintaining Published Content<a class="headerlink" href="#b-12-9-updating-and-maintaining-published-content" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-12-10-limitations-of-static-scientific-websites">
+<h3>6B.12.10 Limitations of Static Scientific Websites<a class="headerlink" href="#b-12-10-limitations-of-static-scientific-websites" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-13-github-actions-and-automated-workflows">
+<h2>6B.13 GitHub Actions and Automated Workflows<a class="headerlink" href="#b-13-github-actions-and-automated-workflows" title="Link to this heading">#</a></h2>
+<section id="b-13-1-introduction-to-workflow-automation">
+<h3>6B.13.1 Introduction to Workflow Automation<a class="headerlink" href="#b-13-1-introduction-to-workflow-automation" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-2-understanding-continuous-integration-and-continuous-delivery">
+<h3>6B.13.2 Understanding Continuous Integration and Continuous Delivery<a class="headerlink" href="#b-13-2-understanding-continuous-integration-and-continuous-delivery" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-3-github-actions-architecture">
+<h3>6B.13.3 GitHub Actions Architecture<a class="headerlink" href="#b-13-3-github-actions-architecture" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-4-workflows-events-jobs-steps-and-runners">
+<h3>6B.13.4 Workflows, Events, Jobs, Steps, and Runners<a class="headerlink" href="#b-13-4-workflows-events-jobs-steps-and-runners" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-5-understanding-yaml-workflow-files">
+<h3>6B.13.5 Understanding YAML Workflow Files<a class="headerlink" href="#b-13-5-understanding-yaml-workflow-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-6-automating-python-testing">
+<h3>6B.13.6 Automating Python Testing<a class="headerlink" href="#b-13-6-automating-python-testing" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-7-automating-documentation-builds">
+<h3>6B.13.7 Automating Documentation Builds<a class="headerlink" href="#b-13-7-automating-documentation-builds" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-8-automating-jupyter-book-publication">
+<h3>6B.13.8 Automating Jupyter Book Publication<a class="headerlink" href="#b-13-8-automating-jupyter-book-publication" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-9-monitoring-workflows-and-examining-logs">
+<h3>6B.13.9 Monitoring Workflows and Examining Logs<a class="headerlink" href="#b-13-9-monitoring-workflows-and-examining-logs" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-13-10-workflow-permissions-secrets-and-resource-limitations">
+<h3>6B.13.10 Workflow Permissions, Secrets, and Resource Limitations<a class="headerlink" href="#b-13-10-workflow-permissions-secrets-and-resource-limitations" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-14-github-tools-and-computing-environments">
+<h2>6B.14 GitHub Tools and Computing Environments<a class="headerlink" href="#b-14-github-tools-and-computing-environments" title="Link to this heading">#</a></h2>
+<section id="b-14-1-the-github-web-interface-and-local-development">
+<h3>6B.14.1 The GitHub Web Interface and Local Development<a class="headerlink" href="#b-14-1-the-github-web-interface-and-local-development" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-2-introduction-to-the-github-command-line-interface">
+<h3>6B.14.2 Introduction to the GitHub Command-Line Interface<a class="headerlink" href="#b-14-2-introduction-to-the-github-command-line-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-3-introduction-to-github-desktop">
+<h3>6B.14.3 Introduction to GitHub Desktop<a class="headerlink" href="#b-14-3-introduction-to-github-desktop" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-4-introduction-to-github-codespaces">
+<h3>6B.14.4 Introduction to GitHub Codespaces<a class="headerlink" href="#b-14-4-introduction-to-github-codespaces" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-5-github-integration-in-development-environments">
+<h3>6B.14.5 GitHub Integration in Development Environments<a class="headerlink" href="#b-14-5-github-integration-in-development-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-6-github-integration-with-jupyterlab">
+<h3>6B.14.6 GitHub Integration with JupyterLab<a class="headerlink" href="#b-14-6-github-integration-with-jupyterlab" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-14-7-connecting-github-to-remote-scientific-computing-platforms">
+<h3>6B.14.7 Connecting GitHub to Remote Scientific Computing Platforms<a class="headerlink" href="#b-14-7-connecting-github-to-remote-scientific-computing-platforms" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-15-github-workflows-for-scientific-computing">
+<h2>6B.15 GitHub Workflows for Scientific Computing<a class="headerlink" href="#b-15-github-workflows-for-scientific-computing" title="Link to this heading">#</a></h2>
+<section id="b-15-1-developing-a-scientific-computing-repository">
+<h3>6B.15.1 Developing a Scientific Computing Repository<a class="headerlink" href="#b-15-1-developing-a-scientific-computing-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-2-sharing-computational-notebooks-and-scientific-code">
+<h3>6B.15.2 Sharing Computational Notebooks and Scientific Code<a class="headerlink" href="#b-15-2-sharing-computational-notebooks-and-scientific-code" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-3-collaborating-on-scientific-investigations">
+<h3>6B.15.3 Collaborating on Scientific Investigations<a class="headerlink" href="#b-15-3-collaborating-on-scientific-investigations" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-4-managing-scientific-data-and-external-resources">
+<h3>6B.15.4 Managing Scientific Data and External Resources<a class="headerlink" href="#b-15-4-managing-scientific-data-and-external-resources" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-5-maintaining-reproducible-computational-environments">
+<h3>6B.15.5 Maintaining Reproducible Computational Environments<a class="headerlink" href="#b-15-5-maintaining-reproducible-computational-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-6-contributing-to-open-source-scientific-software">
+<h3>6B.15.6 Contributing to Open-Source Scientific Software<a class="headerlink" href="#b-15-6-contributing-to-open-source-scientific-software" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-7-publishing-and-citing-computational-research">
+<h3>6B.15.7 Publishing and Citing Computational Research<a class="headerlink" href="#b-15-7-publishing-and-citing-computational-research" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-8-understanding-the-scientific-software-development-lifecycle">
+<h3>6B.15.8 Understanding the Scientific Software Development Lifecycle<a class="headerlink" href="#b-15-8-understanding-the-scientific-software-development-lifecycle" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-15-9-limitations-of-github-as-a-scientific-research-platform">
+<h3>6B.15.9 Limitations of GitHub as a Scientific Research Platform<a class="headerlink" href="#b-15-9-limitations-of-github-as-a-scientific-research-platform" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-16-troubleshooting-github">
+<h2>6B.16 Troubleshooting GitHub<a class="headerlink" href="#b-16-troubleshooting-github" title="Link to this heading">#</a></h2>
+<section id="b-16-1-diagnosing-local-versus-remote-repository-problems">
+<h3>6B.16.1 Diagnosing Local Versus Remote Repository Problems<a class="headerlink" href="#b-16-1-diagnosing-local-versus-remote-repository-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-2-troubleshooting-authentication-and-ssh-connections">
+<h3>6B.16.2 Troubleshooting Authentication and SSH Connections<a class="headerlink" href="#b-16-2-troubleshooting-authentication-and-ssh-connections" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-3-troubleshooting-repository-access-and-permissions">
+<h3>6B.16.3 Troubleshooting Repository Access and Permissions<a class="headerlink" href="#b-16-3-troubleshooting-repository-access-and-permissions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-4-troubleshooting-remote-repository-connections">
+<h3>6B.16.4 Troubleshooting Remote Repository Connections<a class="headerlink" href="#b-16-4-troubleshooting-remote-repository-connections" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-5-troubleshooting-push-and-pull-operations">
+<h3>6B.16.5 Troubleshooting Push and Pull Operations<a class="headerlink" href="#b-16-5-troubleshooting-push-and-pull-operations" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-6-troubleshooting-forks-and-pull-requests">
+<h3>6B.16.6 Troubleshooting Forks and Pull Requests<a class="headerlink" href="#b-16-6-troubleshooting-forks-and-pull-requests" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-7-troubleshooting-github-pages">
+<h3>6B.16.7 Troubleshooting GitHub Pages<a class="headerlink" href="#b-16-7-troubleshooting-github-pages" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-8-troubleshooting-github-actions">
+<h3>6B.16.8 Troubleshooting GitHub Actions<a class="headerlink" href="#b-16-8-troubleshooting-github-actions" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-16-9-responding-to-accidentally-published-sensitive-information">
+<h3>6B.16.9 Responding to Accidentally Published Sensitive Information<a class="headerlink" href="#b-16-9-responding-to-accidentally-published-sensitive-information" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="b-17-github-reference-and-additional-resources">
+<h2>6B.17 GitHub Reference and Additional Resources<a class="headerlink" href="#b-17-github-reference-and-additional-resources" title="Link to this heading">#</a></h2>
+<section id="b-17-1-github-repository-structure-reference">
+<h3>6B.17.1 GitHub Repository Structure Reference<a class="headerlink" href="#b-17-1-github-repository-structure-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-2-special-repository-files-and-directories">
+<h3>6B.17.2 Special Repository Files and Directories<a class="headerlink" href="#b-17-2-special-repository-files-and-directories" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-3-github-command-line-reference">
+<h3>6B.17.3 GitHub Command-Line Reference<a class="headerlink" href="#b-17-3-github-command-line-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-4-github-url-and-link-reference">
+<h3>6B.17.4 GitHub URL and Link Reference<a class="headerlink" href="#b-17-4-github-url-and-link-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-5-github-terminology-and-glossary">
+<h3>6B.17.5 GitHub Terminology and Glossary<a class="headerlink" href="#b-17-5-github-terminology-and-glossary" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-6-common-github-workflows">
+<h3>6B.17.6 Common GitHub Workflows<a class="headerlink" href="#b-17-6-common-github-workflows" title="Link to this heading">#</a></h3>
+</section>
+<section id="b-17-7-documentation-and-additional-resources">
+<h3>6B.17.7 Documentation and Additional Resources<a class="headerlink" href="#b-17-7-documentation-and-additional-resources" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "myenv"
+        },
+        kernelOptions: {
+            name: "myenv",
+            path: "./content/appendices/module1-setup"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'myenv'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="A01-05A_Jupyter_Notebooks.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Appendix 1.5A: Jupyter Notebooks</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="A01-06A_Git.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Appendix 1.6A: Git</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-introduction-to-github">6B.1 Introduction to GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-1-github-as-a-repository-hosting-platform">6B.1.1 GitHub as a Repository Hosting Platform</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-2-the-relationship-between-git-and-github">6B.1.2 The Relationship Between Git and GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-3-github-as-a-collaborative-development-environment">6B.1.3 GitHub as a Collaborative Development Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-4-understanding-github-users-and-organizations">6B.1.4 Understanding GitHub Users and Organizations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-5-github-and-the-open-source-software-ecosystem">6B.1.5 GitHub and the Open-Source Software Ecosystem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-1-6-github-in-scientific-computing-and-research">6B.1.6 GitHub in Scientific Computing and Research</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-github-accounts-authentication-and-security">6B.2 GitHub Accounts, Authentication, and Security</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-1-creating-and-managing-a-github-account">6B.2.1 Creating and Managing a GitHub Account</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-2-configuring-your-github-profile">6B.2.2 Configuring Your GitHub Profile</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-3-understanding-authentication-and-authorization">6B.2.3 Understanding Authentication and Authorization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-4-two-factor-authentication-and-passkeys">6B.2.4 Two-Factor Authentication and Passkeys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-5-understanding-https-and-ssh-authentication">6B.2.5 Understanding HTTPS and SSH Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-6-generating-and-managing-ssh-keys">6B.2.6 Generating and Managing SSH Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-7-connecting-to-github-using-ssh">6B.2.7 Connecting to GitHub Using SSH</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-8-personal-access-tokens-and-credential-management">6B.2.8 Personal Access Tokens and Credential Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-9-authentication-across-multiple-computers">6B.2.9 Authentication Across Multiple Computers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-2-10-github-security-and-privacy-practices">6B.2.10 GitHub Security and Privacy Practices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-creating-and-managing-github-repositories">6B.3 Creating and Managing GitHub Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-1-creating-a-github-repository">6B.3.1 Creating a GitHub Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-2-public-and-private-repositories">6B.3.2 Public and Private Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-3-initializing-repositories-with-readme-license-and-gitignore-files">6B.3.3 Initializing Repositories with README, License, and .gitignore Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-4-repository-ownership-and-access-permissions">6B.3.4 Repository Ownership and Access Permissions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-5-repository-settings">6B.3.5 Repository Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-6-managing-repository-names-and-descriptions">6B.3.6 Managing Repository Names and Descriptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-7-repository-topics-and-discoverability">6B.3.7 Repository Topics and Discoverability</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-8-repository-templates">6B.3.8 Repository Templates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-3-9-archiving-transferring-and-deleting-repositories">6B.3.9 Archiving, Transferring, and Deleting Repositories</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-connecting-local-and-remote-repositories">6B.4 Connecting Local and Remote Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-1-understanding-local-and-github-repository-relationships">6B.4.1 Understanding Local and GitHub Repository Relationships</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-2-cloning-a-github-repository">6B.4.2 Cloning a GitHub Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-3-publishing-an-existing-local-repository">6B.4.3 Publishing an Existing Local Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-4-connecting-an-existing-local-repository-to-github">6B.4.4 Connecting an Existing Local Repository to GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-5-understanding-github-repository-urls">6B.4.5 Understanding GitHub Repository URLs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-6-switching-between-https-and-ssh-connections">6B.4.6 Switching Between HTTPS and SSH Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-7-working-with-multiple-remote-repositories">6B.4.7 Working with Multiple Remote Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-4-8-connecting-multiple-computers-to-a-github-repository">6B.4.8 Connecting Multiple Computers to a GitHub Repository</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-synchronizing-repositories">6B.5 Synchronizing Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-1-understanding-repository-synchronization">6B.5.1 Understanding Repository Synchronization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-2-retrieving-changes-from-github">6B.5.2 Retrieving Changes from GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-3-publishing-local-changes-to-github">6B.5.3 Publishing Local Changes to GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-4-publishing-and-tracking-branches">6B.5.4 Publishing and Tracking Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-5-identifying-unsynchronized-changes">6B.5.5 Identifying Unsynchronized Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-6-handling-divergent-local-and-remote-histories">6B.5.6 Handling Divergent Local and Remote Histories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-7-synchronizing-work-across-multiple-computers">6B.5.7 Synchronizing Work Across Multiple Computers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-5-8-developing-safe-synchronization-workflows">6B.5.8 Developing Safe Synchronization Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-navigating-and-working-with-repositories-on-github">6B.6 Navigating and Working with Repositories on GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-1-the-github-repository-interface">6B.6.1 The GitHub Repository Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-2-navigating-repository-files-and-directories">6B.6.2 Navigating Repository Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-3-viewing-and-rendering-file-contents">6B.6.3 Viewing and Rendering File Contents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-4-navigating-branches-commits-and-tags">6B.6.4 Navigating Branches, Commits, and Tags</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-5-exploring-repository-and-file-history">6B.6.5 Exploring Repository and File History</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-6-comparing-branches-and-commits">6B.6.6 Comparing Branches and Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-7-searching-repository-contents">6B.6.7 Searching Repository Contents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-8-editing-files-through-the-github-web-interface">6B.6.8 Editing Files Through the GitHub Web Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-9-downloading-files-and-repository-archives">6B.6.9 Downloading Files and Repository Archives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-10-viewing-jupyter-notebooks-on-github">6B.6.10 Viewing Jupyter Notebooks on GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-6-11-understanding-repository-and-file-urls">6B.6.11 Understanding Repository and File URLs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-discovering-forking-and-reusing-repositories">6B.7 Discovering, Forking, and Reusing Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-1-finding-scientific-software-and-computational-resources">6B.7.1 Finding Scientific Software and Computational Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-2-evaluating-repository-quality-and-activity">6B.7.2 Evaluating Repository Quality and Activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-3-stars-watches-and-repository-notifications">6B.7.3 Stars, Watches, and Repository Notifications</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-4-understanding-forks">6B.7.4 Understanding Forks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-5-forking-a-repository">6B.7.5 Forking a Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-6-comparing-forking-cloning-and-downloading">6B.7.6 Comparing Forking, Cloning, and Downloading</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-7-understanding-origin-and-upstream-repositories">6B.7.7 Understanding Origin and Upstream Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-8-synchronizing-forks-with-upstream-repositories">6B.7.8 Synchronizing Forks with Upstream Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-9-reusing-existing-scientific-code-and-notebooks">6B.7.9 Reusing Existing Scientific Code and Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-7-10-preparing-to-contribute-to-an-existing-project">6B.7.10 Preparing to Contribute to an Existing Project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-branches-pull-requests-and-collaborative-development">6B.8 Branches, Pull Requests, and Collaborative Development</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-1-collaborative-branching-models">6B.8.1 Collaborative Branching Models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-2-shared-repository-and-fork-based-workflows">6B.8.2 Shared Repository and Fork-Based Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-3-understanding-pull-requests">6B.8.3 Understanding Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-4-creating-pull-requests">6B.8.4 Creating Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-5-reviewing-proposed-changes">6B.8.5 Reviewing Proposed Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-6-discussing-changes-and-requesting-revisions">6B.8.6 Discussing Changes and Requesting Revisions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-7-updating-pull-requests">6B.8.7 Updating Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-8-merging-pull-requests">6B.8.8 Merging Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-9-understanding-pull-request-merge-strategies">6B.8.9 Understanding Pull Request Merge Strategies</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-10-handling-merge-conflicts-in-pull-requests">6B.8.10 Handling Merge Conflicts in Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-11-branch-protection-and-repository-rulesets">6B.8.11 Branch Protection and Repository Rulesets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-8-12-maintaining-a-collaborative-development-workflow">6B.8.12 Maintaining a Collaborative Development Workflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-issues-discussions-and-project-management">6B.9 Issues, Discussions, and Project Management</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-1-understanding-github-issues">6B.9.1 Understanding GitHub Issues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-2-creating-bug-reports-and-feature-requests">6B.9.2 Creating Bug Reports and Feature Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-3-managing-issues-with-labels-assignees-and-milestones">6B.9.3 Managing Issues with Labels, Assignees, and Milestones</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-4-connecting-issues-commits-and-pull-requests">6B.9.4 Connecting Issues, Commits, and Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-5-issue-and-pull-request-templates">6B.9.5 Issue and Pull Request Templates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-6-using-github-discussions">6B.9.6 Using GitHub Discussions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-7-organizing-work-with-github-projects">6B.9.7 Organizing Work with GitHub Projects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-9-8-managing-scientific-software-development-activities">6B.9.8 Managing Scientific Software Development Activities</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-repository-documentation-licensing-and-citation">6B.10 Repository Documentation, Licensing, and Citation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-1-understanding-repository-documentation">6B.10.1 Understanding Repository Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-2-developing-effective-readme-files">6B.10.2 Developing Effective README Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-3-github-flavored-markdown">6B.10.3 GitHub Flavored Markdown</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-4-organizing-documentation-and-repository-wikis">6B.10.4 Organizing Documentation and Repository Wikis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-5-understanding-copyright-and-open-source-licensing">6B.10.5 Understanding Copyright and Open-Source Licensing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-6-software-data-and-educational-resource-licenses">6B.10.6 Software, Data, and Educational Resource Licenses</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-7-contributor-guidelines-and-community-standards">6B.10.7 Contributor Guidelines and Community Standards</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-8-documenting-computational-environments">6B.10.8 Documenting Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-9-software-citation-and-citation-cff">6B.10.9 Software Citation and CITATION.cff</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-10-10-documenting-scientific-methods-and-computational-provenance">6B.10.10 Documenting Scientific Methods and Computational Provenance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-releases-tags-and-software-distribution">6B.11 Releases, Tags, and Software Distribution</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-1-understanding-software-versions">6B.11.1 Understanding Software Versions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-2-semantic-versioning">6B.11.2 Semantic Versioning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-3-git-tags-and-github-releases">6B.11.3 Git Tags and GitHub Releases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-4-creating-and-managing-releases">6B.11.4 Creating and Managing Releases</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-5-release-notes-and-changelogs">6B.11.5 Release Notes and Changelogs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-6-distributing-software-and-release-assets">6B.11.6 Distributing Software and Release Assets</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-7-introduction-to-github-packages">6B.11.7 Introduction to GitHub Packages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-8-archiving-scientific-software-and-obtaining-persistent-identifiers">6B.11.8 Archiving Scientific Software and Obtaining Persistent Identifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-11-9-reproducing-previous-computational-investigations">6B.11.9 Reproducing Previous Computational Investigations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-github-pages-and-publishing-scientific-content">6B.12 GitHub Pages and Publishing Scientific Content</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-1-introduction-to-static-website-hosting">6B.12.1 Introduction to Static Website Hosting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-2-understanding-github-pages">6B.12.2 Understanding GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-3-user-organization-and-project-websites">6B.12.3 User, Organization, and Project Websites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-4-configuring-github-pages">6B.12.4 Configuring GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-5-understanding-source-content-and-published-content">6B.12.5 Understanding Source Content and Published Content</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-6-publishing-from-branches-and-directories">6B.12.6 Publishing from Branches and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-7-publishing-jupyter-books-and-computational-documentation">6B.12.7 Publishing Jupyter Books and Computational Documentation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-8-managing-images-data-and-other-website-resources">6B.12.8 Managing Images, Data, and Other Website Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-9-updating-and-maintaining-published-content">6B.12.9 Updating and Maintaining Published Content</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-12-10-limitations-of-static-scientific-websites">6B.12.10 Limitations of Static Scientific Websites</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-github-actions-and-automated-workflows">6B.13 GitHub Actions and Automated Workflows</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-1-introduction-to-workflow-automation">6B.13.1 Introduction to Workflow Automation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-2-understanding-continuous-integration-and-continuous-delivery">6B.13.2 Understanding Continuous Integration and Continuous Delivery</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-3-github-actions-architecture">6B.13.3 GitHub Actions Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-4-workflows-events-jobs-steps-and-runners">6B.13.4 Workflows, Events, Jobs, Steps, and Runners</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-5-understanding-yaml-workflow-files">6B.13.5 Understanding YAML Workflow Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-6-automating-python-testing">6B.13.6 Automating Python Testing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-7-automating-documentation-builds">6B.13.7 Automating Documentation Builds</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-8-automating-jupyter-book-publication">6B.13.8 Automating Jupyter Book Publication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-9-monitoring-workflows-and-examining-logs">6B.13.9 Monitoring Workflows and Examining Logs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-13-10-workflow-permissions-secrets-and-resource-limitations">6B.13.10 Workflow Permissions, Secrets, and Resource Limitations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-github-tools-and-computing-environments">6B.14 GitHub Tools and Computing Environments</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-1-the-github-web-interface-and-local-development">6B.14.1 The GitHub Web Interface and Local Development</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-2-introduction-to-the-github-command-line-interface">6B.14.2 Introduction to the GitHub Command-Line Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-3-introduction-to-github-desktop">6B.14.3 Introduction to GitHub Desktop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-4-introduction-to-github-codespaces">6B.14.4 Introduction to GitHub Codespaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-5-github-integration-in-development-environments">6B.14.5 GitHub Integration in Development Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-6-github-integration-with-jupyterlab">6B.14.6 GitHub Integration with JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-14-7-connecting-github-to-remote-scientific-computing-platforms">6B.14.7 Connecting GitHub to Remote Scientific Computing Platforms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-github-workflows-for-scientific-computing">6B.15 GitHub Workflows for Scientific Computing</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-1-developing-a-scientific-computing-repository">6B.15.1 Developing a Scientific Computing Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-2-sharing-computational-notebooks-and-scientific-code">6B.15.2 Sharing Computational Notebooks and Scientific Code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-3-collaborating-on-scientific-investigations">6B.15.3 Collaborating on Scientific Investigations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-4-managing-scientific-data-and-external-resources">6B.15.4 Managing Scientific Data and External Resources</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-5-maintaining-reproducible-computational-environments">6B.15.5 Maintaining Reproducible Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-6-contributing-to-open-source-scientific-software">6B.15.6 Contributing to Open-Source Scientific Software</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-7-publishing-and-citing-computational-research">6B.15.7 Publishing and Citing Computational Research</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-8-understanding-the-scientific-software-development-lifecycle">6B.15.8 Understanding the Scientific Software Development Lifecycle</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-15-9-limitations-of-github-as-a-scientific-research-platform">6B.15.9 Limitations of GitHub as a Scientific Research Platform</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-troubleshooting-github">6B.16 Troubleshooting GitHub</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-1-diagnosing-local-versus-remote-repository-problems">6B.16.1 Diagnosing Local Versus Remote Repository Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-2-troubleshooting-authentication-and-ssh-connections">6B.16.2 Troubleshooting Authentication and SSH Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-3-troubleshooting-repository-access-and-permissions">6B.16.3 Troubleshooting Repository Access and Permissions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-4-troubleshooting-remote-repository-connections">6B.16.4 Troubleshooting Remote Repository Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-5-troubleshooting-push-and-pull-operations">6B.16.5 Troubleshooting Push and Pull Operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-6-troubleshooting-forks-and-pull-requests">6B.16.6 Troubleshooting Forks and Pull Requests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-7-troubleshooting-github-pages">6B.16.7 Troubleshooting GitHub Pages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-8-troubleshooting-github-actions">6B.16.8 Troubleshooting GitHub Actions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-16-9-responding-to-accidentally-published-sensitive-information">6B.16.9 Responding to Accidentally Published Sensitive Information</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-github-reference-and-additional-resources">6B.17 GitHub Reference and Additional Resources</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-1-github-repository-structure-reference">6B.17.1 GitHub Repository Structure Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-2-special-repository-files-and-directories">6B.17.2 Special Repository Files and Directories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-3-github-command-line-reference">6B.17.3 GitHub Command-Line Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-4-github-url-and-link-reference">6B.17.4 GitHub URL and Link Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-5-github-terminology-and-glossary">6B.17.5 GitHub Terminology and Glossary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-6-common-github-workflows">6B.17.6 Common GitHub Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-17-7-documentation-and-additional-resources">6B.17.7 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

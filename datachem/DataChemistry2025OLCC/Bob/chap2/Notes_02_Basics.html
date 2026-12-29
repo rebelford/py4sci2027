@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🧩 The setup before the loop &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap2/Notes_02_Basics';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap2/Notes_02_Basics.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap2/Notes_02_Basics.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap2/Notes_02_Basics.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>🧩 The setup before the loop</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">🧩 The setup before the loop</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">🔁 The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerate-names">1. <code class="docutils literal notranslate"><span class="pre">enumerate(names)</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pugoper-j-xlogp">2. <code class="docutils literal notranslate"><span class="pre">pugoper(j,</span> <span class="pre">'XLogP')</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-i-5-4">3. <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">i</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">==</span> <span class="pre">4:</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-sleep-1">4. <code class="docutils literal notranslate"><span class="pre">time.sleep(1)</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-the-loop-behavior">🧠 Summary of the loop behavior</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#in-plain-english">💡 In plain English</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#python-dive-enumerate">🧠 Python Dive: <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-it">1. <strong>What is it?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-do">2. <strong>What does it do?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-actually-return">3. <strong>What does it actually return?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#does-it-always-return-two-things">4. <strong>Does it always return two things?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-it-like-a-dictionary">5. <strong>Is it like a dictionary?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-change-the-starting-index">6. <strong>Can I change the starting index?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-summary-table">7. <strong>Quick Summary Table</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternate-mental-model">8. <strong>Alternate mental model</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mini-exercise">🧪 Mini-Exercise</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <p>Code cell 2 makes no sense</p>
+<p>Autocomplete code cell 8</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pugoper</span><span class="p">():</span>
+    <span class="n">pugrest</span> <span class="o">=</span> <span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug&quot;</span>
+    <span class="n">pugin</span>   <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;compound/name/</span><span class="si">{</span><span class="nb">input</span><span class="p">(</span><span class="s1">&#39;provide the molecule name&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">pugout</span>  <span class="o">=</span> <span class="s2">&quot;txt&quot;</span>
+    <span class="n">pugoper</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;property/</span><span class="si">{</span><span class="nb">input</span><span class="p">(</span><span class="s1">&#39;provide the desired property&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">url</span>     <span class="o">=</span> <span class="n">pugrest</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugin</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugoper</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugout</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+<span class="n">pugoper</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>78.11
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code in this cell:</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;methane&#39;</span><span class="p">,</span><span class="s1">&#39;ethane&#39;</span><span class="p">,</span><span class="s1">&#39;propane&#39;</span><span class="p">,</span><span class="s1">&#39;butane&#39;</span><span class="p">,</span><span class="s1">&#39;pentane&#39;</span><span class="p">,</span><span class="s1">&#39;hexane&#39;</span><span class="p">,</span><span class="s1">&#39;heptane&#39;</span><span class="p">,</span><span class="s1">&#39;octane&#39;</span><span class="p">,</span><span class="s1">&#39;nonane&#39;</span><span class="p">,</span><span class="s1">&#39;decane&#39;</span><span class="p">,</span><span class="s1">&#39;undecane&#39;</span><span class="p">,</span><span class="s1">&#39;dodecane&#39;</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pugoper</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">pugprop</span><span class="p">):</span>
+    <span class="n">pugrest</span> <span class="o">=</span> <span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug&quot;</span>
+    <span class="n">pugin</span>   <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;compound/name/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">pugout</span>  <span class="o">=</span> <span class="s2">&quot;txt&quot;</span>
+    <span class="n">pugoper</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;property/</span><span class="si">{</span><span class="n">pugprop</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">url</span>     <span class="o">=</span> <span class="n">pugrest</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugin</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugoper</span> <span class="o">+</span> <span class="s1">&#39;/&#39;</span> <span class="o">+</span> <span class="n">pugout</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="n">pugoper</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="s1">&#39;XLogP&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.6
+
+1.3
+
+1.8
+
+2.900
+
+3.400
+
+3.900
+
+4.400
+
+3.900
+
+4.500
+
+5.000
+
+5.600
+
+6.100
+</pre></div>
+</div>
+</div>
+</div>
+<p>Let’s break down exactly how that <strong><code class="docutils literal notranslate"><span class="pre">for</span></code> loop</strong> works step by step — including what <code class="docutils literal notranslate"><span class="pre">enumerate</span></code>, <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">==</span> <span class="pre">4</span></code>, and <code class="docutils literal notranslate"><span class="pre">time.sleep(1)</span></code> are doing.</p>
+<hr class="docutils" />
+<section id="the-setup-before-the-loop">
+<h1>🧩 The setup before the loop<a class="headerlink" href="#the-setup-before-the-loop" title="Link to this heading">#</a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;methane&#39;</span><span class="p">,</span><span class="s1">&#39;ethane&#39;</span><span class="p">,</span><span class="s1">&#39;propane&#39;</span><span class="p">,</span><span class="s1">&#39;butane&#39;</span><span class="p">,</span><span class="s1">&#39;pentane&#39;</span><span class="p">,</span>
+         <span class="s1">&#39;hexane&#39;</span><span class="p">,</span><span class="s1">&#39;heptane&#39;</span><span class="p">,</span><span class="s1">&#39;octane&#39;</span><span class="p">,</span><span class="s1">&#39;nonane&#39;</span><span class="p">,</span><span class="s1">&#39;decane&#39;</span><span class="p">,</span>
+         <span class="s1">&#39;undecane&#39;</span><span class="p">,</span><span class="s1">&#39;dodecane&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>So <code class="docutils literal notranslate"><span class="pre">names</span></code> is a list of 12 alkane names.</p>
+<p>The function <code class="docutils literal notranslate"><span class="pre">pugoper(name,</span> <span class="pre">pugprop)</span></code> constructs a PubChem REST URL like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">pubchem</span><span class="o">.</span><span class="n">ncbi</span><span class="o">.</span><span class="n">nlm</span><span class="o">.</span><span class="n">nih</span><span class="o">.</span><span class="n">gov</span><span class="o">/</span><span class="n">rest</span><span class="o">/</span><span class="n">pug</span><span class="o">/</span><span class="n">compound</span><span class="o">/</span><span class="n">name</span><span class="o">/</span><span class="n">methane</span><span class="o">/</span><span class="nb">property</span><span class="o">/</span><span class="n">XLogP</span><span class="o">/</span><span class="n">txt</span>
+</pre></div>
+</div>
+<p>It then prints the property value (e.g., the XLogP) returned from PubChem.</p>
+<hr class="docutils" />
+</section>
+<section id="the-for-loop">
+<h1>🔁 The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop<a class="headerlink" href="#the-for-loop" title="Link to this heading">#</a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="n">pugoper</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="s1">&#39;XLogP&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Let’s break this down line by line.</p>
+<hr class="docutils" />
+<section id="enumerate-names">
+<h2>1. <code class="docutils literal notranslate"><span class="pre">enumerate(names)</span></code><a class="headerlink" href="#enumerate-names" title="Link to this heading">#</a></h2>
+<p>Normally, looping over a list like <code class="docutils literal notranslate"><span class="pre">for</span> <span class="pre">j</span> <span class="pre">in</span> <span class="pre">names:</span></code> gives you the <strong>value</strong> only (<code class="docutils literal notranslate"><span class="pre">'methane'</span></code>, <code class="docutils literal notranslate"><span class="pre">'ethane'</span></code>, …).</p>
+<p><code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> gives you <strong>both</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code> → the <strong>index</strong> (position in the list, starting from 0)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">j</span></code> → the <strong>value</strong> (the actual alkane name)</p></li>
+</ul>
+<p>So the loop runs like this:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>i</p></th>
+<th class="head"><p>j (name)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>methane</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>ethane</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>propane</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>butane</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>pentane</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>hexane</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>heptane</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>octane</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>nonane</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>decane</p></td>
+</tr>
+<tr class="row-even"><td><p>10</p></td>
+<td><p>undecane</p></td>
+</tr>
+<tr class="row-odd"><td><p>11</p></td>
+<td><p>dodecane</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="pugoper-j-xlogp">
+<h2>2. <code class="docutils literal notranslate"><span class="pre">pugoper(j,</span> <span class="pre">'XLogP')</span></code><a class="headerlink" href="#pugoper-j-xlogp" title="Link to this heading">#</a></h2>
+<p>For each name, it calls your function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pugoper</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="s1">&#39;XLogP&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This sends a request to PubChem to fetch the <strong>XLogP</strong> (a measure of hydrophobicity) of the compound and prints the value returned.</p>
+</section>
+<hr class="docutils" />
+<section id="if-i-5-4">
+<h2>3. <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">i</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">==</span> <span class="pre">4:</span></code><a class="headerlink" href="#if-i-5-4" title="Link to this heading">#</a></h2>
+<p>This line introduces a conditional pause.
+Let’s decode it:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">5</span></code> computes the <strong>remainder</strong> when <code class="docutils literal notranslate"><span class="pre">i</span></code> is divided by 5.</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">i</span></code> equals <code class="docutils literal notranslate"><span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">9</span></code>, <code class="docutils literal notranslate"><span class="pre">14</span></code>, etc., the remainder is <code class="docutils literal notranslate"><span class="pre">4</span></code>.</p></li>
+</ul>
+<p>So this condition is <strong>True every 5th compound</strong> (after indices 4, 9, 14…).</p>
+<p>In this case (12 compounds total), it triggers at:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>i</p></th>
+<th class="head"><p>j</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>pentane</p></td>
+<td><p>pause 1 sec</p></td>
+</tr>
+<tr class="row-odd"><td><p>9</p></td>
+<td><p>decane</p></td>
+<td><p>pause 1 sec</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="time-sleep-1">
+<h2>4. <code class="docutils literal notranslate"><span class="pre">time.sleep(1)</span></code><a class="headerlink" href="#time-sleep-1" title="Link to this heading">#</a></h2>
+<p>That command tells Python to <strong>pause execution for 1 second</strong>.</p>
+<p>This is important when you’re making repeated HTTP requests to a public API like PubChem — it prevents hitting their rate limits or appearing like a bot attack.</p>
+<hr class="docutils" />
+</section>
+</section>
+<section id="summary-of-the-loop-behavior">
+<h1>🧠 Summary of the loop behavior<a class="headerlink" href="#summary-of-the-loop-behavior" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Compound</p></th>
+<th class="head"><p>Index (<code class="docutils literal notranslate"><span class="pre">i</span></code>)</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>methane</p></td>
+<td><p>0</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>ethane</p></td>
+<td><p>1</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>propane</p></td>
+<td><p>2</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>butane</p></td>
+<td><p>3</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>pentane</p></td>
+<td><p>4</p></td>
+<td><p>query PubChem → <strong>pause 1 sec</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>hexane</p></td>
+<td><p>5</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>heptane</p></td>
+<td><p>6</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>octane</p></td>
+<td><p>7</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>nonane</p></td>
+<td><p>8</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>decane</p></td>
+<td><p>9</p></td>
+<td><p>query PubChem → <strong>pause 1 sec</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p>undecane</p></td>
+<td><p>10</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p>dodecane</p></td>
+<td><p>11</p></td>
+<td><p>query PubChem</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+</section>
+<section id="in-plain-english">
+<h1>💡 In plain English<a class="headerlink" href="#in-plain-english" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p>The loop goes through each alkane name, fetches its XLogP value from PubChem, and pauses for one second after every five compounds to avoid overloading the server.</p>
+</div></blockquote>
+<hr class="docutils" />
+<p>Would you like me to rewrite this code to <strong>store the results in a DataFrame</strong> instead of just printing them? That’s often a next logical step in a PubChem data workflow.</p>
+<p>Excellent question — and this is exactly the kind of conceptual “Python dive” worth doing.
+Let’s unpack <strong><code class="docutils literal notranslate"><span class="pre">enumerate()</span></code></strong> carefully, since it’s both simple <em>and</em> subtle.</p>
+<hr class="docutils" />
+</section>
+<section id="python-dive-enumerate">
+<h1>🧠 Python Dive: <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code><a class="headerlink" href="#python-dive-enumerate" title="Link to this heading">#</a></h1>
+<section id="what-is-it">
+<h2>1. <strong>What is it?</strong><a class="headerlink" href="#what-is-it" title="Link to this heading">#</a></h2>
+<p>✅ <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> is a <strong>built-in Python function</strong> — not a method of a particular object, but one of Python’s global built-ins (like <code class="docutils literal notranslate"><span class="pre">len()</span></code>, <code class="docutils literal notranslate"><span class="pre">range()</span></code>, <code class="docutils literal notranslate"><span class="pre">zip()</span></code>, <code class="docutils literal notranslate"><span class="pre">print()</span></code>, etc.).</p>
+<p>You can confirm this anytime:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">)</span>
+<span class="c1"># &lt;class &#39;builtin_function_or_method&#39;&gt;</span>
+</pre></div>
+</div>
+<p>So yes — it’s a <strong>function</strong>, not a class, not a keyword.</p>
+</section>
+<hr class="docutils" />
+<section id="what-does-it-do">
+<h2>2. <strong>What does it do?</strong><a class="headerlink" href="#what-does-it-do" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> takes any <strong>iterable</strong> (like a list, tuple, string, or even a generator)
+and returns a <strong>special iterator</strong> called an <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> object that produces <strong>pairs</strong> of:</p>
+<ul class="simple">
+<li><p>an <strong>index</strong> (starting at 0 by default), and</p></li>
+<li><p>the <strong>value</strong> from the iterable.</p></li>
+</ul>
+<p>So if you write:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;methane&#39;</span><span class="p">,</span> <span class="s1">&#39;ethane&#39;</span><span class="p">,</span> <span class="s1">&#39;propane&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>You’ll get:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span> <span class="n">methane</span>
+<span class="mi">1</span> <span class="n">ethane</span>
+<span class="mi">2</span> <span class="n">propane</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="what-does-it-actually-return">
+<h2>3. <strong>What does it actually return?</strong><a class="headerlink" href="#what-does-it-actually-return" title="Link to this heading">#</a></h2>
+<p>If you don’t unpack it in a loop, you can inspect what <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> gives back:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;methane&#39;</span><span class="p">,</span> <span class="s1">&#39;ethane&#39;</span><span class="p">,</span> <span class="s1">&#39;propane&#39;</span><span class="p">]</span>
+<span class="n">e</span> <span class="o">=</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="c1"># &lt;enumerate object at 0x...&gt;</span>
+</pre></div>
+</div>
+<p>That’s an <strong>iterator</strong>, not a list. You can convert it to a list to see its contents:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">list</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
+<span class="c1"># [(0, &#39;methane&#39;), (1, &#39;ethane&#39;), (2, &#39;propane&#39;)]</span>
+</pre></div>
+</div>
+<p>So you can think of it as generating a <em>sequence of tuples</em>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="does-it-always-return-two-things">
+<h2>4. <strong>Does it always return two things?</strong><a class="headerlink" href="#does-it-always-return-two-things" title="Link to this heading">#</a></h2>
+<p>Yes — every item from <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> is a <strong>2-tuple</strong>:
+<code class="docutils literal notranslate"><span class="pre">(index,</span> <span class="pre">value)</span></code>.</p>
+<p>You can unpack them in a loop:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>or treat them as tuples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pair</span><span class="p">)</span>
+<span class="c1"># (0, &#39;methane&#39;), (1, &#39;ethane&#39;), ...</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="is-it-like-a-dictionary">
+<h2>5. <strong>Is it like a dictionary?</strong><a class="headerlink" href="#is-it-like-a-dictionary" title="Link to this heading">#</a></h2>
+<p>It <em>feels</em> similar — but it’s <strong>not</strong> a dictionary.
+A dictionary stores <strong>all pairs in memory at once</strong>, while <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> just <em>yields</em> them one by one as you loop.
+That’s more memory-efficient and faster for large sequences.</p>
+<p>If you <em>do</em> want a dictionary, you can easily convert it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">dict</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<span class="c1"># {0: &#39;methane&#39;, 1: &#39;ethane&#39;, 2: &#39;propane&#39;}</span>
+</pre></div>
+</div>
+<p>Here the index becomes the <strong>key</strong>, and the element the <strong>value</strong> — but that’s a <em>conversion step</em>, not what <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> gives you by default.</p>
+</section>
+<hr class="docutils" />
+<section id="can-i-change-the-starting-index">
+<h2>6. <strong>Can I change the starting index?</strong><a class="headerlink" href="#can-i-change-the-starting-index" title="Link to this heading">#</a></h2>
+<p>Yes.
+By default, counting starts at 0, but you can change it with the optional <code class="docutils literal notranslate"><span class="pre">start</span></code> parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>gives:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">1</span> <span class="n">methane</span>
+<span class="mi">2</span> <span class="n">ethane</span>
+<span class="mi">3</span> <span class="n">propane</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="quick-summary-table">
+<h2>7. <strong>Quick Summary Table</strong><a class="headerlink" href="#quick-summary-table" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Concept</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Type</strong></p></td>
+<td><p>Built-in function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">type(enumerate)</span></code> → <code class="docutils literal notranslate"><span class="pre">builtin_function_or_method</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Returns</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enumerate</span></code> object (iterator of 2-tuples)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list(enumerate(['a','b']))</span> <span class="pre">→</span> <span class="pre">[(0,'a'),(1,'b')]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Tuple contents</strong></p></td>
+<td><p>(index, value)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">'methane')</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Start index</strong></p></td>
+<td><p>Optional argument (<code class="docutils literal notranslate"><span class="pre">start=</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enumerate(names,</span> <span class="pre">start=1)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Similar to</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zip(range(len(seq)),</span> <span class="pre">seq)</span></code></p></td>
+<td><p>Same output</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Convert to dict</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict(enumerate(seq))</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{0:'a',1:'b'}</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="alternate-mental-model">
+<h2>8. <strong>Alternate mental model</strong><a class="headerlink" href="#alternate-mental-model" title="Link to this heading">#</a></h2>
+<p>You can think of:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>as shorthand for:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)):</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>but it’s <strong>cleaner, faster, and safer</strong> — it works with any iterable, even those without <code class="docutils literal notranslate"><span class="pre">len()</span></code>.</p>
+</section>
+<hr class="docutils" />
+<section id="mini-exercise">
+<h2>🧪 Mini-Exercise<a class="headerlink" href="#mini-exercise" title="Link to this heading">#</a></h2>
+<p>Try these in your notebook to explore behavior:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 1. Inspect enumerate output</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="s2">&quot;H2O&quot;</span><span class="p">)))</span>
+
+<span class="c1"># 2. Change start index</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">([</span><span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">],</span> <span class="n">start</span><span class="o">=</span><span class="mi">10</span><span class="p">)))</span>
+
+<span class="c1"># 3. Turn it into a dictionary</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">([</span><span class="s1">&#39;C&#39;</span><span class="p">,</span> <span class="s1">&#39;H&#39;</span><span class="p">,</span> <span class="s1">&#39;O&#39;</span><span class="p">])))</span>
+</pre></div>
+</div>
+<hr class="docutils" />
+<p>Would you like me to show how <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> compares to <code class="docutils literal notranslate"><span class="pre">zip()</span></code> or <code class="docutils literal notranslate"><span class="pre">range(len())</span></code> visually with a diagram? It’s a great next step for understanding iteration patterns in Python.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "datachem"
+        },
+        kernelOptions: {
+            name: "datachem",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'datachem'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">🧩 The setup before the loop</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">🔁 The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerate-names">1. <code class="docutils literal notranslate"><span class="pre">enumerate(names)</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pugoper-j-xlogp">2. <code class="docutils literal notranslate"><span class="pre">pugoper(j,</span> <span class="pre">'XLogP')</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-i-5-4">3. <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">i</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">==</span> <span class="pre">4:</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-sleep-1">4. <code class="docutils literal notranslate"><span class="pre">time.sleep(1)</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-the-loop-behavior">🧠 Summary of the loop behavior</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#in-plain-english">💡 In plain English</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#python-dive-enumerate">🧠 Python Dive: <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code></a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-it">1. <strong>What is it?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-do">2. <strong>What does it do?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-actually-return">3. <strong>What does it actually return?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#does-it-always-return-two-things">4. <strong>Does it always return two things?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-it-like-a-dictionary">5. <strong>Is it like a dictionary?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-change-the-starting-index">6. <strong>Can I change the starting index?</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-summary-table">7. <strong>Quick Summary Table</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternate-mental-model">8. <strong>Alternate mental model</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mini-exercise">🧪 Mini-Exercise</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

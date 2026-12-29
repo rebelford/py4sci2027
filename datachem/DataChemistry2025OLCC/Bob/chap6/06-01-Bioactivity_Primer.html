@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PubChem Bioactivity Primer &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap6/06-01-Bioactivity_Primer';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap6/06-01-Bioactivity_Primer.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap6/06-01-Bioactivity_Primer.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap6/06-01-Bioactivity_Primer.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>PubChem Bioactivity Primer</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PubChem Bioactivity Primer</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#protein-summary-page">Protein Summary Page</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassays">BioAssays</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-of-ec50-and-full-agonism">Illustration of EC<sub>50</sub> and Full Agonism</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-of-ec50-and-partial-agonism">Illustration of EC<sub>50</sub> and Partial Agonism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgment">Acknowledgment</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pubchem-bioactivity-primer">
+<h1>PubChem Bioactivity Primer<a class="headerlink" href="#pubchem-bioactivity-primer" title="Link to this heading">#</a></h1>
+<div class="alert alert-block alert-info">
+<h1>Objectives</h1>
+<ul class="simple">
+<li><p>Explore PubChem Protein and Bioassay data</p></li>
+<li><p>Distinguish between types of bioactivity data</p></li>
+</ul>
+</div><p>In the first bioactivity notebook, you will be exploring potential drug candidates for the thyroid hormone receptor in both human and rat models. Before we get into the code and activity, we are going to take a closer look at the PubChem protein summary and bioassay record pages. This will allow you to make sense of the data we are looking at and gain a deeper appreciation of the cheminformatics workflows we will be completing over the next few activities.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="protein-summary-page">
+<h1>Protein Summary Page<a class="headerlink" href="#protein-summary-page" title="Link to this heading">#</a></h1>
+<p>Our first protein of interest is <a class="reference external" href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2020.00331/full">thyroid hormone receptor beta (THRβ)</a>. As a hormone receptor, it is found deep inside cells and binds to hormones like T3 and T4. When T3 or T4 bind to THRβ, a conformational change in the receptor results that either activates or supresses genes involved in the regulation of metabolism, growth and development. This receptor is found in many organs, with high activity in the liver, kidney, and brain. There is great interest in this receptor because targeting it may result in novel drugs that can treat conditions like hypercholesterolemia (high cholesterol) or fatty liver disease by altering metabolism. One important aspect of drug development is selectivity toward the β receptor, because the α receptor is found in the heart and can have serious side effects.</p>
+<p>We are going to focus on two PubChem protein summary pages for accessions <code class="docutils literal notranslate"><span class="pre">NP_001257783</span></code> and <code class="docutils literal notranslate"><span class="pre">P10828</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NP_001257783</span></code> https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">P10828</span></code> https://pubchem.ncbi.nlm.nih.gov/protein/P10828</p></li>
+</ul>
+<div class="alert alert-block alert-warning">
+<strong>Exploration of the PubChem Protein Summaries</strong>
+<p>Click the links above to open the PubChem Summary pages in a new browser tab.</p>
+<ul class="simple">
+<li><p>Determine the species each protein record is associated with.</p></li>
+<li><p>Identify the gene responsible for encoding each protein.</p></li>
+<li><p>In the Sequence-Similar Proteins section (2.2) of <code class="docutils literal notranslate"><span class="pre">NP_001257783</span></code></p>
+<ul>
+<li><p>Find out how many different types of thyroid hormone receptor (THR) proteins have data available in PubChem.</p></li>
+<li><p>Identify other species that also have proteins similar to this one.</p></li>
+</ul>
+</li>
+<li><p>How many bioassays are associated with this protein (Section 4) of <code class="docutils literal notranslate"><span class="pre">NP_001257783</span></code>?</p></li>
+</ul>
+</div><p>A ligand is any molecule that binds to a specific site on a protein. When a ligand binds, it can change the protein’s activity by enhancing (activating) or diminishing (deactivating) its function. Ligands can be endogenous (from within) or exogenous (from outside). The naturally occuring molecules that bind to the target are “endogenous ligands” and molecules that come from other sources (natural or synthetic) are “exogenous ligands.”</p>
+<p>Let’s explore the THRβ record in Norway rat in more detail. The protein summary also contains a list of chemicals (potential ligands) <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=Sequence-Similar-Proteins:~:text=3.1%20Tested%20Compounds">section 3.1 (tested compounds)</a> that have been tested in bioassays for activity at each protein. Section 3.1 is a table that contains the structure, activity, activity type, activity value and PubChem CID for each tested molecule.</p>
+<p>The bioactivity data is obtained from large-scale high-throughput screening (HTS) initiatives where millions of molecules are tested against a target and the results are compiled and uploaded to the database.</p>
+<h1>Definitions</h1>
+<div class="alert alert-block alert-info">
+<h2>Activity</h2>
+- **Activity**: This is the outcome of a test. 
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Probe</em></p></td>
+<td><p>A molecule with a known mechanism of action that is selective for the specific biological target being studied. Often used as a reference compound.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Active</em></p></td>
+<td><p>A molecule that produced a positive result in the bioassay, suggesting it may interact with or affect the target.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Inactive</em></p></td>
+<td><p>A molecule that did not produce a positive result in the assay, suggesting little or no interaction with the target.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Inconclusive</em></p></td>
+<td><p>The assay results did not clearly indicate whether the molecule is active or inactive. More testing may be needed.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Unspecified</em></p></td>
+<td><p>The submitter did not label the activity of the molecule, so no activity classification is available.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Activity Type</h2>
+**Activity Type**: Describes the type of biological assay performed and the way compound activity is measured.
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Definition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>IC<sub>50</sub></em></p></td>
+<td><p>The concentration of a compound at which it inhibits 50% of the biological activity being measured. Often used to assess how strongly a compound blocks a specific process. (See https://en.wikipedia.org/wiki/IC50)</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>EC<sub>50</sub></em></p></td>
+<td><p>The concentration of a compound at which it produces 50% of its maximum possible effect. This is commonly used to describe activation or stimulation of a biological process. (See https://en.wikipedia.org/wiki/EC50)</p></td>
+</tr>
+<tr class="row-even"><td><p><em>K<sub>d</sub></em></p></td>
+<td><p>The equilibrium dissociation constant, which reflects how tightly a ligand binds to its target. This value is typically measured directly in binding assays using a labeled ligand.  (See http://www.guidetopharmacology.org/helpPage.jsp andhttps://en.wikipedia.org/wiki/Dissociation_constant)</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>K<sub>i</sub></em></p></td>
+<td><p>The equilibrium inhibition constant, used to describe how well a compound inhibits the binding of a ligand. It is often calculated from competitive inhibition studies (See http://www.guidetopharmacology.org/helpPage.jsp and https://en.wikipedia.org/wiki/Competitive_inhibition)</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Potency/AC<sub>50</sub></em></p></td>
+<td><p>The concentration at which a compound shows 50% of its measured activity in a given assay. In PubChem, AC<sub>50</sub> and potency are often used interchangeably, and may refer to IC<sub>50</sub>, EC<sub>50</sub>,or other similar metrics. Check the individual BioAssay record for exact definitions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Activity Value, µM</strong>: This is the numerical value reported from a bioassay that describes how potent the tested compound is against the biological target. This is typically expressed as µM units, which reflects the concentration of the compound required to produce a specific level of activity. This is often linked with the IC<sub>50</sub>, EC<sub>50</sub>, or potency/AC<sub>50</sub> values. The lower the number the better. Molecules that have high affinity for the target will have activity values in the subnanomolar range (0.0001 µM or lower).</p></li>
+<li><p><strong>Compound CID</strong>: PubChem’s compound identifier for a unique chemical structure.</p></li>
+</ul>
+</div><p>In the top right hand corner of the <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=Sequence-Similar-Proteins:~:text=3.1%20Tested%20Compounds">tested compounds table</a> you can sort by activity or by Activity Value.</p>
+<div class="alert alert-block alert-warning">
+<p><strong>Exploration of the <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=Sequence-Similar-Proteins:~:text=3.1%20Tested%20Compounds">tested compounds table</a></strong></p>
+<ul class="simple">
+<li><p>How many compounds have been tested against this protein?</p></li>
+<li><p>Sort the table by Increasing Activity value. How may of the first 5 molecules reported have subnanomolar potency?</p></li>
+<li><p>Using the search function in the table, find Compound ID 104741.</p>
+<ul>
+<li><p>How many times is this compound in the table?</p></li>
+<li><p>Does this molecule have strong affinity for the receptor?</p></li>
+<li><p>Does having strong affinity necessarily mean that the molecule will be active?</p></li>
+</ul>
+</li>
+</ul>
+</div><section id="bioassays">
+<h2>BioAssays<a class="headerlink" href="#bioassays" title="Link to this heading">#</a></h2>
+<p>Depositors can provide descriptions and test results which is found in the bioassay section. In the previous exploration section, you found that there were 3 bioassay IDs (AID) associated with the protein. To understand how to interpret the data we need some more definitions.</p>
+<p>Click on the following link to go to <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=BioAssays:~:text=4-,BioAssays,-3%20items">Section 4 BioAssays</a> for this protein.</p>
+<p>There are 4 ways that assay outcome data are defined.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Primary Screening</em></p></td>
+<td><p>A screening assay performed at a single concentration to determine whether a molecule shows activity or not. Potency values are not calculated. This type of assay is especially useful for identifying potential new lead compounds. These are often referred to as qualitative screenings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Confirmatory</em></p></td>
+<td><p>An assay designed to confirm activity by measuring a concentration–response relationship (e.g., EC<sub>50</sub>, IC<sub>50</sub>) of a molecule and reporting potency values. These are often referred to as quantitative screenings.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Summary</em></p></td>
+<td><p>A summary assay that provides an overview of results from multiple related assays, often with links to the individual experiments.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Other</em></p></td>
+<td><p>Any assay type that does not fit into the categories above.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Looking at <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=BioAssays:~:text=4-,BioAssays,-3%20items">Section 4 BioAssays</a>, you can now see that two of these assays are classified as confirmatory, and one as a summary. Our focus will be on the two confirmatory assays <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/bioassay/743065">Bioassay AID 743065</a> and <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/bioassay/743066">Bioassasy AID 743066</a>. Both are designed to measure activity at the thyroid receptor signalling pathway, but they test for two very different types of interactions. One screens for antagonist activity and the other for agonist activity, respectively.</p>
+<p>Definitions</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Agonist</em></p></td>
+<td><p>A molecule that binds to a receptor and activates it, producing a biological response similar to the endogenous ligand. May be referred to as a “full agonist” because it can match the effect of the endogenous ligand.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Antagonist</em></p></td>
+<td><p>A molecule that binds to a receptor and does not activate it. It blocks the active site of the target preventing the endogenous ligand (or an agonist) from binding and producing a response.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Partial Agonist</em></p></td>
+<td><p>A molecule that binds to and activates the target but to a lesser extent than the natural ligand or “full” agonists.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Inverse Agonist</em></p></td>
+<td><p>A molecule that binds to the receptor, but decreases its constituative (baseline) activity. Instead of blocking the effect like an antagonist, it actively causes the opposite effect.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This next code block simulates dose response curves to indicate how each of these types of interactions would like like in an experiment that measures EC<sub>50</sub>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generated with ChatGPT Model 5 on 8/15/2025</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Concentration range (µM) on a log scale</span>
+<span class="n">concentration</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>  <span class="c1"># 0.01 to 100 µM</span>
+
+<span class="c1"># Define response functions</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">full_agonist</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># Emax = 100%</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">partial_agonist</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">50</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>    <span class="c1"># Emax = 50%</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">inverse_agonist</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">30</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>   <span class="c1"># Negative effect (reduces baseline activity)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">antagonist</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>      <span class="c1"># No effect</span>
+
+<span class="c1"># Plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">concentration</span><span class="p">,</span> <span class="n">full_agonist</span><span class="p">(</span><span class="n">concentration</span><span class="p">),</span> 
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Full Agonist&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">concentration</span><span class="p">,</span> <span class="n">partial_agonist</span><span class="p">(</span><span class="n">concentration</span><span class="p">),</span> 
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Partial Agonist&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">concentration</span><span class="p">,</span> <span class="n">antagonist</span><span class="p">(</span><span class="n">concentration</span><span class="p">),</span> 
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Antagonist&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">concentration</span><span class="p">,</span> <span class="n">inverse_agonist</span><span class="p">(</span><span class="n">concentration</span><span class="p">),</span> 
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Inverse Agonist&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="c1"># Formatting</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Ligand Concentration (µM, log scale)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Response (</span><span class="si">% o</span><span class="s2">f Max Effect)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Dose–Response Curves for Different Ligand Types&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;both&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/d6a102915b55168fd68f9c73e608b07844b046c3017109d38beefd085fca2835.png" src="../../../../_images/d6a102915b55168fd68f9c73e608b07844b046c3017109d38beefd085fca2835.png" />
+</div>
+</div>
+<p>The dose response curve above shows that the full agonist results in a 100% of maximum effect, the partial agonist has a 50% maximal effect, the antagonist has no effect (remains at baseline), and the inverse agonist dereases baseline effect by 30%.</p>
+<section id="illustration-of-ec50-and-full-agonism">
+<h3>Illustration of EC<sub>50</sub> and Full Agonism<a class="headerlink" href="#illustration-of-ec50-and-full-agonism" title="Link to this heading">#</a></h3>
+<p>The following code block generates a plot of a hypothetical dose response curve analogous to what may be seen in a qHTS screen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generated with ChatGPT Model 5 on 8/15/2025</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># ---- Model &amp; parameters ----</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">agonist</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple Hill-like response with Hill coefficient = 1 and Emax = 100%.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">conc</span> <span class="o">/</span> <span class="p">(</span><span class="n">conc</span> <span class="o">+</span> <span class="n">EC50</span><span class="p">))</span>
+
+
+<span class="n">EC50_high</span> <span class="o">=</span> <span class="mf">0.01</span>   <span class="c1"># high potency agonist</span>
+<span class="n">EC50_low</span>  <span class="o">=</span> <span class="mf">0.1</span>    <span class="c1"># low potency agonist</span>
+
+<span class="c1"># Concentration range (µM): 0.0001 to 10 on a log scale</span>
+<span class="n">conc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+
+<span class="c1"># Responses</span>
+<span class="n">resp_high</span> <span class="o">=</span> <span class="n">agonist</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50_high</span><span class="p">)</span>
+<span class="n">resp_low</span>  <span class="o">=</span> <span class="n">agonist</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50_low</span><span class="p">)</span>
+
+<span class="c1"># EC50 response level (50% of max)</span>
+<span class="n">ec50_level</span> <span class="o">=</span> <span class="mf">50.0</span>
+
+<span class="c1"># ---- Plot ----</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="c1"># Dose–response curves</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">resp_high</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;High Potency (EC50 = 0.01 µM)&quot;</span><span class="p">,</span>
+             <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">resp_low</span><span class="p">,</span>  <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Low Potency (EC50 = 0.1 µM)&quot;</span><span class="p">,</span>
+             <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+
+<span class="c1"># EC50 indicators:</span>
+<span class="c1"># Horizontal 50% line across the plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">ec50_level</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Vertical lines up to the 50% response level for each EC50</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">EC50_high</span><span class="p">,</span> <span class="n">ymin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">ec50_level</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">vlines</span><span class="p">(</span><span class="n">EC50_low</span><span class="p">,</span>  <span class="n">ymin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="n">ec50_level</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Axes, labels, aesthetics</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">102</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Ligand Concentration (µM, log scale)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Response (</span><span class="si">% o</span><span class="s2">f Max Effect)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Dose–Response Curves with EC50 Indicators&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;both&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/965afb46056bf74232828bbdf7b6494b3a6bb544d00cb7f7526f3d40a4d02d62.png" src="../../../../_images/965afb46056bf74232828bbdf7b6494b3a6bb544d00cb7f7526f3d40a4d02d62.png" />
+</div>
+</div>
+<p>Notice that these are both agonists resulting in 100% maximal biological response. The solid blue curve has a lower EC<sub>50</sub> than the dashed blue curve, meaning it is more potent as it takes a 0.01 µM concentration to elicit a 50% maximal response. There is a 10-fold difference in potency between the two molecules, but both are full agonists resulting in 100% biological response.</p>
+</section>
+<section id="illustration-of-ec50-and-partial-agonism">
+<h3>Illustration of EC<sub>50</sub> and Partial Agonism<a class="headerlink" href="#illustration-of-ec50-and-partial-agonism" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generated with ChatGPT Model 5 on 8/15/2025</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Hill-like response (n = 1) with configurable Emax and EC50</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">response</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50</span><span class="p">,</span> <span class="n">Emax</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Emax</span> <span class="o">*</span> <span class="p">(</span><span class="n">conc</span> <span class="o">/</span> <span class="p">(</span><span class="n">conc</span> <span class="o">+</span> <span class="n">EC50</span><span class="p">))</span>
+
+<span class="c1"># Parameters (µM)</span>
+<span class="n">EC50_full</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="n">EC50_partial_orange</span> <span class="o">=</span> <span class="mf">0.003</span> <span class="c1"># 80% Emax (orange curve)</span>
+<span class="n">EC50_partial2</span> <span class="o">=</span> <span class="mf">0.1</span>          <span class="c1"># 60% Emax</span>
+
+<span class="c1"># Concentration range (µM): 0.0001 to 10 on a log scale</span>
+<span class="n">conc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+
+<span class="c1"># Compute responses</span>
+<span class="n">resp_full</span> <span class="o">=</span> <span class="n">response</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50_full</span><span class="p">,</span> <span class="n">Emax</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">resp_partial_orange</span> <span class="o">=</span> <span class="n">response</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50_partial_orange</span><span class="p">,</span> <span class="n">Emax</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">resp_partial2</span> <span class="o">=</span> <span class="n">response</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">EC50_partial2</span><span class="p">,</span> <span class="n">Emax</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+
+<span class="c1"># Plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">resp_full</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Full Agonist (EC50 = 0.01 µM)&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">resp_partial_orange</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Partial Agonist&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;darkorange&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">conc</span><span class="p">,</span> <span class="n">resp_partial2</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+             <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Partial Agonist&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;darkorange&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>
+
+
+
+<span class="c1"># Axis labels and formatting</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Ligand Concentration (µM, log scale)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Response (</span><span class="si">% o</span><span class="s2">f Max Effect)&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Dose–Response Curves: Full and Partial Agonists&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">&quot;both&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">105</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/08c110763b81a180f3d1d278afcedab877d0842471774b2a4995e3b84bce82f6.png" src="../../../../_images/08c110763b81a180f3d1d278afcedab877d0842471774b2a4995e3b84bce82f6.png" />
+</div>
+</div>
+<div class="alert alert-block alert-warning">
+<h1>Check your Understanding</h1>
+<p>By only looking at the above graph:</p>
+<ul class="simple">
+<li><p>Identify which partial agonist is more potent than the full agonist (solid orange or dashed)?</p></li>
+<li><p>Determine the EC<sub>50</sub> values for each partial agonist.</p></li>
+</ul>
+</div><p>Go back to <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=BioAssays:~:text=4-,BioAssays,-3%20items">Section 4 BioAssays</a> and let’s click on the links for each bioassay. First we will look at <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/bioassay/743066">Bioassay AID 743066</a>.</p>
+<p>On this page is a description of the assay and its protocol. In this bioassay, cells will turn on a luciferase pathway and light up when the thyroid pathway is activated. The positive control is T3, the endogenous ligand, and the negative control is DMSO, a common solvent used for dissolving compounds in these tests. After incubation, a luciferase reagent is added and the light output is measured.</p>
+<p>If a compound is an <strong>agonist</strong>, it should increase lumininescence. A full agonist will give the same light intensity, and a partial agonist will give lower intensity. The amount of compound needed is the measure of potency. If it is inactive, the signal will look like DMSO. The key aspect of this test is that T3 defines what activation looks like and agonists mimic T3 in the test, while non-agonists do not.</p>
+<div class="alert alert-block alert-warning">
+<p><strong>Check your Understanding: Agonist-mode interpretation (T3 as positive control)</strong></p>
+<p>In this assay, DMSO gives baseline light and T3 gives high light. You test four compounds at a single high concentration and record luminescence (relative to DMSO = 1.0, T3 = 1.0 means “same as T3,” etc.):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Compound</p></th>
+<th class="head"><p>Luninescence vs. control</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>~1.0 × T3 (same as T3)</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>~0.6 × T3 (above DMSO, below T3)</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>~1.0 × DMSO (same as DMSO)</p></td>
+</tr>
+<tr class="row-odd"><td><p>D</p></td>
+<td><p>~1.0 × T3 (same as T3), but only after using much more compound than needed for T3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Classify A–D as a partial agonist, full agonist, or inactive, and comment on potency where relevant. Briefly justify each choice.</p>
+ </div><p>Now, let’s look at <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/bioassay/743065">Bioassay AID 743065</a>. In this bioassay, cells carrying the same luciferase gets the test compound or DMSO first. Then a fixed dose of 1 nM T3 is added to the cells and incubated for 24 hours. Then two different tests are administered. The first is to determine if the cells are still viable. If the cells are dead, they will not activate when the luciferase reagent is added and look the same as if antagonized. After cells are shown to be viable, antagonist activity can be determined. If the T3-induced light is decreased, the compound is an antagonist. If the light is the same as the T3 in vehicle, it is inactive. If the cells are dead, the molecule is determined to be cytotoxic.</p>
+<div class="alert alert-block alert-warning">
+<p><strong>Check your Understanding: Antagonist-mode with viability control (T3 added at 1 nM)</strong></p>
+<p>In this assay, T3 + vehicle gives high light (activation). You test three compounds (each co-applied with 1 nM T3) and measure luminescence and cell viability:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>CID</p></th>
+<th class="head"><p>Luminescence vs. control(T3 alone)</p></th>
+<th class="head"><p>Viabilility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>X</p></td>
+<td><p>about the same as T3 control</p></td>
+<td><p>95%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y</p></td>
+<td><p>decreased 30% compared to T3</p></td>
+<td><p>20%</p></td>
+</tr>
+<tr class="row-even"><td><p>Z</p></td>
+<td><p>decreased 40% compared to T3</p></td>
+<td><p>98%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Classify X, Y, and Z as antagonist, inactive, or cytotoxic, and explain your reasoning using both luminescence and viability data.</p>
+ </div><p>Go back to <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#section=BioAssays:~:text=4-,BioAssays,-3%20items">Section 4 BioAssays</a> and search for PubChem CID 5803. Click on any of the activity values or structure images that result from the search. This will take you to a new page that is the bioactivity dyad page indicating that these two pages are linked in some way.</p>
+<p>Look at <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#cid=5803&amp;amp;section=Bioactivities:~:text=PubChem-,2%20Bioactivities,-6%20items">Section 2: Bioactivities</a></p>
+<p>Identify the rows in the column that are associated with BioAssay AID 743066 and BioAssay AID 743065.</p>
+<div class="alert alert-block alert-warning">
+<p><strong>Check your Understanding</strong></p>
+<ul class="simple">
+<li><p>Is CID 5803 active or inactive in BioAssay AID 743066?</p></li>
+<li><p>Is CID 5803 active or inactive in BioAssay AID 743065?</p></li>
+<li><p>Is CID 5803 and agonist or an antagonist of the thyroid receptor signalling pathway?</p></li>
+</ul>
+</div> <div class="alert alert-block alert-success">
+      <H1>Homework</H1>
+<p>At the beginning of this notebook, it was suggested that molecules that are active for thyroid hormone receptor α can have serious side effects.</p>
+<p>Explore the <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/NP_001257783#cid=5803&amp;amp;section=Related-Bioactivities:~:text=PubChem-,3%20Related%20Bioactivities,-3.1%20Similar%20Proteins">Related Bioactivities</a> section and similar proteins that CID 5803 was tested in. Is CID 5803 selective for THRβ protein, or should there be concern moving forward if this molecule was further developed?</p>
+</div></section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="acknowledgment">
+<h1>Acknowledgment<a class="headerlink" href="#acknowledgment" title="Link to this heading">#</a></h1>
+<p>This module was developed by Ehren Bucholtz and has a CC BY-NC-SA 4.0 license.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap6"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PubChem Bioactivity Primer</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#protein-summary-page">Protein Summary Page</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassays">BioAssays</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-of-ec50-and-full-agonism">Illustration of EC<sub>50</sub> and Full Agonism</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-of-ec50-and-partial-agonism">Illustration of EC<sub>50</sub> and Partial Agonism</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgment">Acknowledgment</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

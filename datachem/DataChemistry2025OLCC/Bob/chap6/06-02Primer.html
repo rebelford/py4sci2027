@@ -1,0 +1,2051 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Exploratory Data Analysis &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap6/06-02Primer';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap6/06-02Primer.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap6/06-02Primer.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap6/06-02Primer.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Exploratory Data Analysis</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Exploratory Data Analysis</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-data-strucutre">1. Inspect Data Strucutre</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#locate-dose-columns">2. Locate Dose Columns</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parse-concentrations">Parse Concentrations</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#pick-a-compound">3. Pick a compound</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-get-sense-of-overall-activity">a. get sense of overall activity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-check-potency-efficacy-data">b. Check potency/efficacy data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-rank-candidates-by-potency">c. Rank Candidates by potency</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pick-compound-with-complete-data">pick compound with complete data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#quantify-replicates">5. Quantify replicates</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#input-function-try-9403">InPut Function (try 9403)</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="exploratory-data-analysis">
+<h1>Exploratory Data Analysis<a class="headerlink" href="#exploratory-data-analysis" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="n">file_aid_rat</span> <span class="o">=</span> <span class="s2">&quot;AID_743065_datatable_all.zip&quot;</span>
+<span class="n">file_aid_human</span> <span class="o">=</span> <span class="s2">&quot;AID_588547_datatable_all.zip&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mydtype</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;PUBCHEM_CID&#39;</span><span class="p">:</span><span class="s1">&#39;Int64&#39;</span> <span class="p">}</span>
+<span class="n">df_aid_rat</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file_aid_rat</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s1">&#39;zip&#39;</span><span class="p">,</span> <span class="n">skiprows</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">mydtype</span><span class="p">,</span> <span class="n">low_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Investigate the dataframe</span>
+<span class="n">df_aid_rat</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(10486, 1803)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># How many columns have no data</span>
+<span class="n">nan_columns</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">df_aid_rat</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nan_columns</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>389
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Drop all columns with no data</span>
+<span class="n">df_aid_rat</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_aid_rat</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(10486, 1414)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show the first three rows of the dataframe</span>
+<span class="n">df_aid_rat</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_RESULT_TAG</th>
+      <th>PUBCHEM_SID</th>
+      <th>PUBCHEM_CID</th>
+      <th>PUBCHEM_EXT_DATASOURCE_SMILES</th>
+      <th>PUBCHEM_ACTIVITY_OUTCOME</th>
+      <th>PUBCHEM_ACTIVITY_SCORE</th>
+      <th>PUBCHEM_ACTIVITY_URL</th>
+      <th>Phenotype-Replicate_1</th>
+      <th>Potency-Replicate_1</th>
+      <th>Efficacy-Replicate_1</th>
+      <th>...</th>
+      <th>Activity at 0.153 uM-Replicate_46</th>
+      <th>Activity at 0.341 uM-Replicate_46</th>
+      <th>Activity at 0.762 uM-Replicate_46</th>
+      <th>Activity at 1.702 uM-Replicate_46</th>
+      <th>Activity at 3.793 uM-Replicate_46</th>
+      <th>Activity at 8.439 uM-Replicate_46</th>
+      <th>Activity at 18.15 uM-Replicate_46</th>
+      <th>Activity at 32.49 uM-Replicate_46</th>
+      <th>Activity at 70.35 uM-Replicate_46</th>
+      <th>Activity at 94.96 uM-Replicate_46</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>144203552</td>
+      <td>12850184</td>
+      <td>C(C(=O)[C@H]([C@@H]([C@H](C(=O)[O-])O)O)O)O.C(...</td>
+      <td>Inactive</td>
+      <td>0</td>
+      <td>http://assay.nih.gov/htsws/rest/display/tox21-...</td>
+      <td>Inactive</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>144203553</td>
+      <td>89753</td>
+      <td>C([C@H]([C@H]([C@@H]([C@H](C(=O)[O-])O)O)O)O)O...</td>
+      <td>Inactive</td>
+      <td>0</td>
+      <td>http://assay.nih.gov/htsws/rest/display/tox21-...</td>
+      <td>Inactive</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>144203554</td>
+      <td>9403</td>
+      <td>C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2OC(=O)CCC...</td>
+      <td>Inconclusive</td>
+      <td>10</td>
+      <td>http://assay.nih.gov/htsws/rest/display/tox21-...</td>
+      <td>Inhibitor</td>
+      <td>33.4915</td>
+      <td>71.8523</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 1414 columns</p>
+</div></div></div>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="inspect-data-strucutre">
+<h1>1. Inspect Data Strucutre<a class="headerlink" href="#inspect-data-strucutre" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_aid_rat</span><span class="o">.</span><span class="n">info</span><span class="p">()</span> <span class="c1"># This will show the data types and non-null counts of each column</span>
+<span class="n">df_aid_rat</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>  
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 10486 entries, 0 to 10485
+Columns: 1414 entries, PUBCHEM_RESULT_TAG to Activity at 94.96 uM-Replicate_46
+dtypes: Int64(1), float64(1222), int64(49), object(142)
+memory usage: 113.1+ MB
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_RESULT_TAG</th>
+      <th>PUBCHEM_SID</th>
+      <th>PUBCHEM_CID</th>
+      <th>PUBCHEM_EXT_DATASOURCE_SMILES</th>
+      <th>PUBCHEM_ACTIVITY_OUTCOME</th>
+      <th>PUBCHEM_ACTIVITY_SCORE</th>
+      <th>PUBCHEM_ACTIVITY_URL</th>
+      <th>Phenotype-Replicate_1</th>
+      <th>Potency-Replicate_1</th>
+      <th>Efficacy-Replicate_1</th>
+      <th>...</th>
+      <th>Activity at 0.153 uM-Replicate_46</th>
+      <th>Activity at 0.341 uM-Replicate_46</th>
+      <th>Activity at 0.762 uM-Replicate_46</th>
+      <th>Activity at 1.702 uM-Replicate_46</th>
+      <th>Activity at 3.793 uM-Replicate_46</th>
+      <th>Activity at 8.439 uM-Replicate_46</th>
+      <th>Activity at 18.15 uM-Replicate_46</th>
+      <th>Activity at 32.49 uM-Replicate_46</th>
+      <th>Activity at 70.35 uM-Replicate_46</th>
+      <th>Activity at 94.96 uM-Replicate_46</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>10486.000000</td>
+      <td>1.048600e+04</td>
+      <td>10337.0</td>
+      <td>10337</td>
+      <td>10486</td>
+      <td>10486.000000</td>
+      <td>10486</td>
+      <td>10486</td>
+      <td>3434.000000</td>
+      <td>3434.000000</td>
+      <td>...</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>24.000000</td>
+      <td>23.000000</td>
+      <td>19.000000</td>
+      <td>4.000000</td>
+    </tr>
+    <tr>
+      <th>unique</th>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>&lt;NA&gt;</td>
+      <td>8099</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>10486</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>top</th>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>&lt;NA&gt;</td>
+      <td>C1(C(C(C(C(C1Cl)Cl)Cl)Cl)Cl)Cl</td>
+      <td>Inactive</td>
+      <td>NaN</td>
+      <td>http://assay.nih.gov/htsws/rest/display/tox21-...</td>
+      <td>Inactive</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>freq</th>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>&lt;NA&gt;</td>
+      <td>8</td>
+      <td>7568</td>
+      <td>NaN</td>
+      <td>1</td>
+      <td>7041</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>5243.500000</td>
+      <td>1.442088e+08</td>
+      <td>4708043.837284</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>12.128076</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>29.827988</td>
+      <td>85.556419</td>
+      <td>...</td>
+      <td>1.424012</td>
+      <td>2.491750</td>
+      <td>1.019358</td>
+      <td>1.648138</td>
+      <td>2.871271</td>
+      <td>2.247854</td>
+      <td>4.475250</td>
+      <td>-2.679748</td>
+      <td>-12.712768</td>
+      <td>6.006300</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>3027.191795</td>
+      <td>3.027710e+03</td>
+      <td>16594920.720478</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>24.849688</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>23.890325</td>
+      <td>39.106330</td>
+      <td>...</td>
+      <td>4.903458</td>
+      <td>5.896038</td>
+      <td>5.013192</td>
+      <td>5.124172</td>
+      <td>5.063166</td>
+      <td>7.855662</td>
+      <td>9.747793</td>
+      <td>28.108126</td>
+      <td>34.521213</td>
+      <td>6.732338</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>1.000000</td>
+      <td>1.442036e+08</td>
+      <td>4.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000700</td>
+      <td>13.529400</td>
+      <td>...</td>
+      <td>-8.742100</td>
+      <td>-11.633900</td>
+      <td>-13.917800</td>
+      <td>-12.114700</td>
+      <td>-3.154300</td>
+      <td>-14.173200</td>
+      <td>-11.058700</td>
+      <td>-100.924100</td>
+      <td>-127.592500</td>
+      <td>-0.036400</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>2622.250000</td>
+      <td>1.442062e+08</td>
+      <td>7771.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>10.463475</td>
+      <td>48.436125</td>
+      <td>...</td>
+      <td>-1.134525</td>
+      <td>-0.238650</td>
+      <td>-1.653475</td>
+      <td>-0.540050</td>
+      <td>-0.728050</td>
+      <td>-0.431200</td>
+      <td>-2.556050</td>
+      <td>-8.031400</td>
+      <td>-5.110800</td>
+      <td>0.508700</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>5243.500000</td>
+      <td>1.442088e+08</td>
+      <td>26177.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>26.603200</td>
+      <td>88.948300</td>
+      <td>...</td>
+      <td>0.216700</td>
+      <td>0.575900</td>
+      <td>0.300450</td>
+      <td>1.059000</td>
+      <td>0.451000</td>
+      <td>0.193200</td>
+      <td>1.387600</td>
+      <td>0.218700</td>
+      <td>-0.027400</td>
+      <td>5.273450</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>7864.750000</td>
+      <td>1.442114e+08</td>
+      <td>443130.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>10.000000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>49.052000</td>
+      <td>118.118500</td>
+      <td>...</td>
+      <td>5.362850</td>
+      <td>5.968625</td>
+      <td>5.273300</td>
+      <td>3.898900</td>
+      <td>6.240350</td>
+      <td>3.175900</td>
+      <td>14.413225</td>
+      <td>7.557750</td>
+      <td>0.031200</td>
+      <td>10.771050</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>10486.000000</td>
+      <td>1.442140e+08</td>
+      <td>166642340.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>100.000000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>343.762000</td>
+      <td>246.847000</td>
+      <td>...</td>
+      <td>9.419500</td>
+      <td>14.294800</td>
+      <td>8.427600</td>
+      <td>10.953100</td>
+      <td>15.402600</td>
+      <td>23.063800</td>
+      <td>21.042800</td>
+      <td>65.532400</td>
+      <td>20.134200</td>
+      <td>13.514700</td>
+    </tr>
+  </tbody>
+</table>
+<p>11 rows × 1414 columns</p>
+</div></div></div>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="locate-dose-columns">
+<h1>2. Locate Dose Columns<a class="headerlink" href="#locate-dose-columns" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dose_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_aid_rat</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Activity at&quot;</span><span class="p">)]</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">dose_cols</span><span class="p">),</span> <span class="n">dose_cols</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(808,
+ [&#39;Activity at 0.0000044240 uM-Replicate_1&#39;,
+  &#39;Activity at 0.0000098920 uM-Replicate_1&#39;,
+  &#39;Activity at 0.0000221200 uM-Replicate_1&#39;,
+  &#39;Activity at 0.0000618460 uM-Replicate_1&#39;,
+  &#39;Activity at 0.0001392246 uM-Replicate_1&#39;])
+</pre></div>
+</div>
+</div>
+</div>
+<section id="parse-concentrations">
+<h2>Parse Concentrations<a class="headerlink" href="#parse-concentrations" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_conc</span><span class="p">(</span><span class="n">col</span><span class="p">):</span>
+    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Activity at ([0-9.]+) uM&quot;</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">match</span> <span class="k">else</span> <span class="kc">None</span>
+
+<span class="n">df_long</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df_aid_rat</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">,</span> <span class="s2">&quot;PUBCHEM_ACTIVITY_OUTCOME&quot;</span><span class="p">],</span>
+            <span class="n">value_vars</span><span class="o">=</span><span class="n">dose_cols</span><span class="p">,</span>
+            <span class="n">var_name</span><span class="o">=</span><span class="s2">&quot;Condition&quot;</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s2">&quot;Activity&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;Condition&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">parse_conc</span><span class="p">)</span>
+<span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;Replicate&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;Condition&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;Replicate_(\d+)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_long</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">df_long</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(8472688, 6)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_CID</th>
+      <th>PUBCHEM_ACTIVITY_OUTCOME</th>
+      <th>Condition</th>
+      <th>Activity</th>
+      <th>Concentration_uM</th>
+      <th>Replicate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>12850184</td>
+      <td>Inactive</td>
+      <td>Activity at 0.0000044240 uM-Replicate_1</td>
+      <td>NaN</td>
+      <td>0.000004</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>89753</td>
+      <td>Inactive</td>
+      <td>Activity at 0.0000044240 uM-Replicate_1</td>
+      <td>NaN</td>
+      <td>0.000004</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>9403</td>
+      <td>Inconclusive</td>
+      <td>Activity at 0.0000044240 uM-Replicate_1</td>
+      <td>NaN</td>
+      <td>0.000004</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="pick-a-compound">
+<h1>3. Pick a compound<a class="headerlink" href="#pick-a-compound" title="Link to this heading">#</a></h1>
+<section id="a-get-sense-of-overall-activity">
+<h2>a. get sense of overall activity<a class="headerlink" href="#a-get-sense-of-overall-activity" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_ACTIVITY_OUTCOME&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PUBCHEM_ACTIVITY_OUTCOME
+Inactive        7568
+Active          1880
+Inconclusive    1038
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="b-check-potency-efficacy-data">
+<h2>b. Check potency/efficacy data<a class="headerlink" href="#b-check-potency-efficacy-data" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_aid_rat</span><span class="p">[[</span><span class="s2">&quot;PUBCHEM_ACTIVITY_OUTCOME&quot;</span><span class="p">,</span> <span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">,</span> <span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+RangeIndex: 10486 entries, 0 to 10485
+Data columns (total 3 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   PUBCHEM_ACTIVITY_OUTCOME  10486 non-null  object 
+ 1   Potency-Replicate_1       3434 non-null   float64
+ 2   Efficacy-Replicate_1      3434 non-null   float64
+dtypes: float64(2), object(1)
+memory usage: 245.9+ KB
+</pre></div>
+</div>
+</div>
+</div>
+<p>look at active compounds</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">active</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="p">[</span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_ACTIVITY_OUTCOME&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Active&quot;</span><span class="p">]</span>
+<span class="n">active</span><span class="p">[[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">,</span> <span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">,</span> <span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_CID</th>
+      <th>Potency-Replicate_1</th>
+      <th>Efficacy-Replicate_1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4</th>
+      <td>142766</td>
+      <td>8.4127</td>
+      <td>111.3000</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>16043</td>
+      <td>6.6824</td>
+      <td>112.3600</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2724411</td>
+      <td>6.6824</td>
+      <td>105.6700</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>79472</td>
+      <td>29.8493</td>
+      <td>98.4961</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>3080</td>
+      <td>11.8832</td>
+      <td>113.8550</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="c-rank-candidates-by-potency">
+<h2>c. Rank Candidates by potency<a class="headerlink" href="#c-rank-candidates-by-potency" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">active_sorted</span> <span class="o">=</span> <span class="n">active</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">)</span>
+<span class="n">active_sorted</span><span class="p">[[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">,</span> <span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">,</span> <span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_CID</th>
+      <th>Potency-Replicate_1</th>
+      <th>Efficacy-Replicate_1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>6248</th>
+      <td>104741</td>
+      <td>0.0007</td>
+      <td>71.6958</td>
+    </tr>
+    <tr>
+      <th>2761</th>
+      <td>108150</td>
+      <td>0.0019</td>
+      <td>124.8710</td>
+    </tr>
+    <tr>
+      <th>3233</th>
+      <td>108150</td>
+      <td>0.0027</td>
+      <td>120.6420</td>
+    </tr>
+    <tr>
+      <th>2509</th>
+      <td>6442177</td>
+      <td>0.0027</td>
+      <td>88.5024</td>
+    </tr>
+    <tr>
+      <th>1996</th>
+      <td>457193</td>
+      <td>0.0042</td>
+      <td>113.1180</td>
+    </tr>
+    <tr>
+      <th>938</th>
+      <td>104741</td>
+      <td>0.0042</td>
+      <td>55.3666</td>
+    </tr>
+    <tr>
+      <th>2737</th>
+      <td>448013</td>
+      <td>0.0106</td>
+      <td>79.0418</td>
+    </tr>
+    <tr>
+      <th>9875</th>
+      <td>12688</td>
+      <td>0.0109</td>
+      <td>112.4230</td>
+    </tr>
+    <tr>
+      <th>7865</th>
+      <td>5455</td>
+      <td>0.0154</td>
+      <td>108.3550</td>
+    </tr>
+    <tr>
+      <th>2671</th>
+      <td>387447</td>
+      <td>0.0168</td>
+      <td>108.6540</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="pick-compound-with-complete-data">
+<h3>pick compound with complete data<a class="headerlink" href="#pick-compound-with-complete-data" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dose_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_aid_rat</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="s2">&quot;Activity at&quot;</span> <span class="ow">in</span> <span class="n">c</span><span class="p">]</span>
+<span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;num_measurements&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="p">[</span><span class="n">dose_cols</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">candidates</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="p">[(</span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_ACTIVITY_OUTCOME&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Active&quot;</span><span class="p">)</span> <span class="o">&amp;</span>
+                <span class="p">(</span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;num_measurements&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">)]</span>
+
+<span class="n">candidates</span><span class="p">[[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">,</span> <span class="s2">&quot;num_measurements&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>PUBCHEM_CID</th>
+      <th>num_measurements</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4</th>
+      <td>142766</td>
+      <td>45</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>16043</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>2724411</td>
+      <td>45</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>79472</td>
+      <td>44</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>3080</td>
+      <td>45</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">candidates</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cid</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>142766
+</pre></div>
+</div>
+</div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Visualize Dose-Response Data</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1">#cid = 9403   # example</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid</span><span class="p">]</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">lineplot</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">sub</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Activity&quot;</span><span class="p">,</span>
+    <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dose-response replicates for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/20857be67eb287e20ed9466a90ddf5451ea3c9c80b8cf75036396534acf40b59.png" src="../../../../_images/20857be67eb287e20ed9466a90ddf5451ea3c9c80b8cf75036396534acf40b59.png" />
+</div>
+</div>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="quantify-replicates">
+<h1>5. Quantify replicates<a class="headerlink" href="#quantify-replicates" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Replicate&quot;</span><span class="p">)[</span><span class="s2">&quot;Activity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Replicate
+1.0     15
+2.0     15
+3.0     15
+4.0      0
+5.0      0
+6.0      0
+7.0      0
+8.0      0
+9.0      0
+10.0     0
+11.0     0
+12.0     0
+13.0     0
+14.0     0
+15.0     0
+16.0     0
+17.0     0
+18.0     0
+19.0     0
+20.0     0
+21.0     0
+22.0     0
+23.0     0
+24.0     0
+25.0     0
+26.0     0
+27.0     0
+28.0     0
+29.0     0
+30.0     0
+31.0     0
+32.0     0
+33.0     0
+34.0     0
+35.0     0
+36.0     0
+37.0     0
+38.0     0
+39.0     0
+40.0     0
+41.0     0
+42.0     0
+43.0     0
+44.0     0
+45.0     0
+46.0     0
+Name: Activity, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_long</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Replicate&quot;</span><span class="p">)[</span><span class="s2">&quot;Activity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">bar</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Non-NaN measurements&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Data coverage per replicate&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, &#39;Data coverage per replicate&#39;)
+</pre></div>
+</div>
+<img alt="../../../../_images/869b7f9c4b9b5eb0278a94474d7dab7fa62daaa539e35c40cffc3734a998d37a.png" src="../../../../_images/869b7f9c4b9b5eb0278a94474d7dab7fa62daaa539e35c40cffc3734a998d37a.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># Assume you already have df_long from before</span>
+<span class="c1"># with columns: PUBCHEM_CID, Concentration_uM, Activity, Replicate</span>
+
+<span class="n">cid</span> <span class="o">=</span> <span class="mi">9403</span>  <span class="c1"># replace with your chosen CID</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">])</span>
+
+<span class="c1"># Define consistent style</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">&quot;talk&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">lineplot</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">sub</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Activity&quot;</span><span class="p">,</span>
+    <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span>
+    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">dashes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Set1&quot;</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dose–Response Curves for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Concentration (µM)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Activity (%)&quot;</span><span class="p">)</span>
+
+<span class="c1"># Optional: label each replicate near its last point</span>
+<span class="k">for</span> <span class="n">rep</span><span class="p">,</span> <span class="n">grp</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Replicate&quot;</span><span class="p">):</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="n">grp</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">last</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">],</span> <span class="n">last</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">]</span><span class="o">+</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Rep </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">rep</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Replicate Batch&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/76467b3ecba8f4073798b036a8d5c1ce22d676338e0719528e8fed7bab21a46e.png" src="../../../../_images/76467b3ecba8f4073798b036a8d5c1ce22d676338e0719528e8fed7bab21a46e.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sub</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sub</span><span class="p">[[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span> <span class="s2">&quot;Replicate&quot;</span><span class="p">,</span> <span class="s2">&quot;Activity&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>       Concentration_uM  Replicate  Activity
+62918          0.000596        1.0    3.2904
+65246          0.000596        1.0    4.6071
+73404          0.001230        1.0    1.4725
+75732          0.001230        1.0    1.9526
+81983          0.001230        1.0   -0.0882
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="p">[</span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">[[</span><span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">,</span> <span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      Potency-Replicate_1  Efficacy-Replicate_1
+2                 33.4915               71.8523
+2330              29.8493               99.3663
+8581              68.5896              115.0270
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">lineplot</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">sub</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Activity&quot;</span><span class="p">,</span>
+    <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span>
+    <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dashes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Set1&quot;</span>
+<span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Concentration (µM)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Activity (%)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dose–Response Curves for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Only add lines if valid numbers exist</span>
+<span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="n">potency</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">potency</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">potency</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">10</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;AC50 = </span><span class="si">{</span><span class="n">potency</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> µM&quot;</span><span class="p">,</span>
+            <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;bottom&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="n">efficacy</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">efficacy</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">efficacy</span><span class="o">+</span><span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Emax = </span><span class="si">{</span><span class="n">efficacy</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">&quot;bottom&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Replicate Batch&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;best&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../../_images/bd5a7f95c3b17b022e3dc8a83096f764cc86530f37b50edf62e6f32b27c58fd4.png" src="../../../../_images/bd5a7f95c3b17b022e3dc8a83096f764cc86530f37b50edf62e6f32b27c58fd4.png" />
+</div>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="input-function-try-9403">
+<h1>InPut Function (try 9403)<a class="headerlink" href="#input-function-try-9403" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Chem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rdkit.Chem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Draw</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.offsetbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">OffsetImage</span><span class="p">,</span> <span class="n">AnnotationBbox</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 1 – Ask for the CID</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">cid</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a PubChem CID: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 2 – Retrieve SMILES from PubChem (robust version)</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_smiles_from_pubchem</span><span class="p">(</span><span class="n">cid</span><span class="p">):</span>
+    <span class="n">props_to_try</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;CanonicalSMILES&quot;</span><span class="p">,</span> <span class="s2">&quot;IsomericSMILES&quot;</span><span class="p">,</span> <span class="s2">&quot;SMILES&quot;</span><span class="p">]</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/</span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">/property/</span><span class="si">{</span><span class="s1">&#39;,&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">props_to_try</span><span class="p">)</span><span class="si">}</span><span class="s2">/JSON&quot;</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="n">props</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;PropertyTable&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Properties&quot;</span><span class="p">,</span> <span class="p">[{}])[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">props_to_try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">props</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">props</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="n">smiles</span> <span class="o">=</span> <span class="n">get_smiles_from_pubchem</span><span class="p">(</span><span class="n">cid</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">smiles</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No SMILES found for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ SMILES for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">smiles</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 3 – Make molecule image (RDKit → PubChem fallback)</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">mol</span> <span class="o">=</span> <span class="n">Chem</span><span class="o">.</span><span class="n">MolFromSmiles</span><span class="p">(</span><span class="n">smiles</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">mol</span><span class="p">:</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">Draw</span><span class="o">.</span><span class="n">MolToImage</span><span class="p">(</span><span class="n">mol</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span><span class="mi">180</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;⚠️ RDKit could not parse SMILES, using PubChem PNG fallback.&quot;</span><span class="p">)</span>
+    <span class="n">png_url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/</span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">/PNG&quot;</span>
+    <span class="n">r_img</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">png_url</span><span class="p">)</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">r_img</span><span class="o">.</span><span class="n">content</span><span class="p">))</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 4 – Prepare and clean data</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">cid_float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cid</span><span class="p">)</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">df_long</span><span class="p">[</span><span class="n">df_long</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid_float</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># enforce numeric types and clean</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span> <span class="s2">&quot;Activity&quot;</span><span class="p">,</span> <span class="s2">&quot;Replicate&quot;</span><span class="p">]:</span>
+    <span class="n">sub</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span> <span class="s2">&quot;Activity&quot;</span><span class="p">,</span> <span class="s2">&quot;Replicate&quot;</span><span class="p">])</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="n">sub</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="k">if</span> <span class="n">sub</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No plottable points for CID </span><span class="si">{</span><span class="n">cid</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">xmin</span><span class="p">,</span> <span class="n">xmax</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">sub</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">ymin</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">=</span> <span class="n">sub</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">sub</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">xpad_low</span><span class="p">,</span> <span class="n">xpad_high</span> <span class="o">=</span> <span class="n">xmin</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">xmax</span><span class="o">*</span><span class="mi">2</span>
+<span class="n">ypad</span> <span class="o">=</span> <span class="p">(</span><span class="n">ymax</span> <span class="o">-</span> <span class="n">ymin</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 5 – Pull Emax (efficacy) and AC50 (potency) from df</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">df_aid_rat</span><span class="p">[</span><span class="n">df_aid_rat</span><span class="p">[</span><span class="s2">&quot;PUBCHEM_CID&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">cid_float</span><span class="p">]</span>
+
+<span class="n">Emax</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Efficacy-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+<span class="n">AC50</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;Potency-Replicate_1&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+
+<span class="c1"># If no explicit potency/efficacy, leave empty</span>
+<span class="n">Emax_val</span> <span class="o">=</span> <span class="n">Emax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">Emax</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+<span class="n">AC50_val</span> <span class="o">=</span> <span class="n">AC50</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">AC50</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 6 – Plot</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="s2">&quot;talk&quot;</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="mi">12</span><span class="p">))</span>
+
+<span class="c1"># scatter + lines per replicate</span>
+<span class="k">for</span> <span class="n">rep</span><span class="p">,</span> <span class="n">grp</span> <span class="ow">in</span> <span class="n">sub</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Replicate&quot;</span><span class="p">):</span>
+    <span class="n">grp</span> <span class="o">=</span> <span class="n">grp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">grp</span><span class="p">[</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">],</span> <span class="n">grp</span><span class="p">[</span><span class="s2">&quot;Activity&quot;</span><span class="p">],</span>
+            <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Replicate </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">rep</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+
+<span class="c1"># log scale + limits</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xpad_low</span><span class="p">,</span> <span class="n">xpad_high</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ymin</span> <span class="o">-</span> <span class="n">ypad</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">+</span> <span class="n">ypad</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">)</span>  <span class="c1"># 0% line</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Concentration (µM)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Activity (%)&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dose–Response for CID </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">cid_float</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.02</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 7 – Add Emax and AC50 reference lines (if available)</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="k">if</span> <span class="n">Emax_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">Emax_val</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Emax&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">get_xlim</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mf">1.05</span><span class="p">,</span> <span class="n">Emax_val</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">&quot;Emax = </span><span class="si">{</span><span class="n">Emax_val</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;bottom&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">AC50_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">AC50_val</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;AC50&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">AC50_val</span><span class="o">*</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">ymin</span> <span class="o">+</span> <span class="mf">0.1</span><span class="o">*</span><span class="p">(</span><span class="n">ymax</span> <span class="o">-</span> <span class="n">ymin</span><span class="p">),</span>
+            <span class="sa">f</span><span class="s2">&quot;AC50 = </span><span class="si">{</span><span class="n">AC50_val</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> µM&quot;</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">&quot;bottom&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 8 – Add molecule inset (bottom right)</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">imagebox</span> <span class="o">=</span> <span class="n">OffsetImage</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">zoom</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ab</span> <span class="o">=</span> <span class="n">AnnotationBbox</span><span class="p">(</span>
+    <span class="n">imagebox</span><span class="p">,</span>
+    <span class="p">(</span><span class="mf">0.18</span><span class="p">,</span> <span class="mf">0.22</span><span class="p">),</span>
+    <span class="n">xycoords</span><span class="o">=</span><span class="s2">&quot;axes fraction&quot;</span><span class="p">,</span>
+    <span class="n">box_alignment</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span>
+    <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_artist</span><span class="p">(</span><span class="n">ab</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Points plotted: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)</span><span class="si">}</span><span class="s2">  |  Conc range: </span><span class="si">{</span><span class="n">xmin</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">xmax</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> µM  |  Activity range: </span><span class="si">{</span><span class="n">ymin</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">ymax</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> %&quot;</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">Emax_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">AC50_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Emax: </span><span class="si">{</span><span class="n">Emax_val</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">Emax_val</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/A&#39;</span><span class="si">}</span><span class="s2">   AC50: </span><span class="si">{</span><span class="n">AC50_val</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">AC50_val</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/A&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="c1"># Step 9 – Generate summary DataFrame of percent activity per replicate</span>
+<span class="c1"># ---------------------------------------------------------------------</span>
+<span class="n">activity_table</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">sub</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">&quot;Concentration_uM&quot;</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="s2">&quot;Replicate&quot;</span><span class="p">,</span>
+        <span class="n">values</span><span class="o">=</span><span class="s2">&quot;Activity&quot;</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+    <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="c1"># Rename columns for clarity</span>
+<span class="n">activity_table</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Concentration (µM)&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Replicate </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">}</span><span class="s2"> (%)&quot;</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">activity_table</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+
+<span class="c1"># Option: display the table before or after the plot</span>
+<span class="n">show_table</span> <span class="o">=</span> <span class="s2">&quot;below&quot;</span>   <span class="c1"># change to &quot;above&quot; if preferred</span>
+
+<span class="k">if</span> <span class="n">show_table</span> <span class="o">==</span> <span class="s2">&quot;above&quot;</span><span class="p">:</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">activity_table</span><span class="p">)</span>
+
+<span class="c1"># Replot (optional)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">show_table</span> <span class="o">==</span> <span class="s2">&quot;below&quot;</span><span class="p">:</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">activity_table</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ SMILES for CID 108150: CC1=CC2=C([C@@H]3[C@@H]4[C@H]5C6=C(C(=C7C(=C6[C@@H](N4[C@H]([C@H](C2)N3C)O)COC(=O)[C@@]8(CS5)C9=CC(=C(C=C9CCN8)O)OC)OCO7)C)OC(=O)C)C(=C1OC)O
+</pre></div>
+</div>
+<img alt="../../../../_images/08a6a031b7d3d313fd60f13e72b46e7c9cea90a96244da595ecf02e61b510d1b.png" src="../../../../_images/08a6a031b7d3d313fd60f13e72b46e7c9cea90a96244da595ecf02e61b510d1b.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Points plotted: 89  |  Conc range: 0.0005955–70.35 µM  |  Activity range: -129.50–7.77 %
+Emax: 124.871   AC50: 0.0019
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 640x480 with 0 Axes&gt;
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Concentration (µM)</th>
+      <th>Replicate 1 (%)</th>
+      <th>Replicate 2 (%)</th>
+      <th>Replicate 3 (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.000596</td>
+      <td>6.10820</td>
+      <td>6.6055</td>
+      <td>-1.78370</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.001230</td>
+      <td>-15.77440</td>
+      <td>3.1979</td>
+      <td>-41.45150</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.002750</td>
+      <td>-70.53605</td>
+      <td>-55.7545</td>
+      <td>-89.07185</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0.006140</td>
+      <td>-93.17860</td>
+      <td>-98.1215</td>
+      <td>-97.96400</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.014000</td>
+      <td>-105.11750</td>
+      <td>-112.1935</td>
+      <td>-109.47100</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>0.031000</td>
+      <td>-112.18050</td>
+      <td>-120.9465</td>
+      <td>-112.71700</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>0.068000</td>
+      <td>-112.14400</td>
+      <td>-123.0645</td>
+      <td>-114.62000</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>0.153000</td>
+      <td>-112.43800</td>
+      <td>-122.9765</td>
+      <td>-113.91550</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>0.341000</td>
+      <td>-111.66000</td>
+      <td>-123.7750</td>
+      <td>-112.96350</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>0.762000</td>
+      <td>-113.14650</td>
+      <td>-124.7350</td>
+      <td>-113.08350</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>1.702000</td>
+      <td>-112.02200</td>
+      <td>-123.9515</td>
+      <td>-113.05300</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>3.793000</td>
+      <td>-113.14700</td>
+      <td>-122.6325</td>
+      <td>-113.86600</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>8.439000</td>
+      <td>-111.98150</td>
+      <td>-124.9220</td>
+      <td>-110.53800</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>18.150000</td>
+      <td>-110.24300</td>
+      <td>-123.8590</td>
+      <td>-111.21600</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>32.490000</td>
+      <td>-114.44450</td>
+      <td>-127.3430</td>
+      <td>-114.03050</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>70.350000</td>
+      <td>-112.58900</td>
+      <td>-126.0315</td>
+      <td>-114.14700</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p><strong>Input 9403 in the cell above</strong>
+6 active in both rad and human
+[5833, 15910, 17520, 21330, 62770, 6422843]</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "nbi"
+        },
+        kernelOptions: {
+            name: "nbi",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap6"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'nbi'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Exploratory Data Analysis</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-data-strucutre">1. Inspect Data Strucutre</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#locate-dose-columns">2. Locate Dose Columns</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parse-concentrations">Parse Concentrations</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#pick-a-compound">3. Pick a compound</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-get-sense-of-overall-activity">a. get sense of overall activity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#b-check-potency-efficacy-data">b. Check potency/efficacy data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-rank-candidates-by-potency">c. Rank Candidates by potency</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pick-compound-with-complete-data">pick compound with complete data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#quantify-replicates">5. Quantify replicates</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#input-function-try-9403">InPut Function (try 9403)</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

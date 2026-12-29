@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PubChem Training Course &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/modules/02-Introduction/02-1-PubChemDataTypes';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/modules/02-Introduction/02-1-PubChemDataTypes.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/modules/02-Introduction/02-1-PubChemDataTypes.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/modules/02-Introduction/02-1-PubChemDataTypes.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>PubChem Training Course</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PubChem Training Course</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#pubchem-data-types">PubChem Data Types</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#substance-sid">Substance (SID)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compound-cid">Compound (CID)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computed-properties">Computed Properties</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#structural-identifiers">1. Structural Identifiers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-properties">2. Molecular Properties</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-and-partitioning">3. Charge and Partitioning</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#electronic-properties-less-common">4. Electronic Properties (Less Common)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#geometric-and-topological-descriptors">5. Geometric and Topological Descriptors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassays-aid">Bioassays (AID)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassay-categories">Bioassay Categories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#potency-metrics-half-maximal-effect-values">Potency Metrics (Half-Maximal Effect Values)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gene-records">Gene Records</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#protein-records">Protein Records</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pathways">Pathways</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-lines">Cell Lines</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#features-of-cell-lines">Features of Cell Lines</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications-of-cell-lines">Applications of Cell Lines?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomies">Taxonomies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#patents">Patents</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgements">Acknowledgements</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="pubchem-training-course">
+<h1>PubChem Training Course<a class="headerlink" href="#pubchem-training-course" title="Link to this heading">#</a></h1>
+<p>This notebook is designed to follow the NLM <a class="reference external" href="https://www.nlm.nih.gov/oet/ed/pubchem/tutorial/index.html">training course</a> on the use of PubChem. Each student will have their own copy of this notebook and should edit it as they see fit. That is, part of the goal of this initial activity is to assist students in creating content within Jupyter Notebooks.  This is also a chance for students to develop skills with <a class="reference external" href="https://en.wikipedia.org/wiki/Vibe_coding">vibe coding</a>.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="pubchem-data-types">
+<h1>PubChem Data Types<a class="headerlink" href="#pubchem-data-types" title="Link to this heading">#</a></h1>
+<p>The terms “compound” and “substance” refer to two different data types in PubChem, see <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/docs/compound-vs-substance">what is the difference between a substance and a compound in PubChem?</a></p>
+<section id="substance-sid">
+<h2>Substance (SID)<a class="headerlink" href="#substance-sid" title="Link to this heading">#</a></h2>
+<p>Substances are the records associated with data uploaded to PubChem by individual depositors (sources) and include metadata like who the source is, the batch and testing conditions. Each substance has a unique identifier, its SID. This allows PubChem to track the data provenance and ensures the traceability, accountability and contextual richness of the chemical data. In addition to providing the data record answers:</p>
+<ul class="simple">
+<li><p>Who submitted the data</p></li>
+<li><p>Where the data came from</p></li>
+<li><p>How was the data generated</p></li>
+<li><p>Under what conditions of protocols was it collected.</p></li>
+</ul>
+<p>One chemical (compound) can have multiple SIDs as more than one source can upload data related to a chemical.</p>
+</section>
+<section id="compound-cid">
+<h2>Compound (CID)<a class="headerlink" href="#compound-cid" title="Link to this heading">#</a></h2>
+<p>If a substance can be described by a chemical structure it can be assigned to a PubChem compound record. This requires a structure standardization pipeline and involves chemical identifiers like the IUPAC InChI. In essence a compound record aggregates:</p>
+<ul class="simple">
+<li><p>Data from multiple SIDs</p></li>
+<li><p>Computed Properties (LogP, molecular weight,…)</p></li>
+<li><p>Synonyms</p></li>
+<li><p>Cross-links to literature, patents, spectra and other databases</p></li>
+</ul>
+<section id="computed-properties">
+<h3>Computed Properties<a class="headerlink" href="#computed-properties" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Not all properties are always present — they depend on successful structure processing.</p></li>
+<li><p>You can access them via:</p>
+<ul>
+<li><p>The <strong>PubChem Compound Summary Page</strong> under “Computed Properties”</p></li>
+<li><p>The <strong>PubChem REST API</strong> using:
+<code class="docutils literal notranslate"><span class="pre">https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/property/MolecularWeight,InChIKey/JSON</span></code></p></li>
+</ul>
+</li>
+</ul>
+<section id="structural-identifiers">
+<h4>1. Structural Identifiers<a class="headerlink" href="#structural-identifiers" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>InChI</p></td>
+<td><p>IUPAC International Chemical Identifier, a textual representation of a compound’s structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p>InChIKey</p></td>
+<td><p>A hashed version of the InChI, fixed-length and easier for indexing/search.</p></td>
+</tr>
+<tr class="row-even"><td><p>Canonical SMILES</p></td>
+<td><p>A unique SMILES string for a compound (canonicalized).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Isomeric SMILES</p></td>
+<td><p>A SMILES string including stereochemistry and isotopes.</p></td>
+</tr>
+<tr class="row-even"><td><p>IUPAC Name</p></td>
+<td><p>Systematic name as per IUPAC rules (can be multiple variants).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="molecular-properties">
+<h4>2. Molecular Properties<a class="headerlink" href="#molecular-properties" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Units</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Molecular Weight</p></td>
+<td><p>Sum of atomic weights (average, not monoisotopic).</p></td>
+<td><p>g/mol</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exact Mass</p></td>
+<td><p>Monoisotopic mass — uses most abundant isotopes.</p></td>
+<td><p>g/mol</p></td>
+</tr>
+<tr class="row-even"><td><p>Monoisotopic Mass</p></td>
+<td><p>Identical to Exact Mass.</p></td>
+<td><p>g/mol</p></td>
+</tr>
+<tr class="row-odd"><td><p>Heavy Atom Count</p></td>
+<td><p>Number of non-hydrogen atoms.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Atom Count</p></td>
+<td><p>Total number of atoms, including H.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Isotope Atom Count</p></td>
+<td><p>Atoms with isotopic specification.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Defined Atom Stereocenter Count</p></td>
+<td><p>Number of chiral centers with defined stereochemistry.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undefined Atom Stereocenter Count</p></td>
+<td><p>Chiral centers without defined stereochemistry.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Defined Bond Stereocenter Count</p></td>
+<td><p>Bonds with defined E/Z (cis/trans) stereochemistry.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Undefined Bond Stereocenter Count</p></td>
+<td><p>Bonds with undefined stereochemistry.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Covalently-Bonded Unit Count</p></td>
+<td><p>Number of disconnected molecular units (e.g., salts).</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Component Count</p></td>
+<td><p>Number of discrete parts in a compound (e.g., ion pairs).</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Hydrogen Bond Donor Count</p></td>
+<td><p>Number of -OH or -NH groups that can donate hydrogen.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hydrogen Bond Acceptor Count</p></td>
+<td><p>Number of atoms that can accept hydrogen bonds.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-even"><td><p>Rotatable Bond Count</p></td>
+<td><p>Bonds that can rotate freely (single bonds between non-terminal heavy atoms).</p></td>
+<td><p>unitless</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="charge-and-partitioning">
+<h4>3. Charge and Partitioning<a class="headerlink" href="#charge-and-partitioning" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Units</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Formal Charge</p></td>
+<td><p>Net integer charge assigned to the molecule.</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Topological Polar Surface Area (TPSA)</p></td>
+<td><p>Approximate surface area involved in polar interactions.</p></td>
+<td><p>Å²</p></td>
+</tr>
+<tr class="row-even"><td><p>XLogP3</p></td>
+<td><p>Predicted logP (partition coefficient octanol/water) using XLogP3 method.</p></td>
+<td><p>unitless</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="electronic-properties-less-common">
+<h4>4. Electronic Properties (Less Common)<a class="headerlink" href="#electronic-properties-less-common" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Units</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Complexity</p></td>
+<td><p>A computed measure of structural complexity (based on rings, branches, etc.).</p></td>
+<td><p>unitless</p></td>
+</tr>
+<tr class="row-odd"><td><p>Charge</p></td>
+<td><p>Calculated net molecular charge (can vary by protonation state).</p></td>
+<td><p>unitless</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="geometric-and-topological-descriptors">
+<h4>5. Geometric and Topological Descriptors<a class="headerlink" href="#geometric-and-topological-descriptors" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Feature Count</p></td>
+<td><p>Total count of 2D/3D features like rings, stereocenters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ring Count</p></td>
+<td><p>Number of rings detected in structure.</p></td>
+</tr>
+<tr class="row-even"><td><p>Tautomer Count</p></td>
+<td><p>Number of tautomers (computed or predicted).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bond Count</p></td>
+<td><p>Total number of bonds in the structure.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="bioassays-aid">
+<h2>Bioassays (AID)<a class="headerlink" href="#bioassays-aid" title="Link to this heading">#</a></h2>
+<p>BioAssays in PubChem are biological test results that evaluate the activity or behavior of chemical substances (usually small molecules, sometimes RNAi or biologics) in a biological system (e.g., a cell line, protein target, or organism). They represent experimentally derived bioactivity data, which are critical for understanding drug efficacy, toxicity, and mechanism of action. Compounds are typically assigned as <strong>active, inactived or inconclusive</strong> under the conditions of the bioassay.</p>
+<p>Each BioAssay has:</p>
+<ul class="simple">
+<li><p>AID: Assay Identifier</p></li>
+<li><p>CID / SID associations: Shows which compound/substance was tested</p></li>
+<li><p>Activity Outcome: Active / Inactive / Inconclusive</p></li>
+<li><p>Concentration-response: EC50, IC50, etc.</p></li>
+<li><p>Target/Organism: What was tested</p></li>
+<li><p>Protocol Description</p></li>
+<li><p>Links to depositor source, gene/protein, PubMed ID</p></li>
+</ul>
+<section id="bioassay-categories">
+<h3>Bioassay Categories<a class="headerlink" href="#bioassay-categories" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Assay Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Primary Screening</p></td>
+<td><p>High-throughput screens (HTS) used to identify compounds with potential biological activity.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Confirmatory Assays</p></td>
+<td><p>Follow-up tests that validate and refine initial screening hits.</p></td>
+</tr>
+<tr class="row-even"><td><p>Summary Assays</p></td>
+<td><p>Integrative results or analyses across multiple primary/confirmatory assays.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Counter Screens</p></td>
+<td><p>Used to rule out false positives or identify interference (e.g., cytotoxicity not target-specific).</p></td>
+</tr>
+<tr class="row-even"><td><p>RNAi Assays</p></td>
+<td><p>Use gene knockdown to assess how silencing a gene affects biological pathways.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADMET Assays</p></td>
+<td><p>Evaluate <strong>Absorption, Distribution, Metabolism, Excretion, and Toxicity</strong> characteristics.</p></td>
+</tr>
+<tr class="row-even"><td><p>Mechanism-of-Action</p></td>
+<td><p>Designed to reveal how a compound works (e.g., kinase inhibition, GPCR activation).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Structure-Activity Relationship (SAR)</p></td>
+<td><p>Explore how structural changes in molecules affect bioactivity.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="potency-metrics-half-maximal-effect-values">
+<h3>Potency Metrics (Half-Maximal Effect Values)<a class="headerlink" href="#potency-metrics-half-maximal-effect-values" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Metric</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Common Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>EC₅₀</p></td>
+<td><p>Effective Concentration at which 50% of maximum effect is observed.</p></td>
+<td><p>Agonists or stimulators</p></td>
+</tr>
+<tr class="row-odd"><td><p>IC₅₀</p></td>
+<td><p>Inhibitory Concentration that reduces response (e.g., enzyme activity, cell viability) by 50%.</p></td>
+<td><p>Antagonists, inhibitors</p></td>
+</tr>
+<tr class="row-even"><td><p>AC₅₀</p></td>
+<td><p>Activity Concentration at which 50% of measured biological activity is seen.</p></td>
+<td><p>Often used in PubChem for general bioactivity assays</p></td>
+</tr>
+<tr class="row-odd"><td><p>GI₅₀</p></td>
+<td><p>Concentration that causes 50% growth inhibition in a cell population.</p></td>
+<td><p>Oncology / cytotoxicity studies</p></td>
+</tr>
+<tr class="row-even"><td><p>LD₅₀</p></td>
+<td><p>Lethal Dose at which 50% of test organisms die (usually in vivo).</p></td>
+<td><p>Toxicology (often animals)</p></td>
+</tr>
+<tr class="row-odd"><td><p>TD₅₀</p></td>
+<td><p>Toxic Dose causing toxic effects in 50% of subjects.</p></td>
+<td><p>Clinical/toxicology threshold</p></td>
+</tr>
+<tr class="row-even"><td><p>ED₅₀</p></td>
+<td><p>Effective Dose at which 50% of a population shows a therapeutic effect (typically in vivo).</p></td>
+<td><p>Pharmacology, drug response in organisms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="gene-records">
+<h2>Gene Records<a class="headerlink" href="#gene-records" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Derived from <a class="reference external" href="https://www.ncbi.nlm.nih.gov/gene/">NCBI Gene</a></p></li>
+<li><p>Each gene has a Gene ID, symbol, synonyms, genomic context</p></li>
+<li><p>PubChem Gene records list:</p>
+<ul>
+<li><p>BioAssays where this gene is the target or regulated</p></li>
+<li><p>Compounds known to affect this gene (activators, inhibitors, etc.)</p></li>
+<li><p>Associated diseases or biological pathways</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Example</strong>: <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/gene/7157">TP53 Gene Record in PubChem</a></p>
+</section>
+<hr class="docutils" />
+<section id="protein-records">
+<h2>Protein Records<a class="headerlink" href="#protein-records" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Derived from <a class="reference external" href="https://www.ncbi.nlm.nih.gov/protein/">NCBI Protein</a> and <a class="reference external" href="https://www.uniprot.org/">UniProt databases</a></p></li>
+<li><p>Indexed using UniProt IDs</p></li>
+<li><p>Each protein has a Protein Accession Number (e.g., NP_000537)</p></li>
+<li><p>PubChem Protein records describe:</p>
+<ul>
+<li><p>Structure and function of the protein</p></li>
+<li><p>Protein–compound interactions (from BioAssays)</p></li>
+<li><p>Sequence information and domain structures</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Example:</strong> <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/protein/P0DTC2">SARS-CoV-2 Spike glycoprotein (s)</a></p>
+</section>
+<section id="pathways">
+<h2>Pathways<a class="headerlink" href="#pathways" title="Link to this heading">#</a></h2>
+<p>PubChem Pathways describe information related to biological pathways  <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/docs/pathways">PubChem Pathways Documentation</a> These are maps of biochemical reactions or processes that occur in living organisms like the <a class="reference external" href="https://en.wikipedia.org/wiki/Citric_acid_cycle">Citric Acid Cycle</a>.  As of May 2025 there are over 250,000 pathways available through PubChem.  These are not stored in PubChem and the URL involves the identification of the source and the source ID number, https://pubchem.ncbi.nlm.nih.gov/pathway/SOURCE:ExternalID.</p>
+<p>Sources include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>SOURCE</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reactome</p></td>
+<td><p>Expert-curated human pathways</p></td>
+</tr>
+<tr class="row-odd"><td><p>KEGG</p></td>
+<td><p>Pathways across species, includes metabolic maps</p></td>
+</tr>
+<tr class="row-even"><td><p>WikiPathways</p></td>
+<td><p>Community-curated, often includes disease pathways</p></td>
+</tr>
+<tr class="row-odd"><td><p>NCBI BioSystems (legacy)</p></td>
+<td><p>Original PubChem pathways source (now deprecated)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="examples">
+<h3>Examples:<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Reactome apoptosis pathway:
+<a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/pathway/Reactome:R-HSA-109581">https://pubchem.ncbi.nlm.nih.gov/pathway/Reactome:R-HSA-109581</a></p></li>
+<li><p>WikiPathways cholesterol biosynthesis:
+<a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/pathway/WikiPathways:WP197">https://pubchem.ncbi.nlm.nih.gov/pathway/WikiPathways:WP197</a></p></li>
+</ul>
+</section>
+</section>
+<section id="cell-lines">
+<h2>Cell Lines<a class="headerlink" href="#cell-lines" title="Link to this heading">#</a></h2>
+<p>A cell line is a population of cells grown in a lab (in vitro) that originates from a single source — such as human tissue, animal tissue, or cancer cells — and is capable of continuous division. Information on cell lines can be found at [PubChem Cell Lines](https://pubchem.ncbi.nlm.nih.gov/docs/cell-lines and as of May 2025 there are over 2,000 cell lines within PubChem</p>
+<section id="features-of-cell-lines">
+<h3>Features of Cell Lines<a class="headerlink" href="#features-of-cell-lines" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Clonal origin</p></td>
+<td><p>All cells in the line descend from a single cell</p></td>
+</tr>
+<tr class="row-odd"><td><p>In vitro growth</p></td>
+<td><p>Can be grown indefinitely under lab conditions</p></td>
+</tr>
+<tr class="row-even"><td><p>Reproducibility</p></td>
+<td><p>Provide consistent biological behavior — ideal for experiments</p></td>
+</tr>
+<tr class="row-odd"><td><p>Defined characteristics</p></td>
+<td><p>Origin (e.g., human lung), type (e.g., epithelial), cancerous or not</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="applications-of-cell-lines">
+<h3>Applications of Cell Lines?<a class="headerlink" href="#applications-of-cell-lines" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Use Case</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Drug screening</p></td>
+<td><p>See how a compound affects cancer or healthy cells</p></td>
+</tr>
+<tr class="row-odd"><td><p>Toxicity testing</p></td>
+<td><p>Determine if a chemical is harmful to cells</p></td>
+</tr>
+<tr class="row-even"><td><p>Mechanism of action</p></td>
+<td><p>Reveal how a drug alters cell growth, gene expression, metabolism</p></td>
+</tr>
+<tr class="row-odd"><td><p>Virology and infection</p></td>
+<td><p>Study how viruses enter or replicate in host cells</p></td>
+</tr>
+<tr class="row-even"><td><p>Gene silencing (RNAi)</p></td>
+<td><p>Understand the function of specific genes in a controlled setting</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="taxonomies">
+<h2>Taxonomies<a class="headerlink" href="#taxonomies" title="Link to this heading">#</a></h2>
+<p>Taxonomies are where data is aggregated by a specific organism (taxon), like a human being. The URL is https://pubchem.ncbi.nlm.nih.gov/taxonomy/TAXON, where the TAXON is the organisms name like <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/taxonomy/human">https://pubchem.ncbi.nlm.nih.gov/taxonomy/human</a>. PubChem also gets data from the NCBI Taxonomy Database <a class="reference external" href="https://www.ncbi.nlm.nih.gov/taxonomy">https://www.ncbi.nlm.nih.gov/taxonomy</a> and you can use the taxonomy ID in the link <a class="reference external" href="https://pubchem.ncbi.nlm.nih.gov/taxonomy/9606">https://pubchem.ncbi.nlm.nih.gov/taxonomy/9606</a></p>
+<p>Types of Data</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data Type</p></th>
+<th class="head"><p>How It Relates to the Organism</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Substances (SIDs)</strong></p></td>
+<td><p>Extracted from or derived from the organism</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Compounds (CIDs)</strong></p></td>
+<td><p>Mapped from substances or associated with assays targeting the organism</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>BioAssays (AIDs)</strong></p></td>
+<td><p>Run <strong>using the organism’s cells, tissues, or proteins</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Proteins / Genes</strong></p></td>
+<td><p>From the organism’s genome</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Pathways</strong></p></td>
+<td><p>Mapped from the organism’s molecular biology</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Literature</strong></p></td>
+<td><p>References about those biological systems</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Taxonomy’s allow you to filter for species specific drug effects, understand what species are most studied and compare activities across species.</p>
+</section>
+<section id="patents">
+<h2>Patents<a class="headerlink" href="#patents" title="Link to this heading">#</a></h2>
+<p>A patent is a legal right granted by a government that gives the inventor exclusive control over how an invention is used — for a limited time — in exchange for publishing how it works.</p>
+<p>Patents and IP (Intellectual Property)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Explanation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Exclusive rights</p></td>
+<td><p>The patent holder can stop others from making, using, or selling the invention</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time-limited</p></td>
+<td><p>Usually 20 years from filing (varies by country and patent type)</p></td>
+</tr>
+<tr class="row-even"><td><p>Public disclosure</p></td>
+<td><p>In exchange, the invention’s details are published, contributing to scientific knowledge</p></td>
+</tr>
+<tr class="row-odd"><td><p>Enforced nationally</p></td>
+<td><p>Patents are jurisdiction-specific, meaning they only apply in countries where they are granted</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Even though PubChem is a scientific database, it includes patent links because:</p>
+<ol class="arabic simple">
+<li><p><strong>Many small molecules are first disclosed in patents</strong> — especially in drug discovery.</p></li>
+<li><p><strong>Patents often describe bioactivity, structure–activity relationships (SAR), and pharmacological targets</strong>, even before academic publication.</p></li>
+<li><p>Scientists and companies need to know:</p>
+<ul class="simple">
+<li><p>Is this compound already patented?</p></li>
+<li><p>Has it been claimed for a therapeutic use?</p></li>
+<li><p>Can I freely study or commercialize it?</p></li>
+</ul>
+</li>
+</ol>
+<p>PubChem aggregates patent–compound links from:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>SureChEMBL</strong></p></td>
+<td><p>Text-mined chemical structures from full-text patents, curated by EMBL-EBI</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>IBM/NIH Open Access</strong></p></td>
+<td><p>A legacy collaboration using machine learning to extract structures</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>PatentsView</strong></p></td>
+<td><p>U.S. patent metadata, searchable at <a class="reference external" href="https://patentsview.org">https://patentsview.org</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Depositor-provided</strong></p></td>
+<td><p>Some data submitters include patent associations explicitly</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="acknowledgements">
+<h1>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading">#</a></h1>
+<p>This content was developed using a <strong><a class="reference external" href="https://www.ibm.com/think/topics/vibe-coding">vibe coding</a></strong> type of process where the author interacted with an AI to generate the content. This content follows the <strong><a class="reference external" href="https://www.nlm.nih.gov/oet/ed/pubchem/tutorial/index.html">PubChem Tutorial</a></strong> with multiple queries to Perplexity AI and ChatGPT being conducted over the summer of 2025. Copyright CC 0.0 by Bob Belford</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "datachem"
+        },
+        kernelOptions: {
+            name: "datachem",
+            path: "./datachem/DataChemistry2025OLCC/modules/02-Introduction"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'datachem'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">PubChem Training Course</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#pubchem-data-types">PubChem Data Types</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#substance-sid">Substance (SID)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compound-cid">Compound (CID)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computed-properties">Computed Properties</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#structural-identifiers">1. Structural Identifiers</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#molecular-properties">2. Molecular Properties</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#charge-and-partitioning">3. Charge and Partitioning</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#electronic-properties-less-common">4. Electronic Properties (Less Common)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#geometric-and-topological-descriptors">5. Geometric and Topological Descriptors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassays-aid">Bioassays (AID)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bioassay-categories">Bioassay Categories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#potency-metrics-half-maximal-effect-values">Potency Metrics (Half-Maximal Effect Values)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gene-records">Gene Records</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#protein-records">Protein Records</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pathways">Pathways</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cell-lines">Cell Lines</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#features-of-cell-lines">Features of Cell Lines</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applications-of-cell-lines">Applications of Cell Lines?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomies">Taxonomies</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#patents">Patents</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgements">Acknowledgements</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

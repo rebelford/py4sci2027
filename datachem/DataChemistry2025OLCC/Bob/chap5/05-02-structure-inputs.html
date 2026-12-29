@@ -1,0 +1,1543 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chemical Structure Inputs for PUG-REST &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'datachem/DataChemistry2025OLCC/Bob/chap5/05-02-structure-inputs';</script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../content/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../content/intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/appendices/module1-setup/A01-06C_Git-Extension.html">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../content/assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../content/assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/datachem/DataChemistry2025OLCC/Bob/chap5/05-02-structure-inputs.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fdatachem/DataChemistry2025OLCC/Bob/chap5/05-02-structure-inputs.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../../_sources/datachem/DataChemistry2025OLCC/Bob/chap5/05-02-structure-inputs.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chemical Structure Inputs for PUG-REST</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-http-get-method">1. Using the HTTP GET method.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-encoded-in-the-url-path">1-(1) Structure encoded in the URL path.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-encoded-as-a-url-argument">1-(2) Structure encoded as a URL argument</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-passed-in-a-dictionary">1-(3) Structure passed in a dictionary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-http-post-method">2. Using the HTTP POST method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-of-http-post-and-get">2-(1) Comparison of HTTP POST and GET</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-post-for-multi-line-structure-input">2-(2) HTTP POST for multi-line structure input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-post-for-sdf-file-input">2-(3) HTTP POST for SDF file input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-structure-of-an-sdf">Overall Structure of an SDF</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meaning-of-bond-stereo-6">Meaning of <code class="docutils literal notranslate"><span class="pre">Bond</span> <span class="pre">stereo</span> <span class="pre">=</span> <span class="pre">6</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chemical-structure-inputs-for-pug-rest">
+<h1>Chemical Structure Inputs for PUG-REST<a class="headerlink" href="#chemical-structure-inputs-for-pug-rest" title="Link to this heading">#</a></h1>
+<section id="objectives">
+<h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Use SMILES and InChI strings to specify the input compound for a PUG-REST request.</p></li>
+<li><p>Use a structure-data (SD) file to specify the input compound for a PUG-REST request.</p></li>
+<li><p>Learn to submit a PUG-REST request using the HTTP-POST method.
+<br>
+<br></p></li>
+</ul>
+<p>You can use a chemical structure as an input for a PUG-REST request.  PUG-REST accepts some popular chemical structure line notations such as SMILES and InChI strings.  It is also possible to use an Structure-Data File (SDF) as a structure input.<br><br>
+To learn how to specify the structure input in a PUG-REST request, one needs to know that there are two methods by which data are transferred from clients (users) and servers (PubChem) through PUG-REST.  Discussing what these methods are in detail is beyond the scope of this material, and it is enough to know three things:<br></p>
+<ul class="simple">
+<li><p>When you make a PUG-REST request by typing the request URL in the address bar of your web browser (such as Google Chrome, MS Internet Explorer), the HTTP GET method is used<br></p></li>
+<li><p>The HTTP GET method transfers information encoded in a single-line URL.<br></p></li>
+<li><p>Some chemical structure inputs are not appropriate to encode in a single-line URL (because they may contain special characters not compatible with the URL syntax, span over multiple lines, or too long), and the HTTP POST needs to be used for such cases.</p></li>
+</ul>
+<p>For more information on HTTP GET and POST, read the following documents.</p>
+<ul class="simple">
+<li><p>HTTP request methods (https://www.w3schools.com/tags/ref_httpmethods.asp)</p></li>
+<li><p>Get vs. POST (https://www.diffen.com/difference/GET-vs-POST-HTTP-Requests)</p></li>
+</ul>
+<p>Here, import the Requests library, necessary to make web service requests to PubChem.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="using-the-http-get-method">
+<h2>1. Using the HTTP GET method.<a class="headerlink" href="#using-the-http-get-method" title="Link to this heading">#</a></h2>
+</section>
+<section id="structure-encoded-in-the-url-path">
+<h2>1-(1) Structure encoded in the URL path.<a class="headerlink" href="#structure-encoded-in-the-url-path" title="Link to this heading">#</a></h2>
+<p>In some cases, you can encode a chemical structure in the PUG-REST request URL path as in the following example.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prolog</span> <span class="o">=</span> <span class="s1">&#39;https://pubchem.ncbi.nlm.nih.gov/rest/pug&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smiles1</span> <span class="o">=</span> <span class="s2">&quot;CC(C)CC1=CC=C(C=C1)C(C)C(=O)O&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/&quot;</span> <span class="o">+</span> <span class="n">smiles1</span> <span class="o">+</span> <span class="s2">&quot;/cids/txt&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/CC(C)CC1=CC=C(C=C1)C(C)C(=O)O/cids/txt
+</pre></div>
+</div>
+</div>
+</div>
+<p>This request URL returns ibuprofen (CID 3672).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3672
+</pre></div>
+</div>
+</div>
+</div>
+<p>Try to run the following</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">smiles2</span> <span class="o">=</span> <span class="s2">&quot;CC1=C([C@@](SC1=O)(C)/C=C(\C)/C=C)O&quot;</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/&quot;</span> <span class="o">+</span> <span class="n">smiles2</span> <span class="o">+</span> <span class="s2">&quot;/cids/txt&quot;</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Status: 400
+Code: PUGREST.BadRequest
+Message: Unable to standardize the given structure - perhaps some special characters need to be escaped or data packed in a MIME form?
+Detail: error: 
+Detail: status: 400
+Detail: output: Caught ncbi::CException: Standardization failed
+Detail: Output Log:
+Detail: Record 1: Warning: Cactvs Ensemble cannot be created from input string
+Detail: Record 1: Error: Unable to convert input into a compound object
+Detail: 
+Detail: 
+</pre></div>
+</div>
+</div>
+</div>
+<p><br>Note in the above example that the SMILES string contains special characters. In this case a forward slash (“/”), which is also used in the URL path.  These special characters conflict with the PUG-REST request URL syntax, causing an error when used in the PUG-REST request URL.</p>
+</section>
+<section id="structure-encoded-as-a-url-argument">
+<h2>1-(2) Structure encoded as a URL argument<a class="headerlink" href="#structure-encoded-as-a-url-argument" title="Link to this heading">#</a></h2>
+<p>To circumvent the issue mentioned above, the SMILES string may be encoded as the URL argments (as an optional parameter followed by the “?” character).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/cids/txt?&quot;</span> <span class="o">+</span> <span class="s2">&quot;smiles=&quot;</span> <span class="o">+</span> <span class="n">smiles2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">res2</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res2</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/cids/txt?smiles=CC1=C([C@@](SC1=O)(C)/C=C(\C)/C=C)O
+135403829
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="structure-passed-in-a-dictionary">
+<h2>1-(3) Structure passed in a dictionary<a class="headerlink" href="#structure-passed-in-a-dictionary" title="Link to this heading">#</a></h2>
+<p>It is also possible to pass the structure query as a key-value pair in a dictionary.  The following example does the same task as the previous example does.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/cids/txt&quot;</span>
+<span class="n">struct</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;smiles&#39;</span><span class="p">:</span> <span class="n">smiles2</span> <span class="p">}</span>
+<span class="n">res3</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="n">struct</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res3</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>135403829
+</pre></div>
+</div>
+</div>
+</div>
+<p>The object returned from a web service request (res, res2, and res3 in our examples) contains information on the request URL through which the data have been retrieved.  This information can be accessed using the “.url” attribute of the object, as shown in this example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">smiles2</span><span class="p">)</span>    <span class="c1"># the orginal smiles string unencoded</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res2</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>   <span class="c1"># from (request 2) structure encoded as a URL argument</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">struct</span><span class="p">)</span>     <span class="c1"># to show the smiles string in the dictionary is unencoded for URL</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res3</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>   <span class="c1"># from (request 3) structure passed in a dictionary</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CC1=C([C@@](SC1=O)(C)/C=C(\C)/C=C)O
+https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/cids/txt?smiles=CC1=C(%5BC@@%5D(SC1=O)(C)/C=C(%5CC)/C=C)O
+
+{&#39;smiles&#39;: &#39;CC1=C([C@@](SC1=O)(C)/C=C(\\C)/C=C)O&#39;}
+https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/cids/txt?smiles=CC1%3DC%28%5BC%40%40%5D%28SC1%3DO%29%28C%29%2FC%3DC%28%5CC%29%2FC%3DC%29O
+</pre></div>
+</div>
+</div>
+</div>
+<p>From these two URLs, we can see two important things:</p>
+<ul class="simple">
+<li><p>When the structure is passed using a key-value pair in a dictionary (i.e., “res3”), the structure is automatically encoded as a URL argument (after the “?” mark).</p></li>
+<li><p>When the structure is passed in a dictionary, the special characters in the SMILES string are coverted according to the URL encoding rules: https://www.w3schools.com/tags/ref_urlencode.asp.  [for example, the equal sign “=” changes into “%3D”, and “(” into “%28”, “/” into “%2F”, etc]
+<br></p></li>
+</ul>
+<p>It illustrates that the last two approaches using HTTP GET are essentially the same.</p>
+<p><strong>Exercise 1a</strong> Retrieve (in the CSV (comma-separated values) format) the Hydrogen bond donor and acceptor counts, TPSA, and XLogP of the chemical represented by the SMILES string: “C1=CC(=C(C=C1Cl)O)OC2=C(C=C(C=C2)Cl)Cl”.  When you construct a PUG-REST url for this request, encode the structure in the URL path.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="n">prolog</span> <span class="o">=</span> <span class="s1">&#39;https://pubchem.ncbi.nlm.nih.gov/rest/pug&#39;</span>
+<span class="n">smiles3</span> <span class="o">=</span> <span class="s2">&quot;C1=CC(=C(C=C1Cl)O)OC2=C(C=C(C=C2)Cl)Cl&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/property/HBondDonorCount,HBondAcceptorCount,TPSA,XLogP/csv?&quot;</span> <span class="o">+</span> <span class="s2">&quot;smiles=&quot;</span> <span class="o">+</span> <span class="n">smiles3</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&quot;CID&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;,&quot;XLogP&quot;
+5564,1,2,29.5,5.000
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code in this cell.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">quote</span>
+
+<span class="n">prolog</span> <span class="o">=</span> <span class="s1">&#39;https://pubchem.ncbi.nlm.nih.gov/rest/pug&#39;</span>
+<span class="n">smiles3</span> <span class="o">=</span> <span class="s2">&quot;C1=CC(=C(C=C1Cl)O)OC2=C(C=C(C=C2)Cl)Cl&quot;</span>
+<span class="n">smiles_enc</span> <span class="o">=</span> <span class="n">quote</span><span class="p">(</span><span class="n">smiles3</span><span class="p">,</span> <span class="n">safe</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>  <span class="c1"># encode all special characters</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prolog</span><span class="si">}</span><span class="s2">/compound/smiles/</span><span class="si">{</span><span class="n">smiles_enc</span><span class="si">}</span><span class="s2">/property/HBondDonorCount,HBondAcceptorCount,TPSA,XLogP/csv&quot;</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&quot;CID&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;,&quot;XLogP&quot;
+5564,1,2,29.5,5.000
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/property/HBondDonorCount,HBondAcceptorCount,TPSA,XLogP/csv&quot;</span>
+<span class="n">struct</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;smiles&#39;</span><span class="p">:</span> <span class="n">smiles3</span> <span class="p">}</span>
+<span class="n">res4</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="n">struct</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res4</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&quot;CID&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;,&quot;XLogP&quot;
+5564,1,2,29.5,5.000
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Exercise 1b</strong> Get the CID corresponding to the following InChI string, using the HTTP GET method.  Pay attention to the case sensitivity of the URL parameter part after the “?” mark.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">inchi</span> <span class="o">=</span> <span class="s2">&quot;InChI=1S/C17H14O4S/c1-22(19,20)14-9-7-12(8-10-14)15-11-21-17(18)16(15)13-5-3-2-4-6-13/h2-10H,11H2,1H3&quot;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code in this cell</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/inchi/cids/txt&quot;</span>
+<span class="c1">#struct = { &#39;inchi&#39;: inchi }</span>
+<span class="n">res_inchi</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;inchi&#39;</span><span class="p">:</span> <span class="n">inchi</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_inchi</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5090
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code in this cell</span>
+<span class="n">inchi</span> <span class="o">=</span> <span class="s2">&quot;InChI=1S/C17H14O4S/c1-22(19,20)14-9-7-12(8-10-14)15-11-21-17(18)16(15)13-5-3-2-4-6-13/h2-10H,11H2,1H3&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/inchi/cids/txt?&quot;</span> <span class="o">+</span> <span class="s2">&quot;inchi=&quot;</span> <span class="o">+</span> <span class="n">inchi</span>
+<span class="n">res_inchi1</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res_inchi1</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5090
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="using-the-http-post-method">
+<h2>2. Using the HTTP POST method<a class="headerlink" href="#using-the-http-post-method" title="Link to this heading">#</a></h2>
+</section>
+<section id="comparison-of-http-post-and-get">
+<h2>2-(1) Comparison of HTTP POST and GET<a class="headerlink" href="#comparison-of-http-post-and-get" title="Link to this heading">#</a></h2>
+<p>All the three examples above use the HTTP GET method, as implied in the use of “requests.get()”.  Alternatively, one can use the HTTP POST method.  For example, the following example returns the identical result as the last two HTTP GET examples.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/cids/txt&quot;</span>
+<span class="n">struct</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;smiles&#39;</span><span class="p">:</span> <span class="n">smiles2</span> <span class="p">}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="n">struct</span><span class="p">)</span>   <span class="c1"># the SMILES as a URL parameter</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/cids/txt?smiles=CC1%3DC%28%5BC%40%40%5D%28SC1%3DO%29%28C%29%2FC%3DC%28%5CC%29%2FC%3DC%29O
+135403829
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/smiles/cids/txt&quot;</span>
+<span class="n">struct</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;smiles&#39;</span><span class="p">:</span> <span class="n">smiles2</span> <span class="p">}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">struct</span><span class="p">)</span>    <span class="c1"># the SMILES as data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/smiles/cids/txt
+135403829
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that the first one passes the input SMILES string as a parameter, while the second one passes it as data.  Because of this, the URL stored in the “res.url” variable in the second code does not contain structure informaion.</p>
+</section>
+<section id="http-post-for-multi-line-structure-input">
+<h2>2-(2) HTTP POST for multi-line structure input<a class="headerlink" href="#http-post-for-multi-line-structure-input" title="Link to this heading">#</a></h2>
+<p>The HTTP POST method should be used if the input molecular structure for PUG-REST request span over multiple lines (e.g., stored in a structure-data file (SDF) format).  The SDF file contains structure information of a molecule in a multi-line format, along with other data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mysdf</span> <span class="o">=</span> <span class="s1">&#39;&#39;&#39;1983</span>
+<span class="s1">  -OEChem-07241917072D</span>
+
+<span class="s1"> 20 20  0     0  0  0  0  0  0999 V2000</span>
+<span class="s1">    2.8660   -2.5950    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    4.5981    1.4050    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.8660    1.4050    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.8660    0.4050    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.7320   -0.0950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.0000   -0.0950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.7320   -1.0950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.0000   -1.0950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.8660   -1.5950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.7320    1.9050    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.7320    2.9050    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    4.2690    0.2150    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    1.4631    0.2150    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.3291    1.7150    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    4.2690   -1.4050    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    1.4631   -1.4050    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    4.3520    2.9050    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.7320    3.5250    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    3.1120    2.9050    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">    2.3291   -2.9050    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0</span>
+<span class="s1">  1  9  1  0  0  0  0</span>
+<span class="s1">  1 20  1  0  0  0  0</span>
+<span class="s1">  2 10  2  0  0  0  0</span>
+<span class="s1">  3  4  1  0  0  0  0</span>
+<span class="s1">  3 10  1  0  0  0  0</span>
+<span class="s1">  3 14  1  0  0  0  0</span>
+<span class="s1">  4  5  2  0  0  0  0</span>
+<span class="s1">  4  6  1  0  0  0  0</span>
+<span class="s1">  5  7  1  0  0  0  0</span>
+<span class="s1">  5 12  1  0  0  0  0</span>
+<span class="s1">  6  8  2  0  0  0  0</span>
+<span class="s1">  6 13  1  0  0  0  0</span>
+<span class="s1">  7  9  2  0  0  0  0</span>
+<span class="s1">  7 15  1  0  0  0  0</span>
+<span class="s1">  8  9  1  0  0  0  0</span>
+<span class="s1">  8 16  1  0  0  0  0</span>
+<span class="s1"> 10 11  1  0  0  0  0</span>
+<span class="s1"> 11 17  1  0  0  0  0</span>
+<span class="s1"> 11 18  1  0  0  0  0</span>
+<span class="s1"> 11 19  1  0  0  0  0</span>
+<span class="s1">M  END</span>
+<span class="s1">&gt; &lt;PUBCHEM_COMPOUND_CID&gt;</span>
+<span class="s1">1983</span>
+
+<span class="s1">&gt; &lt;PUBCHEM_COMPOUND_CANONICALIZED&gt;</span>
+<span class="s1">1</span>
+
+<span class="s1">&gt; &lt;PUBCHEM_CACTVS_COMPLEXITY&gt;</span>
+<span class="s1">139</span>
+
+<span class="s1">&gt; &lt;PUBCHEM_CACTVS_HBOND_ACCEPTOR&gt;</span>
+<span class="s1">2</span>
+
+<span class="s1">&gt; &lt;PUBCHEM_CACTVS_HBOND_DONOR&gt;</span>
+<span class="s1">2</span>
+
+<span class="s1">&gt; &lt;PUBCHEM_CACTVS_ROTATABLE_BOND&gt;</span>
+<span class="s1">1</span>
+<span class="s1">$$$$</span>
+<span class="s1">&#39;&#39;&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, the triple quotes (‘’’) are used to enclose a multi-line string.  This multi-line sdf data is used as an input for a PUG-REST request through the HTTP POST.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/sdf/cids/txt&quot;</span>
+<span class="n">mydata</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;sdf&#39;</span><span class="p">:</span> <span class="n">mysdf</span> <span class="p">}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">mydata</span><span class="p">)</span> <span class="c1"># the multiline sdf as URL data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">url</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/sdf/cids/txt
+1983
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="http-post-for-sdf-file-input">
+<h2>2-(3) HTTP POST for SDF file input<a class="headerlink" href="#http-post-for-sdf-file-input" title="Link to this heading">#</a></h2>
+<p>One may want to use the structure stored in a file as the input for a PUG-REST request.  The following code shows how to read an SDF file into a variable.  This code cell assumes that the ‘Structure2D_CID_5288826.sdf’ file is in the current directory.  The file can be downloaded from the <strong>Chapter 2 Assignments</strong> page.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;Structure2D_CID_5288826.sdf&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">mysdf</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    
+<span class="nb">print</span><span class="p">(</span><span class="n">mysdf</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5288826
+  -OEChem-08171913162D
+
+ 40 44  0     1  0  0  0  0  0999 V2000
+    2.2314    0.0528    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0000   -2.4021    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0000    2.4021    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+    6.1607   -0.9511    0.0000 N   0  0  3  0  0  0  0  0  0  0  0  0
+    3.6897   -0.4755    0.0000 C   0  0  1  0  0  0  0  0  0  0  0  0
+    4.5133   -0.9511    0.0000 C   0  0  2  0  0  0  0  0  0  0  0  0
+    5.3370   -0.4755    0.0000 C   0  0  1  0  0  0  0  0  0  0  0  0
+    2.8660   -0.9511    0.0000 C   0  0  2  0  0  0  0  0  0  0  0  0
+    4.2392    0.2219    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6897    0.4755    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.3370    0.4755    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.5918    0.2219    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5133    0.9511    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8660   -1.9022    0.0000 C   0  0  2  0  0  0  0  0  0  0  0  0
+    4.5133   -1.9022    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8660    0.9511    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6897   -2.3777    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    6.8418   -1.6832    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.5133    1.9022    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8660    1.9022    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6897    2.3777    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0597   -1.6022    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.6284   -1.2740    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0496   -1.1875    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    4.3760    0.8266    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6795    0.4887    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.9476    0.3679    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.5490    1.0581    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    6.1840    0.4057    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.4989    0.8349    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.8660   -2.5222    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0503   -2.2122    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6897   -2.9977    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    6.3879   -2.1055    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    7.2641   -2.1371    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    7.2957   -1.2609    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.0503    2.2122    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.6897    2.9977    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0000   -3.0222    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0000    3.0222    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  8  1  0  0  0  0
+  1 16  1  0  0  0  0
+ 14  2  1  6  0  0  0
+  2 39  1  0  0  0  0
+  3 20  1  0  0  0  0
+  3 40  1  0  0  0  0
+  4  7  1  0  0  0  0
+  4 12  1  0  0  0  0
+  4 18  1  0  0  0  0
+  5  6  1  0  0  0  0
+  5  8  1  0  0  0  0
+  5  9  1  1  0  0  0
+  5 10  1  0  0  0  0
+  6  7  1  0  0  0  0
+  6 15  1  0  0  0  0
+  6 22  1  1  0  0  0
+  7 11  1  0  0  0  0
+  7 23  1  6  0  0  0
+  8 14  1  0  0  0  0
+  8 24  1  1  0  0  0
+  9 12  1  0  0  0  0
+  9 25  1  0  0  0  0
+  9 26  1  0  0  0  0
+ 10 13  2  0  0  0  0
+ 10 16  1  0  0  0  0
+ 11 13  1  0  0  0  0
+ 11 27  1  0  0  0  0
+ 11 28  1  0  0  0  0
+ 12 29  1  0  0  0  0
+ 12 30  1  0  0  0  0
+ 13 19  1  0  0  0  0
+ 14 17  1  0  0  0  0
+ 14 31  1  0  0  0  0
+ 15 17  2  0  0  0  0
+ 15 32  1  0  0  0  0
+ 16 20  2  0  0  0  0
+ 17 33  1  0  0  0  0
+ 18 34  1  0  0  0  0
+ 18 35  1  0  0  0  0
+ 18 36  1  0  0  0  0
+ 19 21  2  0  0  0  0
+ 19 37  1  0  0  0  0
+ 20 21  1  0  0  0  0
+ 21 38  1  0  0  0  0
+M  END
+&gt; &lt;PUBCHEM_COMPOUND_CID&gt;
+5288826
+
+&gt; &lt;PUBCHEM_COMPOUND_CANONICALIZED&gt;
+1
+
+&gt; &lt;PUBCHEM_CACTVS_COMPLEXITY&gt;
+494
+
+&gt; &lt;PUBCHEM_CACTVS_HBOND_ACCEPTOR&gt;
+4
+
+&gt; &lt;PUBCHEM_CACTVS_HBOND_DONOR&gt;
+2
+
+&gt; &lt;PUBCHEM_CACTVS_ROTATABLE_BOND&gt;
+0
+
+&gt; &lt;PUBCHEM_CACTVS_SUBSKEYS&gt;
+AAADceB6MAAAAAAAAAAAAAAAAAAAASAAAAA8YIEAAAAWAEjBAAAAHgAACAAADzzhmAYyBoMABgCAAiBCAAACCAAgIAAIiAAOiIgNNiKGsRuGeCOkwBGLuAew8PcPoAABAAAYQADQAAaAADSAAAAAAAAAAA==
+
+&gt; &lt;PUBCHEM_IUPAC_OPENEYE_NAME&gt;
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_CAS_NAME&gt;
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_NAME_MARKUP&gt;
+(4&lt;I&gt;R&lt;/I&gt;,4&lt;I&gt;a&lt;/I&gt;&lt;I&gt;R&lt;/I&gt;,7&lt;I&gt;S&lt;/I&gt;,7&lt;I&gt;a&lt;/I&gt;&lt;I&gt;R&lt;/I&gt;,12&lt;I&gt;b&lt;/I&gt;&lt;I&gt;S&lt;/I&gt;)-3-methyl-2,4,4&lt;I&gt;a&lt;/I&gt;,7,7&lt;I&gt;a&lt;/I&gt;,13-hexahydro-1&lt;I&gt;H&lt;/I&gt;-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_NAME&gt;
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_SYSTEMATIC_NAME&gt;
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_TRADITIONAL_NAME&gt;
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+
+&gt; &lt;PUBCHEM_IUPAC_INCHI&gt;
+InChI=1S/C17H19NO3/c1-18-7-6-17-10-3-5-13(20)16(17)21-15-12(19)4-2-9(14(15)17)8-11(10)18/h2-5,10-11,13,16,19-20H,6-8H2,1H3/t10-,11+,13-,16-,17-/m0/s1
+
+&gt; &lt;PUBCHEM_IUPAC_INCHIKEY&gt;
+BQJCRHHNABKAKU-KBQPJGBKSA-N
+
+&gt; &lt;PUBCHEM_XLOGP3&gt;
+0.8
+
+&gt; &lt;PUBCHEM_EXACT_MASS&gt;
+285.136493
+
+&gt; &lt;PUBCHEM_MOLECULAR_FORMULA&gt;
+C17H19NO3
+
+&gt; &lt;PUBCHEM_MOLECULAR_WEIGHT&gt;
+285.34
+
+&gt; &lt;PUBCHEM_OPENEYE_CAN_SMILES&gt;
+CN1CCC23C4C1CC5=C2C(=C(C=C5)O)OC3C(C=C4)O
+
+&gt; &lt;PUBCHEM_OPENEYE_ISO_SMILES&gt;
+CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O
+
+&gt; &lt;PUBCHEM_CACTVS_TPSA&gt;
+52.9
+
+&gt; &lt;PUBCHEM_MONOISOTOPIC_WEIGHT&gt;
+285.136493
+
+&gt; &lt;PUBCHEM_TOTAL_CHARGE&gt;
+0
+
+&gt; &lt;PUBCHEM_HEAVY_ATOM_COUNT&gt;
+21
+
+&gt; &lt;PUBCHEM_ATOM_DEF_STEREO_COUNT&gt;
+5
+
+&gt; &lt;PUBCHEM_ATOM_UDEF_STEREO_COUNT&gt;
+0
+
+&gt; &lt;PUBCHEM_BOND_DEF_STEREO_COUNT&gt;
+0
+
+&gt; &lt;PUBCHEM_BOND_UDEF_STEREO_COUNT&gt;
+0
+
+&gt; &lt;PUBCHEM_ISOTOPIC_ATOM_COUNT&gt;
+0
+
+&gt; &lt;PUBCHEM_COMPONENT_COUNT&gt;
+1
+
+&gt; &lt;PUBCHEM_CACTVS_TAUTO_COUNT&gt;
+-1
+
+&gt; &lt;PUBCHEM_COORDINATE_TYPE&gt;
+1
+5
+255
+
+&gt; &lt;PUBCHEM_BONDANNOTATIONS&gt;
+10  13  8
+10  16  8
+13  19  8
+16  20  8
+19  21  8
+14  2  6
+20  21  8
+5  9  5
+6  22  5
+7  23  6
+8  24  5
+
+$$$$
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="overall-structure-of-an-sdf">
+<h2>Overall Structure of an SDF<a class="headerlink" href="#overall-structure-of-an-sdf" title="Link to this heading">#</a></h2>
+<p>An SDF is essentially a collection of <strong>MDL MOL files</strong> (one per molecule), followed by associated metadata fields. The key sections are:</p>
+<ol class="arabic">
+<li><p><strong>Header block (3 lines)</strong></p>
+<ul class="simple">
+<li><p><strong>Line 1:</strong> Molecule name or ID (<code class="docutils literal notranslate"><span class="pre">5288826</span></code> here = PubChem CID).</p></li>
+<li><p><strong>Line 2:</strong> Program or creator info (<code class="docutils literal notranslate"><span class="pre">-OEChem-08171913162D</span></code>).</p></li>
+<li><p><strong>Line 3:</strong> Often left blank, or can contain comments.</p></li>
+</ul>
+</li>
+<li><p><strong>Counts line</strong> (the one with <code class="docutils literal notranslate"><span class="pre">40</span> <span class="pre">44</span>&#160; <span class="pre">0</span>&#160; <span class="pre">1</span>&#160; <span class="pre">0</span>&#160; <span class="pre">0</span>&#160; <span class="pre">0</span>&#160; <span class="pre">0</span>&#160; <span class="pre">0999</span> <span class="pre">V2000</span></code>)</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">40</span></code> = number of atoms.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">44</span></code> = number of bonds.</p></li>
+<li><p>The rest are counts/flags (chiral flag, version stamp <code class="docutils literal notranslate"><span class="pre">V2000</span></code>, etc.).</p></li>
+</ul>
+</li>
+<li><p><strong>Atom block</strong> (40 lines in your case)
+Each atom record has 16 fields, e.g.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xxxxx</span><span class="o">.</span><span class="n">xxx</span>  <span class="n">yyyyy</span><span class="o">.</span><span class="n">yyy</span>  <span class="n">zzzzz</span><span class="o">.</span><span class="n">zzz</span>  <span class="n">AtomSymbol</span>  <span class="n">massDiff</span>  <span class="n">charge</span>  <span class="n">stereo</span>  <span class="o">...</span>
+</pre></div>
+</div>
+<p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">3.6897</span>   <span class="o">-</span><span class="mf">0.4755</span>    <span class="mf">0.0000</span> <span class="n">C</span>   <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">1</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Columns 1–3</strong>: X, Y, Z coordinates.</p></li>
+<li><p><strong>Column 4</strong>: Atom symbol (<code class="docutils literal notranslate"><span class="pre">C</span></code>, <code class="docutils literal notranslate"><span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">O</span></code>, etc.).</p></li>
+<li><p><strong>Column 5</strong>: Mass difference (isotope shift).</p></li>
+<li><p><strong>Column 6</strong>: Formal charge (coded).</p></li>
+<li><p><strong>👉 Column 7: Atom stereo parity</strong> (important for stereochemistry; 0 = not stereo, 1 = odd, 2 = even, 3 = use CIP rules).</p></li>
+<li><p>Columns 8–16: Reserved / valence / unused in many files.</p></li>
+</ul>
+<p>So the <strong>numbers in the 7th column</strong> are the <strong>stereochemistry flags</strong> assigned by the generator (OEChem here).</p>
+</li>
+<li><p><strong>Bond block</strong> (44 lines in your case)
+Each bond line has:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">atom1</span>  <span class="n">atom2</span>  <span class="n">bondType</span>  <span class="n">stereo</span>  <span class="o">...</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Bond type = 1 (single), 2 (double), 3 (triple), 4 (aromatic).</p></li>
+<li><p>Stereo = wedge/hash/directionality.</p></li>
+</ul>
+</li>
+<li><p><strong>M  END</strong> line
+Marks the end of the MOL portion.</p></li>
+<li><p><strong>Data fields (SDF part)</strong>
+Each piece of metadata is stored as a tagged property:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">PUBCHEM_COMPOUND_CID</span><span class="o">&gt;</span>
+<span class="mi">5288826</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Begins with <code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">&lt;FieldName&gt;</span></code></p></li>
+<li><p>Then one or more lines of data.</p></li>
+<li><p>Blank line before next field.</p></li>
+<li><p>Ends with <code class="docutils literal notranslate"><span class="pre">$$$$</span></code> (end of record).</p></li>
+</ul>
+<p>In your file, these include PubChem-specific tags like:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PUBCHEM_IUPAC_NAME</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUBCHEM_MOLECULAR_FORMULA</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUBCHEM_EXACT_MASS</span></code>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PUBCHEM_SUBSKEYS</span></code> (hashed substructure fingerprint), etc.</p></li>
+</ul>
+</li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">14</span>  <span class="mi">2</span>  <span class="mi">1</span>  <span class="mi">6</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>
+</pre></div>
+</div>
+<p>This comes from the <strong>V2000 MOL format bond block</strong> specification. Each bond line has <strong>7 fields</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Atom 1 index</strong> (<code class="docutils literal notranslate"><span class="pre">14</span></code>)</p></li>
+<li><p><strong>Atom 2 index</strong> (<code class="docutils literal notranslate"><span class="pre">2</span></code>)</p></li>
+<li><p><strong>Bond type</strong> (<code class="docutils literal notranslate"><span class="pre">1</span></code> = single, <code class="docutils literal notranslate"><span class="pre">2</span></code> = double, <code class="docutils literal notranslate"><span class="pre">3</span></code> = triple, <code class="docutils literal notranslate"><span class="pre">4</span></code> = aromatic, etc.)</p></li>
+<li><p><strong>Bond stereo flag</strong> (<code class="docutils literal notranslate"><span class="pre">6</span></code> here — that’s the one you’re asking about)</p></li>
+<li><p>Bond topology (0 = either, 1 = ring, 2 = chain)</p></li>
+<li><p>Reaction center status (rare, usually 0)</p></li>
+<li><p>Reserved/unused</p></li>
+</ol>
+<hr class="docutils" />
+<section id="meaning-of-bond-stereo-6">
+<h3>Meaning of <code class="docutils literal notranslate"><span class="pre">Bond</span> <span class="pre">stereo</span> <span class="pre">=</span> <span class="pre">6</span></code><a class="headerlink" href="#meaning-of-bond-stereo-6" title="Link to this heading">#</a></h3>
+<p>In the <strong>V2000 specification</strong>, the <strong>stereo field</strong> can take on different codes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code> = not stereo</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code> = up (wedge)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">4</span></code> = down (hashed)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">6</span></code> = <strong>either (unknown or unspecified stereo)</strong></p></li>
+</ul>
+<p>So in your example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">14</span>  <span class="mi">2</span>  <span class="mi">1</span>  <span class="mi">6</span>  <span class="mi">0</span>  <span class="mi">0</span>  <span class="mi">0</span>
+</pre></div>
+</div>
+<p>This means:</p>
+<ul class="simple">
+<li><p>A <strong>single bond</strong> between atom <strong>14</strong> and atom <strong>2</strong>,</p></li>
+<li><p>The bond has <strong>stereochemistry marked as “either/unknown”</strong>.</p></li>
+<li><p>In practice, this usually means the file generator (here OEChem / PubChem) knows this bond might be stereogenic, but doesn’t want to assign a wedge/hash direction.</p></li>
+</ul>
+<p>Now the structure stored in the “mysdf” can be used in a PUG-REST request through HTTP-POST.  For example, the code cell below shows how to retrieve various names (also called “synonyms”) of the input structure.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/sdf/synonyms/txt&quot;</span>
+<span class="n">mydata</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;sdf&#39;</span><span class="p">:</span> <span class="n">mysdf</span> <span class="p">}</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">mydata</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>morphine
+Morphia
+Morphium
+Morphin
+Morphinum
+(-)-Morphine
+Morphina
+Ospalivina
+Duromorph
+57-27-2
+Meconium
+Morphinism
+Nepenthe
+Dulcontin
+Morfina
+Roxanol
+Morpho
+Statex SR
+Anhydrous morphine
+M-Eslon
+Aguettant
+Dinamorf
+Dimorf
+Morphine anhydrous
+Morphine (anhydrous)
+(5R,6S,9R,13S,14R)-4,5-Epoxy-N-methyl-7-morphinen-3,6-diol
+CHEBI:17303
+Morphine extended release
+IDS-NM-009
+4,5alpha-Epoxy-17-methyl-7-morphinen-3,6alpha-diol
+N02AA01
+76I7G6D29C
+7,8-Didehydro-4,5-epoxy-17-methyl-morphinan-3,6-diol
+(5alpha,6alpha)-17-methyl-7,8-didehydro-4,5-epoxymorphinan-3,6-diol
+(7R,7AS,12BS)-3-METHYL-2,3,4,4A,7,7A-HEXAHYDRO-1H-4,12-METHANO[1]BENZOFURO[3,2-E]ISOQUINOLINE-7,9-DIOL
+DTXSID9023336
+(5alpha,6alpha)-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol
+9H-9,9c-Iminoethanophenanthro(4,5-bcd)furan-3,5-diol, 4a,5,7a,8-tetrahydro-12-methyl-
+Chloride, Morphine
+morphine tincture
+Contin, MS
+(1S,5R,13R,14S,17R)-4-methyl-12-oxa-4-azapentacyclo(9.6.1.0^(1,13).0^(5,17).0^(7,18))octadeca-7(18),8,10,15-tetraene-10,14-diol
+(1S,5R,13R,14S,17R)-4-methyl-12-oxa-4-azapentacyclo(9.6.1.0^(1,13).0^(5,17).0^(7,18))octadeca-7,9,11(18),15-tetraene-10,14-diol
+(1S,5R,13R,14S,17R)-4-methyl-12-oxa-4-azapentacyclo[9.6.1.0^{1,13}.0^{5,17}.0^{7,18}]octadeca-7(18),8,10,15-tetraene-10,14-diol
+(1S,5R,13R,14S,17R)-4-methyl-12-oxa-4-azapentacyclo[9.6.1.0^{1,13}.0^{5,17}.0^{7,18}]octadeca-7,9,11(18),15-tetraene-10,14-diol
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro(3,2-e)isoquinoline-7,9-diol
+(4R,4aR,7S,7aR,12bS)-3-methyl-2,4,4a,7,7a,13-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinoline-7,9-diol
+(7R,7AS,12bs)-3-methyl-2,3,4,4a,7,7a-hexahydro-1H-4,12-methano(1)benzofuro(3,2-e)isoquinoline-7,9-diol
+SDZ202-250
+MORPHINE BASE
+RefChem:6656
+Opium Tincture Deodorized
+DTXCID203336
+SDZ202250
+SDZ 202250
+SDZ202 250
+SDZ 202 250
+Morphinan-3,6-diol, 7,8-didehydro-4,5-epoxy-17-methyl-(5alpha,6alpha)-
+(1S,5R,13R,14S,17R)-4-methyl-12-oxa-4-azapentacyclo(9.6.1.01,13.05,17.07,18)octadeca-7(18),8,10,15-tetraene-10,14-diol
+200-320-2
+NSC11411
+l-Morphine
+MS Contin
+Dreamer
+Hocus
+Unkie
+Cube juice
+Hard stuff
+Ms Emma
+Morphin [German]
+Morfina [Italian]
+Morphina [Italian]
+Morphine [BAN]
+CCRIS 5762
+HSDB 2134
+CHEMBL70
+Morphine Anhydrate
+Morphine (BAN)
+RMS
+Morphinan-3,6-alpha-diol, 7,8-didehydro-4,5-alpha-epoxy-17-methyl-
+Morphinan-3,6-diol, 7,8-didehydro-4,5-epoxy-17-methyl-, (5alpha,6alpha)-
+methyl[?]diol
+Morphine (1.0 mg/mL in Methanol)
+(5alpha,6alpha)-7,8-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol
+Morphine (1.0mg/ml in Acetonitrile)
+MOI
+D-(-)-Morphine
+EINECS 200-320-2
+UNII-76I7G6D29C
+DEA No. 9300
+(Morphine)
+Morphine polistirex
+Substitol (TN)
+MOR
+(-)-(etorphine)
+(-)Morphine sulfate
+Morfina Dosa (TN)
+MORPHINE [HSDB]
+MORPHINE [MI]
+MORPHINE [VANDF]
+MORPHINE [MART.]
+Epitope ID:116646
+MORPHINE [WHO-DD]
+SCHEMBL2997
+BIDD:GT0147
+GTPL1627
+SCHEMBL4740781
+(5.alpha.,6.alpha.)-7,8-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol
+SCHEMBL11684914
+SCHEMBL27850914
+SCHEMBL29350575
+Morphine 0.1 mg/ml in Methanol
+Morphine 1.0 mg/ml in Methanol
+BDBM579485
+US11484525, Compound Morphine
+BDBM50000092
+MORPHINE (ANHYDROUS) [VANDF]
+AKOS015966554
+DB00295
+NS00000380
+C01516
+D08233
+Hydromorphone hydrochloride impurity, morphine-
+Q81225
+CODEINE MONOHYDRATE IMPURITY B [EP IMPURITY]
+7,8-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol
+ETHYLMORPHINE HYDROCHLORIDE IMPURITY B [EP IMPURITY]
+HYDROMORPHONE HYDROCHLORIDE IMPURITY C [EP IMPURITY]
+17-methyl-7,8-didehydro-4,5alpha-epoxymorphinan-3,6alpha-diol
+CODEINE HYDROCHLORIDE DIHYDRATE IMPURITY B [EP IMPURITY]
+CODEINE PHOSPHATE HEMIHYDRATE IMPURITY B [EP IMPURITY]
+CODEINE PHOSPHATE SESQUIHYDRATE IMPURITY B [EP IMPURITY]
+7,8-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol(morphine)
+DIHYDROCODEINE HYDROGEN TARTRATE IMPURITY B [EP IMPURITY]
+(5alpha,6beta)-17-methyl-7,8-didehydro-4,5-epoxymorphinan-3,6-diol
+3-(4-Hydroxy-phenyl)-1-propyl-piperidine-3-carboxylic acid ethyl ester
+4,5.ALPHA.-EPOXY-17-METHYL-7,8-DIDEHYDROMORPHINAN-3,6.ALPHA.-DIO
+6-tert-Butyl-3-methyl-1,2,3,4,5,6-hexahydro-2,6-methano-benzo[d]azocine
+7,8-DIDEHYDRO-4,5alpha-EPOXY-17-METHYLMORPHINAN-3,6alpha-DIOL
+APOMORPHINE HYDROCHLORIDE HEMIHYDRATE IMPURITY B [EP IMPURITY]
+HYDROCODONE HYDROGEN TARTRATE 2.5-HYDRATE IMPURITY A [EP IMPURITY]
+HYDROMORPHONE HYDROCHLORIDE IMPURITY, MORPHINE- [USP IMPURITY]
+(-)(5.alpha.,6.alpha.)-7,8-Didehydro-4,5-epoxy-17-methylmorphinan-3,6-diol
+MORPHINAN-3,6-DIOL, 7,8-DIDEHYDRO-4,5-EPOXY-17-METHYL, (5.ALPHA.,6.ALPHA.)-
+Morphinan-3,6-diol, 7,8-didehydro-4,5-epoxy-17-methyl- (5..alpha.,6.alpha.)-
+(1S,5R,13R,14S)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol
+(morphine) 4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol
+2-{4-[2,4-diamino-6-pteridinylmethyl(methyl)amino]phenylcarboxamido}pentanedioic acid(morphine)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol ; HydroChloride
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol ;sulphate salt(morphine)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol((Morphine))
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol(morphine sulfate)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol(morphine)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol(Morphine)(HCl)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol,sulfate(Morphinesulfate)
+4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diolMorphine
+4-methyl-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol
+4-methyl-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol (morphine)
+4-methyl-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol(Morphine)
+6,11-Dimethyl-3-(3-methyl-but-2-enyl)-1,2,3,4,5,6-hexahydro-2,6-methano-benzo[d]azocin-8-ol(Morphine)
+9H-9,9c-Iminoethanophenanthro(4,5-bcd)furan-3,5-diol, 4alpha,5,7alpha,8-tetrahydro-12-methyl-
+Morphine;4-methyl-(1S,5R,13R,14S,17R)-12-oxa-4-azapentacyclo[9.6.1.01,13.05,17.07,18]octadeca-7(18),8,10,15-tetraene-10,14-diol
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Exercise 2a</strong> Retrieve (in the <strong>CSV</strong> format) the XlogP, molecular weight, hydrogen bond donor count, hydrogen bond aceptor count, and TPSA of the compounds contained in the five sdf files below, which can be downloaded from the <strong>Chapter 2 Assignments</strong> page.</p>
+<ul class="simple">
+<li><p>Use a for loop to retrieve the data for each compound.</p></li>
+<li><p>Import the time package and add “time.sleep(0.2)” to sleep 0.2 seconds after retrieving the data for each compound.</p></li>
+<li><p>Refer to the “lecture 1” notebook to see how to merge the multiple CSV outputs into a single CSV output.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;lecture02_ex2b_compound1.sdf&#39;</span><span class="p">,</span><span class="s1">&#39;lecture02_ex2b_compound2.sdf&#39;</span><span class="p">,</span><span class="s1">&#39;lecture02_ex2b_compound3.sdf&#39;</span><span class="p">,</span> \
+         <span class="s1">&#39;lecture02_ex2b_compound4.sdf&#39;</span><span class="p">,</span><span class="s1">&#39;lecture02_ex2b_compound5.sdf&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Write your code in this cell.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="n">csv</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">files</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">mysdf</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="n">prolog</span> <span class="o">+</span> <span class="s2">&quot;/compound/sdf/property/XLogP,MolecularWeight,HBondDonorCount,HBondAcceptorCount,TPSA/csv&quot;</span>
+    <span class="n">mydata</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;sdf&#39;</span><span class="p">:</span> <span class="n">mysdf</span> <span class="p">}</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">mydata</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">csv</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">text</span>  <span class="c1"># Initialize csv with the first response text</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">csv</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">res</span><span class="o">.</span><span class="n">text</span>  <span class="c1"># Append subsequent responses with a newline</span>
+        
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>  <span class="c1"># Sleep for 0.2 seconds after each request</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">csv</span><span class="p">)</span>  <span class="c1"># Print the final CSV output</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&quot;CID&quot;,&quot;XLogP&quot;,&quot;MolecularWeight&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;
+3385,-0.900,130.08,2,3,58.2
+
+&quot;CID&quot;,&quot;XLogP&quot;,&quot;MolecularWeight&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;
+3385,-0.900,130.08,2,3,58.2
+
+&quot;CID&quot;,&quot;XLogP&quot;,&quot;MolecularWeight&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;
+3657,-1.800,76.055,3,2,75.4
+
+&quot;CID&quot;,&quot;XLogP&quot;,&quot;MolecularWeight&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;
+667490,0.000,152.18,2,2,85.2
+
+&quot;CID&quot;,&quot;XLogP&quot;,&quot;MolecularWeight&quot;,&quot;HBondDonorCount&quot;,&quot;HBondAcceptorCount&quot;,&quot;TPSA&quot;
+2723601,-0.100,167.19,3,2,111.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "cinf26"
+        },
+        kernelOptions: {
+            name: "cinf26",
+            path: "./datachem/DataChemistry2025OLCC/Bob/chap5"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'cinf26'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-http-get-method">1. Using the HTTP GET method.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-encoded-in-the-url-path">1-(1) Structure encoded in the URL path.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-encoded-as-a-url-argument">1-(2) Structure encoded as a URL argument</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structure-passed-in-a-dictionary">1-(3) Structure passed in a dictionary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-the-http-post-method">2. Using the HTTP POST method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-of-http-post-and-get">2-(1) Comparison of HTTP POST and GET</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-post-for-multi-line-structure-input">2-(2) HTTP POST for multi-line structure input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-post-for-sdf-file-input">2-(3) HTTP POST for SDF file input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-structure-of-an-sdf">Overall Structure of an SDF</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#meaning-of-bond-stereo-6">Meaning of <code class="docutils literal notranslate"><span class="pre">Bond</span> <span class="pre">stereo</span> <span class="pre">=</span> <span class="pre">6</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1314 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Appendix 1.6C: Git Integration in JupyterLab &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/appendices/module1-setup/A01-06C_Git-Extension';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="&lt;no title&gt;" href="../../assignments/README.html" />
+    <link rel="prev" title="Appendix 1.6A: Git" href="A01-06A_Git.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">Appendix 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">Appendix 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-04_JupyterLab.html">Appendix 1.4: JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05B_Jupyter_Notebooks.html">Appendix 1.5B: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-05A_Jupyter_Notebooks.html">Appendix 1.5A: Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06B_GitHub.html">Appendix 1.6B: GitHub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-06A_Git.html">Appendix 1.6A: Git</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6C: Git Integration in JupyterLab</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/content/appendices/module1-setup/A01-06C_Git-Extension.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fcontent/appendices/module1-setup/A01-06C_Git-Extension.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/appendices/module1-setup/A01-06C_Git-Extension.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Appendix 1.6C: Git Integration in JupyterLab</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-introduction-to-graphical-version-control">6C.1 Introduction to Graphical Version Control</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-1-integrating-version-control-into-scientific-computing-environments">6C.1.1 Integrating Version Control into Scientific Computing Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-2-command-line-and-graphical-git-interfaces">6C.1.2 Command-Line and Graphical Git Interfaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-3-introduction-to-the-jupyterlab-git-extension">6C.1.3 Introduction to the JupyterLab Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-4-understanding-git-extension-architecture">6C.1.4 Understanding Git Extension Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-5-the-relationship-between-the-git-extension-and-the-computational-kernel">6C.1.5 The Relationship Between the Git Extension and the Computational Kernel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-6-advantages-and-limitations-of-graphical-version-control">6C.1.6 Advantages and Limitations of Graphical Version Control</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-installing-and-configuring-the-jupyterlab-git-extension">6C.2 Installing and Configuring the JupyterLab Git Extension</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-1-extension-requirements-and-compatibility">6C.2.1 Extension Requirements and Compatibility</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-2-identifying-the-jupyterlab-server-environment">6C.2.2 Identifying the JupyterLab Server Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-3-installing-the-jupyterlab-git-extension">6C.2.3 Installing the JupyterLab Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-4-verifying-frontend-and-server-extension-installations">6C.2.4 Verifying Frontend and Server Extension Installations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-5-configuring-git-identity-and-authentication">6C.2.5 Configuring Git Identity and Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-6-configuring-the-git-extension">6C.2.6 Configuring the Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-7-updating-and-removing-the-git-extension">6C.2.7 Updating and Removing the Git Extension</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-navigating-the-git-interface">6C.3 Navigating the Git Interface</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-1-the-git-activity-bar-icon-and-sidebar">6C.3.1 The Git Activity Bar Icon and Sidebar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-2-repository-information-and-branch-indicators">6C.3.2 Repository Information and Branch Indicators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-3-git-toolbar-controls">6C.3.3 Git Toolbar Controls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-4-viewing-file-states-and-repository-status">6C.3.4 Viewing File States and Repository Status</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-5-the-git-history-interface">6C.3.5 The Git History Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-6-git-menus-and-context-menus">6C.3.6 Git Menus and Context Menus</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-7-git-notifications-and-operation-feedback">6C.3.7 Git Notifications and Operation Feedback</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-8-integration-with-the-jupyterlab-file-browser">6C.3.8 Integration with the JupyterLab File Browser</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-creating-cloning-and-opening-repositories">6C.4 Creating, Cloning, and Opening Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-1-creating-a-repository-from-an-existing-directory">6C.4.1 Creating a Repository from an Existing Directory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-2-cloning-a-remote-repository">6C.4.2 Cloning a Remote Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-3-opening-an-existing-local-repository">6C.4.3 Opening an Existing Local Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-4-identifying-the-active-repository">6C.4.4 Identifying the Active Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-5-navigating-within-a-repository">6C.4.5 Navigating Within a Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-6-working-with-multiple-repositories">6C.4.6 Working with Multiple Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-7-understanding-repository-boundaries">6C.4.7 Understanding Repository Boundaries</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-tracking-staging-and-committing-changes">6C.5 Tracking, Staging, and Committing Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-1-identifying-untracked-and-modified-files">6C.5.1 Identifying Untracked and Modified Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-2-adding-files-to-version-control">6C.5.2 Adding Files to Version Control</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-3-staging-individual-and-multiple-files">6C.5.3 Staging Individual and Multiple Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-4-examining-staged-and-unstaged-changes">6C.5.4 Examining Staged and Unstaged Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-5-unstaging-files">6C.5.5 Unstaging Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-6-discarding-uncommitted-changes">6C.5.6 Discarding Uncommitted Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-7-creating-commits">6C.5.7 Creating Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-8-managing-ignored-files">6C.5.8 Managing Ignored Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-9-understanding-saved-and-unsaved-document-changes">6C.5.9 Understanding Saved and Unsaved Document Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-10-the-everyday-stage-and-commit-workflow">6C.5.10 The Everyday Stage-and-Commit Workflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-exploring-repository-history-and-comparing-changes">6C.6 Exploring Repository History and Comparing Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-1-navigating-the-commit-history">6C.6.1 Navigating the Commit History</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-2-examining-individual-commits">6C.6.2 Examining Individual Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-3-understanding-graphical-difference-viewers">6C.6.3 Understanding Graphical Difference Viewers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-4-comparing-text-and-markdown-files">6C.6.4 Comparing Text and Markdown Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-5-comparing-python-scripts">6C.6.5 Comparing Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-6-comparing-jupyter-notebooks">6C.6.6 Comparing Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-7-comparing-binary-files-and-images">6C.6.7 Comparing Binary Files and Images</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-8-retrieving-previous-versions-of-files">6C.6.8 Retrieving Previous Versions of Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-9-investigating-the-evolution-of-a-computational-project">6C.6.9 Investigating the Evolution of a Computational Project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-managing-branches-and-merging-changes">6C.7 Managing Branches and Merging Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-1-identifying-the-active-branch">6C.7.1 Identifying the Active Branch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-2-creating-branches">6C.7.2 Creating Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-3-switching-between-branches">6C.7.3 Switching Between Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-4-developing-work-on-independent-branches">6C.7.4 Developing Work on Independent Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-5-comparing-branches-and-their-histories">6C.7.5 Comparing Branches and Their Histories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-6-merging-branches">6C.7.6 Merging Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-7-renaming-and-removing-branches">6C.7.7 Renaming and Removing Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-8-understanding-open-documents-when-switching-branches">6C.7.8 Understanding Open Documents When Switching Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-9-managing-experimental-computational-workflows">6C.7.9 Managing Experimental Computational Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-identifying-and-resolving-merge-conflicts">6C.8 Identifying and Resolving Merge Conflicts</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-1-recognizing-merge-conflicts-in-jupyterlab">6C.8.1 Recognizing Merge Conflicts in JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-2-understanding-base-current-and-incoming-changes">6C.8.2 Understanding Base, Current, and Incoming Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-3-using-graphical-conflict-resolution-tools">6C.8.3 Using Graphical Conflict Resolution Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-4-resolving-conflicts-in-plain-text-files">6C.8.4 Resolving Conflicts in Plain Text Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-5-resolving-conflicts-in-markdown-documents">6C.8.5 Resolving Conflicts in Markdown Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-6-resolving-conflicts-in-python-scripts">6C.8.6 Resolving Conflicts in Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-7-working-with-conflicts-across-multiple-files">6C.8.7 Working with Conflicts Across Multiple Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-8-conflicts-involving-binary-files">6C.8.8 Conflicts Involving Binary Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-9-completing-aborting-and-verifying-merges">6C.8.9 Completing, Aborting, and Verifying Merges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-10-limitations-of-graphical-conflict-resolution">6C.8.10 Limitations of Graphical Conflict Resolution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-synchronizing-with-remote-repositories">6C.9 Synchronizing with Remote Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-1-understanding-remote-repository-connections">6C.9.1 Understanding Remote Repository Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-2-configuring-and-verifying-remotes">6C.9.2 Configuring and Verifying Remotes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-3-authenticating-with-github">6C.9.3 Authenticating with GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-4-retrieving-remote-changes">6C.9.4 Retrieving Remote Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-5-publishing-local-commits">6C.9.5 Publishing Local Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-6-working-with-remote-branches">6C.9.6 Working with Remote Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-7-identifying-ahead-behind-and-divergent-repository-states">6C.9.7 Identifying Ahead, Behind, and Divergent Repository States</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-8-resolving-synchronization-problems">6C.9.8 Resolving Synchronization Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-9-synchronizing-work-across-multiple-jupyterlab-installations">6C.9.9 Synchronizing Work Across Multiple JupyterLab Installations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-version-control-of-jupyter-notebooks">6C.10 Version Control of Jupyter Notebooks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-1-jupyter-notebooks-as-structured-json-documents">6C.10.1 Jupyter Notebooks as Structured JSON Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-2-understanding-notebook-specific-version-control-problems">6C.10.2 Understanding Notebook-Specific Version Control Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-3-introduction-to-notebook-aware-difference-and-merge-tools">6C.10.3 Introduction to Notebook-Aware Difference and Merge Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-4-introduction-to-nbdime">6C.10.4 Introduction to nbdime</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-5-comparing-markdown-and-code-cells">6C.10.5 Comparing Markdown and Code Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-6-comparing-execution-counts-and-computational-outputs">6C.10.6 Comparing Execution Counts and Computational Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-7-comparing-metadata-cell-identifiers-and-attachments">6C.10.7 Comparing Metadata, Cell Identifiers, and Attachments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-8-understanding-notebook-merge-conflicts">6C.10.8 Understanding Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-9-resolving-notebook-merge-conflicts">6C.10.9 Resolving Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-10-managing-stored-computational-outputs">6C.10.10 Managing Stored Computational Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-11-clearing-and-stripping-notebook-outputs">6C.10.11 Clearing and Stripping Notebook Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-12-managing-notebook-checkpoints-and-temporary-files">6C.10.12 Managing Notebook Checkpoints and Temporary Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-13-developing-notebook-version-control-policies">6C.10.13 Developing Notebook Version Control Policies</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-collaborative-notebook-development">6C.11 Collaborative Notebook Development</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-1-organizing-shared-computational-notebook-projects">6C.11.1 Organizing Shared Computational Notebook Projects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-2-developing-notebooks-on-independent-branches">6C.11.2 Developing Notebooks on Independent Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-3-dividing-computational-work-among-collaborators">6C.11.3 Dividing Computational Work Among Collaborators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-4-reviewing-changes-to-computational-notebooks">6C.11.4 Reviewing Changes to Computational Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-5-integrating-changes-from-multiple-contributors">6C.11.5 Integrating Changes from Multiple Contributors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-6-managing-shared-data-and-computational-environments">6C.11.6 Managing Shared Data and Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-7-version-control-versus-real-time-collaboration">6C.11.7 Version Control Versus Real-Time Collaboration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-8-maintaining-computational-reproducibility">6C.11.8 Maintaining Computational Reproducibility</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-integrating-graphical-and-command-line-workflows">6C.12 Integrating Graphical and Command-Line Workflows</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-1-understanding-shared-repository-state">6C.12.1 Understanding Shared Repository State</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-2-using-git-from-the-jupyterlab-terminal">6C.12.2 Using Git from the JupyterLab Terminal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-3-observing-command-line-changes-in-the-graphical-interface">6C.12.3 Observing Command-Line Changes in the Graphical Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-4-observing-graphical-changes-from-the-command-line">6C.12.4 Observing Graphical Changes from the Command Line</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-5-performing-operations-not-supported-by-the-extension">6C.12.5 Performing Operations Not Supported by the Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-6-recovering-repository-states-with-command-line-git">6C.12.6 Recovering Repository States with Command-Line Git</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-7-integrating-jupyterlab-and-the-github-web-interface">6C.12.7 Integrating JupyterLab and the GitHub Web Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-8-integrating-multiple-development-environments">6C.12.8 Integrating Multiple Development Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-9-developing-hybrid-version-control-workflows">6C.12.9 Developing Hybrid Version Control Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-troubleshooting-git-integration">6C.13 Troubleshooting Git Integration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-1-missing-or-unavailable-git-interface">6C.13.1 Missing or Unavailable Git Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-2-diagnosing-server-environment-and-extension-problems">6C.13.2 Diagnosing Server Environment and Extension Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-3-git-executable-and-path-problems">6C.13.3 Git Executable and PATH Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-4-incorrect-repository-detection">6C.13.4 Incorrect Repository Detection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-5-unexpected-file-states-and-stale-interface-information">6C.13.5 Unexpected File States and Stale Interface Information</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-6-troubleshooting-authentication-and-remote-connections">6C.13.6 Troubleshooting Authentication and Remote Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-7-troubleshooting-branch-switching-and-open-documents">6C.13.7 Troubleshooting Branch Switching and Open Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-8-troubleshooting-difference-viewers-and-merge-tools">6C.13.8 Troubleshooting Difference Viewers and Merge Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-9-troubleshooting-notebook-merge-conflicts">6C.13.9 Troubleshooting Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-10-examining-server-logs-and-git-error-messages">6C.13.10 Examining Server Logs and Git Error Messages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-11-recovering-from-interrupted-operations">6C.13.11 Recovering from Interrupted Operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-12-safe-troubleshooting-and-repository-recovery">6C.13.12 Safe Troubleshooting and Repository Recovery</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-reference-and-additional-resources">6C.14 Reference and Additional Resources</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-1-git-extension-interface-reference">6C.14.1 Git Extension Interface Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-2-graphical-operations-and-equivalent-git-commands">6C.14.2 Graphical Operations and Equivalent Git Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-3-git-extension-settings-reference">6C.14.3 Git Extension Settings Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-4-notebook-aware-version-control-tools">6C.14.4 Notebook-Aware Version Control Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-5-common-jupyterlab-git-workflows">6C.14.5 Common JupyterLab Git Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-6-documentation-and-additional-resources">6C.14.6 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6c-git-integration-in-jupyterlab">
+<h1>Appendix 1.6C: Git Integration in JupyterLab<a class="headerlink" href="#appendix-1-6c-git-integration-in-jupyterlab" title="Link to this heading">#</a></h1>
+<section id="c-1-introduction-to-graphical-version-control">
+<h2>6C.1 Introduction to Graphical Version Control<a class="headerlink" href="#c-1-introduction-to-graphical-version-control" title="Link to this heading">#</a></h2>
+<section id="c-1-1-integrating-version-control-into-scientific-computing-environments">
+<h3>6C.1.1 Integrating Version Control into Scientific Computing Environments<a class="headerlink" href="#c-1-1-integrating-version-control-into-scientific-computing-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-1-2-command-line-and-graphical-git-interfaces">
+<h3>6C.1.2 Command-Line and Graphical Git Interfaces<a class="headerlink" href="#c-1-2-command-line-and-graphical-git-interfaces" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-1-3-introduction-to-the-jupyterlab-git-extension">
+<h3>6C.1.3 Introduction to the JupyterLab Git Extension<a class="headerlink" href="#c-1-3-introduction-to-the-jupyterlab-git-extension" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-1-4-understanding-git-extension-architecture">
+<h3>6C.1.4 Understanding Git Extension Architecture<a class="headerlink" href="#c-1-4-understanding-git-extension-architecture" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-1-5-the-relationship-between-the-git-extension-and-the-computational-kernel">
+<h3>6C.1.5 The Relationship Between the Git Extension and the Computational Kernel<a class="headerlink" href="#c-1-5-the-relationship-between-the-git-extension-and-the-computational-kernel" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-1-6-advantages-and-limitations-of-graphical-version-control">
+<h3>6C.1.6 Advantages and Limitations of Graphical Version Control<a class="headerlink" href="#c-1-6-advantages-and-limitations-of-graphical-version-control" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-2-installing-and-configuring-the-jupyterlab-git-extension">
+<h2>6C.2 Installing and Configuring the JupyterLab Git Extension<a class="headerlink" href="#c-2-installing-and-configuring-the-jupyterlab-git-extension" title="Link to this heading">#</a></h2>
+<section id="c-2-1-extension-requirements-and-compatibility">
+<h3>6C.2.1 Extension Requirements and Compatibility<a class="headerlink" href="#c-2-1-extension-requirements-and-compatibility" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-2-identifying-the-jupyterlab-server-environment">
+<h3>6C.2.2 Identifying the JupyterLab Server Environment<a class="headerlink" href="#c-2-2-identifying-the-jupyterlab-server-environment" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-3-installing-the-jupyterlab-git-extension">
+<h3>6C.2.3 Installing the JupyterLab Git Extension<a class="headerlink" href="#c-2-3-installing-the-jupyterlab-git-extension" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-4-verifying-frontend-and-server-extension-installations">
+<h3>6C.2.4 Verifying Frontend and Server Extension Installations<a class="headerlink" href="#c-2-4-verifying-frontend-and-server-extension-installations" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-5-configuring-git-identity-and-authentication">
+<h3>6C.2.5 Configuring Git Identity and Authentication<a class="headerlink" href="#c-2-5-configuring-git-identity-and-authentication" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-6-configuring-the-git-extension">
+<h3>6C.2.6 Configuring the Git Extension<a class="headerlink" href="#c-2-6-configuring-the-git-extension" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-2-7-updating-and-removing-the-git-extension">
+<h3>6C.2.7 Updating and Removing the Git Extension<a class="headerlink" href="#c-2-7-updating-and-removing-the-git-extension" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-3-navigating-the-git-interface">
+<h2>6C.3 Navigating the Git Interface<a class="headerlink" href="#c-3-navigating-the-git-interface" title="Link to this heading">#</a></h2>
+<section id="c-3-1-the-git-activity-bar-icon-and-sidebar">
+<h3>6C.3.1 The Git Activity Bar Icon and Sidebar<a class="headerlink" href="#c-3-1-the-git-activity-bar-icon-and-sidebar" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-2-repository-information-and-branch-indicators">
+<h3>6C.3.2 Repository Information and Branch Indicators<a class="headerlink" href="#c-3-2-repository-information-and-branch-indicators" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-3-git-toolbar-controls">
+<h3>6C.3.3 Git Toolbar Controls<a class="headerlink" href="#c-3-3-git-toolbar-controls" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-4-viewing-file-states-and-repository-status">
+<h3>6C.3.4 Viewing File States and Repository Status<a class="headerlink" href="#c-3-4-viewing-file-states-and-repository-status" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-5-the-git-history-interface">
+<h3>6C.3.5 The Git History Interface<a class="headerlink" href="#c-3-5-the-git-history-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-6-git-menus-and-context-menus">
+<h3>6C.3.6 Git Menus and Context Menus<a class="headerlink" href="#c-3-6-git-menus-and-context-menus" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-7-git-notifications-and-operation-feedback">
+<h3>6C.3.7 Git Notifications and Operation Feedback<a class="headerlink" href="#c-3-7-git-notifications-and-operation-feedback" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-3-8-integration-with-the-jupyterlab-file-browser">
+<h3>6C.3.8 Integration with the JupyterLab File Browser<a class="headerlink" href="#c-3-8-integration-with-the-jupyterlab-file-browser" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-4-creating-cloning-and-opening-repositories">
+<h2>6C.4 Creating, Cloning, and Opening Repositories<a class="headerlink" href="#c-4-creating-cloning-and-opening-repositories" title="Link to this heading">#</a></h2>
+<section id="c-4-1-creating-a-repository-from-an-existing-directory">
+<h3>6C.4.1 Creating a Repository from an Existing Directory<a class="headerlink" href="#c-4-1-creating-a-repository-from-an-existing-directory" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-2-cloning-a-remote-repository">
+<h3>6C.4.2 Cloning a Remote Repository<a class="headerlink" href="#c-4-2-cloning-a-remote-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-3-opening-an-existing-local-repository">
+<h3>6C.4.3 Opening an Existing Local Repository<a class="headerlink" href="#c-4-3-opening-an-existing-local-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-4-identifying-the-active-repository">
+<h3>6C.4.4 Identifying the Active Repository<a class="headerlink" href="#c-4-4-identifying-the-active-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-5-navigating-within-a-repository">
+<h3>6C.4.5 Navigating Within a Repository<a class="headerlink" href="#c-4-5-navigating-within-a-repository" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-6-working-with-multiple-repositories">
+<h3>6C.4.6 Working with Multiple Repositories<a class="headerlink" href="#c-4-6-working-with-multiple-repositories" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-4-7-understanding-repository-boundaries">
+<h3>6C.4.7 Understanding Repository Boundaries<a class="headerlink" href="#c-4-7-understanding-repository-boundaries" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-5-tracking-staging-and-committing-changes">
+<h2>6C.5 Tracking, Staging, and Committing Changes<a class="headerlink" href="#c-5-tracking-staging-and-committing-changes" title="Link to this heading">#</a></h2>
+<section id="c-5-1-identifying-untracked-and-modified-files">
+<h3>6C.5.1 Identifying Untracked and Modified Files<a class="headerlink" href="#c-5-1-identifying-untracked-and-modified-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-2-adding-files-to-version-control">
+<h3>6C.5.2 Adding Files to Version Control<a class="headerlink" href="#c-5-2-adding-files-to-version-control" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-3-staging-individual-and-multiple-files">
+<h3>6C.5.3 Staging Individual and Multiple Files<a class="headerlink" href="#c-5-3-staging-individual-and-multiple-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-4-examining-staged-and-unstaged-changes">
+<h3>6C.5.4 Examining Staged and Unstaged Changes<a class="headerlink" href="#c-5-4-examining-staged-and-unstaged-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-5-unstaging-files">
+<h3>6C.5.5 Unstaging Files<a class="headerlink" href="#c-5-5-unstaging-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-6-discarding-uncommitted-changes">
+<h3>6C.5.6 Discarding Uncommitted Changes<a class="headerlink" href="#c-5-6-discarding-uncommitted-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-7-creating-commits">
+<h3>6C.5.7 Creating Commits<a class="headerlink" href="#c-5-7-creating-commits" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-8-managing-ignored-files">
+<h3>6C.5.8 Managing Ignored Files<a class="headerlink" href="#c-5-8-managing-ignored-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-9-understanding-saved-and-unsaved-document-changes">
+<h3>6C.5.9 Understanding Saved and Unsaved Document Changes<a class="headerlink" href="#c-5-9-understanding-saved-and-unsaved-document-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-5-10-the-everyday-stage-and-commit-workflow">
+<h3>6C.5.10 The Everyday Stage-and-Commit Workflow<a class="headerlink" href="#c-5-10-the-everyday-stage-and-commit-workflow" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-6-exploring-repository-history-and-comparing-changes">
+<h2>6C.6 Exploring Repository History and Comparing Changes<a class="headerlink" href="#c-6-exploring-repository-history-and-comparing-changes" title="Link to this heading">#</a></h2>
+<section id="c-6-1-navigating-the-commit-history">
+<h3>6C.6.1 Navigating the Commit History<a class="headerlink" href="#c-6-1-navigating-the-commit-history" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-2-examining-individual-commits">
+<h3>6C.6.2 Examining Individual Commits<a class="headerlink" href="#c-6-2-examining-individual-commits" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-3-understanding-graphical-difference-viewers">
+<h3>6C.6.3 Understanding Graphical Difference Viewers<a class="headerlink" href="#c-6-3-understanding-graphical-difference-viewers" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-4-comparing-text-and-markdown-files">
+<h3>6C.6.4 Comparing Text and Markdown Files<a class="headerlink" href="#c-6-4-comparing-text-and-markdown-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-5-comparing-python-scripts">
+<h3>6C.6.5 Comparing Python Scripts<a class="headerlink" href="#c-6-5-comparing-python-scripts" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-6-comparing-jupyter-notebooks">
+<h3>6C.6.6 Comparing Jupyter Notebooks<a class="headerlink" href="#c-6-6-comparing-jupyter-notebooks" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-7-comparing-binary-files-and-images">
+<h3>6C.6.7 Comparing Binary Files and Images<a class="headerlink" href="#c-6-7-comparing-binary-files-and-images" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-8-retrieving-previous-versions-of-files">
+<h3>6C.6.8 Retrieving Previous Versions of Files<a class="headerlink" href="#c-6-8-retrieving-previous-versions-of-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-6-9-investigating-the-evolution-of-a-computational-project">
+<h3>6C.6.9 Investigating the Evolution of a Computational Project<a class="headerlink" href="#c-6-9-investigating-the-evolution-of-a-computational-project" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-7-managing-branches-and-merging-changes">
+<h2>6C.7 Managing Branches and Merging Changes<a class="headerlink" href="#c-7-managing-branches-and-merging-changes" title="Link to this heading">#</a></h2>
+<section id="c-7-1-identifying-the-active-branch">
+<h3>6C.7.1 Identifying the Active Branch<a class="headerlink" href="#c-7-1-identifying-the-active-branch" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-2-creating-branches">
+<h3>6C.7.2 Creating Branches<a class="headerlink" href="#c-7-2-creating-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-3-switching-between-branches">
+<h3>6C.7.3 Switching Between Branches<a class="headerlink" href="#c-7-3-switching-between-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-4-developing-work-on-independent-branches">
+<h3>6C.7.4 Developing Work on Independent Branches<a class="headerlink" href="#c-7-4-developing-work-on-independent-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-5-comparing-branches-and-their-histories">
+<h3>6C.7.5 Comparing Branches and Their Histories<a class="headerlink" href="#c-7-5-comparing-branches-and-their-histories" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-6-merging-branches">
+<h3>6C.7.6 Merging Branches<a class="headerlink" href="#c-7-6-merging-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-7-renaming-and-removing-branches">
+<h3>6C.7.7 Renaming and Removing Branches<a class="headerlink" href="#c-7-7-renaming-and-removing-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-8-understanding-open-documents-when-switching-branches">
+<h3>6C.7.8 Understanding Open Documents When Switching Branches<a class="headerlink" href="#c-7-8-understanding-open-documents-when-switching-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-7-9-managing-experimental-computational-workflows">
+<h3>6C.7.9 Managing Experimental Computational Workflows<a class="headerlink" href="#c-7-9-managing-experimental-computational-workflows" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-8-identifying-and-resolving-merge-conflicts">
+<h2>6C.8 Identifying and Resolving Merge Conflicts<a class="headerlink" href="#c-8-identifying-and-resolving-merge-conflicts" title="Link to this heading">#</a></h2>
+<section id="c-8-1-recognizing-merge-conflicts-in-jupyterlab">
+<h3>6C.8.1 Recognizing Merge Conflicts in JupyterLab<a class="headerlink" href="#c-8-1-recognizing-merge-conflicts-in-jupyterlab" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-2-understanding-base-current-and-incoming-changes">
+<h3>6C.8.2 Understanding Base, Current, and Incoming Changes<a class="headerlink" href="#c-8-2-understanding-base-current-and-incoming-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-3-using-graphical-conflict-resolution-tools">
+<h3>6C.8.3 Using Graphical Conflict Resolution Tools<a class="headerlink" href="#c-8-3-using-graphical-conflict-resolution-tools" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-4-resolving-conflicts-in-plain-text-files">
+<h3>6C.8.4 Resolving Conflicts in Plain Text Files<a class="headerlink" href="#c-8-4-resolving-conflicts-in-plain-text-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-5-resolving-conflicts-in-markdown-documents">
+<h3>6C.8.5 Resolving Conflicts in Markdown Documents<a class="headerlink" href="#c-8-5-resolving-conflicts-in-markdown-documents" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-6-resolving-conflicts-in-python-scripts">
+<h3>6C.8.6 Resolving Conflicts in Python Scripts<a class="headerlink" href="#c-8-6-resolving-conflicts-in-python-scripts" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-7-working-with-conflicts-across-multiple-files">
+<h3>6C.8.7 Working with Conflicts Across Multiple Files<a class="headerlink" href="#c-8-7-working-with-conflicts-across-multiple-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-8-conflicts-involving-binary-files">
+<h3>6C.8.8 Conflicts Involving Binary Files<a class="headerlink" href="#c-8-8-conflicts-involving-binary-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-9-completing-aborting-and-verifying-merges">
+<h3>6C.8.9 Completing, Aborting, and Verifying Merges<a class="headerlink" href="#c-8-9-completing-aborting-and-verifying-merges" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-8-10-limitations-of-graphical-conflict-resolution">
+<h3>6C.8.10 Limitations of Graphical Conflict Resolution<a class="headerlink" href="#c-8-10-limitations-of-graphical-conflict-resolution" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-9-synchronizing-with-remote-repositories">
+<h2>6C.9 Synchronizing with Remote Repositories<a class="headerlink" href="#c-9-synchronizing-with-remote-repositories" title="Link to this heading">#</a></h2>
+<section id="c-9-1-understanding-remote-repository-connections">
+<h3>6C.9.1 Understanding Remote Repository Connections<a class="headerlink" href="#c-9-1-understanding-remote-repository-connections" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-2-configuring-and-verifying-remotes">
+<h3>6C.9.2 Configuring and Verifying Remotes<a class="headerlink" href="#c-9-2-configuring-and-verifying-remotes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-3-authenticating-with-github">
+<h3>6C.9.3 Authenticating with GitHub<a class="headerlink" href="#c-9-3-authenticating-with-github" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-4-retrieving-remote-changes">
+<h3>6C.9.4 Retrieving Remote Changes<a class="headerlink" href="#c-9-4-retrieving-remote-changes" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-5-publishing-local-commits">
+<h3>6C.9.5 Publishing Local Commits<a class="headerlink" href="#c-9-5-publishing-local-commits" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-6-working-with-remote-branches">
+<h3>6C.9.6 Working with Remote Branches<a class="headerlink" href="#c-9-6-working-with-remote-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-7-identifying-ahead-behind-and-divergent-repository-states">
+<h3>6C.9.7 Identifying Ahead, Behind, and Divergent Repository States<a class="headerlink" href="#c-9-7-identifying-ahead-behind-and-divergent-repository-states" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-8-resolving-synchronization-problems">
+<h3>6C.9.8 Resolving Synchronization Problems<a class="headerlink" href="#c-9-8-resolving-synchronization-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-9-9-synchronizing-work-across-multiple-jupyterlab-installations">
+<h3>6C.9.9 Synchronizing Work Across Multiple JupyterLab Installations<a class="headerlink" href="#c-9-9-synchronizing-work-across-multiple-jupyterlab-installations" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-10-version-control-of-jupyter-notebooks">
+<h2>6C.10 Version Control of Jupyter Notebooks<a class="headerlink" href="#c-10-version-control-of-jupyter-notebooks" title="Link to this heading">#</a></h2>
+<section id="c-10-1-jupyter-notebooks-as-structured-json-documents">
+<h3>6C.10.1 Jupyter Notebooks as Structured JSON Documents<a class="headerlink" href="#c-10-1-jupyter-notebooks-as-structured-json-documents" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-2-understanding-notebook-specific-version-control-problems">
+<h3>6C.10.2 Understanding Notebook-Specific Version Control Problems<a class="headerlink" href="#c-10-2-understanding-notebook-specific-version-control-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-3-introduction-to-notebook-aware-difference-and-merge-tools">
+<h3>6C.10.3 Introduction to Notebook-Aware Difference and Merge Tools<a class="headerlink" href="#c-10-3-introduction-to-notebook-aware-difference-and-merge-tools" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-4-introduction-to-nbdime">
+<h3>6C.10.4 Introduction to nbdime<a class="headerlink" href="#c-10-4-introduction-to-nbdime" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-5-comparing-markdown-and-code-cells">
+<h3>6C.10.5 Comparing Markdown and Code Cells<a class="headerlink" href="#c-10-5-comparing-markdown-and-code-cells" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-6-comparing-execution-counts-and-computational-outputs">
+<h3>6C.10.6 Comparing Execution Counts and Computational Outputs<a class="headerlink" href="#c-10-6-comparing-execution-counts-and-computational-outputs" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-7-comparing-metadata-cell-identifiers-and-attachments">
+<h3>6C.10.7 Comparing Metadata, Cell Identifiers, and Attachments<a class="headerlink" href="#c-10-7-comparing-metadata-cell-identifiers-and-attachments" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-8-understanding-notebook-merge-conflicts">
+<h3>6C.10.8 Understanding Notebook Merge Conflicts<a class="headerlink" href="#c-10-8-understanding-notebook-merge-conflicts" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-9-resolving-notebook-merge-conflicts">
+<h3>6C.10.9 Resolving Notebook Merge Conflicts<a class="headerlink" href="#c-10-9-resolving-notebook-merge-conflicts" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-10-managing-stored-computational-outputs">
+<h3>6C.10.10 Managing Stored Computational Outputs<a class="headerlink" href="#c-10-10-managing-stored-computational-outputs" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-11-clearing-and-stripping-notebook-outputs">
+<h3>6C.10.11 Clearing and Stripping Notebook Outputs<a class="headerlink" href="#c-10-11-clearing-and-stripping-notebook-outputs" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-12-managing-notebook-checkpoints-and-temporary-files">
+<h3>6C.10.12 Managing Notebook Checkpoints and Temporary Files<a class="headerlink" href="#c-10-12-managing-notebook-checkpoints-and-temporary-files" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-10-13-developing-notebook-version-control-policies">
+<h3>6C.10.13 Developing Notebook Version Control Policies<a class="headerlink" href="#c-10-13-developing-notebook-version-control-policies" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-11-collaborative-notebook-development">
+<h2>6C.11 Collaborative Notebook Development<a class="headerlink" href="#c-11-collaborative-notebook-development" title="Link to this heading">#</a></h2>
+<section id="c-11-1-organizing-shared-computational-notebook-projects">
+<h3>6C.11.1 Organizing Shared Computational Notebook Projects<a class="headerlink" href="#c-11-1-organizing-shared-computational-notebook-projects" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-2-developing-notebooks-on-independent-branches">
+<h3>6C.11.2 Developing Notebooks on Independent Branches<a class="headerlink" href="#c-11-2-developing-notebooks-on-independent-branches" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-3-dividing-computational-work-among-collaborators">
+<h3>6C.11.3 Dividing Computational Work Among Collaborators<a class="headerlink" href="#c-11-3-dividing-computational-work-among-collaborators" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-4-reviewing-changes-to-computational-notebooks">
+<h3>6C.11.4 Reviewing Changes to Computational Notebooks<a class="headerlink" href="#c-11-4-reviewing-changes-to-computational-notebooks" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-5-integrating-changes-from-multiple-contributors">
+<h3>6C.11.5 Integrating Changes from Multiple Contributors<a class="headerlink" href="#c-11-5-integrating-changes-from-multiple-contributors" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-6-managing-shared-data-and-computational-environments">
+<h3>6C.11.6 Managing Shared Data and Computational Environments<a class="headerlink" href="#c-11-6-managing-shared-data-and-computational-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-7-version-control-versus-real-time-collaboration">
+<h3>6C.11.7 Version Control Versus Real-Time Collaboration<a class="headerlink" href="#c-11-7-version-control-versus-real-time-collaboration" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-11-8-maintaining-computational-reproducibility">
+<h3>6C.11.8 Maintaining Computational Reproducibility<a class="headerlink" href="#c-11-8-maintaining-computational-reproducibility" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-12-integrating-graphical-and-command-line-workflows">
+<h2>6C.12 Integrating Graphical and Command-Line Workflows<a class="headerlink" href="#c-12-integrating-graphical-and-command-line-workflows" title="Link to this heading">#</a></h2>
+<section id="c-12-1-understanding-shared-repository-state">
+<h3>6C.12.1 Understanding Shared Repository State<a class="headerlink" href="#c-12-1-understanding-shared-repository-state" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-2-using-git-from-the-jupyterlab-terminal">
+<h3>6C.12.2 Using Git from the JupyterLab Terminal<a class="headerlink" href="#c-12-2-using-git-from-the-jupyterlab-terminal" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-3-observing-command-line-changes-in-the-graphical-interface">
+<h3>6C.12.3 Observing Command-Line Changes in the Graphical Interface<a class="headerlink" href="#c-12-3-observing-command-line-changes-in-the-graphical-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-4-observing-graphical-changes-from-the-command-line">
+<h3>6C.12.4 Observing Graphical Changes from the Command Line<a class="headerlink" href="#c-12-4-observing-graphical-changes-from-the-command-line" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-5-performing-operations-not-supported-by-the-extension">
+<h3>6C.12.5 Performing Operations Not Supported by the Extension<a class="headerlink" href="#c-12-5-performing-operations-not-supported-by-the-extension" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-6-recovering-repository-states-with-command-line-git">
+<h3>6C.12.6 Recovering Repository States with Command-Line Git<a class="headerlink" href="#c-12-6-recovering-repository-states-with-command-line-git" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-7-integrating-jupyterlab-and-the-github-web-interface">
+<h3>6C.12.7 Integrating JupyterLab and the GitHub Web Interface<a class="headerlink" href="#c-12-7-integrating-jupyterlab-and-the-github-web-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-8-integrating-multiple-development-environments">
+<h3>6C.12.8 Integrating Multiple Development Environments<a class="headerlink" href="#c-12-8-integrating-multiple-development-environments" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-12-9-developing-hybrid-version-control-workflows">
+<h3>6C.12.9 Developing Hybrid Version Control Workflows<a class="headerlink" href="#c-12-9-developing-hybrid-version-control-workflows" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-13-troubleshooting-git-integration">
+<h2>6C.13 Troubleshooting Git Integration<a class="headerlink" href="#c-13-troubleshooting-git-integration" title="Link to this heading">#</a></h2>
+<section id="c-13-1-missing-or-unavailable-git-interface">
+<h3>6C.13.1 Missing or Unavailable Git Interface<a class="headerlink" href="#c-13-1-missing-or-unavailable-git-interface" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-2-diagnosing-server-environment-and-extension-problems">
+<h3>6C.13.2 Diagnosing Server Environment and Extension Problems<a class="headerlink" href="#c-13-2-diagnosing-server-environment-and-extension-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-3-git-executable-and-path-problems">
+<h3>6C.13.3 Git Executable and PATH Problems<a class="headerlink" href="#c-13-3-git-executable-and-path-problems" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-4-incorrect-repository-detection">
+<h3>6C.13.4 Incorrect Repository Detection<a class="headerlink" href="#c-13-4-incorrect-repository-detection" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-5-unexpected-file-states-and-stale-interface-information">
+<h3>6C.13.5 Unexpected File States and Stale Interface Information<a class="headerlink" href="#c-13-5-unexpected-file-states-and-stale-interface-information" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-6-troubleshooting-authentication-and-remote-connections">
+<h3>6C.13.6 Troubleshooting Authentication and Remote Connections<a class="headerlink" href="#c-13-6-troubleshooting-authentication-and-remote-connections" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-7-troubleshooting-branch-switching-and-open-documents">
+<h3>6C.13.7 Troubleshooting Branch Switching and Open Documents<a class="headerlink" href="#c-13-7-troubleshooting-branch-switching-and-open-documents" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-8-troubleshooting-difference-viewers-and-merge-tools">
+<h3>6C.13.8 Troubleshooting Difference Viewers and Merge Tools<a class="headerlink" href="#c-13-8-troubleshooting-difference-viewers-and-merge-tools" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-9-troubleshooting-notebook-merge-conflicts">
+<h3>6C.13.9 Troubleshooting Notebook Merge Conflicts<a class="headerlink" href="#c-13-9-troubleshooting-notebook-merge-conflicts" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-10-examining-server-logs-and-git-error-messages">
+<h3>6C.13.10 Examining Server Logs and Git Error Messages<a class="headerlink" href="#c-13-10-examining-server-logs-and-git-error-messages" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-11-recovering-from-interrupted-operations">
+<h3>6C.13.11 Recovering from Interrupted Operations<a class="headerlink" href="#c-13-11-recovering-from-interrupted-operations" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-13-12-safe-troubleshooting-and-repository-recovery">
+<h3>6C.13.12 Safe Troubleshooting and Repository Recovery<a class="headerlink" href="#c-13-12-safe-troubleshooting-and-repository-recovery" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="c-14-reference-and-additional-resources">
+<h2>6C.14 Reference and Additional Resources<a class="headerlink" href="#c-14-reference-and-additional-resources" title="Link to this heading">#</a></h2>
+<section id="c-14-1-git-extension-interface-reference">
+<h3>6C.14.1 Git Extension Interface Reference<a class="headerlink" href="#c-14-1-git-extension-interface-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-14-2-graphical-operations-and-equivalent-git-commands">
+<h3>6C.14.2 Graphical Operations and Equivalent Git Commands<a class="headerlink" href="#c-14-2-graphical-operations-and-equivalent-git-commands" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-14-3-git-extension-settings-reference">
+<h3>6C.14.3 Git Extension Settings Reference<a class="headerlink" href="#c-14-3-git-extension-settings-reference" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-14-4-notebook-aware-version-control-tools">
+<h3>6C.14.4 Notebook-Aware Version Control Tools<a class="headerlink" href="#c-14-4-notebook-aware-version-control-tools" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-14-5-common-jupyterlab-git-workflows">
+<h3>6C.14.5 Common JupyterLab Git Workflows<a class="headerlink" href="#c-14-5-common-jupyterlab-git-workflows" title="Link to this heading">#</a></h3>
+</section>
+<section id="c-14-6-documentation-and-additional-resources">
+<h3>6C.14.6 Documentation and Additional Resources<a class="headerlink" href="#c-14-6-documentation-and-additional-resources" title="Link to this heading">#</a></h3>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "myenv"
+        },
+        kernelOptions: {
+            name: "myenv",
+            path: "./content/appendices/module1-setup"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'myenv'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="A01-06A_Git.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Appendix 1.6A: Git</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../assignments/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">&lt;no title&gt;</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-introduction-to-graphical-version-control">6C.1 Introduction to Graphical Version Control</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-1-integrating-version-control-into-scientific-computing-environments">6C.1.1 Integrating Version Control into Scientific Computing Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-2-command-line-and-graphical-git-interfaces">6C.1.2 Command-Line and Graphical Git Interfaces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-3-introduction-to-the-jupyterlab-git-extension">6C.1.3 Introduction to the JupyterLab Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-4-understanding-git-extension-architecture">6C.1.4 Understanding Git Extension Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-5-the-relationship-between-the-git-extension-and-the-computational-kernel">6C.1.5 The Relationship Between the Git Extension and the Computational Kernel</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-1-6-advantages-and-limitations-of-graphical-version-control">6C.1.6 Advantages and Limitations of Graphical Version Control</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-installing-and-configuring-the-jupyterlab-git-extension">6C.2 Installing and Configuring the JupyterLab Git Extension</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-1-extension-requirements-and-compatibility">6C.2.1 Extension Requirements and Compatibility</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-2-identifying-the-jupyterlab-server-environment">6C.2.2 Identifying the JupyterLab Server Environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-3-installing-the-jupyterlab-git-extension">6C.2.3 Installing the JupyterLab Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-4-verifying-frontend-and-server-extension-installations">6C.2.4 Verifying Frontend and Server Extension Installations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-5-configuring-git-identity-and-authentication">6C.2.5 Configuring Git Identity and Authentication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-6-configuring-the-git-extension">6C.2.6 Configuring the Git Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-2-7-updating-and-removing-the-git-extension">6C.2.7 Updating and Removing the Git Extension</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-navigating-the-git-interface">6C.3 Navigating the Git Interface</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-1-the-git-activity-bar-icon-and-sidebar">6C.3.1 The Git Activity Bar Icon and Sidebar</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-2-repository-information-and-branch-indicators">6C.3.2 Repository Information and Branch Indicators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-3-git-toolbar-controls">6C.3.3 Git Toolbar Controls</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-4-viewing-file-states-and-repository-status">6C.3.4 Viewing File States and Repository Status</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-5-the-git-history-interface">6C.3.5 The Git History Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-6-git-menus-and-context-menus">6C.3.6 Git Menus and Context Menus</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-7-git-notifications-and-operation-feedback">6C.3.7 Git Notifications and Operation Feedback</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-3-8-integration-with-the-jupyterlab-file-browser">6C.3.8 Integration with the JupyterLab File Browser</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-creating-cloning-and-opening-repositories">6C.4 Creating, Cloning, and Opening Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-1-creating-a-repository-from-an-existing-directory">6C.4.1 Creating a Repository from an Existing Directory</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-2-cloning-a-remote-repository">6C.4.2 Cloning a Remote Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-3-opening-an-existing-local-repository">6C.4.3 Opening an Existing Local Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-4-identifying-the-active-repository">6C.4.4 Identifying the Active Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-5-navigating-within-a-repository">6C.4.5 Navigating Within a Repository</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-6-working-with-multiple-repositories">6C.4.6 Working with Multiple Repositories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-4-7-understanding-repository-boundaries">6C.4.7 Understanding Repository Boundaries</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-tracking-staging-and-committing-changes">6C.5 Tracking, Staging, and Committing Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-1-identifying-untracked-and-modified-files">6C.5.1 Identifying Untracked and Modified Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-2-adding-files-to-version-control">6C.5.2 Adding Files to Version Control</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-3-staging-individual-and-multiple-files">6C.5.3 Staging Individual and Multiple Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-4-examining-staged-and-unstaged-changes">6C.5.4 Examining Staged and Unstaged Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-5-unstaging-files">6C.5.5 Unstaging Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-6-discarding-uncommitted-changes">6C.5.6 Discarding Uncommitted Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-7-creating-commits">6C.5.7 Creating Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-8-managing-ignored-files">6C.5.8 Managing Ignored Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-9-understanding-saved-and-unsaved-document-changes">6C.5.9 Understanding Saved and Unsaved Document Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-5-10-the-everyday-stage-and-commit-workflow">6C.5.10 The Everyday Stage-and-Commit Workflow</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-exploring-repository-history-and-comparing-changes">6C.6 Exploring Repository History and Comparing Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-1-navigating-the-commit-history">6C.6.1 Navigating the Commit History</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-2-examining-individual-commits">6C.6.2 Examining Individual Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-3-understanding-graphical-difference-viewers">6C.6.3 Understanding Graphical Difference Viewers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-4-comparing-text-and-markdown-files">6C.6.4 Comparing Text and Markdown Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-5-comparing-python-scripts">6C.6.5 Comparing Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-6-comparing-jupyter-notebooks">6C.6.6 Comparing Jupyter Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-7-comparing-binary-files-and-images">6C.6.7 Comparing Binary Files and Images</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-8-retrieving-previous-versions-of-files">6C.6.8 Retrieving Previous Versions of Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-6-9-investigating-the-evolution-of-a-computational-project">6C.6.9 Investigating the Evolution of a Computational Project</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-managing-branches-and-merging-changes">6C.7 Managing Branches and Merging Changes</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-1-identifying-the-active-branch">6C.7.1 Identifying the Active Branch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-2-creating-branches">6C.7.2 Creating Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-3-switching-between-branches">6C.7.3 Switching Between Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-4-developing-work-on-independent-branches">6C.7.4 Developing Work on Independent Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-5-comparing-branches-and-their-histories">6C.7.5 Comparing Branches and Their Histories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-6-merging-branches">6C.7.6 Merging Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-7-renaming-and-removing-branches">6C.7.7 Renaming and Removing Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-8-understanding-open-documents-when-switching-branches">6C.7.8 Understanding Open Documents When Switching Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-7-9-managing-experimental-computational-workflows">6C.7.9 Managing Experimental Computational Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-identifying-and-resolving-merge-conflicts">6C.8 Identifying and Resolving Merge Conflicts</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-1-recognizing-merge-conflicts-in-jupyterlab">6C.8.1 Recognizing Merge Conflicts in JupyterLab</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-2-understanding-base-current-and-incoming-changes">6C.8.2 Understanding Base, Current, and Incoming Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-3-using-graphical-conflict-resolution-tools">6C.8.3 Using Graphical Conflict Resolution Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-4-resolving-conflicts-in-plain-text-files">6C.8.4 Resolving Conflicts in Plain Text Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-5-resolving-conflicts-in-markdown-documents">6C.8.5 Resolving Conflicts in Markdown Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-6-resolving-conflicts-in-python-scripts">6C.8.6 Resolving Conflicts in Python Scripts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-7-working-with-conflicts-across-multiple-files">6C.8.7 Working with Conflicts Across Multiple Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-8-conflicts-involving-binary-files">6C.8.8 Conflicts Involving Binary Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-9-completing-aborting-and-verifying-merges">6C.8.9 Completing, Aborting, and Verifying Merges</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-8-10-limitations-of-graphical-conflict-resolution">6C.8.10 Limitations of Graphical Conflict Resolution</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-synchronizing-with-remote-repositories">6C.9 Synchronizing with Remote Repositories</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-1-understanding-remote-repository-connections">6C.9.1 Understanding Remote Repository Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-2-configuring-and-verifying-remotes">6C.9.2 Configuring and Verifying Remotes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-3-authenticating-with-github">6C.9.3 Authenticating with GitHub</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-4-retrieving-remote-changes">6C.9.4 Retrieving Remote Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-5-publishing-local-commits">6C.9.5 Publishing Local Commits</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-6-working-with-remote-branches">6C.9.6 Working with Remote Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-7-identifying-ahead-behind-and-divergent-repository-states">6C.9.7 Identifying Ahead, Behind, and Divergent Repository States</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-8-resolving-synchronization-problems">6C.9.8 Resolving Synchronization Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-9-9-synchronizing-work-across-multiple-jupyterlab-installations">6C.9.9 Synchronizing Work Across Multiple JupyterLab Installations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-version-control-of-jupyter-notebooks">6C.10 Version Control of Jupyter Notebooks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-1-jupyter-notebooks-as-structured-json-documents">6C.10.1 Jupyter Notebooks as Structured JSON Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-2-understanding-notebook-specific-version-control-problems">6C.10.2 Understanding Notebook-Specific Version Control Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-3-introduction-to-notebook-aware-difference-and-merge-tools">6C.10.3 Introduction to Notebook-Aware Difference and Merge Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-4-introduction-to-nbdime">6C.10.4 Introduction to nbdime</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-5-comparing-markdown-and-code-cells">6C.10.5 Comparing Markdown and Code Cells</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-6-comparing-execution-counts-and-computational-outputs">6C.10.6 Comparing Execution Counts and Computational Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-7-comparing-metadata-cell-identifiers-and-attachments">6C.10.7 Comparing Metadata, Cell Identifiers, and Attachments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-8-understanding-notebook-merge-conflicts">6C.10.8 Understanding Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-9-resolving-notebook-merge-conflicts">6C.10.9 Resolving Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-10-managing-stored-computational-outputs">6C.10.10 Managing Stored Computational Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-11-clearing-and-stripping-notebook-outputs">6C.10.11 Clearing and Stripping Notebook Outputs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-12-managing-notebook-checkpoints-and-temporary-files">6C.10.12 Managing Notebook Checkpoints and Temporary Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-10-13-developing-notebook-version-control-policies">6C.10.13 Developing Notebook Version Control Policies</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-collaborative-notebook-development">6C.11 Collaborative Notebook Development</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-1-organizing-shared-computational-notebook-projects">6C.11.1 Organizing Shared Computational Notebook Projects</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-2-developing-notebooks-on-independent-branches">6C.11.2 Developing Notebooks on Independent Branches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-3-dividing-computational-work-among-collaborators">6C.11.3 Dividing Computational Work Among Collaborators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-4-reviewing-changes-to-computational-notebooks">6C.11.4 Reviewing Changes to Computational Notebooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-5-integrating-changes-from-multiple-contributors">6C.11.5 Integrating Changes from Multiple Contributors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-6-managing-shared-data-and-computational-environments">6C.11.6 Managing Shared Data and Computational Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-7-version-control-versus-real-time-collaboration">6C.11.7 Version Control Versus Real-Time Collaboration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-8-maintaining-computational-reproducibility">6C.11.8 Maintaining Computational Reproducibility</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-integrating-graphical-and-command-line-workflows">6C.12 Integrating Graphical and Command-Line Workflows</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-1-understanding-shared-repository-state">6C.12.1 Understanding Shared Repository State</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-2-using-git-from-the-jupyterlab-terminal">6C.12.2 Using Git from the JupyterLab Terminal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-3-observing-command-line-changes-in-the-graphical-interface">6C.12.3 Observing Command-Line Changes in the Graphical Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-4-observing-graphical-changes-from-the-command-line">6C.12.4 Observing Graphical Changes from the Command Line</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-5-performing-operations-not-supported-by-the-extension">6C.12.5 Performing Operations Not Supported by the Extension</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-6-recovering-repository-states-with-command-line-git">6C.12.6 Recovering Repository States with Command-Line Git</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-7-integrating-jupyterlab-and-the-github-web-interface">6C.12.7 Integrating JupyterLab and the GitHub Web Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-8-integrating-multiple-development-environments">6C.12.8 Integrating Multiple Development Environments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-12-9-developing-hybrid-version-control-workflows">6C.12.9 Developing Hybrid Version Control Workflows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-troubleshooting-git-integration">6C.13 Troubleshooting Git Integration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-1-missing-or-unavailable-git-interface">6C.13.1 Missing or Unavailable Git Interface</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-2-diagnosing-server-environment-and-extension-problems">6C.13.2 Diagnosing Server Environment and Extension Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-3-git-executable-and-path-problems">6C.13.3 Git Executable and PATH Problems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-4-incorrect-repository-detection">6C.13.4 Incorrect Repository Detection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-5-unexpected-file-states-and-stale-interface-information">6C.13.5 Unexpected File States and Stale Interface Information</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-6-troubleshooting-authentication-and-remote-connections">6C.13.6 Troubleshooting Authentication and Remote Connections</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-7-troubleshooting-branch-switching-and-open-documents">6C.13.7 Troubleshooting Branch Switching and Open Documents</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-8-troubleshooting-difference-viewers-and-merge-tools">6C.13.8 Troubleshooting Difference Viewers and Merge Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-9-troubleshooting-notebook-merge-conflicts">6C.13.9 Troubleshooting Notebook Merge Conflicts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-10-examining-server-logs-and-git-error-messages">6C.13.10 Examining Server Logs and Git Error Messages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-11-recovering-from-interrupted-operations">6C.13.11 Recovering from Interrupted Operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-13-12-safe-troubleshooting-and-repository-recovery">6C.13.12 Safe Troubleshooting and Repository Recovery</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-reference-and-additional-resources">6C.14 Reference and Additional Resources</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-1-git-extension-interface-reference">6C.14.1 Git Extension Interface Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-2-graphical-operations-and-equivalent-git-commands">6C.14.2 Graphical Operations and Equivalent Git Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-3-git-extension-settings-reference">6C.14.3 Git Extension Settings Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-4-notebook-aware-version-control-tools">6C.14.4 Notebook-Aware Version Control Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-5-common-jupyterlab-git-workflows">6C.14.5 Common JupyterLab Git Workflows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-14-6-documentation-and-additional-resources">6C.14.6 Documentation and Additional Resources</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
