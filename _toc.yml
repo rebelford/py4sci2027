@@ -24,7 +24,11 @@ chapters:
           - file: "content/appendices/module1-setup/A01-02_Conda"
           - file: "content/appendices/module1-setup/A01-03_WSL_Ubuntu_Windows"
           - file: "content/appendices/module1-setup/A01-04_JupyterLab"
-          - file: "content/appendices/module1-setup/A01-05_Jupyter_Notebooks"
+          - file: "content/appendices/module1-setup/A01-05B_Jupyter_Notebooks"
+          - file: "content/appendices/module1-setup/A01-05A_Jupyter_Notebooks"
+          - file: "content/appendices/module1-setup/A01-06B_GitHub"
+          - file: "content/appendices/module1-setup/A01-06A_Git"
+          - file: "content/appendices/module1-setup/A01-06C_Git-Extension"
 
   - file: "content/assignments/README"
     title: Assignments
