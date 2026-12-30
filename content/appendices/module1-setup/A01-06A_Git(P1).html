@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Appendix 1.6A(P2): Git &#8212; 2027 Python for Scientists</title>
+    <title>Appendix 1.6A(P1): Git &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -190,11 +190,12 @@
 <li class="toctree-l2"><a class="reference internal" href="A01-04%28P2%29_JupyterLab.html">Appendix 1.4(P2): JupyterLab</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-05%28P1%29_Jupyter_Notebooks.html">Appendix 1.5(P1): Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-05%28P2%29_Jupyter_Notebooks.html">Appendix 1.5(P2): Jupyter Notebooks</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6A(P2): Git</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6A(P1): Git</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn6.html">Practical Verification Exercise</a></li>
 </ul>
 </details></li>
 </ul>
@@ -410,7 +411,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Appendix 1.6A(P2): Git</h1>
+    <h1>Appendix 1.6A(P1): Git</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -496,34 +497,32 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-git-using-the-ubuntu-package-manager">Installing Git Using the Ubuntu Package Manager</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-git-in-windows-subsystem-for-linux">Installing Git in Windows Subsystem for Linux</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-and-the-jupyterlab-git-extension">Git and the JupyterLab Git Extension</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-installation-methods">Alternative Installation Methods</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-the-installation">Confirming the Installation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-the-installation">Confirming the Installation</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-and-additional-resources">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-git-installation">2.2 Verifying the Git Installation</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-git-version">Checking the Git Version</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-which-git-installation-is-being-used">Understanding Which Git Installation Is Being Used</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-the-git-executable-using-which">Locating the Git Executable Using which</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-the-git-executable-using-which">Locating the Git Executable Using <code class="docutils literal notranslate"><span class="pre">which</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-commands-for-locating-git">Comparing Commands for Locating Git</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-package-information-and-executable-information">Comparing Package Information and Executable Information</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-git-build-information">Examining Git Build Information</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-git-s-supporting-programs">Locating Git’s Supporting Programs</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-git-in-a-jupyterlab-terminal">Verifying Git in a JupyterLab Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-common-error-messages">Interpreting Common Error Messages</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-verification-versus-configuration-verification">Installation Verification Versus Configuration Verification</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-verification-exercise">Practical Verification Exercise</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Summary</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-user-identity">2.3 Configuring User Identity</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-purpose-of-user-identity">The Purpose of User Identity</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-identity-versus-operating-system-identity">Git Identity Versus Operating System Identity</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-identity-versus-github-identity">Git Identity Versus GitHub Identity</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-existing-git-identity-settings">Examining Existing Git Identity Settings</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-user-name">Configuring a Global Git User Name</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-email-address">Configuring a Global Git Email Address</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-global-configuration-scope">Understanding the Global Configuration Scope</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-git-identity-settings">Configuring Git Identity Settings</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-user-name">Configuring a Global Git User Name</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-email-address">Configuring a Global Git Email Address</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-effective-git-identity">Verifying the Effective Git Identity</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#author-and-committer">Author and Committer</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#author-dates-and-committer-dates">Author Dates and Committer Dates</a></li>
@@ -1196,8 +1195,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6a-p2-git">
-<h1>Appendix 1.6A(P2): Git<a class="headerlink" href="#appendix-1-6a-p2-git" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6a-p1-git">
+<h1>Appendix 1.6A(P1): Git<a class="headerlink" href="#appendix-1-6a-p1-git" title="Link to this heading">#</a></h1>
 <p><strong>Appendix Organization</strong></p>
 <p>This appendix is divided into multiple notebooks to facilitate editing and navigation. Together, these notebooks constitute Appendix 1.4: JupyterLab. Chapter and section numbering is maintained across all parts.</p>
 <p><strong>Appendix 1.6A(P1): Git</strong></p>
@@ -2143,24 +2142,25 @@ regression_method:
 <ul class="simple">
 <li><p>Installing the Git software.</p></li>
 <li><p>Verifying that Git is accessible.</p></li>
-<li><p>Establishing the identity associated with recorded contributions.</p></li>
 <li><p>Understanding the different levels of Git configuration.</p></li>
 <li><p>Configuring default behavior.</p></li>
 <li><p>Examining and modifying existing configuration settings.</p></li>
 <li><p>Accessing Git documentation and help resources.</p></li>
 </ul>
-<p>In Py4Sci, we primarily work within Ubuntu, either running directly on a computer or through Windows Subsystem for Linux (WSL), and use Conda to manage our computational software environments. Although Git can be installed through several different mechanisms, particular attention will be given to its installation and use within Conda-managed environments and its relationship to JupyterLab.</p>
 <p>It is important to recognize that installing Git, configuring Git, creating a repository, and establishing an account with a repository hosting service such as GitHub are separate activities. Neither a GitHub account nor an existing Git repository is required to install and begin configuring Git.</p>
 <section id="installing-git">
 <h3>2.1 Installing Git<a class="headerlink" href="#installing-git" title="Link to this heading">#</a></h3>
-<p>Git is a standalone software application that provides version control capabilities through a command-line interface and supporting programs. Unlike scientific Python libraries such as NumPy, pandas, and RDKit, Git is not ordinarily imported into a Python interpreter. Instead, Git is typically accessed through terminal commands or through other applications that provide interfaces to its version control capabilities.</p>
-<p>In Py4Sci, we will install Git at the operating system level using the Ubuntu package manager. This makes Git generally accessible across the different Conda environments and scientific projects that we develop throughout the course.</p>
+<p>Git is a standalone software application that provides version control capabilities through a command-line interface and supporting programs. Unlike scientific Python libraries such as NumPy, pandas, and RDKit, Git is not ordinarily imported into a Python interpreter. Instead, Git is typically accessed through terminal commands or through other applications, such as JupyterLab and integrated development environments (IDEs), that provide interfaces to its version control capabilities.</p>
+<p>In Py4Sci, we will install Git at the operating system level using the Ubuntu package manager. Once installed, Git can be used to establish and manage version control within numerous independent project directories throughout the filesystem.</p>
+<p><img alt="image.png" src="../../../_images/attachment-2d349450f32ada4c.png" /></p>
+<p><em>Figure: A single installation of Git can manage multiple independent scientific project repositories. Executing <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> within a project directory creates a hidden <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory containing its repository-specific version control information, rather than installing another copy of Git.</em></p>
+<p>Installing Git does not automatically place any existing files or directories under version control.</p>
 <section id="distinguishing-git-installation-from-repository-initialization">
 <h4>Distinguishing Git Installation from Repository Initialization<a class="headerlink" href="#distinguishing-git-installation-from-repository-initialization" title="Link to this heading">#</a></h4>
 <p>Installing Git and establishing version control within a project directory are two fundamentally different operations.</p>
 <ul class="simple">
 <li><p>Installing Git makes the Git application available within the operating environment. It does not automatically place any files or directories under version control.</p></li>
-<li><p>Once Git has been installed, we can establish a Git repository within a particular project directory using the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> command or obtain an existing repository using the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> command.</p></li>
+<li><p>Once Git has been installed, we can establish a Git repository within a particular project directory using the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> command</p></li>
 </ul>
 <p>A conventional Git repository contains a hidden directory named <code class="docutils literal notranslate"><span class="pre">.git</span></code>, which stores the information Git uses to manage project history. For example, consider the following scientific project directory:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
@@ -2173,74 +2173,22 @@ regression_method:
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory contains version control information associated with the project (recursively including all subdirectories). It does not represent a separate installation of the Git application.</p>
-<p>A single installation of Git can manage numerous independent project repositories located throughout the filesystem.</p>
 <p>Furthermore, establishing a Git repository does not automatically record the history of every file within the project directory. Files must be selected for tracking and committed, and certain files or directories may be deliberately excluded from version control.</p>
-<p>We will examine repository creation, file tracking, and repository architecture in subsequent sections.</p>
-<!--
-
-TODO IMAGE: A single system-level Git installation interacting with three independent scientific project directories, each containing its own hidden .git directory. Distinguish the Git executable from the version control information stored within each repository.
-
-Caption: A single installation of Git can manage multiple independent project repositories, each containing its own version control information.
-
--->
 </section>
 <section id="git-and-conda-environments">
 <h4>Git and Conda Environments<a class="headerlink" href="#git-and-conda-environments" title="Link to this heading">#</a></h4>
 <p>It is important to distinguish the version control environment of a scientific project from the computational environment used to execute its programs. Throughout Py4Sci, we use Conda to manage software environments containing Python interpreters, scientific libraries, JupyterLab, and other computational tools.</p>
 <p>Git performs a different function. It manages changes to selected project files independently of the Conda environment used to execute their contents.</p>
-<p>For example, consider a computing system containing the following components:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Primary Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Ubuntu</p></td>
-<td><p>Provides the underlying operating environment.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Git</p></td>
-<td><p>Manages versions of project files.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base</span></code> Conda environment</p></td>
-<td><p>Supports Conda and environment management.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment</p></td>
-<td><p>Provides the JupyterLab server and associated extensions.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">menv</span></code> Conda environment</p></td>
-<td><p>Provides a Python kernel and scientific computing libraries.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Scientific project directory</p></td>
-<td><p>Contains notebooks, scripts, data, documentation, and associated version control information.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>A Jupyter notebook may be stored within a Git repository, opened using a JupyterLab server running in <code class="docutils literal notranslate"><span class="pre">jlab</span></code>, and executed using a Python kernel associated with <code class="docutils literal notranslate"><span class="pre">menv</span></code>. These are independent but complementary components of the scientific computing workflow. The Git application does not need to be installed separately into each Conda environment. Nor does selecting a different notebook kernel require the creation of another Git repository.</p>
-<!--
-
-TODO IMAGE: An architecture diagram showing Ubuntu containing a system-level Git installation and two Conda environments, jlab and menv. Show Git managing files in a scientific project directory, JupyterLab providing access to a notebook within that directory, and the menv kernel executing the notebook's Python code.
-
-Caption: Git manages scientific project files independently of the JupyterLab server and the Conda environment associated with the computational kernel.
-
--->
+<p><img alt="image.png" src="../../../_images/attachment-ea9464214ac384a0.png" /></p>
+<p><em>Figure: Separation of version control, notebook management, and scientific computation within the Py4Sci computing environment. Git is installed at the Ubuntu operating system level and manages scientific project files independently of Conda. The JupyterLab server runs in the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> environment, while the Python kernel executes notebook code using the scientific computing libraries installed in the <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment.</em></p>
+<p>A Jupyter notebook may be stored within a Git repository, opened using a JupyterLab server running in <code class="docutils literal notranslate"><span class="pre">jlab</span></code>, and executed using a Python kernel associated with <code class="docutils literal notranslate"><span class="pre">myenv</span></code>. These are independent but complementary components of the scientific computing workflow.</p>
 </section>
 <section id="git-conda-and-computational-reproducibility">
 <h4>Git, Conda, and Computational Reproducibility<a class="headerlink" href="#git-conda-and-computational-reproducibility" title="Link to this heading">#</a></h4>
 <p>Although Git and Conda perform different functions, they can be used together to support reproducible scientific computing.</p>
-<p>For example, a scientific project may contain:</p>
-<ul class="simple">
-<li><p>Python scripts.</p></li>
-<li><p>Jupyter notebooks.</p></li>
-<li><p>Input data.</p></li>
-<li><p>Documentation.</p></li>
-<li><p>Configuration files.</p></li>
-<li><p>Files describing the required computational environment.</p></li>
-</ul>
 <p>A Conda <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> file may describe the packages, dependencies, and software channels associated with the computational environment required by a project. Such a file can be tracked by Git alongside the other project files. If the computational requirements of the project change, Git can record changes to the environment specification as part of the project history.</p>
-<p>Another researcher may subsequently obtain the project files through Git and use Conda to construct a corresponding computational environment. It is important to recognize the distinction between preserving an environment specification and preserving the installed environment itself. Git does not ordinarily manage the entire directory containing the installed Conda environment.</p>
-<p>Furthermore, depending on the specificity of the environment specification and the availability of its dependencies, recreating an environment may not always produce an exactly identical installation.</p>
+<p><img alt="image.png" src="../../../_images/attachment-dddfbeb5b6f15c3e.png" /></p>
+<p><em>Figure: Git and Conda support complementary aspects of computational reproducibility. Git preserves and distributes versioned project files, including the <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> specification, while Conda uses that specification to construct a corresponding computational environment on another researcher’s computer. The installed environment itself is not transferred through Git.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Tool</p></th>
@@ -2258,18 +2206,11 @@ Caption: Git manages scientific project files independently of the JupyterLab se
 </table>
 </div>
 <p>Together, these tools help preserve both the computational workflow and information about the software required to execute it.</p>
-<!--
-
-TODO IMAGE: Two researchers on separate computers. The first researcher uses Git to track a scientific project containing notebooks, scripts, data, and an environment.yml file. The second researcher obtains the repository and uses Conda to construct a computational environment from the environment specification.
-
-Caption: Git preserves the versioned computational workflow and its environment specification, while Conda uses that specification to construct a corresponding software environment.
-
--->
 <p>For additional information about computational environments and environment specification files, see <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-02_Conda.html">Appendix 1.2: Conda</a>.</p>
 </section>
 <section id="checking-whether-git-is-already-installed">
 <h4>Checking Whether Git Is Already Installed<a class="headerlink" href="#checking-whether-git-is-already-installed" title="Link to this heading">#</a></h4>
-<p>Before installing Git, determine whether an appropriate installation is already accessible within Ubuntu. Open an Ubuntu terminal or a JupyterLab terminal associated with the Ubuntu operating environment.</p>
+<p>Before installing Git, determine whether an appropriate installation is already accessible within Ubuntu. Enter the following command on an Ubuntu terminal or a JupyterLab terminal associated with the Ubuntu operating environment.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
 </pre></div>
 </div>
@@ -2277,8 +2218,7 @@ Caption: Git preserves the versioned computational workflow and its environment 
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git version 2.43.0
 </pre></div>
 </div>
-<p>The version number shown here is illustrative and will depend on the version installed on your system. If an appropriate version of Git is already available, an additional installation is generally unnecessary.</p>
-<p>If Git cannot be located, the shell may report:</p>
+<p>The version number shown here is illustrative and will depend on the version installed on your system. If an appropriate version of Git is already available, an additional installation is generally unnecessary. If Git cannot be located, the shell may report:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git: command not found
 </pre></div>
 </div>
@@ -2286,12 +2226,12 @@ Caption: Git preserves the versioned computational workflow and its environment 
 </section>
 <section id="installing-git-using-the-ubuntu-package-manager">
 <h4>Installing Git Using the Ubuntu Package Manager<a class="headerlink" href="#installing-git-using-the-ubuntu-package-manager" title="Link to this heading">#</a></h4>
-<p>Ubuntu uses the Advanced Package Tool (APT) to manage operating system software packages.APT provides a straightforward mechanism for installing Git together with its required system dependencies.</p>
-<p>First, update the local package index.</p>
+<p>Ubuntu uses the Advanced Package Tool (APT) to manage operating system software packages. APT provides a straightforward mechanism for installing Git together with its required system dependencies. Before installing Git, update the local package index:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 </pre></div>
 </div>
-<p>This retrieves current information about packages available through the configured Ubuntu software repositories. Next, install Git.</p>
+<p>This command retrieves current information about the packages and package versions available through the configured Ubuntu software repositories and updates the local package index. It does not install or upgrade the software packages themselves. <code class="docutils literal notranslate"><span class="pre">ssudo</span> <span class="pre">apt</span> <span class="pre">upgrade</span></code> can subsequently be used to upgrade installed software packages, but a general system upgrade is not required to install Git.</p>
+<p>Next, install Git:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git
 </pre></div>
 </div>
@@ -2363,14 +2303,9 @@ Caption: Git is installed at the Ubuntu operating system level using the APT pac
 <p>The JupyterLab Git extension requires access to a suitable Git executable within the operating environment of the JupyterLab server. Our system-level Ubuntu installation of Git is intended to satisfy this requirement without installing Git separately into the <code class="docutils literal notranslate"><span class="pre">jlab</span></code> Conda environment.</p>
 <p>The extension itself will be installed and configured separately in Appendix 6C, which examines the JupyterLab Git extension.</p>
 </section>
-<section id="alternative-installation-methods">
-<h4>Alternative Installation Methods<a class="headerlink" href="#alternative-installation-methods" title="Link to this heading">#</a></h4>
-<p>Git can also be installed through other operating system package managers, native software installers, Conda, or by compiling the software from source. These approaches may be appropriate when working on other operating systems, managing specialized software versions, or using shared computing systems where administrative privileges are unavailable.</p>
-<p>For Py4Sci, however, we will use the standard Ubuntu APT installation rather than introducing multiple Git installations into our Conda environments.</p>
-<p>Additional installation instructions are available through the official <a class="reference external" href="https://git-scm.com/install">Git Installation Resources</a>.</p>
 </section>
 <section id="confirming-the-installation">
-<h4>Confirming the Installation<a class="headerlink" href="#confirming-the-installation" title="Link to this heading">#</a></h4>
+<h3>Confirming the Installation<a class="headerlink" href="#confirming-the-installation" title="Link to this heading">#</a></h3>
 <p>After completing the installation, confirm that Git can be executed.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
 </pre></div>
@@ -2383,7 +2318,6 @@ Caption: Git is installed at the Ubuntu operating system level using the APT pac
 <li><p>Installed the JupyterLab Git extension.</p></li>
 </ul>
 <p>These are separate activities that will be examined in subsequent sections.</p>
-</section>
 <section id="documentation-and-additional-resources">
 <h4>Documentation and Additional Resources<a class="headerlink" href="#documentation-and-additional-resources" title="Link to this heading">#</a></h4>
 <ul class="simple">
@@ -2456,7 +2390,7 @@ Caption: The git --version command provides a simple method for verifying that G
 <p>the shell resolves the command according to its command resolution mechanisms. The resulting version information describes the Git application that was actually executed, not necessarily every Git installation present on the computer. For this reason, it is useful to examine both the version and the location of the Git executable.</p>
 </section>
 <section id="locating-the-git-executable-using-which">
-<h4>Locating the Git Executable Using which<a class="headerlink" href="#locating-the-git-executable-using-which" title="Link to this heading">#</a></h4>
+<h4>Locating the Git Executable Using <code class="docutils literal notranslate"><span class="pre">which</span></code><a class="headerlink" href="#locating-the-git-executable-using-which" title="Link to this heading">#</a></h4>
 <p>The Linux <code class="docutils literal notranslate"><span class="pre">which</span></code> command can be used to search the directories listed in the shell’s <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable for an executable program. To locate Git, enter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>git
 </pre></div>
@@ -2497,7 +2431,6 @@ git<span class="w"> </span>--version
 </tbody>
 </table>
 </div>
-<p>For routine interactive use, <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code> are generally sufficient.</p>
 <p>The other commands become particularly valuable when troubleshooting shell behavior, investigating multiple software installations, or developing automated workflows.</p>
 </section>
 <section id="comparing-package-information-and-executable-information">
@@ -2534,29 +2467,6 @@ git<span class="w"> </span>--version
 </tbody>
 </table>
 </div>
-<p>For example, the following combination of results is entirely normal:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>git
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/bin/git
-</pre></div>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git version 2.43.0
-</pre></div>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>list<span class="w"> </span>-n<span class="w"> </span>jlab<span class="w"> </span><span class="s2">&quot;^git</span>$<span class="s2">&quot;</span>
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># packages in environment at /home/student/miniconda3/envs/jlab:
-#
-# Name    Version    Build    Channel
-</pre></div>
-</div>
-<p>In this example, Git is accessible through the Ubuntu system installation even though no Git package is installed within <code class="docutils literal notranslate"><span class="pre">jlab</span></code>.</p>
-<p>There is no need to install an additional copy of Git simply because Conda does not list Git as an installed package.</p>
 </section>
 <section id="examining-git-build-information">
 <h4>Examining Git Build Information<a class="headerlink" href="#examining-git-build-information" title="Link to this heading">#</a></h4>
@@ -2572,8 +2482,7 @@ sizeof-size_t: 8
 shell-path: /bin/sh
 </pre></div>
 </div>
-<p>The specific information displayed depends on how Git was compiled and distributed.</p>
-<p>Such information is generally not required for routine version control operations, but it can be useful when:</p>
+<p>The specific information displayed depends on how Git was compiled and distributed. Such information is generally not required for routine version control operations, but it can be useful when:</p>
 <ul class="simple">
 <li><p>Troubleshooting software compatibility.</p></li>
 <li><p>Comparing different installations.</p></li>
@@ -2583,107 +2492,54 @@ shell-path: /bin/sh
 </ul>
 <p>The reported CPU architecture and other build characteristics provide information about the Git executable itself rather than a comprehensive description of the computer on which it is running.</p>
 </section>
-<section id="locating-git-s-supporting-programs">
-<h4>Locating Git’s Supporting Programs<a class="headerlink" href="#locating-git-s-supporting-programs" title="Link to this heading">#</a></h4>
-<p>Git consists of an application together with supporting commands and resources.</p>
-<p>The following command reports the directory associated with Git’s supporting core programs:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--exec-path
+<section id="interpreting-common-error-messages">
+<h4>Interpreting Common Error Messages<a class="headerlink" href="#interpreting-common-error-messages" title="Link to this heading">#</a></h4>
+<p>When troubleshooting Git, a useful first step is to determine whether Git can be successfully executed in the current computing environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>A typical result for a system-installed version of Git might be:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/usr/lib/git-core
-</pre></div>
-</div>
-<p>The corresponding location for a Conda-managed installation may reside within the Conda environment.</p>
-<p>It is important to distinguish the primary executable location from Git’s internal executable search location.</p>
+<p>If this command successfully reports the installed Git version, Git is available and functioning sufficiently to execute the command. If an error occurs, the error message may help identify the nature of the problem. The following table summarizes several common errors that may be encountered when executing Git commands.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Example Output</p></th>
+<tr class="row-odd"><th class="head"><p>Error Message</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Possible Causes</p></th>
+<th class="head"><p>Suggested Action</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">git</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/usr/bin/git</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
+<td><p>The shell cannot locate the Git executable.</p></td>
+<td><p>Git is not installed, is installed in an inactive Conda environment, or is not accessible through the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable.</p></td>
+<td><p>Verify installation and examine the command search path using <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$PATH</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--exec-path</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/usr/lib/git-core</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Permission</span> <span class="pre">denied</span></code></p></td>
+<td><p>The shell cannot execute the specified program.</p></td>
+<td><p>Inappropriate file permissions, restricted filesystem access, or filesystem execution restrictions.</p></td>
+<td><p>Examine executable permissions and filesystem restrictions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">while</span> <span class="pre">loading</span> <span class="pre">shared</span> <span class="pre">libraries</span></code></p></td>
+<td><p>A software library required by Git could not be loaded.</p></td>
+<td><p>Missing dependencies, an incomplete installation, or an incompatible software environment.</p></td>
+<td><p>Investigate the installation and its dependencies.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fatal:</span> <span class="pre">not</span> <span class="pre">a</span> <span class="pre">git</span> <span class="pre">repository</span></code></p></td>
+<td><p>Git was executed, but the current directory is not associated with a Git repository.</p></td>
+<td><p>The user is in the wrong directory, or the project has not been initialized as a repository.</p></td>
+<td><p>Verify the current directory using <code class="docutils literal notranslate"><span class="pre">pwd</span></code> and navigate to the appropriate repository or initialize one if appropriate.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The first identifies the location of the executable found through the shell’s command search path.</p>
-<p>The second identifies the location associated with Git’s supporting core programs.</p>
-<p>These paths need not be identical.</p>
-<p>Users generally do not need to access Git’s supporting programs directly. Most Git operations can be performed through the primary <code class="docutils literal notranslate"><span class="pre">git</span></code> command and its subcommands.</p>
-<p>For additional information concerning these options, see the <a class="reference external" href="https://git-scm.com/docs/git">Git command documentation</a> and the <a class="reference external" href="https://git-scm.com/docs/git-version">Git version command documentation</a>.</p>
-</section>
-<section id="verifying-git-in-a-jupyterlab-terminal">
-<h4>Verifying Git in a JupyterLab Terminal<a class="headerlink" href="#verifying-git-in-a-jupyterlab-terminal" title="Link to this heading">#</a></h4>
-<p>Git commands can be executed in a terminal opened within JupyterLab.</p>
-<p>To verify Git within this environment:</p>
-<ol class="arabic simple">
-<li><p>Open the JupyterLab Launcher.</p></li>
-<li><p>Select Terminal.</p></li>
-<li><p>Examine the terminal prompt to determine whether a Conda environment is active.</p></li>
-<li><p>Execute the following commands:</p></li>
-</ol>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>git
-git<span class="w"> </span>--version
+<p>An important distinction exists between commands that can be executed independently of a Git repository and commands that require a repository. For example, the following command can be executed from any directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>If Git is installed at the operating system level, it may be accessible regardless of which Conda environment is active.</p>
-<p>The terminal session is an operating system shell running on the computer hosting the JupyterLab server. It is not the Python kernel associated with an open Jupyter notebook.</p>
-<p>Consequently, changing the selected kernel of a notebook does not ordinarily change the Git executable accessible within the terminal.</p>
-<!--
-
-TODO IMAGE: A JupyterLab workspace containing an open notebook using the menv Python kernel and an adjacent terminal with jlab activated. Show the terminal executing which git and git --version and returning the system-installed Git executable.
-
-Caption: Git can be executed within a JupyterLab terminal independently of the Python kernel associated with an open notebook.
-
--->
-<p>A successful Git command in a JupyterLab terminal verifies accessibility within that terminal session.</p>
-<p>It does not necessarily guarantee that the running JupyterLab server process or JupyterLab Git extension has an identical command search path. Terminal startup scripts and subsequent Conda environment activation may alter the terminal environment independently of the server.</p>
-<p>This distinction will become relevant when examining installation and troubleshooting of the JupyterLab Git extension in Appendix 6C.</p>
-</section>
-<section id="interpreting-common-error-messages">
-<h4>Interpreting Common Error Messages<a class="headerlink" href="#interpreting-common-error-messages" title="Link to this heading">#</a></h4>
-<p>Different error messages can help identify different categories of problems.</p>
-<p><strong>Command not found</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git: command not found
-</pre></div>
-</div>
-<p>The shell could not resolve the Git command.</p>
-<p>Possible explanations include:</p>
-<ul class="simple">
-<li><p>Git has not been installed.</p></li>
-<li><p>Git is installed in an inactive Conda environment.</p></li>
-<li><p>The executable directory is not included in the command search path.</p></li>
-<li><p>The installation is unavailable in the current computing environment.</p></li>
-</ul>
-<p><strong>Permission denied</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bash: /some/path/git: Permission denied
-</pre></div>
-</div>
-<p>The shell located a specified executable path but was unable to execute the file.</p>
-<p>Possible explanations include inappropriate file permissions, restricted filesystem access, or filesystem mount options that prohibit execution.</p>
-<p><strong>Error loading shared libraries</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git: error while loading shared libraries: ...
-</pre></div>
-</div>
-<p>A required software library could not be loaded.</p>
-<p>This may indicate an incomplete installation, missing dependencies, or an incompatible software environment.</p>
-<p><strong>Not a Git repository</strong></p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fatal: not a git repository (or any of the parent directories): .git
-</pre></div>
-</div>
-<p>This message may appear when executing commands such as:</p>
+<p>In contrast, the following command normally must be executed within a Git repository:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>from a directory that is not associated with a Git repository.</p>
-<p>Unlike a command-not-found message, this indicates that Git was successfully executed. The problem concerns the context in which the requested Git operation was performed rather than the availability of Git itself.</p>
-<p>Some Git commands, such as <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code>, can be executed independently of a repository. Other commands, such as <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>, normally require an existing repository.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code> succeeds but <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> reports that the current directory is not a Git repository, the problem concerns the project directory rather than the Git installation.</p>
 </section>
 <section id="installation-verification-versus-configuration-verification">
 <h4>Installation Verification Versus Configuration Verification<a class="headerlink" href="#installation-verification-versus-configuration-verification" title="Link to this heading">#</a></h4>
@@ -2691,8 +2547,7 @@ Caption: Git can be executed within a JupyterLab terminal independently of the P
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>even though no user identity has been established. Likewise, Git can operate locally without being configured to communicate with GitHub.</p>
-<p>The following table distinguishes several stages of preparation.</p>
+<p>even though no user identity has been established. Likewise, Git can operate locally without being configured to communicate with GitHub. The following table distinguishes several stages of preparation.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Stage</p></th>
@@ -2721,54 +2576,6 @@ Caption: Git can be executed within a JupyterLab terminal independently of the P
 <p>These activities should not be conflated.</p>
 <p>At this stage, we are verifying the availability of Git independently of any particular project repository or repository hosting platform.</p>
 </section>
-<section id="practical-verification-exercise">
-<h4>Practical Verification Exercise<a class="headerlink" href="#practical-verification-exercise" title="Link to this heading">#</a></h4>
-<p>The following exercise can be performed in an Ubuntu terminal or a JupyterLab terminal.</p>
-<p><strong>Step 1. Identify the computing environment.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hostname
-<span class="nb">pwd</span>
-</pre></div>
-</div>
-<p><strong>Step 2. Locate Git.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>git
-</pre></div>
-</div>
-<p><strong>Step 3. Identify the Git version.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
-</pre></div>
-</div>
-<p><strong>Step 4. Determine whether multiple Git executable locations are accessible.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>-a<span class="w"> </span>git
-</pre></div>
-</div>
-<p><strong>Step 5. Examine whether Git is managed by the operating system package manager.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>list<span class="w"> </span>--installed<span class="w"> </span>git
-</pre></div>
-</div>
-<p><strong>Step 6. Compare Git accessibility in two Conda environments.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
-which<span class="w"> </span>git
-git<span class="w"> </span>--version
-</pre></div>
-</div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>menv
-which<span class="w"> </span>git
-git<span class="w"> </span>--version
-</pre></div>
-</div>
-<p>Record the results and consider the following questions:</p>
-<ol class="arabic simple">
-<li><p>What version of Git is currently accessible?</p></li>
-<li><p>Where is the Git executable located?</p></li>
-<li><p>Does Git appear to be installed through APT, Conda, or another mechanism?</p></li>
-<li><p>Are multiple Git executable locations reported?</p></li>
-<li><p>Do those locations represent separate installations or alternative paths to the same executable?</p></li>
-<li><p>Does activating a different Conda environment change the Git executable being used?</p></li>
-<li><p>Is Git execution dependent on the Python kernel selected within a Jupyter notebook?</p></li>
-<li><p>Would installing Git on a local computer make it available to a remote JupyterLab server?</p></li>
-</ol>
-<p>This exercise does not create or modify a Git repository. Its purpose is to investigate the relationship between an installed application, the operating system, Conda environments, and the JupyterLab computing environment.</p>
-</section>
 <section id="id1">
 <h4>Summary<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
 <p>A Git installation can be verified using a combination of version reporting, executable discovery, and package manager inspection.</p>
@@ -2777,206 +2584,80 @@ git<span class="w"> </span>--version
 git<span class="w"> </span>--version
 </pre></div>
 </div>
-<p>When more detailed information is required, additional Linux, Conda, and Git commands can be used to investigate the software installation.</p>
 <p>Once Git has been installed and verified, we can proceed to establish the user identity associated with recorded project revisions.</p>
 </section>
 </section>
 <section id="configuring-user-identity">
 <h3>2.3 Configuring User Identity<a class="headerlink" href="#configuring-user-identity" title="Link to this heading">#</a></h3>
-<div style="background-color: #fff4d6; border-left: 4px solid #e0a126; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
-<p><strong>Work in Progress — Unreviewed Draft:</strong> This section represents a preliminary draft generated by ChatGPT (OpenAI) in response to the author’s prompts. It has been retained as a foundation for potential future instructional development but has not yet undergone substantive author review, technical validation, editorial refinement, or pedagogical curation. Readers should independently verify its content before relying upon it.</p>
-</div>
-<p>One of the fundamental features of a version control system is its ability to associate recorded project revisions with information about the individuals responsible for those revisions.</p>
-<p>When Git creates a commit, it records information about the author and committer, including their names and email addresses.</p>
-<p>Before beginning to record project revisions, users should therefore establish the identity information that Git will associate with their commits.</p>
-<p>Git provides two commonly configured identity settings:</p>
+<p>One of the fundamental features of a version control system is its ability to associate recorded project revisions with information about the individuals responsible for those revisions. When Git creates a commit, it records information about the author and committer, including their names and email addresses. To make a commit Git requires two commonly configured identity settings:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">user.name</span></code>, which specifies the name associated with Git commits.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">user.email</span></code>, which specifies the email address associated with Git commits.</p></li>
 </ul>
-<p>These settings provide descriptive information about the individuals contributing to a project’s recorded development history.</p>
-<p>They do not establish a Git account, authenticate a user with a remote server, or independently verify the identity of an individual.</p>
+<p>These settings provide descriptive information about the individuals contributing to a project’s recorded development history. They do not establish a Git account, authenticate a user with a remote server, or independently verify the identity of an individual.</p>
 <section id="the-purpose-of-user-identity">
 <h4>The Purpose of User Identity<a class="headerlink" href="#the-purpose-of-user-identity" title="Link to this heading">#</a></h4>
-<p>A Git repository may contain contributions from numerous individuals working on a project over an extended period.</p>
-<p>Consider a collaborative scientific computing project involving several researchers.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Contributor</p></th>
-<th class="head"><p>Example Contribution</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Researcher A</p></td>
-<td><p>Develops computational functions for processing experimental measurements.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Researcher B</p></td>
-<td><p>Implements statistical analysis procedures.</p></td>
-</tr>
-<tr class="row-even"><td><p>Researcher C</p></td>
-<td><p>Develops molecular visualization tools.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Researcher D</p></td>
-<td><p>Maintains documentation and computational environment specifications.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>When these individuals record project revisions, Git can associate their identity information with the resulting commits.</p>
-<p>This information allows collaborators to examine the recorded history of the project and identify the individuals associated with particular modifications.</p>
-<p>For example, a Git history might contain information resembling the following:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Commit: a3f7c92
-Author: Alex Researcher &lt;alex@example.com&gt;
-Date:   Mon Jan 11 10:30:00 2027 -0600
-
-    Implement weighted regression for calibration
-</pre></div>
-</div>
-<p>The name, email address, date, and commit identifier in this example are illustrative.</p>
-<p>This information becomes part of the recorded history of the project and can subsequently be examined both locally and through interfaces associated with remote repository hosting platforms.</p>
-<!--
-
-TODO IMAGE: A Git project history containing several commits associated with different contributors. Show each commit containing a name, email address, timestamp, and commit message, with contributors represented using consistent colors.
-
-Caption: Git records identity information alongside project revisions, allowing collaborators to examine the attribution of recorded contributions.
-
--->
+<p>A Git repository may contain contributions from numerous individuals working on a project over an extended period.  Consider a collaborative scientific computing project involving several researchers.</p>
+<p><img alt="image.png" src="../../../_images/attachment-f4d5ed5cbdd875f9.png" /></p>
+<p><em>Figure: Git associates identity information with recorded project revisions. Each commit in this collaborative scientific project has a commit identifier, contributor name, email address, timestamp, and commit message, allowing researchers to examine the attribution of contributions throughout the project’s history. The identity information and commit identifiers shown are illustrative.</em></p>
+<p>When these individuals record project revisions, Git can associate their identity information with the resulting commits. This information becomes part of the recorded history of the project and can subsequently be examined both locally and through interfaces associated with remote repository hosting platforms.</p>
+<p><em>Note: The Git identity is on the local system and can be different than a person’s GitHub identity</em></p>
 </section>
-<section id="git-identity-versus-operating-system-identity">
-<h4>Git Identity Versus Operating System Identity<a class="headerlink" href="#git-identity-versus-operating-system-identity" title="Link to this heading">#</a></h4>
-<p>When using Ubuntu, a user normally has an operating system account associated with a username and home directory.</p>
-<p>For example, a terminal prompt might appear as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>student@computer:~$
-</pre></div>
-</div>
-<p>The operating system username in this example is <code class="docutils literal notranslate"><span class="pre">student</span></code>.</p>
-<p>The corresponding home directory might be:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/student
-</pre></div>
-</div>
-<p>Git’s configured identity does not have to match the operating system username.</p>
-<p>For example:</p>
+<section id="examining-existing-git-identity-settings">
+<h4>Examining Existing Git Identity Settings<a class="headerlink" href="#examining-existing-git-identity-settings" title="Link to this heading">#</a></h4>
+<p>Before configuring Git’s user identity, open an Ubuntu terminal or a terminal within JupyterLab and examine the existing global identity settings.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Identity Component</p></th>
-<th class="head"><p>Example</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Ubuntu username</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">student</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Computer hostname</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">computer</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Home directory</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/student</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Git user name</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Alex</span> <span class="pre">Researcher</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Git user email</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">alex&#64;example.com</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Each item serves a different purpose.</p>
-<p>The operating system username identifies an account within the operating system. The hostname identifies a computing environment. Git’s configured name and email address provide information that can be recorded within commit objects.</p>
-<p>Git may attempt to derive default identity information from the operating environment when explicit settings are unavailable. However, users should not assume that automatically derived information represents their intended identity.</p>
-<p>Explicitly configuring the Git identity helps ensure that commits contain appropriate attribution information.</p>
-</section>
-<section id="git-identity-versus-github-identity">
-<h4>Git Identity Versus GitHub Identity<a class="headerlink" href="#git-identity-versus-github-identity" title="Link to this heading">#</a></h4>
-<p>Git’s user identity settings are also independent of a user’s GitHub account.</p>
-<p>GitHub accounts may have:</p>
-<ul class="simple">
-<li><p>A GitHub username.</p></li>
-<li><p>A display name.</p></li>
-<li><p>One or more associated email addresses.</p></li>
-<li><p>Authentication credentials.</p></li>
-<li><p>Repository access permissions.</p></li>
-</ul>
-<p>These account properties should not be confused with the name and email address recorded by Git.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Example</p></th>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Example Output</p></th>
 <th class="head"><p>Purpose</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Operating system username</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">student</span></code></p></td>
-<td><p>Identifies a local operating system account.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Git user name</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.name</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Alex</span> <span class="pre">Researcher</span></code></p></td>
-<td><p>Provides a name for commit attribution.</p></td>
+<td><p>Displays the configured global user name.</p></td>
 </tr>
-<tr class="row-even"><td><p>Git user email</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.email</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">alex&#64;example.com</span></code></p></td>
-<td><p>Provides an email address for commit attribution.</p></td>
-</tr>
-<tr class="row-odd"><td><p>GitHub username</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">alexchem</span></code></p></td>
-<td><p>Identifies a GitHub account.</p></td>
-</tr>
-<tr class="row-even"><td><p>GitHub display name</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Alex</span> <span class="pre">Researcher</span></code></p></td>
-<td><p>Provides a name for the user’s GitHub profile.</p></td>
-</tr>
-<tr class="row-odd"><td><p>GitHub authentication credentials</p></td>
-<td><p>SSH key or access token</p></td>
-<td><p>Establish authorization for applicable remote operations.</p></td>
+<td><p>Displays the configured global email address.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>These values may be related, but they are not necessarily identical.</p>
-<p>In particular, the value assigned to <code class="docutils literal notranslate"><span class="pre">user.name</span></code> does not need to match the user’s GitHub username.</p>
-<p>A GitHub account is not required to configure a Git identity or create local Git commits.</p>
-<!--
-
-TODO IMAGE: A comparison of three identity systems: an Ubuntu operating system account, a Git commit identity, and a GitHub account. Show the different information associated with each and distinguish commit attribution from remote authentication.
-
-Caption: Operating system identity, Git commit identity, and GitHub account identity serve different purposes within a computational workflow.
-
--->
+<p>If a requested setting has not been defined at the global configuration level, the command will normally return no output. This does not necessarily mean that Git has no identity information available, as identity information may be defined at another configuration level or supplied through environment variables. Users who already have appropriate global identity settings do not need to configure them again.</p>
 </section>
-<section id="examining-existing-git-identity-settings">
-<h4>Examining Existing Git Identity Settings<a class="headerlink" href="#examining-existing-git-identity-settings" title="Link to this heading">#</a></h4>
-<p>Before modifying Git’s identity settings, it is useful to determine whether they have already been configured.</p>
-<p>Open an Ubuntu terminal or a terminal within JupyterLab and execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
-</pre></div>
+<section id="configuring-git-identity-settings">
+<h4>Configuring Git Identity Settings<a class="headerlink" href="#configuring-git-identity-settings" title="Link to this heading">#</a></h4>
+<p>Git’s global user identity settings establish the default name and email address associated with commits created by the current operating system user. The term <em>global</em> refers to the scope of the user’s Git configuration and does not imply that the settings apply to other users, other computers, or GitHub accounts.</p>
+<p>These settings can apply to multiple repositories managed by the same user, unless overridden by repository-specific or other applicable configuration settings.</p>
+<p>To configure or examine these settings, execute the appropriate commands from an Ubuntu or JupyterLab terminal.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Command</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Configure user name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.name</span> <span class="pre">&quot;Alex</span> <span class="pre">Researcher&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Configure email address</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.email</span> <span class="pre">&quot;alex&#64;example.com&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Display configured user name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.name</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Display configured email address</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.email</span></code></p></td>
+</tr>
+</tbody>
+</table>
 </div>
-<p>Then:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
-</pre></div>
-</div>
-<p>If the identity has previously been configured, Git may return information similar to:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Alex Researcher
-</pre></div>
-</div>
-<p>and:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>alex@example.com
-</pre></div>
-</div>
-<p>If the requested setting does not exist at the global configuration level, Git will normally produce no output and return a nonzero exit status.</p>
-<p>This does not necessarily mean that Git has no identity information available. An identity might be defined at another configuration level or supplied through environment variables.</p>
-<p>The distinction between configuration levels will be examined in the following section.</p>
-<p>Users who already have an appropriate Git identity do not need to configure it again.</p>
-</section>
+<p>Replace the illustrative name and email address with your own identity information. Configuration commands typically do not display a confirmation message when executed successfully. The following subsections explain these commands and considerations associated with selecting a Git identity.</p>
 <section id="configuring-a-global-git-user-name">
-<h4>Configuring a Global Git User Name<a class="headerlink" href="#configuring-a-global-git-user-name" title="Link to this heading">#</a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span></code> command provides mechanisms for examining and modifying Git configuration settings.</p>
-<p>To configure a user name at the global configuration level, execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Alex Researcher&quot;</span>
-</pre></div>
-</div>
-<p>Replace the illustrative name with the name you intend to associate with your Git commits.</p>
-<p>The components of this command are:</p>
+<h5>Configuring a Global Git User Name<a class="headerlink" href="#configuring-a-global-git-user-name" title="Link to this heading">#</a></h5>
+<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span></code> command provides mechanisms for examining and modifying Git configuration settings. Consider the command used to configure a global user name:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Component</p></th>
@@ -3002,58 +2683,12 @@ Caption: Operating system identity, Git commit identity, and GitHub account iden
 </tbody>
 </table>
 </div>
-<p>Quotation marks are used so that the shell treats the name, including its internal space, as a single command argument.</p>
-<p>The quotation marks themselves are not part of the stored user name.</p>
-<p>When configuring a Git identity, users should choose a name appropriate for the attribution of their contributions.</p>
-<p>For scientific and educational projects, a person’s professional or academic name will often be appropriate.</p>
+<p>Quotation marks allow the shell to treat the name, including its internal spaces, as a single command argument. The quotation marks themselves are not part of the stored user name. When configuring a Git identity, users should choose a name appropriate for the attribution of their contributions. For scientific and educational projects, a person’s professional or academic name will often be appropriate.</p>
 </section>
 <section id="configuring-a-global-git-email-address">
-<h4>Configuring a Global Git Email Address<a class="headerlink" href="#configuring-a-global-git-email-address" title="Link to this heading">#</a></h4>
-<p>To configure the email address associated with Git commits, execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;alex@example.com&quot;</span>
-</pre></div>
-</div>
-<p>Replace the illustrative email address with the email address you intend to associate with your Git commits.</p>
-<p>When executed successfully, these configuration commands typically do not display a confirmation message.</p>
-<p>The resulting configuration settings can be examined by executing:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
-git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
-</pre></div>
-</div>
-<p>Together, these settings establish the usual default identity for commits created by the current operating system user.</p>
-<p>The selected identity may apply to multiple repositories, unless a repository or another applicable configuration mechanism specifies different identity information.</p>
-<p>The choice of email address deserves particular consideration because email addresses recorded in commits may subsequently become visible to others.</p>
+<h5>Configuring a Global Git Email Address<a class="headerlink" href="#configuring-a-global-git-email-address" title="Link to this heading">#</a></h5>
+<p>The command for configuring a global email address follows the same structure as the user name command, but modifies the <code class="docutils literal notranslate"><span class="pre">user.email</span></code> configuration setting. The choice of email address deserves particular consideration because email addresses recorded in commits may subsequently become visible to others when repositories are shared or published. The configured email address is used for commit attribution. It is not used to authenticate the user when accessing a remote repository hosting platform such as GitHub.</p>
 </section>
-<section id="understanding-the-global-configuration-scope">
-<h4>Understanding the Global Configuration Scope<a class="headerlink" href="#understanding-the-global-configuration-scope" title="Link to this heading">#</a></h4>
-<p>The term <em>global</em> in Git configuration does not mean that the setting applies to every user on a computer, every computer owned by an individual, or every repository on GitHub.</p>
-<p>Global Git configuration is generally associated with the current operating system user’s account and home environment.</p>
-<p>On Ubuntu, Git commonly stores user-level configuration information in:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/.gitconfig
-</pre></div>
-</div>
-<p>Another possible user-level configuration location is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/.config/git/config
-</pre></div>
-</div>
-<p>The latter corresponds to the default XDG configuration directory structure.</p>
-<p>The tilde character (<code class="docutils literal notranslate"><span class="pre">~</span></code>) represents the current user’s home directory in the shell.</p>
-<p>A simplified Git configuration file might contain:</p>
-<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[user]</span>
-<span class="w">    </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Alex Researcher</span>
-<span class="w">    </span><span class="na">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">alex@example.com</span>
-</pre></div>
-</div>
-<p>Other configuration sections and settings may also be present.</p>
-<p>Executing the preceding <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span></code> commands normally creates or updates the appropriate user-level configuration settings without requiring the user to manually edit the configuration file.</p>
-<!--
-
-TODO IMAGE: An Ubuntu user's home directory containing a global Git configuration file. Show three separate project repositories accessing the same user-level identity configuration.
-
-Caption: Global Git identity settings are associated with the user's operating system environment and can provide default identity information for multiple repositories.
-
--->
-<p>A more comprehensive examination of Git configuration files and their associated scopes will be provided in the next section.</p>
 </section>
 <section id="verifying-the-effective-git-identity">
 <h4>Verifying the Effective Git Identity<a class="headerlink" href="#verifying-the-effective-git-identity" title="Link to this heading">#</a></h4>
@@ -3432,7 +3067,7 @@ Caption: Commit attribution and remote authentication are separate mechanisms. C
 <p>User-level Git identity configuration is not ordinarily associated with a specific Conda environment.</p>
 <p>Consider a user with two Conda environments:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>jlab
-menv
+myenv
 </pre></div>
 </div>
 <p>If both environments are running under the same Ubuntu user account and using the same applicable configuration files, Git will ordinarily obtain the same user-level identity information.</p>
@@ -3443,7 +3078,7 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 </pre></div>
 </div>
 <p>Then:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>menv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
 git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
 </pre></div>
@@ -3453,7 +3088,7 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 <p>There is generally no need to configure the Git identity independently for every Conda environment.</p>
 <!--
 
-TODO IMAGE: Two Conda environments, jlab and menv, running under the same Ubuntu user account. Show Git operations in both environments accessing a common configuration file in the user's home directory.
+TODO IMAGE: Two Conda environments, jlab and myenv, running under the same Ubuntu user account. Show Git operations in both environments accessing a common configuration file in the user's home directory.
 
 Caption: Git's global identity configuration is generally associated with the operating system user's home environment rather than the active Conda environment.
 
@@ -4157,7 +3792,7 @@ Caption: Sharing a Git repository transfers recorded project contents and histor
 <p>Consider a user working with:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>base
 jlab
-menv
+myenv
 </pre></div>
 </div>
 <p>If each environment accesses the same operating system installation of Git, all three will ordinarily use the same system-level Git configuration.</p>
@@ -4182,7 +3817,7 @@ menv
 <td><p><code class="docutils literal notranslate"><span class="pre">~/.gitconfig</span></code></p></td>
 <td><p>Project <code class="docutils literal notranslate"><span class="pre">.git/config</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">menv</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">myenv</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">/etc/gitconfig</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">~/.gitconfig</span></code></p></td>
 <td><p>Project <code class="docutils literal notranslate"><span class="pre">.git/config</span></code></p></td>
@@ -4522,8 +4157,8 @@ git<span class="w"> </span>config<span class="w"> </span>--show-scope<span class
 git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.name
 </pre></div>
 </div>
-<p>Then activate the <code class="docutils literal notranslate"><span class="pre">menv</span></code> environment:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>menv
+<p>Then activate the <code class="docutils literal notranslate"><span class="pre">myenv</span></code> environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.name
 </pre></div>
 </div>
@@ -18522,7 +18157,7 @@ Caption: The Git repository lifecycle encompasses project establishment, iterati
 ├── Git installation
 ├── Conda environments
 │   ├── jlab
-│   ├── menv
+│   ├── myenv
 │   └── spectroscopy-env
 └── Scientific projects
     ├── calibration-project/
@@ -20738,7 +20373,7 @@ Caption: The initial calibration program is created as a standalone Python sourc
 </div>
 <p>If necessary, activate a Conda environment containing Python before executing the script.</p>
 <p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>menv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>src/calibration.py
@@ -25596,7 +25231,7 @@ Initialize calibration project with synthetic measurements
 <h4>Testing the Calibration Program<a class="headerlink" href="#testing-the-calibration-program" title="Link to this heading">#</a></h4>
 <p>Before committing the initial program, execute it and verify its expected behavior.</p>
 <p>If necessary, activate the appropriate Conda environment.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>menv
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 </pre></div>
 </div>
 <p>Execute the program.</p>
@@ -29846,34 +29481,32 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-git-using-the-ubuntu-package-manager">Installing Git Using the Ubuntu Package Manager</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-git-in-windows-subsystem-for-linux">Installing Git in Windows Subsystem for Linux</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-and-the-jupyterlab-git-extension">Git and the JupyterLab Git Extension</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-installation-methods">Alternative Installation Methods</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-the-installation">Confirming the Installation</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confirming-the-installation">Confirming the Installation</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation-and-additional-resources">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-git-installation">2.2 Verifying the Git Installation</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-git-version">Checking the Git Version</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-which-git-installation-is-being-used">Understanding Which Git Installation Is Being Used</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-the-git-executable-using-which">Locating the Git Executable Using which</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-the-git-executable-using-which">Locating the Git Executable Using <code class="docutils literal notranslate"><span class="pre">which</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-commands-for-locating-git">Comparing Commands for Locating Git</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-package-information-and-executable-information">Comparing Package Information and Executable Information</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-git-build-information">Examining Git Build Information</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#locating-git-s-supporting-programs">Locating Git’s Supporting Programs</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-git-in-a-jupyterlab-terminal">Verifying Git in a JupyterLab Terminal</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#interpreting-common-error-messages">Interpreting Common Error Messages</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-verification-versus-configuration-verification">Installation Verification Versus Configuration Verification</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-verification-exercise">Practical Verification Exercise</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Summary</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-user-identity">2.3 Configuring User Identity</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-purpose-of-user-identity">The Purpose of User Identity</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-identity-versus-operating-system-identity">Git Identity Versus Operating System Identity</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-identity-versus-github-identity">Git Identity Versus GitHub Identity</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-existing-git-identity-settings">Examining Existing Git Identity Settings</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-user-name">Configuring a Global Git User Name</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-email-address">Configuring a Global Git Email Address</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-global-configuration-scope">Understanding the Global Configuration Scope</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-git-identity-settings">Configuring Git Identity Settings</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-user-name">Configuring a Global Git User Name</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-global-git-email-address">Configuring a Global Git Email Address</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-the-effective-git-identity">Verifying the Effective Git Identity</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#author-and-committer">Author and Committer</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#author-dates-and-committer-dates">Author Dates and Committer Dates</a></li>
