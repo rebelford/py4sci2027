@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>App. 1.1 Linux Commands &#8212; 2027 Python for Scientists</title>
+    <title>Appendix 1.1 Linux Commands &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -181,7 +181,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">App. 1.1 Linux Commands</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.1 Linux Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">App. 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">App. 1.3: Working with WSL, Ubuntu, and Windows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-04%28P1%29_JupyterLab.html">Appendix 1.4(P1): JupyterLab</a></li>
@@ -193,7 +193,7 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../assignments/module1-setup/README.html">Assignments 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn1.html">Assignment 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn6.html">Practical Verification Exercise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../assignments/module1-setup/01_Asgn6.html">01.06 Assignment</a></li>
 </ul>
 </details></li>
 </ul>
@@ -409,7 +409,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>App. 1.1 Linux Commands</h1>
+    <h1>Appendix 1.1 Linux Commands</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -419,22 +419,6 @@
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-command-line-interface">1.1 Introduction to the Command-Line Interface</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unix-linux-and-the-shell">1.1.1 Unix, Linux, and the Shell</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">1.1.2 Understanding Command Syntax</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#short-and-long-options">Short and Long Options</a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">1.1.3 Getting Help with Commands</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-shell-builtins">Getting Help with Shell Builtins</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#online-manual-pages-and-documentation">Online Manual Pages and Documentation</a></li>
-</ul>
-</li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-terminal">1.2 Working with the Terminal</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">1.2.1 Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-history">1.2.2 Command History</a><ul class="visible nav section-nav flex-column">
@@ -647,8 +631,12 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-sample-data-file">1.8.1 Creating a Sample Data File</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-the-contents-of-files">1.8.2 Viewing the Contents of Files</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cat-command">The cat Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-less-command">The less Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-more-command">The more Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pagers">Pagers</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-less-command">The less Command</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-more-command">The more Command</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-activity-using-a-pager">Practical Activity: Using a Pager</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-file-contents">1.8.3 Searching File Contents</a><ul class="visible nav section-nav flex-column">
@@ -797,293 +785,9 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="app-1-1-linux-commands">
-<h1>App. 1.1 Linux Commands<a class="headerlink" href="#app-1-1-linux-commands" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-1-linux-commands">
+<h1>Appendix 1.1 Linux Commands<a class="headerlink" href="#appendix-1-1-linux-commands" title="Link to this heading">#</a></h1>
 <p><strong>Appendix Development Note:</strong> The appendices contain reference material, supplementary explanations, and advanced topics that extend beyond the course learning objectives. Some sections are included to support independent exploration and future instructional development. Sections identified as work in progress represent preliminary drafts generated by ChatGPT (OpenAI) under the author’s direction and intended to serve as a foundation for subsequent review, technical validation, editorial refinement, and pedagogical curation.</p>
-<p>This appendix provides an introduction to the Linux command-line interface and serves as a reference for working with computational environments throughout this course. Although many common file management operations can be performed using graphical interfaces, such as the JupyterLab File Browser, the command-line interface provides additional functionality for maintaining software, managing computing environments, troubleshooting problems, processing data, and automating computational workflows.</p>
-<p>Linux is widely used in scientific computing, ranging from personal computers and single-board computers, such as the Raspberry Pi, to research servers and high-performance computing systems. Windows users working with Ubuntu through Windows Subsystem for Linux (WSL) can also use these commands.</p>
-<p>Because Linux and macOS share many concepts and conventions inherited from Unix, much of the material in this appendix is also applicable to macOS. Where significant differences exist, supplementary information for macOS users is provided in collapsible light blue containers identified by the 🍎 macOS label.</p>
-<p>This appendix is organized according to the types of tasks we perform rather than as an alphabetical listing of commands. It is not intended to be studied sequentially, but used as a reference throughtout the course.</p>
-<section id="introduction-to-the-command-line-interface">
-<h2>1.1 Introduction to the Command-Line Interface<a class="headerlink" href="#introduction-to-the-command-line-interface" title="Link to this heading">#</a></h2>
-<section id="unix-linux-and-the-shell">
-<h3>1.1.1 Unix, Linux, and the Shell<a class="headerlink" href="#unix-linux-and-the-shell" title="Link to this heading">#</a></h3>
-<p>Unix is an operating system that originated in the late 1960s and has influenced the development of many modern operating systems. Linux and macOS provide Unix-like computing environments that share many commands, utilities, and approaches to interacting with a computer.</p>
-<p>The <strong>command-line interface (CLI)</strong> allows us to interact with a computer by entering text-based commands rather than using graphical elements such as icons, menus, and buttons.</p>
-<p><img alt="image.png" src="../../../_images/attachment-f694afdefc17f221.png" /></p>
-<p>When working with a command-line interface, it is useful to distinguish between three components:</p>
-<ul class="simple">
-<li><p><strong>Operating system:</strong> The software that manages the computer’s hardware, memory, file system, processes, and other computational resources.</p></li>
-<li><p><strong>Shell:</strong> A program that interprets commands entered by the user and provides an interface for interacting with the operating system and running other programs.</p></li>
-<li><p><strong>Terminal:</strong> An interface through which we interact with the shell by entering commands and viewing their output.</p></li>
-</ul>
-<p>There are several different shells available in Unix-like computing environments. Two commonly encountered shells are:</p>
-<ul class="simple">
-<li><p><strong>Bash</strong> (Bourne Again Shell), commonly used in Ubuntu and other Linux distributions.</p></li>
-<li><p><strong>Zsh</strong> (Z Shell), the default interactive shell on modern versions of macOS.</p></li>
-</ul>
-<p>We can determine our configured login shell by entering:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="nv">$SHELL</span>
-</pre></div>
-</div>
-<p><img alt="image.png" src="../../../_images/attachment-33c0e3808f9a3533.png" /></p>
-<p>Commands entered into a shell may invoke external programs or execute functionality built directly into the shell. For example, <code class="docutils literal notranslate"><span class="pre">ls</span></code> typically invokes an external program that lists directory contents, while <code class="docutils literal notranslate"><span class="pre">cd</span></code> is a shell builtin that changes the shell’s current working directory.</p>
-</section>
-<section id="understanding-command-syntax">
-<h3>1.1.2 Understanding Command Syntax<a class="headerlink" href="#understanding-command-syntax" title="Link to this heading">#</a></h3>
-<p>Many Unix commands follow the general structure:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>command [options] [arguments]
-</pre></div>
-</div>
-<p>where:</p>
-<ul class="simple">
-<li><p><strong>Command</strong> identifies the operation to be performed.</p></li>
-<li><p><strong>Options</strong> modify the behavior of the command and may require additional information in the form of arguments.</p></li>
-<li><p><strong>Arguments</strong> provide information about what the command should operate on or otherwise supply input to the command.</p></li>
-</ul>
-<p>The square brackets in the example above indicate components that may be optional. They are not characters that we normally type when entering a command.</p>
-<p>Consider the following example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>my_work
-</pre></div>
-</div>
-<p><img alt="image.png" src="../../../_images/attachment-6f84e56a9a710ee8.png" /></p>
-<p>In this example:</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ls</span></code> is the command that lists directory contents.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-l</span></code> is an option that requests a detailed (long) listing, including file permissions, ownership, file size, and modification date and time..</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">my_work</span></code> is an argument identifying the directory whose contents we want to list.</p></li>
-</ul>
-<p>Notice that <code class="docutils literal notranslate"><span class="pre">ls</span></code> simply lists the names of files and directories in the current working directory, while <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-l</span> <span class="pre">my_work</span></code> provides detailed information about the contents of the specified directory.</p>
-<p>Commands, options, and arguments are generally separated by spaces. Unix-like shells are also generally case-sensitive. For example, <code class="docutils literal notranslate"><span class="pre">ls</span></code> and <code class="docutils literal notranslate"><span class="pre">LS</span></code> are not equivalent commands, and <code class="docutils literal notranslate"><span class="pre">-r</span></code> and <code class="docutils literal notranslate"><span class="pre">-R</span></code> may represent entirely different options.</p>
-<p>To display all (hidden files and directories):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
-</pre></div>
-</div>
-<p>Many commands allow short options to be combined:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
-</pre></div>
-</div>
-<p><img alt="image.png" src="../../../_images/attachment-c8a5da3801d9cdca.png" />
-This produces a detailed listing that includes hidden files and directories.</p>
-<p>Arguments often identify files, directories, or other resources on which a command operates. Some commands accept multiple arguments, while others require none. In the following screenshot ‘ls’ lists the content of the current working directory (projects) and ‘ls classes research` lists the content of the two subdirectories</p>
-<p><img alt="image.png" src="../../../_images/attachment-36dd37adb37eae68.png" /></p>
-<p>You may have noted the images are color coded.  The following is a typical Ubuntu color scheme.
-<img alt="image.png" src="../../../_images/attachment-d7413d2c62287ed9.png" /></p>
-<p>In naming files and directories it is best practice to use underscores or dashes, like ‘My_Documents<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">but</span> <span class="pre">if</span> <span class="pre">an</span> <span class="pre">argument</span> <span class="pre">contains</span> <span class="pre">spaces</span> <span class="pre">like</span> <span class="pre">'My</span> <span class="pre">Documents</span></code>, we can enclose it in quotation marks so that the shell treats it as a single argument.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span><span class="s2">&quot;My Documents&quot;</span>
-</pre></div>
-</div>
-<p>The options and arguments available depend on the individual command. Fortunately, we do not need to memorize all of them, because Unix-like computing environments provide several mechanisms for obtaining help.</p>
-<section id="short-and-long-options">
-<h4>Short and Long Options<a class="headerlink" href="#short-and-long-options" title="Link to this heading">#</a></h4>
-<p>Many Linux commands support two forms of options: <strong>short options</strong> and <strong>long options</strong>. Options that enable or disable particular functionality are also commonly referred to as switches or flags. Short options typically consist of a single hyphen (<code class="docutils literal notranslate"><span class="pre">-</span></code>) followed by a single character, while long options typically consist of two hyphens (<code class="docutils literal notranslate"><span class="pre">--</span></code>) followed by a descriptive word or phrase.</p>
-<p>For example, the following two commands are equivalent:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
-ls<span class="w"> </span>--all
-</pre></div>
-</div>
-<p>Both commands list directory contents, including hidden files and directories.</p>
-<p>The following table illustrates some equivalent short and long options for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Short Option</p></th>
-<th class="head"><p>Long Option</p></th>
-<th class="head"><p>Function</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-a</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--all</span></code></p></td>
-<td><p>Include hidden files and directories</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-h</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--human-readable</span></code></p></td>
-<td><p>Display file sizes in human-readable units when sizes are displayed</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-r</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--reverse</span></code></p></td>
-<td><p>Reverse the sorting order</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-R</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--recursive</span></code></p></td>
-<td><p>Recursively list directory contents</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Short options require less typing, while long options are often easier to understand when reading a command.</p>
-<p>As we saw earlier, many short options can be combined. Long options must generally be specified separately, although we can mix short and long options within the same command.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-lah
-</pre></div>
-</div>
-<p>is equivalent to:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>--all<span class="w"> </span>--human-readable
-</pre></div>
-</div>
-<p>Not every short option has a corresponding long option, and not every long option has a corresponding short option. For example, the <code class="docutils literal notranslate"><span class="pre">-l</span></code> option of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command does not have a corresponding long option.</p>
-<p>These are common conventions rather than universal rules. Additional information is available in the <strong><a class="reference external" href="https://www.gnu.org/software/coreutils/manual/html_node/Common-options.html">GNU Coreutils Manual</a></strong>.</p>
-<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
-<details>
-<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
-🍎 macOS
-</summary>
-<p>Many of the command-line utilities provided with macOS are derived from BSD rather than GNU. Although many short options are shared between Linux and macOS, the default macOS utilities may not support the corresponding GNU long options. Consult the local manual page to determine which options are available on your computer.</p>
-</details>
-</div>
-<p>The options and arguments available depend on the individual command. Fortunately, we do not need to memorize all of them, because Unix-like computing environments provide several mechanisms for obtaining help.</p>
-</section>
-</section>
-<section id="getting-help-with-commands">
-<h3>1.1.3 Getting Help with Commands<a class="headerlink" href="#getting-help-with-commands" title="Link to this heading">#</a></h3>
-<p>An important command-line skill is knowing how to obtain information about a command. There are several ways to obtain help with Linux commands. The appropriate approach may depend on whether the command is built directly into the shell or is a separate executable program.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command Type</p></th>
-<th class="head"><p>How to Obtain Help</p></th>
-<th class="head"><p>Example</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Bash shell builtin</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">help</span> <span class="pre">command</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">help</span> <span class="pre">cd</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>External program supporting the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">--help</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">--help</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Command with an associated manual page</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">command</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">ls</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>These approaches are not mutually exclusive. For example, we can obtain information about the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command using either <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">--help</span></code> or <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">ls</span></code>.</p>
-<section id="identifying-the-type-of-command">
-<h4>Identifying the Type of Command<a class="headerlink" href="#identifying-the-type-of-command" title="Link to this heading">#</a></h4>
-<p>We can use the <code class="docutils literal notranslate"><span class="pre">type</span></code> command to determine how the shell interprets a command. For example, <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">cd</span></code> returns <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">shell</span> <span class="pre">builtin</span></code>. This tells us that <code class="docutils literal notranslate"><span class="pre">cd</span></code> is a command built directly into the shell rather than a separate executable program.</p>
-<p>If we execute: <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">ls</span></code> we may obtain the response <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">is</span> <span class="pre">aliased</span> <span class="pre">to</span> <span class="pre">'ls</span> <span class="pre">--color=auto'</span></code> An alias is an alternative name or shortcut for a command or command expression, where the argument enables color coding when displaying directory contents in the terminal. We can obtain more information by using the <code class="docutils literal notranslate"><span class="pre">-a</span></code> option:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span><span class="w"> </span>-a<span class="w"> </span>ls
-</pre></div>
-</div>
-<p>Which might return</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ls is aliased to &#39;ls --color=auto&#39;
-ls is /usr/bin/ls
-</pre></div>
-</div>
-<p>This identifies both the alias and the locations where the executable program can be accessed.
-Knowing how the shell interprets a command can help us determine which mechanism to use when obtaining help.</p>
-</section>
-<section id="getting-help-with-shell-builtins">
-<h4>Getting Help with Shell Builtins<a class="headerlink" href="#getting-help-with-shell-builtins" title="Link to this heading">#</a></h4>
-<p>Some commands are built directly into the shell rather than being separate executable programs. In Bash, we can obtain information about shell builtins using the <code class="docutils literal notranslate"><span class="pre">help</span></code> command.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">cd</span>
-</pre></div>
-</div>
-<p>provides information about the Bash implementation of the <code class="docutils literal notranslate"><span class="pre">cd</span></code> command, including its syntax, options, and arguments.</p>
-<p>We can also obtain a listing of Bash builtins by entering:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span>
-</pre></div>
-</div>
-<p>Interestingly, the <code class="docutils literal notranslate"><span class="pre">type</span></code> and <code class="docutils literal notranslate"><span class="pre">help</span></code> commands are themselves Bash builtins. We can therefore obtain information about these commands using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">type</span>
-</pre></div>
-</div>
-<p>or:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">help</span><span class="w"> </span><span class="nb">help</span>
-</pre></div>
-</div>
-<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
-<details>
-<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
-🍎 macOS
-</summary>
-<p>The <code>type</code> command is also available in Zsh, the default shell on modern versions of macOS. However, the Bash <code>help</code> builtin is not normally available in Zsh. Documentation for Zsh builtins can be accessed using:</p>
-<pre><code>man zshbuiltins</code></pre>
-</details>
-</div>
-</section>
-<section id="the-help-option">
-<h4>The –help Option<a class="headerlink" href="#the-help-option" title="Link to this heading">#</a></h4>
-<p>Many command-line programs, particularly GNU utilities commonly found in Linux distributions, provide a summary of their functionality through the <code class="docutils literal notranslate"><span class="pre">--help</span></code> option.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>--help
-</pre></div>
-</div>
-<p>displays information about the syntax of the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command and its available options and arguments. The <code class="docutils literal notranslate"><span class="pre">--help</span></code> option is particularly useful when we want to quickly identify the available options for a command or remind ourselves how to use a command. Unlike a manual page, this information is normally printed directly to the terminal.</p>
-<p>Although <code class="docutils literal notranslate"><span class="pre">--help</span></code> is a widely used convention, not every command supports this option.</p>
-<div style="background-color:#f0f6fc; border:1px solid #b8cde3; border-radius:5px; padding:15px; margin:20px 0;">
-<details>
-<summary style="cursor:pointer; font-weight:bold; color:#234e76;">
-🍎 macOS
-</summary>
-<p>Many of the command-line utilities provided with macOS are derived from BSD rather than GNU and may not support the <code>--help</code> option. If this option is not available, consult the corresponding manual page using the <code>man</code> command.</p>
-</details>
-</div>
-</section>
-<section id="manual-pages">
-<h4>Manual Pages<a class="headerlink" href="#manual-pages" title="Link to this heading">#</a></h4>
-<p>Many Linux commands have associated documentation called <strong>manual pages</strong>, commonly referred to as <em>man pages</em>. These can be accessed using the <code class="docutils literal notranslate"><span class="pre">man</span></code> command, the following command opens the manual page for the <code class="docutils literal notranslate"><span class="pre">ls</span></code> command</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>ls
-</pre></div>
-</div>
-<p>Manual pages typically include information about:</p>
-<ul class="simple">
-<li><p>The purpose of the command.</p></li>
-<li><p>Its syntax.</p></li>
-<li><p>Available options and arguments.</p></li>
-<li><p>Additional information about its behavior.</p></li>
-<li><p>Related commands and resources.</p></li>
-</ul>
-<p>Unlike the output generated by <code class="docutils literal notranslate"><span class="pre">--help</span></code>, manual pages are typically displayed using an interactive program that allows us to navigate and search through the documentation.</p>
-<p>Some commonly available keyboard controls are:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Function</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Up or Down Arrow</p></td>
-<td><p>Scroll one line</p></td>
-</tr>
-<tr class="row-odd"><td><p>Spacebar</p></td>
-<td><p>Advance one screen</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">b</span></code></p></td>
-<td><p>Go back one screen</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
-<td><p>Search for text</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
-<td><p>Advance to the next search result</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
-<td><p>Quit the manual page</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="online-manual-pages-and-documentation">
-<h4>Online Manual Pages and Documentation<a class="headerlink" href="#online-manual-pages-and-documentation" title="Link to this heading">#</a></h4>
-<p>Manual pages are also available online. For example, you can view the <strong><a class="reference external" href="https://man7.org/linux/man-pages/man1/ls.1.html">ls manual page</a></strong> directly in your web browser.</p>
-<p>Several useful online documentation resources are:</p>
-<ul class="simple">
-<li><p><strong><a class="reference external" href="https://man7.org/linux/man-pages/index.html">Linux man-pages</a></strong></p></li>
-<li><p><strong><a class="reference external" href="https://manpages.ubuntu.com/">Ubuntu Manpage Repository</a></strong></p></li>
-<li><p><strong><a class="reference external" href="https://manpages.debian.org/">Debian Manpages</a></strong></p></li>
-<li><p><strong><a class="reference external" href="https://www.gnu.org/software/coreutils/manual/html_node/index.html">GNU Coreutils Manual</a></strong></p></li>
-</ul>
-<p>Although online documentation is convenient, the <code class="docutils literal notranslate"><span class="pre">man</span></code> command allows us to consult locally installed documentation, which normally corresponds to the software installed on our own computer. Available options may differ between software versions and operating systems.</p>
-<p>As we encounter new commands throughout this course, you are encouraged to consult their documentation and experiment with different options. Learning how to obtain information about a command is often more valuable than memorizing the command itself.</p>
-</section>
-</section>
-</section>
 <section id="working-with-the-terminal">
 <h2>1.2 Working with the Terminal<a class="headerlink" href="#working-with-the-terminal" title="Link to this heading">#</a></h2>
 <p>The terminal provides an interactive environment in which we can enter commands, execute programs, and view their output. Although entering commands may initially seem less convenient than using a graphical interface, shells provide several features that allow us to work efficiently without repeatedly typing long commands or file paths.</p>
@@ -4328,13 +4032,17 @@ humidity_2027-02-03.csv
 <p>This does not add line numbers to the original file; it only adds them to the displayed output.</p>
 <p>Although <code class="docutils literal notranslate"><span class="pre">cat</span></code> is convenient for examining small files, it may be impractical for large files containing thousands or millions of lines.</p>
 </section>
+<section id="pagers">
+<h4>Pagers<a class="headerlink" href="#pagers" title="Link to this heading">#</a></h4>
+<p>When working with large text files or extensive terminal output, displaying all the text at once may make it difficult to locate and examine relevant information.</p>
+<p>A <strong>pager</strong> is an application that allows us to interactively navigate through text one screen at a time without modifying its contents. Unlike text editors such as Nano, pagers are primarily designed for viewing rather than editing information.</p>
+<p>Two commonly encountered pagers in Unix-like computing environments are <code class="docutils literal notranslate"><span class="pre">less</span></code> and <code class="docutils literal notranslate"><span class="pre">more</span></code>.</p>
 <section id="the-less-command">
-<h4>The less Command<a class="headerlink" href="#the-less-command" title="Link to this heading">#</a></h4>
+<h5>The less Command<a class="headerlink" href="#the-less-command" title="Link to this heading">#</a></h5>
 <p>The <code class="docutils literal notranslate"><span class="pre">less</span></code> command allows us to interactively examine the contents of a text file without displaying the entire file at once.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>less<span class="w"> </span>sensor_data.csv
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">less</span></code> command is an example of a <strong>pager</strong>, a program that allows us to navigate through text one screen at a time.</p>
 <p>While viewing a file with <code class="docutils literal notranslate"><span class="pre">less</span></code>, we can use the following keyboard commands:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -4362,25 +4070,28 @@ humidity_2027-02-03.csv
 <td><p>Go to the end of the file</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/pattern</span></code></p></td>
-<td><p>Search forward for a pattern</p></td>
+<td><p>Search forward for a pattern (press Enter to begin the search)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n</span></code></p></td>
-<td><p>Move to the next search match</p></td>
+<td><p>Repeat the search in the same direction</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
-<td><p>Move to the previous search match</p></td>
+<td><p>Repeat the search in the opposite direction</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>Display help</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
 <td><p>Quit and return to the shell</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>These commands are entered while the <code class="docutils literal notranslate"><span class="pre">less</span></code> program is running, rather than at the shell command prompt.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">less</span></code> command is particularly useful when examining large datasets, log files, and the output of other commands.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">less</span></code> command is particularly useful when examining large datasets, log files, documentation, and the output of other commands. Other applications, such as Git, may also launch a pager to display their output.</p>
 </section>
 <section id="the-more-command">
-<h4>The more Command<a class="headerlink" href="#the-more-command" title="Link to this heading">#</a></h4>
+<h5>The more Command<a class="headerlink" href="#the-more-command" title="Link to this heading">#</a></h5>
 <p>The <code class="docutils literal notranslate"><span class="pre">more</span></code> command is another pager that allows us to view text one screen at a time.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>more<span class="w"> </span>sensor_data.csv
 </pre></div>
@@ -4403,9 +4114,45 @@ humidity_2027-02-03.csv
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">more</span></code></p></td>
 <td><p>View files one screen at a time</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nano</span></code></p></td>
+<td><p>Create and edit text files</p></td>
+</tr>
 </tbody>
 </table>
 </div>
+</section>
+<section id="practical-activity-using-a-pager">
+<h5>Practical Activity: Using a Pager<a class="headerlink" href="#practical-activity-using-a-pager" title="Link to this heading">#</a></h5>
+<p>The <code class="docutils literal notranslate"><span class="pre">/etc/services</span></code> file is a text file commonly found on Linux, WSL, and macOS systems. It contains information about network service names and their associated port numbers.</p>
+<p>Open the file using <code class="docutils literal notranslate"><span class="pre">less</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>less<span class="w"> </span>/etc/services
+</pre></div>
+</div>
+<p>Notice that the shell prompt disappears while the pager is running.</p>
+<p>Perform the following activities:</p>
+<ol class="arabic simple">
+<li><p>Use the up and down arrow keys to navigate through the file.</p></li>
+<li><p>Press the spacebar to advance one screen.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">b</span></code> to return to the previous screen.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">G</span></code> to jump to the end of the file.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">g</span></code> to return to the beginning.</p></li>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">/http</span></code> and press Enter to search for occurrences of <code class="docutils literal notranslate"><span class="pre">http</span></code>.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">n</span></code> to locate the next occurrence.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit the pager and return to the shell prompt.</p></li>
+</ol>
+<!-- INSERT SCREENSHOT OF less DISPLAYING /etc/services -->
+<p>Now open the same file using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>more<span class="w"> </span>/etc/services
+</pre></div>
+</div>
+<p>Experiment with its navigation capabilities and press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit.</p>
+<p>Pagers are also frequently used by other applications. For example, execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>ls
+</pre></div>
+</div>
+<p>Notice the similarities between navigating a manual page and navigating a text file using <code class="docutils literal notranslate"><span class="pre">less</span></code>.</p>
+<p>Understanding how to interact with a pager is particularly useful when working with applications such as Git, which may automatically launch a pager to display extensive command output.</p>
+</section>
 </section>
 </section>
 <section id="searching-file-contents">
@@ -6860,22 +6607,6 @@ ls<span class="w"> </span>-lh<span class="w"> </span>archives
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-the-command-line-interface">1.1 Introduction to the Command-Line Interface</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unix-linux-and-the-shell">1.1.1 Unix, Linux, and the Shell</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-command-syntax">1.1.2 Understanding Command Syntax</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#short-and-long-options">Short and Long Options</a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-commands">1.1.3 Getting Help with Commands</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#identifying-the-type-of-command">Identifying the Type of Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-help-with-shell-builtins">Getting Help with Shell Builtins</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-help-option">The –help Option</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#manual-pages">Manual Pages</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#online-manual-pages-and-documentation">Online Manual Pages and Documentation</a></li>
-</ul>
-</li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-the-terminal">1.2 Working with the Terminal</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-command-prompt">1.2.1 Understanding the Command Prompt</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-history">1.2.2 Command History</a><ul class="visible nav section-nav flex-column">
@@ -7088,8 +6819,12 @@ ls<span class="w"> </span>-lh<span class="w"> </span>archives
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-sample-data-file">1.8.1 Creating a Sample Data File</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-the-contents-of-files">1.8.2 Viewing the Contents of Files</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-cat-command">The cat Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-less-command">The less Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-more-command">The more Command</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pagers">Pagers</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-less-command">The less Command</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-more-command">The more Command</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-activity-using-a-pager">Practical Activity: Using a Pager</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#searching-file-contents">1.8.3 Searching File Contents</a><ul class="visible nav section-nav flex-column">

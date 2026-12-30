@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Practical Verification Exercise &#8212; 2027 Python for Scientists</title>
+    <title>01.06 Assignment &#8212; 2027 Python for Scientists</title>
   
   
   
@@ -180,7 +180,18 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">App. 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">1.2 Working with the Terminal</a></li>
+
+
+
+
+
+
+
+
+
+
+
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-02_Conda.html">App. 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">App. 1.3: Working with WSL, Ubuntu, and Windows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04%28P1%29_JupyterLab.html">Appendix 1.4(P1): JupyterLab</a></li>
@@ -192,7 +203,7 @@
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Assignments 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="01_Asgn1.html">Assignment 1</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Practical Verification Exercise</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">01.06 Assignment</a></li>
 </ul>
 </details></li>
 </ul>
@@ -395,7 +406,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -406,11 +419,20 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Practical Verification Exercise</h1>
+    <h1>01.06 Assignment</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-git-installation">6.2.2 Verify Git Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-your-identity">6.2.3 Verify Your Identity</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -420,8 +442,11 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="practical-verification-exercise">
-<h1>Practical Verification Exercise<a class="headerlink" href="#practical-verification-exercise" title="Link to this heading">#</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="assignment">
+<h1>01.06 Assignment<a class="headerlink" href="#assignment" title="Link to this heading">#</a></h1>
+<section id="verify-git-installation">
+<h2>6.2.2 Verify Git Installation<a class="headerlink" href="#verify-git-installation" title="Link to this heading">#</a></h2>
+<p>Practical Verification Exercise</p>
 <p>Run the following commands in the terminal, and then paste the commands and the output into a google doc and submit to class.  (TBD)</p>
 <p><strong>Step 1. Identify the computing environment.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hostname
@@ -467,6 +492,60 @@ git<span class="w"> </span>--version
 <li><p>Would installing Git on a local computer make it available to a remote JupyterLab server?</p></li>
 </ol>
 <p>This exercise does not create or modify a Git repository. Its purpose is to investigate the relationship between an installed application, the operating system, Conda environments, and the JupyterLab computing environment.</p>
+</section>
+<section id="verify-your-identity">
+<h2>6.2.3 Verify Your Identity<a class="headerlink" href="#verify-your-identity" title="Link to this heading">#</a></h2>
+<p>Practical Exercise: Establishing Your Git Identity</p>
+<p>Open an Ubuntu terminal or a JupyterLab terminal.</p>
+<p><strong>Step 1. Examine any existing global Git identity.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p>If the settings already contain the intended information, it is not necessary to replace them.</p>
+<p><strong>Step 2. Decide which name and email address should be associated with your commits.</strong></p>
+<p>Consider the purpose of your projects and the potential visibility of your email address.</p>
+<p>If you intend to use GitHub while maintaining email privacy, consider using your GitHub-provided noreply address.</p>
+<p><strong>Step 3. Configure your name if necessary.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Your Name&quot;</span>
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">Name</span></code> with your intended commit attribution name.</p>
+<p><strong>Step 4. Configure your email address if necessary.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;your-email@example.com&quot;</span>
+</pre></div>
+</div>
+<p>Replace the illustrative email address with your selected address.</p>
+<p><strong>Step 5. Verify the recorded global configuration.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p><strong>Step 6. Identify the source of the configured information.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p><strong>Step 7. Examine the effective author and committer identities.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>var<span class="w"> </span>GIT_AUTHOR_IDENT
+git<span class="w"> </span>var<span class="w"> </span>GIT_COMMITTER_IDENT
+</pre></div>
+</div>
+<p>Consider the following questions:</p>
+<ol class="arabic simple">
+<li><p>Does your Git user name match your Ubuntu username?</p></li>
+<li><p>Does your Git user name need to match your GitHub username?</p></li>
+<li><p>Where is your Git identity information stored?</p></li>
+<li><p>Would activating another Conda environment normally change that identity?</p></li>
+<li><p>Would installing Git on another computer automatically configure the same identity?</p></li>
+<li><p>What is the difference between a Git author and a Git committer?</p></li>
+<li><p>Would changing your configured email address modify previously recorded commits?</p></li>
+<li><p>Does configuring your Git identity grant access to a private GitHub repository?</p></li>
+<li><p>What privacy implications arise from recording an email address in a publicly accessible repository?</p></li>
+</ol>
+<p>This exercise configures aspects of Git’s user environment but does not create a repository or record a commit.</p>
+<p>Be mindful of the identity information displayed when including terminal screenshots in publicly accessible documents or educational resources.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -514,6 +593,24 @@ git<span class="w"> </span>--version
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-git-installation">6.2.2 Verify Git Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-your-identity">6.2.3 Verify Your Identity</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
