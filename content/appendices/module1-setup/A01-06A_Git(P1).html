@@ -67,7 +67,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="&lt;no title&gt;" href="../../assignments/README.html" />
-    <link rel="prev" title="Appendix 1.6A(P1): Git" href="wipA01-06A_Git%28P1%29backup.html" />
+    <link rel="prev" title="Appendix 1.5(P2): Jupyter Notebooks" href="A01-05%28P2%29_Jupyter_Notebooks.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -190,7 +190,6 @@
 <li class="toctree-l2"><a class="reference internal" href="A01-04%28P2%29_JupyterLab.html">Appendix 1.4(P2): JupyterLab</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-05%28P1%29_Jupyter_Notebooks.html">Appendix 1.5(P1): Jupyter Notebooks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-05%28P2%29_Jupyter_Notebooks.html">Appendix 1.5(P2): Jupyter Notebooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="wipA01-06A_Git%28P1%29backup.html">Appendix 1.6A(P1): Git</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Appendix 1.6A(P1): Git</a></li>
 </ul>
 </details></li>
@@ -633,33 +632,18 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-index">3.4 The Staging Area (Index)</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-principal-components-of-a-git-workflow">The Three Principal Components of a Git Workflow</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-does-git-have-a-staging-area">Why Does Git Have a Staging Area?</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-represents-file-contents">The Staging Area Represents File Contents</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-git-has-a-staging-area">Why Git Has a Staging Area</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-location-of-the-index">The Physical Location of the Index</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-using-git-add">Staging File Contents Using git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-the-first-file-in-our-calibration-project">Staging the First File in Our Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-does-not-move-the-working-file">Staging Does Not Move the Working File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-index-entries">Examining Index Entries</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-contents-of-a-staged-file">Examining the Contents of a Staged File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-a-file-after-staging">Modifying a File After Staging</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-working-and-staged-contents">Comparing Working and Staged Contents</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-changes">Examining Staged Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-an-existing-staged-representation">Updating an Existing Staged Representation</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files">Staging Multiple Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-all-eligible-project-changes">Staging All Eligible Project Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-staging-operation">Previewing a Staging Operation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-04-staging-the-first-file">Git Practice 04: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-05-modifying-comparing-and-restaging-a-file">Git Practice 05: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-contents-from-the-staging-area">Removing Contents from the Staging Area</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-a-newly-added-file-before-the-first-commit">Unstaging a Newly Added File Before the First Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-changes-after-commits-exist">Unstaging Changes After Commits Exist</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restaging-the-experimental-dataset">Restaging the Experimental Dataset</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-the-creation-of-git-objects">Staging and the Creation of Git Objects</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-information-and-scientific-workflows">Staging Information and Scientific Workflows</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-and-unstaging-the-dataset">Git Practice 06: Staging and Unstaging the Dataset</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-jupyter-notebooks">Staging and Jupyter Notebooks</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-and-remote-repositories">The Staging Area and Remote Repositories</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-investigating-the-staging-area">Practical Exercise: Investigating the Staging Area</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-command-reference">Staging Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Summary</a></li>
 </ul>
@@ -913,7 +897,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-versus-git-diff">Git Status Versus Git Diff</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-current-calibration-project">Examining the Current Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-unstaged-changes">Examining Unstaged Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Examining Staged Changes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-changes">Examining Staged Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-working-directory-with-head">Comparing the Working Directory with HEAD</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#when-staged-and-unstaged-changes-cancel">When Staged and Unstaged Changes Cancel</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-git-patch-output">Understanding Git Patch Output</a></li>
@@ -940,8 +924,8 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reviewing-scientific-changes-before-committing">Reviewing Scientific Changes Before Committing</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-practical-pre-commit-review-workflow">A Practical Pre-Commit Review Workflow</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-difference-command-reference">Git Difference Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-changes">4.5 Unstaging Changes</a><ul class="visible nav section-nav flex-column">
@@ -970,15 +954,15 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-unstaging-operations">Verifying Unstaging Operations</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-through-the-jupyterlab-git-extension">Unstaging Through the JupyterLab Git Extension</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-command-reference">Unstaging Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-commits">4.6 Creating Commits</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-mean-to-create-a-commit">What Does It Mean to Create a Commit?</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-staging-and-committing">Saving, Staging, and Committing</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-commit-command">The git commit Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Returning to the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Returning to the Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reviewing-the-proposed-commit">Reviewing the Proposed Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-calibration-program">Testing the Calibration Program</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-commit">Previewing a Commit</a></li>
@@ -1004,8 +988,8 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-a-successful-commit">Verifying a Successful Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-command-reference">Commit Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-the-next-commit">Preparing for the Next Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-effective-commit-messages">4.7 Writing Effective Commit Messages</a><ul class="visible nav section-nav flex-column">
@@ -1035,15 +1019,15 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-commit-message-convention-for-py4sci">Recommended Commit Message Convention for Py4Sci</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-message-review-checklist">Commit Message Review Checklist</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-message-command-reference">Commit Message Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-most-recent-commit">4.8 Modifying the Most Recent Commit</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-mean-to-amend-a-commit">What Does It Mean to Amend a Commit?</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amending-versus-creating-an-additional-commit">Amending Versus Creating an Additional Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-reasons-for-amending-a-commit">Common Reasons for Amending a Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Returning to the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Returning to the Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-the-original-commit-information">Recording the Original Commit Information</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amending-only-the-commit-message">Amending Only the Commit Message</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-amended-commit-identifier">Examining the Amended Commit Identifier</a></li>
@@ -1063,8 +1047,8 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#history-rewriting-and-scientific-collaboration">History Rewriting and Scientific Collaboration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-integrity-and-amending-commits">Scientific Integrity and Amending Commits</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amendment-command-reference">Amendment Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-stage-and-commit-workflow">4.9 The Stage-and-Commit Workflow</a><ul class="visible nav section-nav flex-column">
@@ -1105,6 +1089,8 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="appendix-1-6a-p1-git">
 <h1>Appendix 1.6A(P1): Git<a class="headerlink" href="#appendix-1-6a-p1-git" title="Link to this heading">#</a></h1>
+<div style="background-color: #f0f6fc; border: 1px solid #3978b5; padding: 16px 20px; margin: 15px 0; border-radius: 6px; color: #333333;">
+<p><strong style="font-size: 1.15em; color: #245580;">Appendix Organization</strong></p>
 <p><strong>Appendix 1.5(P1): Jupyter Notebooks (Current)</strong></p>
 <ul>
     <li>6.1 Introduction to Version Control</li>
@@ -1112,7 +1098,7 @@
     <li>6.3 Git Repositories and Repository Architecture</li>
     <li>6.4</li>
 </ul>
-<p><strong><a href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-05%28P2%29_Jupyter_Notebooks.html">PlaceholderAppendix 1.5(P2): Jupyter Notebooks</a></strong></p>
+<p><strong><a href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-05%28P2%29_Jupyter_Notebooks.html">Placeholder Appendix 1.5(P2): Jupyter Notebooks</a></strong></p>
 <ul>
     <li>Place holder</li>
 </ul>
@@ -5698,293 +5684,91 @@ use rather than as a record of an actual experiment.
 </section>
 <section id="the-staging-area-index">
 <h3>3.4 The Staging Area (Index)<a class="headerlink" href="#the-staging-area-index" title="Link to this heading">#</a></h3>
-<div style="background-color: #fff4d6; border-left: 4px solid #e0a126; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
-<p><strong>Work in Progress — Unreviewed Draft:</strong> This section represents a preliminary draft generated by ChatGPT (OpenAI) in response to the author’s prompts. It has been retained as a foundation for potential future instructional development but has not yet undergone substantive author review, technical validation, editorial refinement, or pedagogical curation. Readers should independently verify its content before relying upon it.</p>
-</div>
-<p>The staging area is an intermediate component of Git’s version control architecture that allows users to prepare the contents of a project revision before recording that revision as a commit.</p>
-<p>Git documentation frequently refers to the staging area as the <em>index</em>.</p>
-<p>In the preceding section, we examined the working directory, which contains the accessible project files with which users interact. These files may be created, modified, renamed, or deleted during the development of a project.</p>
-<p>However, users may not wish to include every current working-directory modification in the same recorded revision.</p>
-<p>The staging area provides a mechanism for selecting and organizing the contents that will be included in the next ordinary commit.</p>
-<p>This allows project revisions to be constructed around meaningful changes rather than automatically recording the entire current working state of a project.</p>
-<section id="the-three-principal-components-of-a-git-workflow">
-<h4>The Three Principal Components of a Git Workflow<a class="headerlink" href="#the-three-principal-components-of-a-git-workflow" title="Link to this heading">#</a></h4>
-<p>A conventional Git workflow involves interactions among three principal components:</p>
-<ul class="simple">
-<li><p>The working directory.</p></li>
-<li><p>The staging area.</p></li>
-<li><p>The local repository.</p></li>
-</ul>
-<p>Each component represents a different aspect of project development.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Primary Function</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Working directory</p></td>
-<td><p>Contains accessible project files with which users interact.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Staging area (index)</p></td>
-<td><p>Describes the selected project contents prepared for the next commit.</p></td>
-</tr>
-<tr class="row-even"><td><p>Local repository</p></td>
-<td><p>Contains recorded project history, stored Git objects, references, and associated repository information.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>A simplified workflow can be represented as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Working directory
-        │
-        │ git add
-        ▼
-   Staging area
-        │
-        │ git commit
-        ▼
- Local repository
-</pre></div>
-</div>
-<p>The first operation prepares selected contents for recording.</p>
-<p>The second operation creates a recorded revision using the prepared project state.</p>
-<p>This separation allows a user to examine and organize changes before establishing a new commit.</p>
-<!--
-
-TODO IMAGE: A three-component Git workflow showing project files in the working directory, selected file contents represented in the staging area, and recorded commits in the local repository. Label the transition from the working directory to the staging area as git add and the transition from the staging area to the recorded history as git commit.
-
-Caption: Git separates modification of working files, preparation of project contents through staging, and recording of project revisions through commits.
-
--->
-<p>This diagram represents the conceptual workflow. Internally, Git may store file-content objects in the repository during staging, before those objects become associated with a commit.</p>
-</section>
-<section id="why-does-git-have-a-staging-area">
-<h4>Why Does Git Have a Staging Area?<a class="headerlink" href="#why-does-git-have-a-staging-area" title="Link to this heading">#</a></h4>
-<p>Consider a researcher developing a scientific computing project containing several interconnected files.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
-├── README.md
-├── analysis.ipynb
-├── data/
-│   └── measurements.csv
-└── src/
-    └── calibration.py
-</pre></div>
-</div>
-<p>During a working session, the researcher might:</p>
-<ul class="simple">
-<li><p>Correct an error in the concentration calculation.</p></li>
-<li><p>Begin adding uncertainty analysis.</p></li>
-<li><p>Modify the project documentation.</p></li>
-<li><p>Investigate alternative regression methods.</p></li>
-<li><p>Generate preliminary figures.</p></li>
-</ul>
-<p>Some of these changes may represent completed work, while others remain experimental or incomplete.</p>
-<p>If every project revision automatically included all current modifications, it would be difficult to organize the recorded history around coherent scientific or computational developments.</p>
-<p>The staging area allows the researcher to select completed or otherwise related modifications for the next recorded revision.</p>
-<p>For example, the researcher might prepare a revision describing a correction to the concentration calculation while excluding incomplete uncertainty analysis.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Working Modification</p></th>
-<th class="head"><p>Include in Next Revision?</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Correct concentration calculation</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td><p>Update documentation of concentration units</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Begin uncertainty analysis</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p>Generate preliminary uncertainty figures</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Investigate alternative regression methods</p></td>
-<td><p>No</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The staging area consequently provides control over the organization of project history.</p>
-<p>It allows users to determine which modifications belong together as part of a particular revision.</p>
-<!--
-
-TODO IMAGE: A researcher simultaneously developing several aspects of a scientific project. Show completed concentration corrections and associated documentation being selected for the staging area, while incomplete uncertainty analysis and experimental regression changes remain in the working directory.
-
-Caption: The staging area allows users to organize project revisions around selected, meaningful changes rather than automatically recording every current working-directory modification.
-
--->
-</section>
-<section id="the-staging-area-represents-file-contents">
-<h4>The Staging Area Represents File Contents<a class="headerlink" href="#the-staging-area-represents-file-contents" title="Link to this heading">#</a></h4>
-<p>A common misconception is that staging simply marks a file for later inclusion in a commit.</p>
-<p>Git’s behavior is more specific.</p>
-<p>When a file is staged, Git records a representation of its selected contents at the time the staging operation is performed.</p>
-<p>If the file is subsequently modified within the working directory, the previously staged contents do not automatically change.</p>
-<p>For example, consider the following sequence:</p>
-<ol class="arabic simple">
-<li><p>A researcher creates version 1 of a Python source file.</p></li>
-<li><p>The researcher stages version 1.</p></li>
-<li><p>The researcher continues editing the working file, producing version 2.</p></li>
-<li><p>The staging area still represents version 1.</p></li>
-</ol>
-<p>The two representations of the file are consequently different.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Represented File Contents</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Working directory</p></td>
-<td><p>Version 2</p></td>
-</tr>
-<tr class="row-odd"><td><p>Staging area</p></td>
-<td><p>Version 1</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>If an ordinary commit is created at this point, the commit will contain the staged version rather than the most recent working version.</p>
-<p>To include version 2 in the next commit, the researcher must update the staging area through another staging operation.</p>
-<!--
-
-TODO IMAGE: A sequence showing version 1 of a Python file being staged, followed by further editing in the working directory to produce version 2. Show version 1 remaining in the staging area while the working directory contains version 2.
-
-Caption: Staging records selected file contents at the time the operation occurs. Subsequent working-directory modifications do not automatically update those staged contents.
-
--->
-<p>This behavior is fundamental to understanding Git.</p>
-<p>The staging area represents an independently prepared project state, not simply a collection of filenames awaiting a future filesystem copy.</p>
+<p><img alt="image.png" src="../../../_images/attachment-46c942b16e2e47b3.png" /></p>
+<p>The staging area, also known as the <em>index</em>, is an intermediate component of Git’s architecture that allows users to prepare the contents of a project revision before recording that revision as a commit. In the preceding section, we examined the working directory, where users create, modify, and delete project files. However, not every modification made during a working session necessarily belongs in the same project revision.</p>
+<p>The staging area allows us to select and review the contents of the next commit independently of the ongoing development of our working files. Although we will investigate the staging area using Git commands executed in a terminal, the same underlying concepts apply when performing staging operations through graphical interfaces such as the JupyterLab Git extension.</p>
+<section id="why-git-has-a-staging-area">
+<h4>Why Git Has a Staging Area<a class="headerlink" href="#why-git-has-a-staging-area" title="Link to this heading">#</a></h4>
+<p>Recall the three principal components of a Git workflow.</p>
+<p><img alt="image.png" src="../../../_images/attachment-a5eeadf1f14b0a7e.png" /></p>
+<p>The staging area allows users to organize project history around meaningful changes rather than automatically committing every modification in the working directory. For example, a researcher might correct a concentration calculation while also experimenting with a new statistical method. The researcher can stage and commit the corrected calculation and its associated documentation while leaving the unfinished statistical work in the working directory.</p>
+<p>When selecting changes for a commit, users should also consider dependencies among project files so that the recorded project remains internally consistent.</p>
 </section>
 <section id="the-index-as-a-proposed-project-snapshot">
 <h4>The Index as a Proposed Project Snapshot<a class="headerlink" href="#the-index-as-a-proposed-project-snapshot" title="Link to this heading">#</a></h4>
-<p>The staging area is sometimes described as a collection of changes waiting to be committed.</p>
-<p>Although this description is useful for introductory purposes, it does not completely describe Git’s index model.</p>
-<p>Under ordinary conditions, the index represents the file contents and directory paths that will form the next committed snapshot.</p>
-<p>It generally includes information about unchanged tracked files as well as files containing newly selected changes.</p>
-<p>For example, consider a project whose latest commit contains three files:</p>
+<p>Staging a file does more than mark its filename for inclusion in the next commit. It selects the file’s contents at the time of staging. Subsequent edits to the working file do not automatically update its staged representation.</p>
+<p><img alt="image.png" src="../../../_images/attachment-8cce0248719d5f37.png" /></p>
+<p>In this example, the researcher has staged version 2 of the calibration script and continued editing it to produce version 3. If a commit is created now, it will contain version 2, while version 3 remains in the working directory.</p>
+<p>Notice that the index also represents unchanged tracked files. It therefore describes the complete proposed project snapshot, not simply a collection of modified files.</p>
+</section>
+<section id="the-physical-representation-of-the-index">
+<h4>The Physical Representation of the Index<a class="headerlink" href="#the-physical-representation-of-the-index" title="Link to this heading">#</a></h4>
+<p>In a conventional Git repository, the staging area is physically represented by the binary <code class="docutils literal notranslate"><span class="pre">index</span></code> file in the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory. This file may not exist immediately after initializing a repository. Git can create it when the first file is staged.</p>
+<p>The index does not contain separate copies of the staged files. Instead, it associates project file paths with object identifiers that reference <em>blob objects</em> (binary large objects) stored within the repository. Each blob represents the complete selected contents of a file. Git uses blobs to represent both text files, such as Python scripts, and binary files, such as images.</p>
+<p>Although the index is not a human-readable text file, Git provides commands for examining its contents.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files<span class="w"> </span>--stage
+</pre></div>
+</div>
+<p>The following image illustrates the first five index entries from the Py4Sci textbook repository.</p>
+<p><img alt="image.png" src="../../../_images/attachment-57ed415d6b582b62.png" /></p>
+<p>Each entry displays four fields.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>File</p></th>
-<th class="head"><p>Latest Commit</p></th>
-<th class="head"><p>Staging Area</p></th>
-<th class="head"><p>Working Directory</p></th>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Meaning</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
-<td><p>Version 1</p></td>
-<td><p>Version 1</p></td>
-<td><p>Version 1</p></td>
+<tr class="row-even"><td><p>File mode</p></td>
+<td><p>Represents the file type and relevant permission information.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calibration.py</span></code></p></td>
-<td><p>Version 1</p></td>
-<td><p>Version 2</p></td>
-<td><p>Version 3</p></td>
+<tr class="row-odd"><td><p>Object identifier</p></td>
+<td><p>Identifies the stored Git object representing the selected file contents.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code></p></td>
-<td><p>Version 1</p></td>
-<td><p>Version 1</p></td>
-<td><p>Version 1</p></td>
+<tr class="row-even"><td><p>Stage number</p></td>
+<td><p>Normally zero; other values are used during unresolved merge conflicts.</p></td>
+</tr>
+<tr class="row-odd"><td><p>File path</p></td>
+<td><p>Identifies the file’s location within the project.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The index represents all three files, even though only the calibration script differs from the latest commit.</p>
-<p>The next ordinary commit would represent:</p>
-<ul class="simple">
-<li><p>Version 1 of the README.</p></li>
-<li><p>Version 2 of the calibration script.</p></li>
-<li><p>Version 1 of the experimental measurements.</p></li>
-</ul>
-<p>Version 3 of the calibration script would remain as a working-directory modification.</p>
-<p>It would not be included unless it were subsequently staged.</p>
-<p>For this reason, it is useful to think of the index as a proposed snapshot of the next project revision.</p>
-<p>The distinction becomes important when examining Git’s internal representation of trees, blobs, and commits.</p>
-<!--
-
-TODO IMAGE: Three columns representing the latest commit, the staging area, and the working directory. Include three project files in each column, with the Python script represented by different versions in all three locations. Show that the index contains both unchanged and newly staged file contents.
-
-Caption: The index represents the proposed contents of the next ordinary commit, including unchanged tracked files and selected modifications.
-
--->
+<p>An important consequence of this architecture is that Git can store objects representing file contents before the first commit is created. We will observe this behavior in our calibration project and examine Git objects in greater detail in Section 3.6.</p>
 </section>
-<section id="the-physical-location-of-the-index">
-<h4>The Physical Location of the Index<a class="headerlink" href="#the-physical-location-of-the-index" title="Link to this heading">#</a></h4>
-<p>In a conventional Git-managed project, the index is normally stored in a file located within the internal Git directory.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.git/index
-</pre></div>
-</div>
-<p>Consider a simplified repository structure:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
-├── .git/
-│   ├── HEAD
-│   ├── config
-│   ├── index
-│   ├── objects/
-│   └── refs/
-├── README.md
-└── data/
-    └── measurements.csv
-</pre></div>
-</div>
-<p>The <code class="docutils literal notranslate"><span class="pre">index</span></code> file is not a directory containing independently accessible copies of all staged files.</p>
-<p>Instead, it is a structured binary data file maintained by Git.</p>
-<p>Among other information, index entries can contain:</p>
-<ul class="simple">
-<li><p>Project-relative file paths.</p></li>
-<li><p>Identifiers referencing stored file contents.</p></li>
-<li><p>Information concerning file modes.</p></li>
-<li><p>Filesystem information used to assist with efficient change detection.</p></li>
-<li><p>Information needed for certain merging operations.</p></li>
-</ul>
-<p>The actual file contents associated with an index entry are generally represented through Git objects stored within the repository’s object database.</p>
-<p>The index provides a structured description of those contents and their associated paths.</p>
-<p>In a newly initialized repository, the index file may not yet exist. It can be created when files are first staged.</p>
-<p>The usual index location can be investigated using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--git-path<span class="w"> </span>index
-</pre></div>
-</div>
-<p>When executed from the root of a conventional repository, the result may be:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.git/index
-</pre></div>
-</div>
-<p>Advanced repository configurations and environment settings can influence the actual index location.</p>
-<p>The index should ordinarily be examined and modified through Git commands rather than through direct editing of its binary contents.</p>
-<!--
-
-TODO IMAGE: A diagram showing the .git/index file containing entries with filenames, modes, and object identifiers. Draw arrows from those identifiers to corresponding blob objects in .git/objects. Distinguish the index entries from the actual stored file contents.
-
-Caption: Git's index associates project paths and related information with stored objects representing selected file contents.
-
--->
-</section>
-<section id="staging-file-contents-using-git-add">
-<h4>Staging File Contents Using git add<a class="headerlink" href="#staging-file-contents-using-git-add" title="Link to this heading">#</a></h4>
-<p>Git provides the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> command for updating the index using selected information from the working directory.</p>
-<p>The simplified syntax is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git add [options] &lt;pathspec&gt;
-</pre></div>
-</div>
-<p>A pathspec identifies the file paths or groups of paths to which a Git operation should apply.</p>
-<p>The simplest example is staging the contents of an individual file:</p>
+<section id="staging-file-contents-with-git-add">
+<h4>Staging File Contents with git add<a class="headerlink" href="#staging-file-contents-with-git-add" title="Link to this heading">#</a></h4>
+<p>Git uses the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> command to update the index with selected information from the working directory.</p>
+<p>For example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>Git examines the specified working file and updates the index to represent its selected contents.</p>
-<p>If the file was previously untracked, the staging operation introduces it into Git’s tracked collection.</p>
-<p>If the file was already tracked and has been modified, the operation updates its representation in the index.</p>
-<p>The command name <code class="docutils literal notranslate"><span class="pre">add</span></code> can initially be misleading because the command is used not only when introducing new files, but also when recording modifications to existing files and certain file deletions.</p>
-<p>A more general interpretation is that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> updates the index using selected working-tree information.</p>
-<p>The command does not create a commit or transfer information to a remote repository.</p>
+<p>The meaning of the command depends on the existing state of the file.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Working File Status</p></th>
+<th class="head"><p>Effect of git add</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>New, untracked file</p></td>
+<td><p>Introduces the file and its selected contents into the index.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Modified tracked file</p></td>
+<td><p>Updates its staged representation using the current working contents.</p></td>
+</tr>
+<tr class="row-even"><td><p>Deleted tracked file</p></td>
+<td><p>Updates the index to reflect the selected deletion.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The command name can initially be misleading because <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> is not restricted to adding new files. It is more useful to think of it as a command that updates the proposed snapshot using selected working-tree information.</p>
+<p>Staging a file does not ordinarily remove or relocate its working copy. Nor does it create a commit or communicate with a remote repository.</p>
 </section>
-<section id="staging-the-first-file-in-our-calibration-project">
-<h4>Staging the First File in Our Calibration Project<a class="headerlink" href="#staging-the-first-file-in-our-calibration-project" title="Link to this heading">#</a></h4>
-<p>In Section 3.3, we developed the following working directory.</p>
+<section id="git-practice-04-staging-the-first-file">
+<h4>Git Practice 04: Staging the First File<a class="headerlink" href="#git-practice-04-staging-the-first-file" title="Link to this heading">#</a></h4>
+<p>In Section 3.3, we developed the following working directory for our calibration project.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
 ├── .git/
 ├── README.md
@@ -5995,53 +5779,35 @@ Caption: Git's index associates project paths and related information with store
 └── src/
 </pre></div>
 </div>
-<p>The two existing project files should remain untracked.</p>
+<p>Neither the README nor the experimental dataset should have been staged or committed.</p>
+<p><strong>Inspecting the current repository</strong></p>
 <p>Navigate to the original practice repository:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
 </pre></div>
 </div>
-<p>Verify the current repository:</p>
+<p>Verify the repository root and examine Git status:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>Examine the current status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
-</pre></div>
-</div>
-<p>Expected output:</p>
+<p>Expected output from the status command:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?? README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>Before staging anything, examine the contents of the index:</p>
+<p>Examine the paths represented in the index:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files
 </pre></div>
 </div>
-<p>No filenames should be returned because no project files have yet been staged.</p>
-<p>We will now stage only the README file:</p>
+<p>No filenames should be returned because neither file has been staged.</p>
+<p><strong>Staging the README</strong></p>
+<p>Stage only the README:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
+git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>Examine the project status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-</pre></div>
-</div>
-<p>A typical result might resemble:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>On branch main
-
-No commits yet
-
-Changes to be committed:
-  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
-        new file:   README.md
-
-Untracked files:
-  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
-        data/
-</pre></div>
-</div>
-<p>Git now distinguishes between the staged README and the untracked dataset.</p>
-<p>A more concise result can be obtained using:</p>
+<p>Git should identify the README as a new file prepared for committing and the data directory as untracked. The repository still has no commits.</p>
+<p>Examine the abbreviated status:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
@@ -6050,63 +5816,31 @@ Untracked files:
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The first line indicates that a new file has been added to the index.</p>
-<p>The second line indicates that the dataset remains untracked.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">A</span></code> indicates that the README has been added to the index. The question marks indicate that the dataset remains untracked.</p>
 <!--
 
-TODO IMAGE: The calibration-project working directory containing README.md and data/measurements.csv. Show README.md being staged through git add README.md while measurements.csv remains untracked. The local repository should still contain no commits.
+TODO IMAGE: Both README.md and measurements.csv in the working directory, with only README.md staged. Show that the commit history is still empty.
 
-Caption: Git allows individual files to be selected for recording while other working files remain outside the staging area.
+Caption: Individual files can be selected for the next commit while other working files remain untracked.
 
 -->
-</section>
-<section id="staging-does-not-move-the-working-file">
-<h4>Staging Does Not Move the Working File<a class="headerlink" href="#staging-does-not-move-the-working-file" title="Link to this heading">#</a></h4>
-<p>The term staging area may suggest that a file has been moved from one directory to another.</p>
-<p>However, staging a file does not ordinarily remove or relocate the original working file.</p>
-<p>After staging <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, examine the working directory:</p>
+<p><strong>Examining the working directory and index</strong></p>
+<p>The README has not been moved from the working directory. We can examine the different representations using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
+git<span class="w"> </span>ls-files
 </pre></div>
 </div>
-<p>The README remains in its original location.</p>
-<p>Its staged representation exists independently within Git’s internal information.</p>
-<p>The following commands now provide different views of the project:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
+<p>The first command displays the ordinary working-directory entries, whereas the second lists the file paths represented in the index.</p>
+<p>The output of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code> should now be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>README.md
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files
+<p>We can also locate the newly created index file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--git-path<span class="w"> </span>index
+ls<span class="w"> </span>-l<span class="w"> </span>.git/index
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files<span class="w"> </span>--others<span class="w"> </span>--exclude-standard
-</pre></div>
-</div>
-<p>Their expected results can be summarized as follows.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Relevant Result</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-la</span></code></p></td>
-<td><p>Displays the ordinary working-directory entries, including the README and data directory.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code></p></td>
-<td><p>Lists <code class="docutils literal notranslate"><span class="pre">README.md</span></code> as represented in the index.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--others</span> <span class="pre">--exclude-standard</span></code></p></td>
-<td><p>Lists <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code> as untracked.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The README continues to be available for viewing and editing through JupyterLab, Nano, or other applications after it has been staged.</p>
-<p>Staging is an operation on Git’s representation of selected file contents rather than a relocation of the working file.</p>
-</section>
-<section id="examining-index-entries">
-<h4>Examining Index Entries<a class="headerlink" href="#examining-index-entries" title="Link to this heading">#</a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code> command provides a simple mechanism for listing file paths represented in the index.</p>
-<p>Additional information can be obtained using:</p>
+<p>To examine more detailed index information, use:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files<span class="w"> </span>--stage
 </pre></div>
 </div>
@@ -6114,67 +5848,49 @@ Caption: Git allows individual files to be selected for recording while other wo
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>100644 a3f7c921b84e65d0129f3c8a76b4e510d23f9a68 0    README.md
 </pre></div>
 </div>
-<p>The object identifier shown here is illustrative. The actual identifier depends on the recorded contents and repository object format.</p>
-<p>The output contains several fields.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Example</p></th>
-<th class="head"><p>General Meaning</p></th>
+<th class="head"><p>Meaning</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>File mode</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">100644</span></code></p></td>
-<td><p>Describes the recorded file type and relevant permission information.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">100644</span></code></p></td>
+<td><p>File mode, representing a regular non-executable file in this example.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Object identifier</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">a3f7c921...</span></code></p></td>
-<td><p>Identifies the Git object representing the selected file contents.</p></td>
+<td><p>Identifies the stored Git object representing the staged file contents.</p></td>
 </tr>
-<tr class="row-even"><td><p>Stage number</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
-<td><p>Identifies an ordinary resolved index entry.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Stage number for an ordinary resolved index entry; it is not the number of times the file has been staged.</p></td>
 </tr>
-<tr class="row-odd"><td><p>File path</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
-<td><p>Identifies the path associated with the index entry.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
+<td><p>Project path associated with the entry.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The file mode <code class="docutils literal notranslate"><span class="pre">100644</span></code> commonly represents a regular, non-executable file.</p>
-<p>The object identifier references a stored Git blob representing the staged file contents.</p>
-<p>The stage number is not a count of how many times the file has been staged.</p>
-<p>In ordinary index entries, its value is zero. During certain unresolved merge operations, Git may maintain multiple index entries for the same file path with different stage numbers.</p>
-<p>These additional stage numbers will become relevant when investigating merge conflicts.</p>
-<!--
-
-TODO IMAGE: An annotated terminal output from git ls-files --stage. Divide the output into four labeled fields: file mode, object identifier, stage number, and file path. Show the object identifier referencing a stored blob object.
-
-Caption: The git ls-files --stage command exposes information about entries maintained within Git's index.
-
--->
+<p>The object identifier will depend on the actual file contents and repository object format. The additional stage numbers used during unresolved merge conflicts will be considered later.</p>
 </section>
-<section id="examining-the-contents-of-a-staged-file">
-<h4>Examining the Contents of a Staged File<a class="headerlink" href="#examining-the-contents-of-a-staged-file" title="Link to this heading">#</a></h4>
-<p>Listing index entries provides descriptive information about the selected files.</p>
-<p>Git also provides a mechanism for examining the staged contents of an individual file.</p>
-<p>From the top-level project directory, execute:</p>
+<section id="examining-staged-contents-with-git-show">
+<h4>Examining Staged Contents with git show<a class="headerlink" href="#examining-staged-contents-with-git-show" title="Link to this heading">#</a></h4>
+<p>In Git Practice 04, we staged <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and examined the resulting index entry using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code>.</p>
+<p>That entry contains an object identifier referencing a blob representing the staged contents of the README. However, the index entry does not display those contents.</p>
+<p>Git provides the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> command for examining information represented by Git objects, including the contents of staged files.</p>
+<p>To display the ordinary staged version of a file, we can use the following syntax:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:&lt;path&gt;
+</pre></div>
+</div>
+<p>The colon preceding the file path identifies the file’s representation in the index.</p>
+<p>For example, from the root of our calibration project:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:README.md
 </pre></div>
 </div>
-<p>The colon notation identifies the version of <code class="docutils literal notranslate"><span class="pre">README.md</span></code> represented in the index.</p>
-<p>The returned information should correspond to the contents of the README at the time it was staged.</p>
-<p>Compare this operation with the ordinary Linux command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>The two commands examine different representations.</p>
+<p>This provides an interesting contrast with the Linux <code class="docutils literal notranslate"><span class="pre">cat</span></code> command.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Contents Displayed</p></th>
+<th class="head"><p>Information Displayed</p></th>
 </tr>
 </thead>
 <tbody>
@@ -6182,146 +5898,23 @@ Caption: The git ls-files --stage command exposes information about entries main
 <td><p>Contents of the current working file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code></p></td>
-<td><p>Contents of the file represented in the index.</p></td>
+<td><p>Contents of the staged file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code></p></td>
+<td><p>Index entry information, including the associated object identifier.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Immediately after staging the README, these contents should be equivalent for our ordinary text file.</p>
-<p>However, the representations can subsequently diverge if the working file is modified.</p>
-<p>In some projects, Git may also apply configured line-ending conversions or other content transformations during staging.</p>
-<p>Consequently, the recorded object contents are not guaranteed to be byte-for-byte identical to the working file in every configuration.</p>
-<p>Additional information about Git object identifiers and stored objects will be examined in Section 3.6.</p>
+<p>Although the working file and its staged representation may initially contain identical information, they are independent representations and may subsequently differ.</p>
+<p>We will investigate this relationship in Git Practice 05.</p>
 </section>
-<section id="modifying-a-file-after-staging">
-<h4>Modifying a File After Staging<a class="headerlink" href="#modifying-a-file-after-staging" title="Link to this heading">#</a></h4>
-<p>We will now investigate the distinction between working and staged file contents.</p>
-<p>The README file has been staged, and the dataset remains untracked.</p>
-<p>Open the working README file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>Append a new sentence:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>The calibration dataset contains six concentration-absorbance pairs.
-</pre></div>
-</div>
-<p>Save the file and exit the editor.</p>
-<p>We have now modified the working file after staging an earlier version.</p>
-<p>Examine the current status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-</pre></div>
-</div>
-<p>The resulting output should contain information similar to:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Changes to be committed:
-        new file:   README.md
-
-Changes not staged for commit:
-        modified:   README.md
-
-Untracked files:
-        data/
-</pre></div>
-</div>
-<p>Notice that the same filename appears in both the staged and unstaged categories.</p>
-<p>This occurs because Git is examining two different relationships involving the file.</p>
-<ul class="simple">
-<li><p>The index contains a selected version of the README that has been prepared for recording.</p></li>
-<li><p>The working directory contains additional modifications that are not yet represented in the index.</p></li>
-</ul>
-<p>The abbreviated status can be examined using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
-</pre></div>
-</div>
-<p>Expected output:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AM README.md
-?? data/measurements.csv
-</pre></div>
-</div>
-<p>The two characters preceding <code class="docutils literal notranslate"><span class="pre">README.md</span></code> describe distinct aspects of the file’s status.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Position</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Meaning in This Example</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>First character</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
-<td><p>A new file has been added to the index.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Second character</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
-<td><p>The working file has subsequently been modified relative to the index.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The use of separate status positions allows Git to describe staged and unstaged differences involving the same file simultaneously.</p>
-<p>A more comprehensive interpretation of Git status codes will be provided in Section 3.8.</p>
-<!--
-
-TODO IMAGE: Three representations of README.md showing no recorded commit, a staged README containing its original text, and a working README containing an additional sentence. Beside them, show the terminal status AM README.md with annotations explaining the two character positions.
-
-Caption: A file can simultaneously contain staged changes and additional working-directory modifications that have not yet been staged.
-
--->
-</section>
-<section id="comparing-working-and-staged-contents">
-<h4>Comparing Working and Staged Contents<a class="headerlink" href="#comparing-working-and-staged-contents" title="Link to this heading">#</a></h4>
-<p>We can directly investigate the two representations of the README.</p>
-<p>First, examine the current working file:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>Then examine its staged representation:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:README.md
-</pre></div>
-</div>
-<p>The working file should contain the additional sentence concerning the six concentration-absorbance pairs.</p>
-<p>The staged representation should not contain that sentence.</p>
-<p>Git can also calculate the difference between these representations.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator distinguishes command options from the file path being supplied.</p>
-<p>The output should contain an added line resembling:</p>
-<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+The calibration dataset contains six concentration-absorbance pairs.</span>
-</pre></div>
-</div>
-<p>The complete output may include additional contextual information identifying the location of the change.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command is comparing the current working file with the contents represented in the index.</p>
-<p>No previous commit is required for this particular comparison because the index already contains an earlier selected version of the file.</p>
-<p>This contrasts with our investigation in Section 3.3, where the README was entirely untracked and the ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command did not display its contents.</p>
-<!--
-
-TODO IMAGE: A staged README document and a modified working README document displayed side by side. Below them, show git diff identifying the added sentence as an unstaged modification.
-
-Caption: Once a file has been staged, Git can compare subsequent working-directory modifications against the selected contents represented in the index.
-
--->
-</section>
-<section id="examining-staged-changes">
-<h4>Examining Staged Changes<a class="headerlink" href="#examining-staged-changes" title="Link to this heading">#</a></h4>
-<p>The ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command examines differences between the working directory and the index.</p>
-<p>To examine differences between the index and the latest recorded commit, Git provides:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged
-</pre></div>
-</div>
-<p>An equivalent command is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--cached
-</pre></div>
-</div>
-<p>These commands show the changes that have been prepared for the next commit relative to the comparison state.</p>
-<p>In our practice repository, no previous commit exists.</p>
-<p>When no explicit commit is supplied and no current commit exists, these commands can display all staged additions.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w"> </span>--<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>The output should represent the README contents originally staged for the first commit.</p>
-<p>The newly appended sentence should not appear among those staged contents because it has not yet been staged.</p>
-<p>The following commands consequently examine distinct relationships.</p>
+<section id="comparing-project-states-with-git-diff">
+<h4>Comparing Project States with git diff<a class="headerlink" href="#comparing-project-states-with-git-diff" title="Link to this heading">#</a></h4>
+<p>While <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> allows us to examine particular recorded or staged contents, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> allows us to examine differences between project states.</p>
+<p>Of particular interest are the relationships among the working directory, the staging area, and the current commit.</p>
+<!-- INSERT IMAGE ILLUSTRATING GIT DIFF COMPARISONS HERE -->
+<p>The following table summarizes common comparison operations.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -6330,42 +5923,192 @@ Caption: Once a file has been staged, Git can compare subsequent working-directo
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
-<td><p>Working-tree contents compared with the index.</p></td>
+<td><p>Working directory relative to the index (unstaged changes to indexed files).</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
-<td><p>Index contents compared with the current commit, or all staged additions before an initial commit.</p></td>
+<td><p>Index relative to the current commit (staged changes).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--cached</span></code></p></td>
 <td><p>Equivalent to <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code></p></td>
+<td><p>Working directory relative to the current commit, showing the net differences for tracked files.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>Once a commit exists, another comparison can be performed using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>HEAD
+<p>A comparison can also be restricted to a particular file or directory using the following command structure:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span>--<span class="w"> </span>&lt;pathspec&gt;
 </pre></div>
 </div>
-<p>This compares applicable tracked working-tree contents against the current commit, incorporating both staged and unstaged differences.</p>
-<p>Our practice repository does not yet have a commit that HEAD can identify. Therefore, we will defer executing that particular comparison until a commit has been created.</p>
+<p>For example:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--</span> <span class="pre">README.md</span></code></p></td>
+<td><p>Examine unstaged changes to the README.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span> <span class="pre">--</span> <span class="pre">README.md</span></code></p></td>
+<td><p>Examine staged changes to the README.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--</span> <span class="pre">data/</span></code></p></td>
+<td><p>Examine unstaged changes to indexed files within the data directory.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--stat</span></code></p></td>
+<td><p>Display a statistical summary of unstaged changes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span> <span class="pre">--stat</span></code></p></td>
+<td><p>Display a statistical summary of staged changes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator distinguishes file and directory paths from other Git arguments.</p>
+<p>For ordinary text files, Git can display differences at the line level. Lines beginning with <code class="docutils literal notranslate"><span class="pre">+</span></code> indicate additions, while lines beginning with <code class="docutils literal notranslate"><span class="pre">-</span></code> indicate removals within the displayed changes.</p>
+<p>It is important to recognize that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> does not ordinarily display the contents of completely untracked files.</p>
+<p>Our calibration repository does not yet contain a commit. Nevertheless, we can compare working contents with staged contents using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>, and examine the proposed additions for our first commit using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>.</p>
+<p>We will defer the use of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code> until our repository contains a commit.</p>
+</section>
+<section id="git-practice-05-modifying-comparing-and-restaging-a-file">
+<h4>Git Practice 05: Modifying, Comparing, and Restaging a File<a class="headerlink" href="#git-practice-05-modifying-comparing-and-restaging-a-file" title="Link to this heading">#</a></h4>
+<p>We now have one staged file, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and one untracked file, <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code>.</p>
+<p>We will use the README to investigate what occurs when a working file is modified after its contents have been staged.</p>
+<p><strong>Examining the staged contents</strong></p>
+<p>Compare the contents of the working README with those represented in the index.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
+git<span class="w"> </span>show<span class="w"> </span>:README.md
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Contents Displayed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">README.md</span></code></p></td>
+<td><p>The current working file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code></p></td>
+<td><p>The version of the README represented in the index.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The colon notation in <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code> identifies the version of the file in the index. Immediately after staging, the displayed contents should be equivalent for our ordinary text file.</p>
+<p><strong>Modifying the working file</strong></p>
+<p>Open the README in a text editor:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>README.md
+</pre></div>
+</div>
+<p>Append the following sentence on a new line:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>The calibration dataset contains six concentration-absorbance pairs.
+</pre></div>
+</div>
+<p>Save the file and exit the editor. If using Nano, press Ctrl+O, Enter, and then Ctrl+X.</p>
+<p>We have now changed the working file without updating its staged representation.</p>
+<p>Examine the project status:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
+</pre></div>
+</div>
+<p>The README should appear under both <em>Changes to be committed</em> and <em>Changes not staged for commit</em>.</p>
+<p>We can examine this relationship more concisely:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AM README.md
+?? data/measurements.csv
+</pre></div>
+</div>
+<p>The two characters preceding the README describe different relationships.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Position</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>First</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<td><p>The README has been added to the index.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Second</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>The working README has been modified relative to the index.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The same file can therefore simultaneously have staged and unstaged changes.</p>
 <!--
 
-TODO IMAGE: Three columns labeled Working Directory, Staging Area, and Latest Commit. Draw a comparison arrow between Working Directory and Staging Area labeled git diff, another between Staging Area and Latest Commit labeled git diff --staged, and a third spanning Working Directory and Latest Commit labeled git diff HEAD.
+TODO IMAGE: A staged README containing its original text and a working README containing the additional sentence. Show AM README.md with the two status positions separately annotated. The repository has no commits yet.
 
-Caption: Git comparison commands investigate distinct relationships among current working files, staged contents, and the most recent recorded project state.
+Caption: The two status positions distinguish changes selected for committing from additional working-directory modifications.
 
 -->
-<p>The ability to compare staged and unstaged modifications independently is one of the major advantages of Git’s staging architecture.</p>
-</section>
-<section id="updating-an-existing-staged-representation">
-<h4>Updating an Existing Staged Representation<a class="headerlink" href="#updating-an-existing-staged-representation" title="Link to this heading">#</a></h4>
-<p>The working README currently contains an additional sentence that is not represented in the index.</p>
-<p>To include the revised README contents in the next commit, execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
+<p><strong>Comparing working and staged contents</strong></p>
+<p>Repeat the two commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
+git<span class="w"> </span>show<span class="w"> </span>:README.md
 </pre></div>
 </div>
-<p>This command updates the previously staged representation using the current working-file contents.</p>
-<p>Examine the status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+<p>The additional sentence should appear in the working file but not in the staged version.</p>
+<p>Git can calculate the difference between these two representations:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
+</pre></div>
+</div>
+<p>The resulting output should contain an added line resembling:</p>
+<div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+The calibration dataset contains six concentration-absorbance pairs.</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator identifies the argument that follows as a file path rather than another revision or option.</p>
+<p>No previous commit is required to perform this comparison because the index already represents an earlier selected version of the file. Before the README was staged, an ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> did not display its untracked contents.</p>
+<p><strong>Examining staged changes</strong></p>
+<p>The following command examines the changes selected for the next commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w"> </span>--<span class="w"> </span>README.md
+</pre></div>
+</div>
+<p>This command should display the original staged README as a new file. It should not include the newly added sentence because that sentence has not been staged.</p>
+<p>The option <code class="docutils literal notranslate"><span class="pre">--cached</span></code> is an alternative to <code class="docutils literal notranslate"><span class="pre">--staged</span></code> for this comparison.</p>
+<p>These commands investigate different relationships.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Comparison</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p>Working-tree contents relative to the index (unstaged changes to indexed paths).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
+<td><p>Index contents relative to the current commit (or an empty snapshot before the first commit).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code></p></td>
+<td><p>Applicable working-tree contents relative to the current commit, including staged and unstaged changes. Does not ordinarily include untracked files.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The last command requires an existing commit that <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> can identify. We will use it after creating our first commit.</p>
+<!--
+
+TODO IMAGE: Three columns labeled Current Commit, Staging Area (Index), and Working Directory. Label the comparison between the commit and index git diff --staged, the comparison between the index and working directory git diff, and the comparison spanning the commit and working directory git diff HEAD.
+
+Caption: Git comparison commands examine different relationships among the current commit, the index, and the working directory.
+
+-->
+<p><strong>Updating the staged representation</strong></p>
+<p>To include the newly added sentence in the proposed first commit, stage the README again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
 <p>Expected output:</p>
@@ -6373,41 +6116,99 @@ Caption: Git comparison commands investigate distinct relationships among curren
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The unstaged modification indicator has disappeared from the README entry.</p>
-<p>Compare the staged contents with the working contents:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
-</pre></div>
-</div>
-<p>Assuming there have been no further modifications, the command should produce no output.</p>
-<p>Examine the staged representation:</p>
+<p>The unstaged modification indicator has disappeared.</p>
+<p>Verify the staged contents and any remaining unstaged differences:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:README.md
+git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>The newly appended sentence should now be present.</p>
-<p>This exercise demonstrates why the same <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> command may be executed multiple times on an individual file before a commit is created.</p>
-<p>Each ordinary staging operation updates the index to represent the selected working contents at that time.</p>
-<p>Staging a file several times does not create several commits.</p>
+<p>The staged README should now contain the additional sentence, and the ordinary diff should return no output.</p>
+<p>This illustrates why the same file may be staged multiple times before a commit is created. Each ordinary staging operation updates its selected contents. Staging the file multiple times does not create multiple commits.</p>
 </section>
-<section id="staging-multiple-files">
-<h4>Staging Multiple Files<a class="headerlink" href="#staging-multiple-files" title="Link to this heading">#</a></h4>
-<p>Git allows users to stage several files within a single operation.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md<span class="w"> </span>data/measurements.csv
+<section id="staging-multiple-files-and-groups-of-changes">
+<h4>Staging Multiple Files and Groups of Changes<a class="headerlink" href="#staging-multiple-files-and-groups-of-changes" title="Link to this heading">#</a></h4>
+<p>It is not necessary to stage each file in a separate command. For example, Git can stage several specifically named files or update the index for a selected directory hierarchy.</p>
+<p>The following table compares commonly used staging operations.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>New Files</p></th>
+<th class="head"><p>Modifications</p></th>
+<th class="head"><p>Deletions</p></th>
+<th class="head"><p>Scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">README.md</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Specified path</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">README.md</span> <span class="pre">data/measurements.csv</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Specified paths</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">data/</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Selected directory hierarchy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Current directory and descendants</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Entire working tree when no path is specified</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-u</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Existing tracked paths throughout the working tree when no path is specified</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The long forms of <code class="docutils literal notranslate"><span class="pre">-A</span></code> and <code class="docutils literal notranslate"><span class="pre">-u</span></code> are <code class="docutils literal notranslate"><span class="pre">--all</span></code> and <code class="docutils literal notranslate"><span class="pre">--update</span></code>, respectively. Ignored, untracked files are normally excluded from these operations.</p>
+<p>Broad staging operations can be convenient, but may select unintended files, including generated computational outputs, temporary files, large datasets, or confidential information.</p>
+<p>For example, to preview what staging from the current directory would affect, use:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--dry-run<span class="w"> </span>.
 </pre></div>
 </div>
-<p>This command selects the current contents of both specified files.</p>
-<p>A user may also stage files by naming a directory.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>data/
+<p>The short form of <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> is <code class="docutils literal notranslate"><span class="pre">-n</span></code>. The preview does not perform the ordinary index update.</p>
+<p>For our introductory Py4Sci exercises, we will generally stage specifically identified files and examine their status before using broader staging operations.</p>
+</section>
+<section id="selective-staging-within-individual-files">
+<h4>Selective Staging Within Individual Files<a class="headerlink" href="#selective-staging-within-individual-files" title="Link to this heading">#</a></h4>
+<p>Git can also selectively stage groups of changes within suitable text files. These groups are commonly referred to as <em>hunks</em>.</p>
+<p>Consider a Python script in which a researcher has corrected a concentration unit conversion and also begun implementing an experimental regression method. The researcher may wish to include only the unit correction in the next commit.</p>
+<p>The following command illustrates how Git can interactively present changes to an existing tracked file for selection:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--patch<span class="w"> </span>src/calibration.py
 </pre></div>
 </div>
-<p>This requests that Git update the index for eligible paths within the specified directory to reflect the current working state.</p>
-<p>For an ordinary directory-wide staging operation, this can include new files, modified files, and recorded file deletions within the selected directory hierarchy.</p>
-<p>To stage our experimental dataset individually, execute:</p>
+<p>The short form of <code class="docutils literal notranslate"><span class="pre">--patch</span></code> is <code class="docutils literal notranslate"><span class="pre">-p</span></code>.</p>
+<p>Selective staging can result in a staged version of a file containing only some of its current working-directory modifications. The other modifications remain in the working file.</p>
+<p>This is another reason why the index should be understood as representing selected file contents rather than simply a collection of filenames.</p>
+<p>Partial staging requires particular care with structured documents such as Jupyter notebooks because partially selected JSON modifications may not form a valid or logically consistent notebook.</p>
+<p>We will not execute the patch command in our current calibration project, which does not yet contain a Python script. More detailed selective staging workflows can be explored after the fundamental commit workflow has been established.</p>
+</section>
+<section id="git-practice-06-staging-and-unstaging-the-dataset">
+<h4>Git Practice 06: Staging and Unstaging the Dataset<a class="headerlink" href="#git-practice-06-staging-and-unstaging-the-dataset" title="Link to this heading">#</a></h4>
+<p>The process of removing selected changes from the proposed commit is called <em>unstaging</em>. Normally, we want to unstage changes without deleting the corresponding working file.</p>
+<p>The commands used to accomplish this depend on the current repository state.</p>
+<p><strong>Staging the dataset</strong></p>
+<p>Stage the experimental dataset:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>data/measurements.csv
-</pre></div>
-</div>
-<p>Examine the resulting status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
 <p>Expected output:</p>
@@ -6415,175 +6216,9 @@ Caption: Git comparison commands investigate distinct relationships among curren
 A  data/measurements.csv
 </pre></div>
 </div>
-<p>Both files have now been selected for recording.</p>
-<p>Examine the index:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files
-</pre></div>
-</div>
-<p>Expected output:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>README.md
-data/measurements.csv
-</pre></div>
-</div>
-<p>The empty <code class="docutils literal notranslate"><span class="pre">figures</span></code>, <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, and <code class="docutils literal notranslate"><span class="pre">src</span></code> directories are not represented as independent tracked files.</p>
-<p>The index currently describes the complete proposed contents of our first project snapshot.</p>
-<!--
-
-TODO IMAGE: The calibration project's working directory containing README.md and data/measurements.csv. Show the two files being individually staged and both appearing in the index, with the empty project subdirectories remaining outside the proposed snapshot.
-
-Caption: Multiple project files can be staged independently while collectively forming the contents of the next commit.
-
--->
-</section>
-<section id="staging-all-eligible-project-changes">
-<h4>Staging All Eligible Project Changes<a class="headerlink" href="#staging-all-eligible-project-changes" title="Link to this heading">#</a></h4>
-<p>Git provides several mechanisms for updating the index using larger groups of project changes.</p>
-<p>One commonly encountered command is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>.
-</pre></div>
-</div>
-<p>The period represents the current directory.</p>
-<p>When executed from the top-level project directory, the command ordinarily stages eligible new files, modifications, and deletions throughout the corresponding project hierarchy.</p>
-<p>When executed from a subdirectory, its scope is ordinarily limited to that directory and its descendants.</p>
-<p>Another commonly encountered command is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-A
-</pre></div>
-</div>
-<p>The equivalent long-form option is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--all
-</pre></div>
-</div>
-<p>When executed without a pathspec, this command updates the index to account for eligible additions, modifications, and deletions throughout the entire working tree.</p>
-<p>A related operation is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-u
-</pre></div>
-</div>
-<p>The equivalent long-form option is:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--update
-</pre></div>
-</div>
-<p>Without a pathspec, this operation updates existing tracked paths throughout the working tree, including modifications and deletions, but does not ordinarily introduce completely untracked files.</p>
-<p>The differences can be summarized as follows.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>New Untracked Files</p></th>
-<th class="head"><p>Tracked Modifications</p></th>
-<th class="head"><p>Tracked Deletions</p></th>
-<th class="head"><p>General Scope</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">README.md</span></code></p></td>
-<td><p>Yes, for selected path</p></td>
-<td><p>Yes, for selected path</p></td>
-<td><p>Yes, for selected path</p></td>
-<td><p>Specified path</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">data/</span></code></p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Specified directory hierarchy</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Current directory hierarchy</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code></p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Entire working tree when no pathspec is supplied</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-u</span></code></p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Existing tracked paths</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Ignored, untracked files are generally excluded from these operations unless explicitly forced or otherwise handled through appropriate Git mechanisms.</p>
-<p>Broad staging operations can be convenient, particularly when all current project modifications belong to a single meaningful revision.</p>
-<p>However, they should not be executed without considering which files and changes may be included.</p>
-<p>Scientific working directories may contain generated computational results, large datasets, temporary files, and confidential information that should not necessarily be recorded.</p>
-<p>For introductory Py4Sci activities, we will generally stage specifically identified files before adopting broader staging operations.</p>
-</section>
-<section id="previewing-a-staging-operation">
-<h4>Previewing a Staging Operation<a class="headerlink" href="#previewing-a-staging-operation" title="Link to this heading">#</a></h4>
-<p>Git provides a dry-run option for <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>.</p>
-<p>The following command illustrates its use:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--dry-run<span class="w"> </span>.
-</pre></div>
-</div>
-<p>Alternatively:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-n<span class="w"> </span>.
-</pre></div>
-</div>
-<p>The operation reports information about the proposed staging activity without performing the ordinary index update.</p>
-<p>For example, before staging our project files, a dry run might have displayed:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>add &#39;README.md&#39;
-add &#39;data/measurements.csv&#39;
-</pre></div>
-</div>
-<p>This provides an opportunity to examine which files would be affected before performing the actual operation.</p>
-<p>A dry run is particularly useful when a broad path selection may include numerous files.</p>
-<p>For example, a researcher might use a dry run before staging the contents of a newly created project directory containing computational outputs.</p>
-<p>However, a dry run is not a scientific review of the file contents. It identifies prospective staging activity rather than evaluating whether those files are appropriate for inclusion.</p>
-<p>The selected files and their scientific significance must still be examined by the user.</p>
-</section>
-<section id="selective-staging-within-individual-files">
-<h4>Selective Staging Within Individual Files<a class="headerlink" href="#selective-staging-within-individual-files" title="Link to this heading">#</a></h4>
-<p>Staging does not always need to include every modification made to a particular file.</p>
-<p>Git provides mechanisms for selecting individual groups of changes within suitable text files.</p>
-<p>For example, the command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>--patch<span class="w"> </span>calibration.py
-</pre></div>
-</div>
-<p>or:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>-p<span class="w"> </span>calibration.py
-</pre></div>
-</div>
-<p>can present groups of changes for interactive review and selection.</p>
-<p>Such groups are commonly referred to as <em>hunks</em>.</p>
-<p>Consider a previously tracked Python program that has undergone two modifications:</p>
-<ul class="simple">
-<li><p>A correction to a concentration unit conversion.</p></li>
-<li><p>The introduction of an experimental regression method.</p></li>
-</ul>
-<p>A researcher may wish to include the unit correction in the next commit without including the experimental regression changes.</p>
-<p>Selective staging can make this possible even when both modifications occur within the same source file.</p>
-<p>The index can consequently represent a version of the file containing only some of the current working-directory modifications.</p>
-<!--
-
-TODO IMAGE: A Python source file containing two separate modified code regions. Show one region correcting concentration units and another introducing an experimental regression method. Illustrate selective staging transferring only the unit-correction hunk into the staged representation while both modifications remain in the working file.
-
-Caption: Selective staging allows groups of changes within a single text file to be associated with different project revisions.
-
--->
-<p>Selective staging is particularly useful for constructing coherent commits when several independent changes have been made to the same source file.</p>
-<p>However, partial staging of structured documents such as Jupyter notebooks requires additional care because selected JSON modifications may not independently represent a valid or coherent notebook document.</p>
-<p>We will examine interactive and selective staging in greater detail when we investigate the recording and organization of project revisions.</p>
-</section>
-<section id="removing-contents-from-the-staging-area">
-<h4>Removing Contents from the Staging Area<a class="headerlink" href="#removing-contents-from-the-staging-area" title="Link to this heading">#</a></h4>
-<p>Staging a file does not require the user to proceed immediately to a commit.</p>
-<p>A user may decide that a previously staged file should not be included in the next recorded revision.</p>
-<p>The process of removing selected staged changes is commonly referred to as <em>unstaging</em>.</p>
-<p>Unstaging should be distinguished from deleting a working file.</p>
-<p>For example, suppose the experimental dataset has been staged but the researcher subsequently decides to defer its inclusion.</p>
-<p>The researcher may wish to remove the dataset from the proposed first commit while retaining it in the working directory.</p>
-<p>The appropriate operation depends on whether the repository already contains a recorded version of the file and whether an existing commit is available as a reference state.</p>
-</section>
-<section id="unstaging-a-newly-added-file-before-the-first-commit">
-<h4>Unstaging a Newly Added File Before the First Commit<a class="headerlink" href="#unstaging-a-newly-added-file-before-the-first-commit" title="Link to this heading">#</a></h4>
-<p>Our calibration repository still contains no commits.</p>
-<p>Both the README and experimental measurements have been added to the index.</p>
-<p>To demonstrate unstaging in this particular situation, execute:</p>
+<p>Both project files are now represented in the index.</p>
+<p><strong>Unstaging a file before the first commit</strong></p>
+<p>Our repository does not yet contain a commit that can provide an earlier recorded version of a file. To remove the newly staged dataset from the proposed first commit while retaining its working copy, execute:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rm<span class="w"> </span>--cached<span class="w"> </span>--<span class="w"> </span>data/measurements.csv
 </pre></div>
 </div>
@@ -6591,363 +6226,101 @@ Caption: Selective staging allows groups of changes within a single text file to
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rm &#39;data/measurements.csv&#39;
 </pre></div>
 </div>
-<p>Although this output contains the word <code class="docutils literal notranslate"><span class="pre">rm</span></code>, the <code class="docutils literal notranslate"><span class="pre">--cached</span></code> option specifies that the operation affects the index rather than removing the ordinary working file.</p>
-<p>Verify that the dataset remains physically present:</p>
+<p>Although the command output contains the word <code class="docutils literal notranslate"><span class="pre">rm</span></code>, the <code class="docutils literal notranslate"><span class="pre">--cached</span></code> option removes the index entry without deleting the working file.</p>
+<p>Verify that the dataset still exists:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>data/measurements.csv
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>Examine Git status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
-</pre></div>
-</div>
-<p>Expected output:</p>
+<p>Expected status:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The dataset has been removed from the index and has returned to an untracked state.</p>
-<p>The README remains staged.</p>
-<!--
-
-TODO IMAGE: The dataset initially appearing in both the working directory and staging area. Show git rm --cached removing only its index entry while the physical CSV file remains available in the working directory.
-
-Caption: Removing a newly added file from the index can return it to an untracked state without deleting the working file.
-
--->
-<p>This operation is appropriate for demonstrating how a newly staged file can be removed from the index before the initial commit.</p>
-<p>However, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code> should not be regarded as a universal unstaging command.</p>
-<p>For a file that was previously committed and is still tracked, removing its index entry can instead prepare the removal of that file from the next recorded snapshot, while retaining the working file.</p>
-<p>Git may also refuse an index removal when necessary to prevent the loss of selected contents.</p>
-<p>Users should not blindly add force options to overcome such safeguards.</p>
-</section>
-<section id="unstaging-changes-after-commits-exist">
-<h4>Unstaging Changes After Commits Exist<a class="headerlink" href="#unstaging-changes-after-commits-exist" title="Link to this heading">#</a></h4>
-<p>Once a repository contains recorded commits, a different operation is commonly used to unstage modifications while retaining the corresponding working files.</p>
-<p>For example:</p>
+<p>The dataset has returned to an untracked state, while the README remains staged.</p>
+<p><strong>Unstaging changes after commits exist</strong></p>
+<p>Once a repository contains a commit, the usual command for unstaging a file is:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>restore<span class="w"> </span>--staged<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>This normally restores the index representation of the selected path using the contents associated with HEAD, without restoring the ordinary working file.</p>
-<p>In a repository containing an existing current commit, the staged modifications would consequently become unstaged working-directory modifications.</p>
-<p>However, our practice repository does not yet contain a commit that HEAD can identify.</p>
-<p>The usual default source for the preceding restore operation is therefore unavailable.</p>
-<p>For this reason, we are using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code> to demonstrate removing a newly introduced file from the index in our initial repository.</p>
-<p>We will return to <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--staged</span></code> after project revisions have been created.</p>
-<p>The distinction illustrates that Git operations may depend on the existing architecture and recorded state of a repository.</p>
-</section>
-<section id="restaging-the-experimental-dataset">
-<h4>Restaging the Experimental Dataset<a class="headerlink" href="#restaging-the-experimental-dataset" title="Link to this heading">#</a></h4>
-<p>For the next section, we want both project files prepared in the index.</p>
-<p>Stage the experimental dataset again:</p>
+<p>By default, this restores the index entry from the current commit without changing the working file. Staged modifications to a previously committed file would consequently become unstaged modifications if they are still present in the working file.</p>
+<p>Do not execute this command in our current practice repository. Its default source, <code class="docutils literal notranslate"><span class="pre">HEAD</span></code>, does not yet identify a commit.</p>
+<p>The distinction between these commands is important.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span> <span class="pre">--</span> <span class="pre">data/measurements.csv</span></code></p></td>
+<td><p>Removes a path from the index while retaining the working file. Appropriate here for unstaging a newly added file before the first commit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--staged</span> <span class="pre">README.md</span></code></p></td>
+<td><p>By default, restores the index representation from the current commit without restoring the working file.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first command should not be treated as a universal unstaging command. When applied to a previously committed tracked file, it prepares that path for removal from the next snapshot while retaining the working file.</p>
+<p><strong>Restaging the dataset</strong></p>
+<p>For our subsequent investigation of the local repository, we want both project files to be staged.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>data/measurements.csv
+git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+git<span class="w"> </span>ls-files
 </pre></div>
 </div>
-<p>Examine the status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
-</pre></div>
-</div>
-<p>Expected result:</p>
+<p>Expected status:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  README.md
 A  data/measurements.csv
 </pre></div>
 </div>
-<p>Both files are now staged.</p>
-<p>The working files remain available in their original locations.</p>
-<p>Examine the contents of the staged dataset:</p>
+<p>The empty <code class="docutils literal notranslate"><span class="pre">figures</span></code>, <code class="docutils literal notranslate"><span class="pre">notebooks</span></code>, and <code class="docutils literal notranslate"><span class="pre">src</span></code> directories are not independently represented in the index.</p>
+<p>Examine the staged dataset:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:data/measurements.csv
 </pre></div>
 </div>
-<p>The returned CSV contents should resemble:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
-0.0000,0.000
-0.0001,0.102
-0.0002,0.198
-0.0003,0.305
-0.0004,0.397
-0.0005,0.503
+<p>The output should contain the synthetic instructional measurements introduced in Section 3.3.</p>
+<p>Finally, examine the unstaged and staged differences:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff
+git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w"> </span>--stat
+git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>These remain the synthetic instructional measurements introduced in Section 3.3.</p>
-</section>
-<section id="staging-and-the-creation-of-git-objects">
-<h4>Staging and the Creation of Git Objects<a class="headerlink" href="#staging-and-the-creation-of-git-objects" title="Link to this heading">#</a></h4>
-<p>Staging involves more than updating a list of filenames.</p>
-<p>When ordinary file contents are staged, Git can create and store blob objects representing those contents.</p>
-<p>The index then associates the relevant project path with the corresponding stored object.</p>
-<p>For example, staging our calibration dataset establishes a relationship conceptually resembling:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Index entry
-├── Path: data/measurements.csv
-├── Mode: 100644
-└── Object identifier
-          │
-          ▼
-    Stored blob object
- containing the CSV contents
-</pre></div>
-</div>
-<p>Multiple project paths or subsequent project states may reference the same stored file contents where appropriate.</p>
-<p>If a working file is subsequently modified and staged again, Git can store a different blob and update the index entry to reference it.</p>
-<p>The initial existence of stored Git objects does not imply that a commit has already been created.</p>
-<p>In our practice repository, Git can now contain objects corresponding to the staged README and dataset even though:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>No commits yet
-</pre></div>
-</div>
-<p>is still reported by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>.</p>
-<p>This is an important distinction.</p>
-<p>The local repository can contain stored information that has not yet become part of a recorded commit history.</p>
-<!--
-
-TODO IMAGE: A newly initialized repository containing two stored blob objects created during staging. Show the index referencing both blobs while the commit history remains empty. Distinguish physically stored objects from recorded commits.
-
-Caption: Staging can create stored Git objects before a commit has been created to incorporate those objects into recorded project history.
-
--->
-<p>We will investigate the contents of the local repository and its objects in Sections 3.5 and 3.6.</p>
-</section>
-<section id="staging-information-and-scientific-workflows">
-<h4>Staging Information and Scientific Workflows<a class="headerlink" href="#staging-information-and-scientific-workflows" title="Link to this heading">#</a></h4>
-<p>The staging area provides opportunities to organize scientific project modifications according to their purpose.</p>
-<p>For example, a project might contain files representing several stages of a computational analysis.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>File</p></th>
-<th class="head"><p>Scientific or Computational Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
-<td><p>Describes the investigation.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code></p></td>
-<td><p>Contains input measurements.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/calibration.py</span></code></p></td>
-<td><p>Implements computational procedures.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notebooks/calibration.ipynb</span></code></p></td>
-<td><p>Organizes and executes the analysis.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">environment.yml</span></code></p></td>
-<td><p>Describes computational software requirements.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">figures/calibration.png</span></code></p></td>
-<td><p>Presents computational results.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>A researcher might initially record the experimental measurements and associated documentation.</p>
-<p>Subsequent revisions might introduce the computational implementation, add uncertainty analysis, or improve the graphical presentation of results.</p>
-<p>The staging area allows related modifications to be grouped according to these developmental stages.</p>
-<p>For example:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Proposed Revision</p></th>
-<th class="head"><p>Selected Changes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Establish calibration project</p></td>
-<td><p>README and initial project documentation.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Introduce calibration measurements</p></td>
-<td><p>Dataset and associated metadata.</p></td>
-</tr>
-<tr class="row-even"><td><p>Implement regression analysis</p></td>
-<td><p>Python functions and computational notebook.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Introduce uncertainty analysis</p></td>
-<td><p>Statistical procedures and supporting documentation.</p></td>
-</tr>
-<tr class="row-even"><td><p>Prepare results for publication</p></td>
-<td><p>Selected figures, reports, and validated results.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>This approach allows a Git history to communicate aspects of the development of the scientific investigation.</p>
-<p>However, staging does not enforce scientific consistency.</p>
-<p>A researcher could inadvertently stage a notebook containing a revised computational method without staging the associated Python source file required to execute it.</p>
-<p>The resulting project revision might therefore contain incompatible components.</p>
-<p>The ability to select changes independently should be accompanied by appropriate review, testing, and consideration of dependencies among project files.</p>
+<p>The first command should produce no output if neither staged file has been modified subsequently. The second should summarize the two files selected for the first commit. The third should still report that no commits have been created.</p>
+<p><strong>Do not create a commit yet.</strong> We will preserve this repository state for our investigation of the contents of the local repository and the objects created during staging.</p>
 </section>
 <section id="staging-and-jupyter-notebooks">
 <h4>Staging and Jupyter Notebooks<a class="headerlink" href="#staging-and-jupyter-notebooks" title="Link to this heading">#</a></h4>
-<p>When a Jupyter notebook is staged using a command such as:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>notebooks/calibration.ipynb
-</pre></div>
-</div>
-<p>Git selects the saved notebook document as it exists in the filesystem at the time of staging.</p>
-<p>It does not stage a live representation of the notebook editor or the computational kernel.</p>
-<p>The notebook document may contain:</p>
+<p>When a Jupyter notebook is staged, Git selects the saved notebook document as it exists in the filesystem at the time of staging. Git does not stage the live state of the notebook editor or the computational kernel.</p>
+<p>Recall that a saved notebook document may contain:</p>
 <ul class="simple">
-<li><p>Markdown content.</p></li>
-<li><p>Python source code.</p></li>
-<li><p>Execution counts.</p></li>
-<li><p>Metadata.</p></li>
-<li><p>Stored computational results.</p></li>
+<li><p>Markdown and code cells.</p></li>
+<li><p>Execution counts and other metadata.</p></li>
+<li><p>Stored computational outputs.</p></li>
 <li><p>Embedded figures and attachments.</p></li>
 </ul>
-<p>If a notebook is subsequently executed and saved, its working-file contents may change while the previously staged representation remains unchanged.</p>
-<p>For example:</p>
+<p>Consider the following sequence within JupyterLab:</p>
 <ol class="arabic simple">
-<li><p>A notebook containing a completed calibration analysis is saved.</p></li>
+<li><p>A notebook containing a calibration analysis is saved.</p></li>
 <li><p>The notebook is staged.</p></li>
-<li><p>The notebook is executed again.</p></li>
-<li><p>A modified figure or execution count is saved.</p></li>
-<li><p>Git identifies new working-directory differences relative to the index.</p></li>
+<li><p>A cell is executed, producing an updated computational result.</p></li>
+<li><p>The notebook is saved again.</p></li>
 </ol>
-<p>The researcher must determine whether those additional changes should also be included in the proposed commit.</p>
-<p>This behavior may be particularly significant when JupyterLab’s automatic saving mechanism writes changes to the notebook after it has already been staged.</p>
+<p>The index continues to represent the notebook as it existed during step 2. If the subsequent execution and saving altered the stored document, Git may now report both staged and unstaged changes to that notebook.</p>
 <!--
 
-TODO IMAGE: A Jupyter notebook being saved and staged with a particular calibration plot. Show a subsequent cell execution generating a modified plot that is saved into the working notebook, while the staged notebook retains the previous stored plot.
+TODO IMAGE: A saved Jupyter notebook with an initial calibration plot being staged, followed by an execution and save that modifies the working notebook. Distinguish the staged notebook containing the original plot from the working notebook containing the updated plot.
 
-Caption: Subsequent notebook execution and saving can modify a working notebook independently of the version already selected in the staging area.
-
--->
-<p>Staging a notebook also does not automatically stage external files generated by its code.</p>
-<p>For example, if executing a notebook creates a CSV file or PNG image, those files represent separate working-directory resources.</p>
-<p>They must be individually considered when preparing a project revision.</p>
-</section>
-<section id="the-staging-area-and-remote-repositories">
-<h4>The Staging Area and Remote Repositories<a class="headerlink" href="#the-staging-area-and-remote-repositories" title="Link to this heading">#</a></h4>
-<p>Staged contents represent local Git information.</p>
-<p>Staging a file does not transmit its contents to another repository.</p>
-<p>Consider the two repositories created in Sections 3.1 and 3.2:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git-practice/
-├── calibration-project/
-└── calibration-clone/
-</pre></div>
-</div>
-<p>We have staged the README and experimental measurements in <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code>.</p>
-<p>However, these operations do not automatically modify the working files or index maintained by <code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code>.</p>
-<p>The original clone was created before the source repository contained any recorded commits.</p>
-<p>It consequently remains without recorded project files unless additional appropriate operations are performed.</p>
-<p>This distinction can be investigated using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>-C<span class="w"> </span>~/projects/git-practice/calibration-project<span class="w"> </span>status<span class="w"> </span>--short
-</pre></div>
-</div>
-<p>and:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>-C<span class="w"> </span>~/projects/git-practice/calibration-clone<span class="w"> </span>status<span class="w"> </span>--short
-</pre></div>
-</div>
-<p>The first command should report our two staged files.</p>
-<p>The second command should report no working-file changes, assuming the clone has remained untouched.</p>
-<p>The staging area is therefore specific to the local repository context in which staging operations are performed.</p>
-<!--
-
-TODO IMAGE: Two local Git repositories representing calibration-project and calibration-clone. Show staged README and CSV contents in the original repository, while the clone remains unchanged. Use a crossed-out synchronization arrow to indicate that staging does not exchange project information.
-
-Caption: Staging affects the local index and does not automatically update another repository or its working directory.
+Caption: Executing and saving a Jupyter notebook after staging can create additional unstaged changes.
 
 -->
-</section>
-<section id="practical-exercise-investigating-the-staging-area">
-<h4>Practical Exercise: Investigating the Staging Area<a class="headerlink" href="#practical-exercise-investigating-the-staging-area" title="Link to this heading">#</a></h4>
-<p>The following exercise summarizes the state and relationships of our calibration project after the preceding activities.</p>
-<p><strong>Step 1. Identify the repository.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
-git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
-</pre></div>
-</div>
-<p><strong>Step 2. Examine the working files.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
-ls<span class="w"> </span>-la<span class="w"> </span>data
-</pre></div>
-</div>
-<p><strong>Step 3. Examine the staging status.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
-</pre></div>
-</div>
-<p>The abbreviated output should resemble:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  README.md
-A  data/measurements.csv
-</pre></div>
-</div>
-<p><strong>Step 4. Examine the file paths represented in the index.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files
-</pre></div>
-</div>
-<p><strong>Step 5. Examine detailed index information.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files<span class="w"> </span>--stage
-</pre></div>
-</div>
-<p>Identify the following information for each entry:</p>
-<ul class="simple">
-<li><p>File mode.</p></li>
-<li><p>Object identifier.</p></li>
-<li><p>Stage number.</p></li>
-<li><p>File path.</p></li>
-</ul>
-<p><strong>Step 6. Locate the index file.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--git-path<span class="w"> </span>index
-</pre></div>
-</div>
-<p>For a conventional repository, examine the corresponding file using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-l<span class="w"> </span>.git/index
-</pre></div>
-</div>
-<p>Do not edit the index file.</p>
-<p><strong>Step 7. Compare the working and staged README contents.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
-git<span class="w"> </span>show<span class="w"> </span>:README.md
-</pre></div>
-</div>
-<p>Then compare the dataset representations:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>data/measurements.csv
-git<span class="w"> </span>show<span class="w"> </span>:data/measurements.csv
-</pre></div>
-</div>
-<p><strong>Step 8. Examine unstaged differences.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff
-</pre></div>
-</div>
-<p>If no additional working-file modifications have been made, the command should produce no output.</p>
-<p><strong>Step 9. Examine staged changes.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged
-</pre></div>
-</div>
-<p>Unlike the ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command, this operation should display the project contents currently selected for the first commit.</p>
-<p>An abbreviated statistical summary can also be obtained using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w"> </span>--stat
-</pre></div>
-</div>
-<p><strong>Step 10. Consider the current recorded history.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-</pre></div>
-</div>
-<p>Git should continue to report:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>No commits yet
-</pre></div>
-</div>
-<p>Consider the following questions:</p>
-<ol class="arabic simple">
-<li><p>What is the difference between the working directory and the staging area?</p></li>
-<li><p>Does staging move a file out of the working directory?</p></li>
-<li><p>Does staging automatically create a commit?</p></li>
-<li><p>Can one file simultaneously contain staged and unstaged changes?</p></li>
-<li><p>What happens to the staged representation if the working file is subsequently modified?</p></li>
-<li><p>Why does staging the same file again update its selected contents?</p></li>
-<li><p>What information is displayed by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code>?</p></li>
-<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>?</p></li>
-<li><p>Why is the stage number zero for our ordinary index entries?</p></li>
-<li><p>How does unstaging differ from deleting a working file?</p></li>
-<li><p>Why is <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code> appropriate for removing a newly added file from the index before the first commit?</p></li>
-<li><p>Can Git contain stored file-content objects before a commit exists?</p></li>
-<li><p>What happens to a staged notebook if it is subsequently executed and saved?</p></li>
-<li><p>Does staging files update the local clone or a GitHub repository?</p></li>
-<li><p>Why might a researcher deliberately stage only some changes made during a working session?</p></li>
-</ol>
-<p>At the conclusion of this exercise, both <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code> should be present in the working directory and represented in the index.</p>
-<p>There should be no additional unstaged modifications to these files.</p>
-<p>Do not create a commit yet.</p>
-<p>We will retain this prepared repository state so that we can investigate the internal repository information and Git objects before recording our first project revision.</p>
+<p>This is particularly relevant when using JupyterLab because automatic saving may update a notebook after it has been staged.</p>
+<p>Staging a notebook also does not automatically stage external files upon which it depends or files generated by its code. A Python module, CSV dataset, and externally saved PNG image are separate project files and must be considered individually.</p>
+<p>When we later use the JupyterLab Git extension, we will encounter the same distinction between staged and unstaged file contents that we investigated in the terminal.</p>
 </section>
 <section id="staging-command-reference">
 <h4>Staging Command Reference<a class="headerlink" href="#staging-command-reference" title="Link to this heading">#</a></h4>
-<p>The following table summarizes commonly used operations associated with the staging area.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -6956,77 +6329,66 @@ git<span class="w"> </span>show<span class="w"> </span>:data/measurements.csv
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;file&gt;</span></code></p></td>
-<td><p>Update the index using a selected working file.</p></td>
+<td><p>Update the index using a selected working file or tracked path.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;directory&gt;</span></code></p></td>
-<td><p>Update the index for selected paths within a directory.</p></td>
+<td><p>Update the index for the selected directory hierarchy.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></td>
-<td><p>Stage eligible changes within the current directory hierarchy.</p></td>
+<td><p>Stage eligible changes in the current directory hierarchy.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--all</span></code></p></td>
-<td><p>Stage eligible additions, modifications, and deletions throughout the working tree.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code></p></td>
+<td><p>Stage eligible changes throughout the working tree.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--update</span></code></p></td>
-<td><p>Update existing tracked paths without introducing untracked files.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-u</span></code></p></td>
+<td><p>Stage modifications and deletions of existing tracked paths.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--dry-run</span></code></p></td>
-<td><p>Preview a staging operation when supplied with the appropriate paths or options.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-n</span> <span class="pre">.</span></code></p></td>
+<td><p>Preview a staging operation.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">--patch</span> <span class="pre">&lt;file&gt;</span></code></p></td>
-<td><p>Interactively select groups of changes.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-p</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Interactively stage selected groups of changes.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code></p></td>
-<td><p>List paths represented in the index.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code></p></td>
+<td><p>Examine staged, unstaged, and untracked file status.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code></p></td>
+<td><p>List ordinary file paths represented in the index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code></p></td>
 <td><p>Display detailed index entry information.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:&lt;file&gt;</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:&lt;file&gt;</span></code></p></td>
 <td><p>Display the file contents represented in the index.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
 <td><p>Examine unstaged differences.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
 <td><p>Examine staged differences.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span> <span class="pre">&lt;file&gt;</span></code></p></td>
-<td><p>Remove a path from the index while retaining its working file.</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Remove a path from the index while retaining the working file.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--staged</span> <span class="pre">&lt;file&gt;</span></code></p></td>
-<td><p>Normally restore staged contents from the current commit without restoring the working file.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span> <span class="pre">--staged</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Normally restore the index representation from the current commit without changing the working file.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The appropriateness of an operation depends on the current repository state and the intended modification.</p>
-<p>In particular, removing a newly added index entry before the first commit differs from unstaging modifications to a previously recorded file.</p>
-<p>For detailed information about these operations, see:</p>
-<ul class="simple">
-<li><p><a class="reference external" href="https://git-scm.com/docs/git-add">Git Add Documentation</a></p></li>
-<li><p><a class="reference external" href="https://git-scm.com/docs/git-ls-files">Git ls-files Documentation</a></p></li>
-<li><p><a class="reference external" href="https://git-scm.com/docs/git-diff">Git Diff Documentation</a></p></li>
-<li><p><a class="reference external" href="https://git-scm.com/docs/git-restore">Git Restore Documentation</a></p></li>
-<li><p><a class="reference external" href="https://git-scm.com/docs/git-rm">Git rm Documentation</a></p></li>
-</ul>
+<p>For additional information, see the official Git documentation for <a class="reference external" href="https://git-scm.com/docs/git-add">git add</a>, <a class="reference external" href="https://git-scm.com/docs/git-status">git status</a>, <a class="reference external" href="https://git-scm.com/docs/git-diff">git diff</a>, <a class="reference external" href="https://git-scm.com/docs/git-ls-files">git ls-files</a>, <a class="reference external" href="https://git-scm.com/docs/git-restore">git restore</a>, and <a class="reference external" href="https://git-scm.com/docs/git-rm">git rm</a>.</p>
 </section>
 <section id="id7">
 <h4>Summary<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
-<p>The staging area, also known as the index, provides an intermediate representation of project contents between the working directory and recorded commit history.</p>
-<p>Git allows users to:</p>
+<p>The staging area allows users to prepare a project snapshot independently of the ongoing development of their working files.</p>
+<p>Three important distinctions are:</p>
 <ul class="simple">
-<li><p>Select particular working-file contents.</p></li>
-<li><p>Prepare coherent groups of modifications.</p></li>
-<li><p>Examine selected contents before creating a revision.</p></li>
-<li><p>Compare staged contents with working files.</p></li>
-<li><p>Modify a proposed project snapshot.</p></li>
-<li><p>Remove or replace previously selected information.</p></li>
+<li><p>Staging selects file contents without moving the ordinary working files.</p></li>
+<li><p>Subsequent changes to a working file do not automatically alter its staged representation.</p></li>
+<li><p>Staging does not create a commit or automatically update another repository, whether it is a local clone or a remote GitHub repository.</p></li>
 </ul>
-<p>Staging is a local operation that does not automatically create a commit or exchange information with remote repositories.</p>
-<p>Internally, the staging area associates project paths with stored object identifiers and associated information used by Git.</p>
-<p>This relationship between the index and stored Git objects provides a foundation for examining the internal organization of a Git repository.</p>
-<p>Having prepared the first proposed snapshot of our calibration project, we can now examine the local repository and the contents of the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory in greater detail.</p>
+<p>At this point in our calibration project, both <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code> should be staged, with no additional unstaged changes to either file. No commits should exist.</p>
+<p>The local Git repository may nevertheless already contain objects representing these staged contents. Having prepared the proposed contents of our first project snapshot, we will now investigate the local repository and the internal organization of the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory.</p>
 </section>
 </section>
 <section id="the-local-repository-and-the-git-directory">
@@ -7034,8 +6396,8 @@ git<span class="w"> </span>show<span class="w"> </span>:data/measurements.csv
 <div style="background-color: #fff4d6; border-left: 4px solid #e0a126; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
 <p><strong>Work in Progress — Unreviewed Draft:</strong> This section represents a preliminary draft generated by ChatGPT (OpenAI) in response to the author’s prompts. It has been retained as a foundation for potential future instructional development but has not yet undergone substantive author review, technical validation, editorial refinement, or pedagogical curation. Readers should independently verify its content before relying upon it.</p>
 </div>
-<p>The local repository is the component of a Git-managed project that maintains the internal information required to represent, organize, and manage recorded project history.</p>
-<p>In a conventional Git-managed project, much of this information is stored within a hidden directory named <code class="docutils literal notranslate"><span class="pre">.git</span></code>, located at the top level of the project working tree.</p>
+<p><img alt="image.png" src="../../../_images/attachment-dd03e637ad45e351.png" /></p>
+<p>The local repository is the component of a Git-managed project that maintains the internal information required to represent, organize, and manage recorded project history. In a conventional Git-managed project, much of this information is stored within a hidden directory named <code class="docutils literal notranslate"><span class="pre">.git</span></code>, located at the top level of the project working tree.</p>
 <p>The repository contains more than previously recorded versions of project files. It also maintains information concerning:</p>
 <ul class="simple">
 <li><p>Stored Git objects.</p></li>
@@ -17776,8 +17138,8 @@ Caption: The standard git diff command identifies differences between the staged
 
 -->
 </section>
-<section id="id23">
-<h4>Examining Staged Changes<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
+<section id="examining-staged-changes">
+<h4>Examining Staged Changes<a class="headerlink" href="#examining-staged-changes" title="Link to this heading">#</a></h4>
 <p>To examine the changes currently prepared for inclusion in the next commit, use:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged
 </pre></div>
@@ -19009,8 +18371,8 @@ git<span class="w"> </span>diff<span class="w"> </span>HEAD
 </div>
 <p>Understanding the comparison performed by each command is more important than memorizing every possible output option.</p>
 </section>
-<section id="id24">
-<h4>Current State of the Calibration Project<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
+<section id="id23">
+<h4>Current State of the Calibration Project<a class="headerlink" href="#id23" title="Link to this heading">#</a></h4>
 <p>We have deliberately performed inspection operations without modifying the scientific project files or their staged representations.</p>
 <p>Examine the final repository state.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--branch
@@ -19032,8 +18394,8 @@ AM src/calibration.py
 <p>We have now examined how these different representations can be compared and how the changes prepared for the next commit can be distinguished from ongoing working directory development.</p>
 <p>In the following subsection, we will investigate how changes can be removed from the staging area without necessarily discarding the corresponding working directory modifications.</p>
 </section>
-<section id="id25">
-<h4>Documentation and Additional Resources<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
+<section id="id24">
+<h4>Documentation and Additional Resources<a class="headerlink" href="#id24" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-diff">Git Documentation: git-diff</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/diff-format">Git Documentation: Diff Output Formats</a></p></li>
@@ -20189,8 +19551,8 @@ Caption: Graphical Git interfaces distinguish between removing changes from the 
 </div>
 <p>The second group of commands can discard uncommitted working directory information.</p>
 </section>
-<section id="id26">
-<h4>Current State of the Calibration Project<a class="headerlink" href="#id26" title="Link to this heading">#</a></h4>
+<section id="id25">
+<h4>Current State of the Calibration Project<a class="headerlink" href="#id25" title="Link to this heading">#</a></h4>
 <p>At the conclusion of this subsection, we have:</p>
 <ul class="simple">
 <li><p>Staged and unstaged an established tracked documentation file.</p></li>
@@ -20268,8 +19630,8 @@ AM src/calibration.py
 <p>We also have an associated documentation modification that has deliberately remained unstaged.</p>
 <p>In the following subsection, we will investigate how Git records the proposed project snapshot, associates it with historical information, and updates the current branch through the creation of a commit.</p>
 </section>
-<section id="id27">
-<h4>Documentation and Additional Resources<a class="headerlink" href="#id27" title="Link to this heading">#</a></h4>
+<section id="id26">
+<h4>Documentation and Additional Resources<a class="headerlink" href="#id26" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-restore">Git Documentation: git-restore</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-reset">Git Documentation: git-reset</a></p></li>
@@ -20412,8 +19774,8 @@ Caption: Saving, staging, committing, and publishing changes are distinct operat
 <p>The quotation marks allow the shell to treat the message, including its spaces, as a single command argument.</p>
 <p>Although the message is supplied directly through the terminal, the resulting commit object has the same fundamental architecture as a commit created through an interactive text editor.</p>
 </section>
-<section id="id28">
-<h4>Returning to the Calibration Project<a class="headerlink" href="#id28" title="Link to this heading">#</a></h4>
+<section id="id27">
+<h4>Returning to the Calibration Project<a class="headerlink" href="#id27" title="Link to this heading">#</a></h4>
 <p>At the conclusion of Section 4.5, we had prepared the complete initial calibration program for inclusion in a commit.</p>
 <p>Navigate to the project directory.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
@@ -21518,8 +20880,8 @@ M  README.md
 <p>However, we will not yet create this sixth commit.</p>
 <p>Instead, we will use it during the following subsection to investigate the construction of meaningful and descriptive commit messages.</p>
 </section>
-<section id="id29">
-<h4>Current State of the Calibration Project<a class="headerlink" href="#id29" title="Link to this heading">#</a></h4>
+<section id="id28">
+<h4>Current State of the Calibration Project<a class="headerlink" href="#id28" title="Link to this heading">#</a></h4>
 <p>At the conclusion of this subsection, our calibration project contains five recorded commits.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -21600,8 +20962,8 @@ M  README.md
 <p>We have successfully recorded the initial scientific program while preserving the ability to organize its supporting documentation as a distinct development step.</p>
 <p>In the following subsection, we will examine how effective commit messages can help transform a sequence of project snapshots into an informative historical record of scientific project development.</p>
 </section>
-<section id="id30">
-<h4>Documentation and Additional Resources<a class="headerlink" href="#id30" title="Link to this heading">#</a></h4>
+<section id="id29">
+<h4>Documentation and Additional Resources<a class="headerlink" href="#id29" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git: Recording Changes to the Repository</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-commit">Git Documentation: git-commit</a></p></li>
@@ -22801,8 +22163,8 @@ Caption: Commit messages contribute to scientific provenance by documenting the 
 </table>
 </div>
 </section>
-<section id="id31">
-<h4>Current State of the Calibration Project<a class="headerlink" href="#id31" title="Link to this heading">#</a></h4>
+<section id="id30">
+<h4>Current State of the Calibration Project<a class="headerlink" href="#id30" title="Link to this heading">#</a></h4>
 <p>Our calibration project now contains six recorded commits.</p>
 <p>Examine the complete compact history.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--decorate<span class="w"> </span>--graph
@@ -22868,8 +22230,8 @@ nothing to commit, working tree clean
 <p>Although our commit history is still relatively small, the same principles become increasingly valuable as project histories contain hundreds or thousands of development steps.</p>
 <p>In the following subsection, we will examine how the most recently created commit can be replaced with an amended commit when its contents or message require modification.</p>
 </section>
-<section id="id32">
-<h4>Documentation and Additional Resources<a class="headerlink" href="#id32" title="Link to this heading">#</a></h4>
+<section id="id31">
+<h4>Documentation and Additional Resources<a class="headerlink" href="#id31" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-commit">Git Documentation: git-commit</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-log">Git Documentation: git-log</a></p></li>
@@ -23048,8 +22410,8 @@ Caption: A corrective commit extends the existing history, whereas amendment rep
 <p>For example, if a scientific calculation was previously published or distributed to collaborators, preserving that original version and recording a corrective commit may provide a more transparent historical account.</p>
 <p>The decision depends on the purpose of the correction, the publication status of the commit, and the development policies of the project.</p>
 </section>
-<section id="id33">
-<h4>Returning to the Calibration Project<a class="headerlink" href="#id33" title="Link to this heading">#</a></h4>
+<section id="id32">
+<h4>Returning to the Calibration Project<a class="headerlink" href="#id32" title="Link to this heading">#</a></h4>
 <p>At the conclusion of Section 4.7, our calibration project contained six commits.</p>
 <p>Navigate to the project directory.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
@@ -23870,8 +23232,8 @@ Caption: Amending a published commit can cause independent repositories to refer
 </div>
 <p>Amendment should be performed with a clear understanding of the staged project contents and the history represented by the affected branch.</p>
 </section>
-<section id="id34">
-<h4>Current State of the Calibration Project<a class="headerlink" href="#id34" title="Link to this heading">#</a></h4>
+<section id="id33">
+<h4>Current State of the Calibration Project<a class="headerlink" href="#id33" title="Link to this heading">#</a></h4>
 <p>At the conclusion of this subsection, we have demonstrated two amendment operations.</p>
 <ul class="simple">
 <li><p>The first amendment replaced the most recent commit message without changing the tracked project snapshot.</p></li>
@@ -23927,8 +23289,8 @@ nothing to commit, working tree clean
 <p>The amendment exercises have demonstrated how the most recent project snapshot and its associated historical information can be revised before publication.</p>
 <p>In the following subsection, we will bring together the operations introduced throughout Section 4 to examine the complete stage-and-commit workflow.</p>
 </section>
-<section id="id35">
-<h4>Documentation and Additional Resources<a class="headerlink" href="#id35" title="Link to this heading">#</a></h4>
+<section id="id34">
+<h4>Documentation and Additional Resources<a class="headerlink" href="#id34" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things">Pro Git: Undoing Things</a></p></li>
 <li><p><a class="reference external" href="https://git-scm.com/docs/git-commit">Git Documentation: git-commit</a></p></li>
@@ -24627,12 +23989,12 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="wipA01-06A_Git%28P1%29backup.html"
+       href="A01-05%28P2%29_Jupyter_Notebooks.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Appendix 1.6A(P1): Git</p>
+        <p class="prev-next-title">Appendix 1.5(P2): Jupyter Notebooks</p>
       </div>
     </a>
     <a class="right-next"
@@ -24873,33 +24235,18 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-index">3.4 The Staging Area (Index)</a><ul class="visible nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-three-principal-components-of-a-git-workflow">The Three Principal Components of a Git Workflow</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-does-git-have-a-staging-area">Why Does Git Have a Staging Area?</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-represents-file-contents">The Staging Area Represents File Contents</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#why-git-has-a-staging-area">Why Git Has a Staging Area</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-location-of-the-index">The Physical Location of the Index</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-using-git-add">Staging File Contents Using git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-the-first-file-in-our-calibration-project">Staging the First File in Our Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-does-not-move-the-working-file">Staging Does Not Move the Working File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-index-entries">Examining Index Entries</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-contents-of-a-staged-file">Examining the Contents of a Staged File</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-a-file-after-staging">Modifying a File After Staging</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-working-and-staged-contents">Comparing Working and Staged Contents</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-changes">Examining Staged Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#updating-an-existing-staged-representation">Updating an Existing Staged Representation</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files">Staging Multiple Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-all-eligible-project-changes">Staging All Eligible Project Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-staging-operation">Previewing a Staging Operation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-04-staging-the-first-file">Git Practice 04: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-05-modifying-comparing-and-restaging-a-file">Git Practice 05: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-contents-from-the-staging-area">Removing Contents from the Staging Area</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-a-newly-added-file-before-the-first-commit">Unstaging a Newly Added File Before the First Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-changes-after-commits-exist">Unstaging Changes After Commits Exist</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restaging-the-experimental-dataset">Restaging the Experimental Dataset</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-the-creation-of-git-objects">Staging and the Creation of Git Objects</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-information-and-scientific-workflows">Staging Information and Scientific Workflows</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-and-unstaging-the-dataset">Git Practice 06: Staging and Unstaging the Dataset</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-jupyter-notebooks">Staging and Jupyter Notebooks</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-and-remote-repositories">The Staging Area and Remote Repositories</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-investigating-the-staging-area">Practical Exercise: Investigating the Staging Area</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-command-reference">Staging Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Summary</a></li>
 </ul>
@@ -25153,7 +24500,7 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-versus-git-diff">Git Status Versus Git Diff</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-current-calibration-project">Examining the Current Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-unstaged-changes">Examining Unstaged Changes</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Examining Staged Changes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-changes">Examining Staged Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-working-directory-with-head">Comparing the Working Directory with HEAD</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#when-staged-and-unstaged-changes-cancel">When Staged and Unstaged Changes Cancel</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-git-patch-output">Understanding Git Patch Output</a></li>
@@ -25180,8 +24527,8 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reviewing-scientific-changes-before-committing">Reviewing Scientific Changes Before Committing</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#a-practical-pre-commit-review-workflow">A Practical Pre-Commit Review Workflow</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-difference-command-reference">Git Difference Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-changes">4.5 Unstaging Changes</a><ul class="visible nav section-nav flex-column">
@@ -25210,15 +24557,15 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-unstaging-operations">Verifying Unstaging Operations</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-through-the-jupyterlab-git-extension">Unstaging Through the JupyterLab Git Extension</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#unstaging-command-reference">Unstaging Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-commits">4.6 Creating Commits</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-mean-to-create-a-commit">What Does It Mean to Create a Commit?</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-staging-and-committing">Saving, Staging, and Committing</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-commit-command">The git commit Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Returning to the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">Returning to the Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reviewing-the-proposed-commit">Reviewing the Proposed Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-the-calibration-program">Testing the Calibration Program</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#previewing-a-commit">Previewing a Commit</a></li>
@@ -25244,8 +24591,8 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-a-successful-commit">Verifying a Successful Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-command-reference">Commit Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-for-the-next-commit">Preparing for the Next Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-effective-commit-messages">4.7 Writing Effective Commit Messages</a><ul class="visible nav section-nav flex-column">
@@ -25275,15 +24622,15 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-commit-message-convention-for-py4sci">Recommended Commit Message Convention for Py4Sci</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-message-review-checklist">Commit Message Review Checklist</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#commit-message-command-reference">Commit Message Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-most-recent-commit">4.8 Modifying the Most Recent Commit</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-it-mean-to-amend-a-commit">What Does It Mean to Amend a Commit?</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amending-versus-creating-an-additional-commit">Amending Versus Creating an Additional Commit</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-reasons-for-amending-a-commit">Common Reasons for Amending a Commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Returning to the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">Returning to the Calibration Project</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-the-original-commit-information">Recording the Original Commit Information</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amending-only-the-commit-message">Amending Only the Commit Message</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-amended-commit-identifier">Examining the Amended Commit Identifier</a></li>
@@ -25303,8 +24650,8 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#history-rewriting-and-scientific-collaboration">History Rewriting and Scientific Collaboration</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-integrity-and-amending-commits">Scientific Integrity and Amending Commits</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#amendment-command-reference">Amendment Command Reference</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Current State of the Calibration Project</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">Documentation and Additional Resources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">Current State of the Calibration Project</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">Documentation and Additional Resources</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-stage-and-commit-workflow">4.9 The Stage-and-Commit Workflow</a><ul class="visible nav section-nav flex-column">
