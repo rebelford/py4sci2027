@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>01.06 Assignment &#8212; 2027 Python for Scientists</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/interactive.css?v=a92b8ad1" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'content/assignments/module1-setup/wip01_Asgn6';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="prev" title="Assignment 1" href="01_Asgn1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="2027 Python for Scientists - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="2027 Python for Scientists - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Introduction to Python for Scientists
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../modules/module1-setup/README.html">Module 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-01_Understanding_your_Computer_.html">1 Understanding Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-02_Setting_Up_Your_Computer.html">2 Setting Up Your Computer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-03_Installing_Miniconda.html">1.3 Installing Miniconda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-04_JupyterLab.html">1.4 JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-05_Jupyter_Notebooks.html">1.5 Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-06_GitHub_Managing_and_Sharing_Projects.html">1.6 Git, GitHub, and Managing Scientific Projects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modules/module1-setup/01-07_JupyterLab_Extensions_and_Customization.html">1.7 JupyterLab Extensions and Customization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../appendices/module1-setup/README.html">Appendix 1: Setting Up Your Computer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-02_Conda.html">App. 1.2 Conda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-03_WSL_Ubuntu_Windows.html">App. 1.3: Working with WSL, Ubuntu, and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04%28P1%29_JupyterLab.html">Appendix 1.4(P1): JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-04%28P2%29_JupyterLab.html">Appendix 1.4(P2): JupyterLab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-05%28P1%29_Jupyter_Notebooks.html">Appendix 1.5(P1): Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-05%28P2%29_Jupyter_Notebooks.html">Appendix 1.5(P2): Jupyter Notebooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/wipA01-06A_Git%28P1%29backup.html">Appendix 1.6A(P1): Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/A01-06A_Git%28P1%29.html">Appendix 1.6A(P1): Git</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../appendices/module1-setup/recovered-3.2.html">Appendix 1.6A(P1): Git</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Assignments 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01_Asgn1.html">Assignment 1</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">01.06 Assignment</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://nanohub.org/tools/py4sci/hub/user-redirect/git-pull?repo=https%3A//github.com/rebelford/py4sci2027&urlpath=lab/tree/py4sci2027/content/assignments/module1-setup/wip01_Asgn6.ipynb&branch=main" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on JupyterHub"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="JupyterHub logo" src="../../../_static/images/logo_jupyterhub.svg">
+  </span>
+<span class="btn__text-container">JupyterHub</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/rebelford/py4sci2027/issues/new?title=Issue%20on%20page%20%2Fcontent/assignments/module1-setup/wip01_Asgn6.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/content/assignments/module1-setup/wip01_Asgn6.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>01.06 Assignment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-git-installation">6.2.2 Verify Git Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-your-identity">6.2.3 Verify Your Identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-isolated-config-files">6.2.6 Creating Isolated Config Files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-creating-an-isolated-configuration-file">Practical Exercise: Creating an Isolated Configuration File</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git-help">6.2.7 Git Help</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-investigating-the-git-help-system">Practical Exercise: Investigating the Git Help System</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-local-repo">6.3.1 Creating a Local Repo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-examining-a-newly-initialized-repository">Practical Exercise: Examining a Newly Initialized Repository</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="assignment">
+<h1>01.06 Assignment<a class="headerlink" href="#assignment" title="Link to this heading">#</a></h1>
+<section id="verify-git-installation">
+<h2>6.2.2 Verify Git Installation<a class="headerlink" href="#verify-git-installation" title="Link to this heading">#</a></h2>
+<p>Practical Verification Exercise</p>
+<p>Run the following commands in the terminal, and then paste the commands and the output into a google doc and submit to class.  (TBD)</p>
+<p><strong>Step 1. Identify the computing environment.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hostname
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p><strong>Step 2. Locate Git.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>git
+</pre></div>
+</div>
+<p><strong>Step 3. Identify the Git version.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
+</pre></div>
+</div>
+<p><strong>Step 4. Determine whether multiple Git executable locations are accessible.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>which<span class="w"> </span>-a<span class="w"> </span>git
+</pre></div>
+</div>
+<p><strong>Step 5. Examine whether Git is managed by the operating system package manager.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>list<span class="w"> </span>--installed<span class="w"> </span>git
+</pre></div>
+</div>
+<p><strong>Step 6. Compare Git accessibility in two Conda environments.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>jlab
+which<span class="w"> </span>git
+git<span class="w"> </span>--version
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>activate<span class="w"> </span>myenv
+which<span class="w"> </span>git
+git<span class="w"> </span>--version
+</pre></div>
+</div>
+<p>Record the results and consider the following questions:</p>
+<ol class="arabic simple">
+<li><p>What version of Git is currently accessible?</p></li>
+<li><p>Where is the Git executable located?</p></li>
+<li><p>Does Git appear to be installed through APT, Conda, or another mechanism?</p></li>
+<li><p>Are multiple Git executable locations reported?</p></li>
+<li><p>Do those locations represent separate installations or alternative paths to the same executable?</p></li>
+<li><p>Does activating a different Conda environment change the Git executable being used?</p></li>
+<li><p>Is Git execution dependent on the Python kernel selected within a Jupyter notebook?</p></li>
+<li><p>Would installing Git on a local computer make it available to a remote JupyterLab server?</p></li>
+</ol>
+<p>This exercise does not create or modify a Git repository. Its purpose is to investigate the relationship between an installed application, the operating system, Conda environments, and the JupyterLab computing environment.</p>
+</section>
+<section id="verify-your-identity">
+<h2>6.2.3 Verify Your Identity<a class="headerlink" href="#verify-your-identity" title="Link to this heading">#</a></h2>
+<p>Practical Exercise: Establishing Your Git Identity</p>
+<p>Open an Ubuntu terminal or a JupyterLab terminal.</p>
+<p><strong>Step 1. Examine any existing global Git identity.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p>If the settings already contain the intended information, it is not necessary to replace them.</p>
+<p><strong>Step 2. Decide which name and email address should be associated with your commits.</strong></p>
+<p>Consider the purpose of your projects and the potential visibility of your email address.</p>
+<p>If you intend to use GitHub while maintaining email privacy, consider using your GitHub-provided noreply address.</p>
+<p><strong>Step 3. Configure your name if necessary.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Your Name&quot;</span>
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">Name</span></code> with your intended commit attribution name.</p>
+<p><strong>Step 4. Configure your email address if necessary.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;your-email@example.com&quot;</span>
+</pre></div>
+</div>
+<p>Replace the illustrative email address with your selected address.</p>
+<p><strong>Step 5. Verify the recorded global configuration.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p><strong>Step 6. Identify the source of the configured information.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--show-origin<span class="w"> </span>--get<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p><strong>Step 7. Examine the effective author and committer identities.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>var<span class="w"> </span>GIT_AUTHOR_IDENT
+git<span class="w"> </span>var<span class="w"> </span>GIT_COMMITTER_IDENT
+</pre></div>
+</div>
+<p>Consider the following questions:</p>
+<ol class="arabic simple">
+<li><p>Does your Git user name match your Ubuntu username?</p></li>
+<li><p>Does your Git user name need to match your GitHub username?</p></li>
+<li><p>Where is your Git identity information stored?</p></li>
+<li><p>Would activating another Conda environment normally change that identity?</p></li>
+<li><p>Would installing Git on another computer automatically configure the same identity?</p></li>
+<li><p>What is the difference between a Git author and a Git committer?</p></li>
+<li><p>Would changing your configured email address modify previously recorded commits?</p></li>
+<li><p>Does configuring your Git identity grant access to a private GitHub repository?</p></li>
+<li><p>What privacy implications arise from recording an email address in a publicly accessible repository?</p></li>
+</ol>
+<p>This exercise configures aspects of Git’s user environment but does not create a repository or record a commit.</p>
+<p>Be mindful of the identity information displayed when including terminal screenshots in publicly accessible documents or educational resources.</p>
+</section>
+<section id="creating-isolated-config-files">
+<h2>6.2.6 Creating Isolated Config Files<a class="headerlink" href="#creating-isolated-config-files" title="Link to this heading">#</a></h2>
+<section id="practical-exercise-creating-an-isolated-configuration-file">
+<h3>Practical Exercise: Creating an Isolated Configuration File<a class="headerlink" href="#practical-exercise-creating-an-isolated-configuration-file" title="Link to this heading">#</a></h3>
+<p>The following exercise provides an opportunity to investigate Git configuration operations without modifying the system, global, or repository-specific configuration currently used by the reader.</p>
+<p>No existing Git repository is required.</p>
+<p>All commands should be executed within the same terminal session.</p>
+<p><strong>Step 1. Create an isolated temporary configuration file.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">config_file</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="k">)</span>
+</pre></div>
+</div>
+<p>The Linux <code class="docutils literal notranslate"><span class="pre">mktemp</span></code> command creates a uniquely named temporary file and returns its path.</p>
+<p>Command substitution, represented by <code class="docutils literal notranslate"><span class="pre">$()</span></code>, captures the returned path and assigns it to the shell variable <code class="docutils literal notranslate"><span class="pre">config_file</span></code>.</p>
+<p>To examine the temporary file location:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>An illustrative result might be:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/tmp/tmp.A3b7c9D2
+</pre></div>
+</div>
+<p>The actual filename will vary.</p>
+<p>The quotation marks surrounding <code class="docutils literal notranslate"><span class="pre">&quot;$config_file&quot;</span></code> in subsequent commands ensure that the stored file path is treated as a single shell argument.</p>
+<p><strong>Step 2. Add identity information to the temporary file.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Example Researcher&quot;</span>
+git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;example@example.com&quot;</span>
+</pre></div>
+</div>
+<p>These commands modify only the temporary configuration file explicitly identified by the <code class="docutils literal notranslate"><span class="pre">--file</span></code> option.</p>
+<p><strong>Step 3. Examine the configuration.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--list
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user.name=Example Researcher
+user.email=example@example.com
+</pre></div>
+</div>
+<p>Examine the underlying file using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Expected contents:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[user]</span>
+<span class="w">    </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Example Researcher</span>
+<span class="w">    </span><span class="na">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">example@example.com</span>
+</pre></div>
+</div>
+<p>Whitespace and formatting may vary.</p>
+<p><strong>Step 4. Retrieve an individual configuration value.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--get<span class="w"> </span>user.name
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Example Researcher
+</pre></div>
+</div>
+<p><strong>Step 5. Modify an existing configuration value.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Revised Researcher&quot;</span>
+</pre></div>
+</div>
+<p>Verify the modification using:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--get<span class="w"> </span>user.name
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Revised Researcher
+</pre></div>
+</div>
+<p><strong>Step 6. Add a custom configuration variable with multiple values.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--add<span class="w"> </span>py4sci.dataset<span class="w"> </span>absorption
+git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--add<span class="w"> </span>py4sci.dataset<span class="w"> </span>fluorescence
+</pre></div>
+</div>
+<p>Retrieve all associated values:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--get-all<span class="w"> </span>py4sci.dataset
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>absorption
+fluorescence
+</pre></div>
+</div>
+<p>Examine the underlying configuration document:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Expected contents:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[user]</span>
+<span class="w">    </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Revised Researcher</span>
+<span class="w">    </span><span class="na">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">example@example.com</span>
+
+<span class="k">[py4sci]</span>
+<span class="w">    </span><span class="na">dataset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">absorption</span>
+<span class="w">    </span><span class="na">dataset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">fluorescence</span>
+</pre></div>
+</div>
+<p><strong>Step 7. Search for configuration variables within a particular section.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--get-regexp<span class="w"> </span><span class="s1">&#39;^py4sci\.&#39;</span>
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>py4sci.dataset absorption
+py4sci.dataset fluorescence
+</pre></div>
+</div>
+<p><strong>Step 8. Replace multiple values.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--replace-all<span class="w"> </span>py4sci.dataset<span class="w"> </span>infrared
+</pre></div>
+</div>
+<p>Verify the result:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--get-all<span class="w"> </span>py4sci.dataset
+</pre></div>
+</div>
+<p>Expected output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>infrared
+</pre></div>
+</div>
+<p><strong>Step 9. Remove an individual configuration setting.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--unset<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p>Examine the resulting configuration:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--list
+</pre></div>
+</div>
+<p>The email setting should no longer be present.</p>
+<p><strong>Step 10. Rename a configuration section.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rename-section<span class="w"> </span>py4sci<span class="w"> </span>spectroscopy
+</pre></div>
+</div>
+<p>Examine the resulting variable names:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span>--list
+</pre></div>
+</div>
+<p>Expected entries:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user.name=Revised Researcher
+spectroscopy.dataset=infrared
+</pre></div>
+</div>
+<p><strong>Step 11. Remove an entire configuration section.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--file<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--remove-section<span class="w"> </span>spectroscopy
+</pre></div>
+</div>
+<p>Examine the remaining contents:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Expected contents:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[user]</span>
+<span class="w">    </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Revised Researcher</span>
+</pre></div>
+</div>
+<p><strong>Step 12. Confirm that your actual global configuration is unchanged.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--get<span class="w"> </span>user.name
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--get<span class="w"> </span>user.email
+</pre></div>
+</div>
+<p>These commands examine your actual global preferences independently of the temporary file.</p>
+<p><strong>Step 13. Remove the temporary configuration file when finished.</strong></p>
+<p>After confirming the location of the temporary file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Remove it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-i<span class="w"> </span>--<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$config_file</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-i</span></code> option requests confirmation before the file is removed.</p>
+<p>You may then remove the shell variable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">unset</span><span class="w"> </span>config_file
+</pre></div>
+</div>
+<!--
+
+TODO IMAGE: A sequence of configuration file states showing an initially empty temporary file, identity entries being added, a name being modified, multiple custom values being added, values being replaced, and a section being removed. Show the actual global Git configuration remaining unchanged outside the experimental workflow.
+
+Caption: An explicitly selected temporary configuration file provides an isolated environment for investigating Git configuration management operations.
+
+-->
+<p>This exercise combines several concepts introduced throughout Py4Sci:</p>
+<ul class="simple">
+<li><p>Linux temporary files.</p></li>
+<li><p>Shell variables.</p></li>
+<li><p>Command substitution.</p></li>
+<li><p>Text file inspection.</p></li>
+<li><p>Regular expressions.</p></li>
+<li><p>Software configuration.</p></li>
+<li><p>Controlled modifications to persistent information.</p></li>
+</ul>
+<p>The use of an isolated configuration file allows these operations to be investigated without risking unintended changes to an established Git development environment.</p>
+</section>
+</section>
+<section id="git-help">
+<h2>6.2.7 Git Help<a class="headerlink" href="#git-help" title="Link to this heading">#</a></h2>
+<section id="practical-exercise-investigating-the-git-help-system">
+<h3>Practical Exercise: Investigating the Git Help System<a class="headerlink" href="#practical-exercise-investigating-the-git-help-system" title="Link to this heading">#</a></h3>
+<p>The following exercise provides an opportunity to investigate Git’s documentation resources without creating or modifying a repository.</p>
+<p><strong>Step 1. Identify the installed Git version.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--version
+</pre></div>
+</div>
+<p><strong>Step 2. Examine general Git help.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Identify several commands associated with repository creation, project history, and collaboration.</p>
+<p><strong>Step 3. Compare concise help with the full manual.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>-h
+</pre></div>
+</div>
+<p>Then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>If the full manual opens in a pager, press <code class="docutils literal notranslate"><span class="pre">q</span></code> when finished.</p>
+<p><strong>Step 4. Search the configuration manual.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span><span class="nb">help</span><span class="w"> </span>config
+</pre></div>
+</div>
+<p>Within the pager, search for:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/init.defaultBranch
+</pre></div>
+</div>
+<p>Examine the description of the configuration setting.</p>
+<p>Press <code class="docutils literal notranslate"><span class="pre">q</span></code> to exit the manual.</p>
+<p><strong>Step 5. Discover additional Git commands.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span><span class="nb">help</span><span class="w"> </span>--all
+</pre></div>
+</div>
+<p>Compare the resulting command listing with the shorter listing obtained from <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--help</span></code>.</p>
+<p><strong>Step 6. Examine the available conceptual guides.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span><span class="nb">help</span><span class="w"> </span>--guides
+</pre></div>
+</div>
+<p>Identify a guide that appears relevant to material introduced earlier in this appendix.</p>
+<p><strong>Step 7. Discover configuration variables.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span><span class="nb">help</span><span class="w"> </span>--config<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^user\.&#39;</span>
+</pre></div>
+</div>
+<p>Then:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span><span class="nb">help</span><span class="w"> </span>--config<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;^pull\.&#39;</span>
+</pre></div>
+</div>
+<p>Consider how these listings differ from:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--list
+</pre></div>
+</div>
+<p><strong>Step 8. Locate installed documentation.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>--man-path
+</pre></div>
+</div>
+<p>If the relevant manual page is installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>man<span class="w"> </span>-w<span class="w"> </span>git-config
+</pre></div>
+</div>
+<p><strong>Step 9. Examine the online documentation.</strong></p>
+<p>Open:</p>
+<p><a class="reference external" href="https://git-scm.com/docs/git-config">Git Configuration Documentation</a></p>
+<p>Locate the documentation for a Git version corresponding to your installed software.</p>
+<p>Identify information concerning one configuration setting introduced in the preceding sections.</p>
+<p>Consider the following questions:</p>
+<ol class="arabic simple">
+<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">help</span> <span class="pre">--all</span></code>?</p></li>
+<li><p>How does concise command help differ from a full manual page?</p></li>
+<li><p>What is the relationship between <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">help</span> <span class="pre">config</span></code> and <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">git-config</span></code>?</p></li>
+<li><p>How can you search for a configuration variable within a manual page?</p></li>
+<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">help</span> <span class="pre">--config</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--list</span></code>?</p></li>
+<li><p>How can you determine whether a documented feature is available in your installed Git version?</p></li>
+<li><p>What is the distinction between porcelain and plumbing commands?</p></li>
+<li><p>How can a user identify whether an unfamiliar command may modify a repository?</p></li>
+<li><p>Why is GitHub documentation not necessarily equivalent to Git documentation?</p></li>
+<li><p>How can Linux command-line utilities and AI assistants complement the official Git help system?</p></li>
+</ol>
+</section>
+</section>
+<section id="creating-a-local-repo">
+<h2>6.3.1 Creating a Local Repo<a class="headerlink" href="#creating-a-local-repo" title="Link to this heading">#</a></h2>
+<section id="practical-exercise-examining-a-newly-initialized-repository">
+<h3>Practical Exercise: Examining a Newly Initialized Repository<a class="headerlink" href="#practical-exercise-examining-a-newly-initialized-repository" title="Link to this heading">#</a></h3>
+<p>If the preceding commands have been followed, the calibration practice project should now exist and contain an initialized Git repository and an untracked <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file.</p>
+<p>Navigate to the project directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
+</pre></div>
+</div>
+<p>Examine its location:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>Examine its contents, including hidden entries:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
+</pre></div>
+</div>
+<p>Verify that Git recognizes the project:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
+</pre></div>
+</div>
+<p>Identify the top-level working directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
+</pre></div>
+</div>
+<p>Locate the internal Git directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--git-dir
+</pre></div>
+</div>
+<p>Examine the intended initial branch name:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>--show-current
+</pre></div>
+</div>
+<p>Examine the current local branch listing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch
+</pre></div>
+</div>
+<p>Determine whether remote repositories have been configured:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>Finally, inspect the internal repository directory without modifying its contents:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span>.git
+</pre></div>
+</div>
+<p>Consider the following questions:</p>
+<ol class="arabic simple">
+<li><p>What is the difference between an ordinary project directory and a Git-managed project directory?</p></li>
+<li><p>What changes did <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> make to the project directory?</p></li>
+<li><p>Why is the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory not displayed by an ordinary <code class="docutils literal notranslate"><span class="pre">ls</span></code> command?</p></li>
+<li><p>Has any project history yet been recorded?</p></li>
+<li><p>Why is <code class="docutils literal notranslate"><span class="pre">README.md</span></code> described as an untracked file?</p></li>
+<li><p>Can Git identify an initial branch name before the first commit has been created?</p></li>
+<li><p>Why might <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">--show-current</span></code> display <code class="docutils literal notranslate"><span class="pre">main</span></code> while <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span></code> produces no branch listing?</p></li>
+<li><p>Has a GitHub repository been created?</p></li>
+<li><p>Why does <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">-v</span></code> produce no output?</p></li>
+<li><p>What information might be lost if the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory were deleted?</p></li>
+<li><p>How would initializing a repository in a home directory differ from initializing one in a dedicated project directory?</p></li>
+<li><p>Would Git automatically reconstruct the earlier development history of files that existed before repository initialization?</p></li>
+</ol>
+<p>Do not stage or commit the README file at this stage.</p>
+<p>We will retain the repository in its current state so that its internal architecture and subsequent development can be investigated.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "myenv"
+        },
+        kernelOptions: {
+            name: "myenv",
+            path: "./content/assignments/module1-setup"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'myenv'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01_Asgn1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Assignment 1</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-git-installation">6.2.2 Verify Git Installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-your-identity">6.2.3 Verify Your Identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-isolated-config-files">6.2.6 Creating Isolated Config Files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-creating-an-isolated-configuration-file">Practical Exercise: Creating an Isolated Configuration File</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#git-help">6.2.7 Git Help</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-investigating-the-git-help-system">Practical Exercise: Investigating the Git Help System</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-local-repo">6.3.1 Creating a Local Repo</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-examining-a-newly-initialized-repository">Practical Exercise: Examining a Newly Initialized Repository</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Robert Belford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright CC 4.0 2026 Robert Belford, additional info on each notebook.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <script async src="https://hypothes.is/embed.js"></script>
+
+<p style="font-size: 0.85em; margin-top: 10px;">
+  <strong>AI Assistance:</strong>
+  ChatGPT (OpenAI) was used to assist in developing,
+  editing, and refining instructional text, Python code,
+  and Jupyter notebooks through an iterative, prompt-driven
+  process. The author directs the content, structure, and
+  educational narrative and assumes responsibility for the
+  reviewed instructional material. Preliminary material that
+  has not completed the author's review and refinement process
+  is identified accordingly.
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
