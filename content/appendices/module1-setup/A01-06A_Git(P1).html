@@ -183,7 +183,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="README.html">Appendix 1: Setting Up Your Computer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html">Appendix 1.1 Linux Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="A01-01_Linux_Commands.html"></a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-02_Conda.html">App. 1.2 Conda</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-03_WSL_Ubuntu_Windows.html">App. 1.3: Working with WSL, Ubuntu, and Windows</a></li>
 <li class="toctree-l2"><a class="reference internal" href="A01-04%28P1%29_JupyterLab.html">Appendix 1.4(P1): JupyterLab</a></li>
@@ -589,37 +589,31 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#project-directories-and-git-repositories">Project Directories and Git Repositories</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-repo-location">Choosing a Repo Location</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#avoiding-nested-repos">Avoiding Nested Repos</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-repository-locations">▦ Investigating Repository Locations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-repo-locations">▦ Investigating Repo Locations</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-rev-parse-command">The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span></code> Command</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-local-repo">▶ 01: Creating a Local Repo</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repo-initialization-options">Repo Initialization Options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repo-initialization-options">▦ Repo Initialization Options</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-initial-repository-contents">Examining Initial Repository Contents</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-initial-repository-status">Examining Initial Repository Status</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-02-creating-the-readme-file">Git Practice 02: Creating the README File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-readme-file">▶ 02: Creating the README File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-examining-a-newly-initialized-repository">Practical Exercise: Examining a Newly Initialized Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Summary</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-an-existing-repository">3.2 Cloning an Existing Repository</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-versus-cloning">Initialization Versus Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-in-a-distributed-version-control-system">Cloning in a Distributed Version Control System</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-clone-command">The git clone Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-from-different-repository-locations">Cloning From Different Repository Locations</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository-on-the-same-computer">Cloning a Repository on the Same Computer</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-source-and-cloned-directories">Comparing the Source and Cloned Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-clone-general-syntax">▦ Git Clone General Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-from-different-repository-locations">Cloning from Different Repository Locations</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-versus-copying-a-directory">Cloning Versus Copying a Directory</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-cloned-repository">Examining the Cloned Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-cloning-a-local-repository">▶ 03 Git Practice: Cloning a Local Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-remote-name-origin">Understanding the Remote Name origin</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-03-cloning-a-repo-on-github">Git Practice 03: Cloning a Repo on GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-clone-information-from-github">Obtaining Clone Information from GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-name-for-the-cloned-directory">Selecting a Name for the Cloned Directory</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-an-established-cloned-repository">Examining an Established Cloned Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-repositories-from-github">Cloning Repositories from GitHub</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-cloning-a-github-repository">▶ 04 Git Practice: Cloning a GitHub Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#branches-in-a-cloned-repository">Branches in a Cloned Repository</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-branch-during-cloning">Selecting a Branch During Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#specialized-cloning-options">Specialized Cloning Options</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository-versus-downloading-a-zip-archive">Cloning a Repository Versus Downloading a ZIP Archive</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-not-necessarily-transferred-during-cloning">What Is Not Necessarily Transferred During Cloning?</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-development-after-cloning">Independent Development After Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practicing-repository-inspection">Practicing Repository Inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-cloning-options">▦ Common Cloning Options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-versus-downloading-a-zip-archive">Cloning Versus Downloading a ZIP Archive</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Summary</a></li>
 </ul>
 </li>
@@ -629,7 +623,7 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-files-and-recorded-project-history">Working Files and Recorded Project History</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-computing-and-the-working-tree">Scientific Computing and the Working Tree</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#empty-directories-and-git">Empty Directories and Git</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-04-organizing-and-populating-the-working-tree">Git Practice 04: Organizing and Populating the Working Tree</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-organizing-and-populating-the-working-tree">▶ 05 Git Practice: Organizing and Populating the Working Tree</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-index">3.4 The Staging Area (Index)</a><ul class="nav section-nav flex-column">
@@ -637,13 +631,13 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-05-staging-the-first-file">Git Practice 05: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-the-first-file">Git Practice 06: Staging the First File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-modifying-comparing-and-restaging-a-file">Git Practice 06: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-modifying-comparing-and-restaging-a-file">Git Practice 07: Modifying, Comparing, and Restaging a File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-staging-and-unstaging-the-dataset">Git Practice 07: Staging and Unstaging the Dataset</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-08-staging-and-unstaging-the-dataset">Git Practice 08: Staging and Unstaging the Dataset</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-jupyter-notebooks">Staging and Jupyter Notebooks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-command-reference">Staging Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Summary</a></li>
@@ -4085,8 +4079,10 @@ The individual project repositories are located within the working tree of anoth
 <p><strong>For the introductory workflows used in this course, students should maintain independent, non-nested Git repositories unless there is a specific reason to adopt a more advanced repository architecture.</strong></p>
 <p>Git commands do not need to be executed from the project’s top-level directory. Git ordinarily searches the current directory and its ancestors to locate the associated repository. Consequently, Git operations can be performed from within project subdirectories, such as <code class="docutils literal notranslate"><span class="pre">data/</span></code>, <code class="docutils literal notranslate"><span class="pre">notebooks/</span></code>, or <code class="docutils literal notranslate"><span class="pre">src/</span></code>, without creating additional repositories.</p>
 </section>
-<section id="investigating-repository-locations">
-<h4>▦ Investigating Repository Locations<a class="headerlink" href="#investigating-repository-locations" title="Link to this heading">#</a></h4>
+<section id="investigating-repo-locations">
+<h4>▦ Investigating Repo Locations<a class="headerlink" href="#investigating-repo-locations" title="Link to this heading">#</a></h4>
+<p>Several Linux and Git commands can be used to investigate the relationship between the current working directory, the working tree root, and Git’s internal repository directory.</p>
+<p><strong>General Repository Investigation Commands</strong></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Command</p></th>
@@ -4103,22 +4099,71 @@ The individual project repositories are located within the working tree of anoth
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
 <td><p>Reports repository status and helps determine whether the current directory is within a Git-managed working tree.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--show-toplevel</span></code></p></td>
-<td><p>Displays the absolute path to the root of the working tree.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--git-dir</span></code></p></td>
-<td><p>Identifies the location of Git’s internal repository directory, typically <code class="docutils literal notranslate"><span class="pre">.git</span></code> when executed from the project root.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--is-inside-work-tree</span></code></p></td>
-<td><p>Reports whether the current location is inside a Git working tree when a repository is found.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">.</span> <span class="pre">-name</span> <span class="pre">.git</span> <span class="pre">-prune</span> <span class="pre">-print</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">find</span> <span class="pre">.</span> <span class="pre">-name</span> <span class="pre">.git</span> <span class="pre">-prune</span> <span class="pre">-print</span></code></p></td>
 <td><p>Searches the current directory and its descendants for <code class="docutils literal notranslate"><span class="pre">.git</span></code> entries.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>For most introductory workflows, <code class="docutils literal notranslate"><span class="pre">pwd</span></code>, <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-la</span></code>, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> provide sufficient information. The remaining commands are useful when investigating more complex repository arrangements.</p>
+<section id="the-git-rev-parse-command">
+<h5>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span></code> Command<a class="headerlink" href="#the-git-rev-parse-command" title="Link to this heading">#</a></h5>
+<p>The name <code class="docutils literal notranslate"><span class="pre">rev-parse</span></code> refers to revision parsing. Although the command is used to interpret revision references and Git arguments, it also provides options for retrieving information about the repository and working tree.</p>
+<p>For purposes of investigating repository locations, the general syntax is:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>&lt;option&gt;
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Example Output</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--show-toplevel</span></code></p></td>
+<td><p>Displays the absolute path to the working tree root.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/projects/git-practice/calibration-project</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--show-prefix</span></code></p></td>
+<td><p>Displays the relative path from the working tree root to the current working directory.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--show-cdup</span></code></p></td>
+<td><p>Displays the relative path from the current working directory back to the working tree root.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">../</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--git-dir</span></code></p></td>
+<td><p>Displays the location of Git’s internal repository directory.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.git</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--absolute-git-dir</span></code></p></td>
+<td><p>Displays the absolute path to Git’s internal repository directory.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/projects/git-practice/calibration-project/.git</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--is-inside-work-tree</span></code></p></td>
+<td><p>Reports whether the current location is inside a Git working tree when a repository is found.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--is-inside-git-dir</span></code></p></td>
+<td><p>Reports whether the current location is inside Git’s internal repository directory when a repository is found.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The example outputs depend on the current working directory and repository configuration.</p>
+<p>For example, when working within the <code class="docutils literal notranslate"><span class="pre">data</span></code> subdirectory of our calibration project:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
+</pre></div>
+</div>
+<p>identifies the working tree root, while:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
+</pre></div>
+</div>
+<p>identifies the current location relative to that root.</p>
+<p>If the current working directory is already the working tree root, <code class="docutils literal notranslate"><span class="pre">--show-prefix</span></code> and <code class="docutils literal notranslate"><span class="pre">--show-cdup</span></code> return empty lines.</p>
+<p>For most introductory workflows, <code class="docutils literal notranslate"><span class="pre">pwd</span></code>, <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-la</span></code>, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> provide sufficient information. The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span></code> options are particularly useful when investigating repository architecture, navigating complex project structures, or writing scripts that need to identify repository locations.</p>
+</section>
 </section>
 <section id="creating-a-local-repo">
 <h4>▶ 01: Creating a Local Repo<a class="headerlink" href="#creating-a-local-repo" title="Link to this heading">#</a></h4>
@@ -4132,6 +4177,8 @@ The individual project repositories are located within the working tree of anoth
 <span class="nb">pwd</span>
 </pre></div>
 </div>
+<p><img alt="image.png" src="../../../_images/attachment-fceb6157659f9079.png" /></p>
+<p>*Note: the blue part of the command prompt is the working directory, which is also returned by the PWD (Prind Working Directory) command.</p>
 <p><strong>2. Verify that the directory is not already within a Git-managed working tree.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
 </pre></div>
@@ -4153,13 +4200,14 @@ The individual project repositories are located within the working tree of anoth
 </tbody>
 </table>
 </div>
-<p><strong>3. Create the calibration project directory and navigate to it.</strong> (make sure you are in the git-practice directory before executing:)</p>
+<p><img alt="image.png" src="../../../_images/attachment-244d7b30d1840e17.png" /></p>
+<p><strong>3. Create the calibration project directory and navigate to it and show files.</strong> (make sure you are in the git-practice directory before executing:)</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>calibration-project
 <span class="nb">cd</span><span class="w"> </span>calibration-project
 ls<span class="w"> </span>-a
 </pre></div>
 </div>
-<p>If the <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> directory already exists, inspect its contents before proceeding (<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code>).</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> directory already exists, inspect its contents before proceeding (<code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code>), which shows hidden files and directories</p>
 <p>At this stage, we have created an ordinary project directory that is not yet managed by Git.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>projects/
 └── git-practice/
@@ -4167,6 +4215,7 @@ ls<span class="w"> </span>-a
 </pre></div>
 </div>
 <p><img alt="image.png" src="../../../_images/attachment-97d79bd6e14817a4.png" /></p>
+<p><em>Currently there are not files, and note how the working directory within the command prompt has changed.</em></p>
 <p><strong>4. Initialize the Git repository.</strong></p>
 <p>Having created an empty project directory and verified its location, we can now introduce Git version control. While still within the <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> directory, execute:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>init
@@ -4192,7 +4241,8 @@ git<span class="w"> </span>status
         └── .git/
 </pre></div>
 </div>
-<p><img alt="image.png" src="../../../_images/attachment-e5bd24d94bef7c1c.png" /></p>
+<p><img alt="image.png" src="../../../_images/attachment-7321f7cb143fb51e.png" /></p>
+<p><em>The output of <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code> confirms that the hidden <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory has been created. The output of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> indicates that although a Git repository now exists, no project files are currently being tracked or staged, and no commits have been created.</em></p>
 <p>Although we created our Git repository within the Ubuntu filesystem using Windows Subsystem for Linux (WSL), we can also examine its contents using Windows File Explorer. Select the Linux penguin icon in the navigation pane, open the Ubuntu filesystem, and navigate to your practice project directory. Opening the <code class="docutils literal notranslate"><span class="pre">.git</span></code> folder reveals the internal files and subdirectories created during repository initialization.</p>
 <p><img alt="image.png" src="../../../_images/attachment-05e7c4136a04c8b9.png" /></p>
 <p><em>Windows File Explorer displaying the contents of the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory within the Ubuntu (WSL) filesystem. The breadcrumb navigation shows the directory hierarchy <code class="docutils literal notranslate"><span class="pre">git-practice</span> <span class="pre">&gt;</span> <span class="pre">calibration-project</span> <span class="pre">&gt;</span> <span class="pre">.git</span></code>. Although displayed through a Windows interface, these files reside within the Ubuntu filesystem and were created by Git running in Ubuntu.</em></p>
@@ -4201,7 +4251,7 @@ git<span class="w"> </span>status
 <p><code class="docutils literal notranslate"><span class="pre">~/projects/git-practice/calibration-project</span></code></p>
 </section>
 <section id="repo-initialization-options">
-<h4>Repo Initialization Options<a class="headerlink" href="#repo-initialization-options" title="Link to this heading">#</a></h4>
+<h4>▦ Repo Initialization Options<a class="headerlink" href="#repo-initialization-options" title="Link to this heading">#</a></h4>
 <p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> command establishes the internal structures required for Git version control. Repository initialization is a local operation that does not require an Internet connection, a GitHub account, or an existing remote repository. It can be performed in either an empty directory or a directory containing existing project files.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -4331,8 +4381,8 @@ git<span class="w"> </span>status
 <p>Although Git identifies <code class="docutils literal notranslate"><span class="pre">main</span></code> as the current branch name, there is not yet a commit for that branch to reference. This state is commonly described as an <em>unborn branch</em>. The branch name has been established, but its reference to a commit will be created when the first commit is recorded.</p>
 <p>We will examine the relationships among branches, commits, references, and <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> in Section 3.7.</p>
 </section>
-<section id="git-practice-02-creating-the-readme-file">
-<h4>Git Practice 02: Creating the README File<a class="headerlink" href="#git-practice-02-creating-the-readme-file" title="Link to this heading">#</a></h4>
+<section id="creating-the-readme-file">
+<h4>▶ 02: Creating the README File<a class="headerlink" href="#creating-the-readme-file" title="Link to this heading">#</a></h4>
 <p><strong>Working directory:</strong> <code class="docutils literal notranslate"><span class="pre">~/projects/git-practice/calibration-project</span></code></p>
 <p>Having initialized our practice repository, we will now create its first project file. A <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file typically introduces a project and describes its purpose, organization, and use.</p>
 <p><strong>1. Verify your working directory.</strong></p>
@@ -4344,27 +4394,30 @@ git<span class="w"> </span>status
 </pre></div>
 </div>
 <p><strong>2. Create the README file.</strong></p>
-<p>Using Nano, or another text editor of your choice, create a file named <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
+<p>Using Nano, create a file named <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>Enter the following Markdown content:</p>
+<blockquote>
+<div><p>Note: this can also be done through <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04%28P1%29_JupyterLab.html#creating-and-opening-text-files">Jupyter Lab’s Text Editor</a></strong>, just make sure you are in the correct directory.</p>
+</div></blockquote>
+<p><strong>Enter the following Markdown content:</strong></p>
 <div class="highlight-markdown notranslate"><div class="highlight"><pre><span></span><span class="gh"># Calibration Project</span>
 
 A practice scientific computing project for investigating Git
-version control.
+version control. 
 
 The project will explore the development of a computational
 workflow for analyzing calibration measurements.
 </pre></div>
 </div>
-<p><img alt="image.png" src="../../../_images/attachment-2c5455a0c8518158.png" /></p>
-<p>Save the file and exit the editor.</p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;ctrl&gt;</span> <span class="pre">+</span> <span class="pre">o</span></code></p>
 <p><img alt="image.png" src="../../../_images/attachment-1140185b3d2367d0.png" /></p>
-<p>Check file name (READ.md)</p>
-<p><code class="docutils literal notranslate"><span class="pre">&lt;ctrl&gt;</span> <span class="pre">+</span> <span class="pre">x</span></code></p>
+<p>*nano editor interface (you can svtl-v paste, but must use keyboard o navigate</p>
+<p><strong>Save File</strong>:
+In nano, click <code class="docutils literal notranslate"><span class="pre">ctrl</span> <span class="pre">+</span> <span class="pre">o</span></code>, check file name (READ.md) and if correct hit enter</p>
+<p><strong>Exit nano</strong>: <code class="docutils literal notranslate"><span class="pre">&lt;ctrl&gt;</span> <span class="pre">+</span> <span class="pre">x</span></code></p>
 <p><strong>3. Verify the existence and contents of the README file.</strong></p>
+<p>*nano editor that you need to use keboard to navgate</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
 cat<span class="w"> </span>README.md
 </pre></div>
@@ -4372,6 +4425,7 @@ cat<span class="w"> </span>README.md
 <p>The <code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-a</span></code> command lists the project directory contents, including the hidden <code class="docutils literal notranslate"><span class="pre">.git/</span></code> directory, while <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">README.md</span></code> displays the contents of our newly created file.</p>
 <p>Expected output:</p>
 <p><img alt="image.png" src="../../../_images/attachment-c5888c5bae44d3f1.png" /></p>
+<p><em>The <code class="docutils literal notranslate"><span class="pre">cat</span></code> command displays the contents of a file in the terminal.</em></p>
 <p>The calibration project now contains both the internal Git repository structures and its first ordinary project file. Although <code class="docutils literal notranslate"><span class="pre">README.md</span></code> exists within a Git-managed project directory, we have not yet instructed Git to track or commit it.</p>
 <p><strong>4. Examine the Git status of the newly created file.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
@@ -4379,9 +4433,9 @@ cat<span class="w"> </span>README.md
 </div>
 <p>Expected output:</p>
 <p><img alt="image.png" src="../../../_images/attachment-5b6f056a2595a7e1.png" /></p>
-<p>Git detects the presence of <code class="docutils literal notranslate"><span class="pre">README.md</span></code> within the working directory and identifies it as an <strong>untracked file</strong>.</p>
+<p><em>Git detects the presence of <code class="docutils literal notranslate"><span class="pre">README.md</span></code> within the working directory and identifies it as an <strong>untracked file</strong>.</em></p>
 <p>Creating a file within a Git-managed project directory does not automatically place it under version control. Although Git is aware of the file’s existence, its contents have not been selected for a commit or incorporated into the recorded project history.</p>
-<p>For now, leave <code class="docutils literal notranslate"><span class="pre">README.md</span></code> untracked. We will return to the Calibration Project when we investigate the staging area and create our first commit.</p>
+<p>For now, <strong>leave <code class="docutils literal notranslate"><span class="pre">README.md</span></code> untracked</strong>. We will return to the Calibration Project when we investigate the staging area and create our first commit.</p>
 </section>
 <section id="practical-exercise-examining-a-newly-initialized-repository">
 <h4>Practical Exercise: Examining a Newly Initialized Repository<a class="headerlink" href="#practical-exercise-examining-a-newly-initialized-repository" title="Link to this heading">#</a></h4>
@@ -4459,936 +4513,482 @@ cat<span class="w"> </span>README.md
 <li><p>Does not require communication with a remote repository.</p></li>
 </ul>
 <p>A newly initialized repository provides a starting point from which the development of a digital project can subsequently be recorded and investigated.</p>
-<p>In the following section, we will examine cloning as an alternative approach to obtaining a Git repository, in which an existing repository and its recorded history provide the starting point for further development.</p>
 <p>For additional technical information, see the official <a class="reference external" href="https://git-scm.com/docs/git-init">Git Initialization Documentation</a>.</p>
 </section>
 </section>
 <section id="cloning-an-existing-repository">
 <h3>3.2 Cloning an Existing Repository<a class="headerlink" href="#cloning-an-existing-repository" title="Link to this heading">#</a></h3>
-<div style="background-color: #fff4d6; border-left: 4px solid #e0a126; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
-<p><strong>Work in Progress — Unreviewed Draft:</strong> This section represents a preliminary draft generated by ChatGPT (OpenAI) in response to the author’s prompts. It has been retained as a foundation for potential future instructional development but has not yet undergone substantive author review, technical validation, editorial refinement, or pedagogical curation. Readers should independently verify its content before relying upon it.</p>
-</div>
-<p>In the preceding section, we created a local repository using the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> command.</p>
-<p>Repository initialization is appropriate when beginning a new version-controlled project or introducing Git into an existing project that does not already have a repository.</p>
-<p>However, many scientific computing activities begin with an existing project that already has a recorded development history.</p>
-<p>For example, a student or researcher may wish to:</p>
+<p><img alt="image.png" src="../../../_images/attachment-9655afeed0b5b5aa.png" /></p>
+<p>In the preceding section, we created a local Git repository using the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> command. However, many scientific computing activities begin with an existing project that already has a recorded development history. The process of creating a new repository from an existing repository is known as <em>cloning</em>.</p>
+<p>Cloning is commonly used to:</p>
 <ul class="simple">
-<li><p>Obtain a scientific software project.</p></li>
-<li><p>Access computational notebooks developed by another researcher.</p></li>
-<li><p>Participate in a collaborative research project.</p></li>
-<li><p>Examine instructional materials maintained in a Git repository.</p></li>
+<li><p>Obtain scientific software and computational notebooks.</p></li>
+<li><p>Participate in collaborative research projects.</p></li>
+<li><p>Obtain instructional materials.</p></li>
 <li><p>Continue developing a project on another computer.</p></li>
-<li><p>Investigate alternative implementations of an existing computational procedure.</p></li>
-<li><p>Reproduce calculations associated with a previously published project.</p></li>
+<li><p>Reproduce computational procedures associated with published research.</p></li>
 </ul>
-<p>Git provides a mechanism known as <em>cloning</em> for obtaining an existing repository and establishing a new local repository from it.</p>
 <section id="initialization-versus-cloning">
 <h4>Initialization Versus Cloning<a class="headerlink" href="#initialization-versus-cloning" title="Link to this heading">#</a></h4>
-<p>Git provides two fundamental approaches to establishing a local repository.</p>
+<p>Git provides two commonly used methods for establishing a local repository.</p>
+<p><img alt="image.png" src="../../../_images/attachment-1f81849147357983.png" /></p>
+<p><em>Repository initialization (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>) establishes Git infrastructure within an existing project directory without creating any commits. Cloning (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>) creates a separate repository containing existing recorded project history and normally configures a remote named <code class="docutils literal notranslate"><span class="pre">origin</span></code> identifying the source repository.</em></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Operation</p></th>
-<th class="head"><p>Command</p></th>
-<th class="head"><p>Starting Point</p></th>
+<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
+<th class="head"><p>Initialization</p></th>
+<th class="head"><p>Cloning</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Initialization</p></td>
+<tr class="row-even"><td><p>Command</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code></p></td>
-<td><p>A directory without an associated project history.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Cloning</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code></p></td>
-<td><p>An existing Git repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Starting point</p></td>
+<td><p>A project directory without a Git repository</p></td>
+<td><p>An existing Git repository</p></td>
+</tr>
+<tr class="row-even"><td><p>Creates repository infrastructure</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Obtains existing commit history</p></td>
+<td><p>No</p></td>
+<td><p>Normally yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Configures a remote identifying the source</p></td>
+<td><p>No</p></td>
+<td><p>Normally yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Typical use</p></td>
+<td><p>Starting a new version-controlled project</p></td>
+<td><p>Obtaining an existing version-controlled project</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Initializing a repository establishes the infrastructure necessary to begin recording project history.</p>
-<p>Cloning establishes a new repository using information obtained from an existing repository.</p>
-<p>A conventional clone normally includes:</p>
-<ul class="simple">
-<li><p>Recorded Git objects representing project contents and history.</p></li>
-<li><p>References associated with the available source branches.</p></li>
-<li><p>Available tags according to the cloning options used.</p></li>
-<li><p>An initial local branch.</p></li>
-<li><p>A working directory containing the files associated with the initially checked-out project state.</p></li>
-<li><p>Configuration information identifying the source repository as a remote.</p></li>
-</ul>
-<p>The source repository does not need to be hosted on GitHub. It may exist elsewhere on the same computer, on another computer, or on a dedicated repository hosting platform.</p>
-<!--
-
-TODO IMAGE: A side-by-side comparison of repository initialization and repository cloning. On the left, show an ordinary project directory becoming a repository with no commits. On the right, show an existing repository containing several commits being cloned into a second project directory containing a corresponding recorded history and working files.
-
-Caption: Repository initialization establishes a new version control history, while cloning establishes a repository based on existing recorded project information.
-
--->
+<blockquote>
+<div><p>It is not necessary to execute <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> before cloning.</p>
+</div></blockquote>
 </section>
-<section id="cloning-in-a-distributed-version-control-system">
-<h4>Cloning in a Distributed Version Control System<a class="headerlink" href="#cloning-in-a-distributed-version-control-system" title="Link to this heading">#</a></h4>
-<p>One of the distinguishing characteristics of Git is that a cloned repository is not simply a temporary working copy dependent on continuous access to a central repository.</p>
-<p>A conventional Git clone establishes a local repository that can perform many version control operations independently.</p>
-<p>For example, after cloning a scientific software repository, a researcher can generally:</p>
-<ul class="simple">
-<li><p>Examine locally available project history.</p></li>
-<li><p>Access earlier recorded versions of files.</p></li>
-<li><p>Modify working files.</p></li>
-<li><p>Record additional commits.</p></li>
-<li><p>Create branches.</p></li>
-<li><p>Compare project revisions.</p></li>
-<li><p>Investigate alternative computational approaches.</p></li>
-</ul>
-<p>Many of these operations can be performed without an Internet connection.</p>
-<p>Communication with the source repository is required when corresponding repository information must be exchanged or when required objects are not already available locally.</p>
-<p>This architecture distinguishes Git from a traditional centralized version control system in which the complete shared project history is primarily maintained by a central service.</p>
-<!--
-
-TODO IMAGE: A remote Git repository containing a commit history being cloned to two research computers. Show each computer possessing its own local repository and working files, with independent development occurring after the initial cloning operation.
-
-Caption: Cloning a Git repository establishes a local repository that can support independent project development within a distributed version control architecture.
-
--->
-</section>
-<section id="the-git-clone-command">
-<h4>The git clone Command<a class="headerlink" href="#the-git-clone-command" title="Link to this heading">#</a></h4>
-<p>The general syntax of the clone command can be represented as:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git clone [options] &lt;repository&gt; [directory]
+<section id="git-clone-general-syntax">
+<h4>▦ Git Clone General Syntax<a class="headerlink" href="#git-clone-general-syntax" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> command creates a local repository from an existing repository.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span>&lt;repository&gt;<span class="w"> </span><span class="o">[</span>directory<span class="o">]</span>
 </pre></div>
 </div>
-<p>The components have the following meanings.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code></p></td>
-<td><p>Requests the creation of a repository based on an existing repository.</p></td>
+<td><p>Creates a repository from an existing repository.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[options]</span></code></p></td>
-<td><p>Represents optional instructions controlling the cloning operation.</p></td>
+<td><p>Optional instructions controlling the cloning operation.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;repository&gt;</span></code></p></td>
-<td><p>Identifies the source repository to be cloned.</p></td>
+<td><p>Required path or URL identifying the source repository.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">[directory]</span></code></p></td>
-<td><p>Optionally specifies the name or location of the destination directory.</p></td>
+<td><p>Optional destination directory. If omitted, Git derives the directory name from the source repository.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/example/calibration-project.git
-</pre></div>
-</div>
-<p>The repository address is illustrative.</p>
-<p>If the command succeeds, Git normally creates a directory named:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
-</pre></div>
-</div>
-<p>Within that directory, Git establishes a local repository and ordinarily constructs the working files associated with the initially selected branch.</p>
-<p>The resulting directory might resemble:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
-├── .git/
-├── README.md
-├── analysis.ipynb
-└── data/
-    └── measurements.csv
-</pre></div>
-</div>
-<p>The destination directory should not contain unrelated existing work. Git normally creates the destination directory automatically, although it can also clone into an existing directory if that directory is empty.</p>
-<p>It is not necessary to create a repository using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> before executing <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>.</p>
-<p>The cloning operation establishes the required repository infrastructure itself.</p>
+<p>Git normally creates the destination directory during cloning. An existing directory can also be used if it is empty.</p>
+<blockquote>
+<div><p><strong>Avoiding nested repositories:</strong> Before cloning, navigate to an appropriate parent directory that is not itself part of another Git working tree.</p>
+</div></blockquote>
 </section>
 <section id="cloning-from-different-repository-locations">
-<h4>Cloning From Different Repository Locations<a class="headerlink" href="#cloning-from-different-repository-locations" title="Link to this heading">#</a></h4>
-<p>Git supports several mechanisms for identifying the source repository.</p>
+<h4>Cloning from Different Repository Locations<a class="headerlink" href="#cloning-from-different-repository-locations" title="Link to this heading">#</a></h4>
+<p>The source repository can be located on the same computer, on another computer, or on a repository hosting platform such as GitHub.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Repository Location or Access Mechanism</p></th>
+<tr class="row-odd"><th class="head"><p>Repository Location or Access Method</p></th>
 <th class="head"><p>Illustrative Repository Address</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Absolute local filesystem path</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">/home/student/projects/calibration-project</span></code></p></td>
+<tr class="row-even"><td><p>Relative filesystem path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">calibration-project</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Relative local filesystem path</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">../calibration-project</span></code></p></td>
+<tr class="row-odd"><td><p>Absolute filesystem path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/projects/git-practice/calibration-project</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>File URL</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">file:///home/student/projects/calibration-project</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>HTTPS</p></td>
+<tr class="row-even"><td><p>HTTPS</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">https://github.com/example/calibration-project.git</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>SSH shorthand</p></td>
+<tr class="row-odd"><td><p>SSH</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">git&#64;github.com:example/calibration-project.git</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>SSH URL</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ssh://git&#64;example.org/project.git</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>These mechanisms allow Git to obtain repository information from different sources.</p>
-<p>A local filesystem path identifies a repository accessible directly through the current computing environment.</p>
-<p>HTTPS and SSH provide mechanisms for communicating with repositories across networks.</p>
-<p>Access requirements depend on the source repository, its visibility, the hosting service, and the selected communication mechanism.</p>
-<p>A publicly accessible GitHub repository can generally be cloned through HTTPS without establishing an authenticated GitHub account.</p>
-<p>Accessing a private repository requires appropriate authorization and, normally, authentication.</p>
-<p>We will investigate authentication and network communication in greater detail when we examine remote repositories and GitHub.</p>
+<p>Local filesystem paths allow repositories to be cloned without an Internet connection. HTTPS and SSH allow Git to communicate with repositories across networks. Access to these repositories may require authentication and appropriate permissions.</p>
 </section>
-<section id="cloning-a-repository-on-the-same-computer">
-<h4>Cloning a Repository on the Same Computer<a class="headerlink" href="#cloning-a-repository-on-the-same-computer" title="Link to this heading">#</a></h4>
-<p>A repository does not need to exist on another computer for it to be cloned.</p>
-<p>Consider our practice directory created in Section 3.1:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/projects/git-practice/
-└── calibration-project/
-    ├── .git/
-    └── README.md
+<section id="cloning-versus-copying-a-directory">
+<h4>Cloning Versus Copying a Directory<a class="headerlink" href="#cloning-versus-copying-a-directory" title="Link to this heading">#</a></h4>
+<p>Cloning a repository is not equivalent to copying its project directory with the Linux <code class="docutils literal notranslate"><span class="pre">cp</span></code> command. Consider the following two illustrative commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-r<span class="w"> </span>calibration-project<span class="w"> </span>calibration-copy
+git<span class="w"> </span>clone<span class="w"> </span>calibration-project<span class="w"> </span>calibration-clone
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> directory contains an initialized Git repository and an untracked <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file.</p>
-<p>Recall that no staged changes or commits have yet been created.</p>
-<p>We will now clone this repository into a second directory.</p>
-<p>Navigate to the common parent directory:</p>
+<p>The first command recursively copies the directory and its contents. The second establishes a new Git repository and normally reconstructs its working files from a recorded project state.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Project Component</p></th>
+<th class="head"><p>Recursive Copy (<code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span></code>)</p></th>
+<th class="head"><p>Conventional Clone (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Recorded Git history</p></td>
+<td><p>Yes, if <code class="docutils literal notranslate"><span class="pre">.git</span></code> is included</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Untracked working files</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Uncommitted file modifications</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p>Source staging area</p></td>
+<td><p>Yes, if <code class="docutils literal notranslate"><span class="pre">.git</span></code> is included</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>New repository configuration</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Configured remote identifying the source</p></td>
+<td><p>Not automatically</p></td>
+<td><p>Normally yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="image.png" src="../../../_images/attachment-b5318cf05072c3a8.png" />
+<em>Recursive directory copying (<code class="docutils literal notranslate"><span class="pre">cp</span> <span class="pre">-r</span></code>) preserves the current filesystem contents, including untracked files and uncommitted modifications. Repository cloning (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>) reconstructs working files from the recorded project state, excluding untracked files and uncommitted modifications.</em></p>
+<p>This distinction is particularly important in scientific computing. A notebook, Python script, or experimental data file may exist in a researcher’s working directory without being included in the recorded project history. We will demonstrate this distinction by cloning our calibration project before creating its first commit.</p>
+</section>
+<section id="git-practice-cloning-a-local-repository">
+<h4>▶ 03 Git Practice: Cloning a Local Repository<a class="headerlink" href="#git-practice-cloning-a-local-repository" title="Link to this heading">#</a></h4>
+<p>In this activity, we will clone the <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> repository created in the preceding section and compare the contents of the original and cloned repositories.</p>
+<p>The original repository currently contains an untracked <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file but has no recorded commits.</p>
+<p><strong>1. Navigate to the parent directory containing the practice repository.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice
+ls
 </pre></div>
 </div>
-<p>Verify the current location:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
-</pre></div>
-</div>
-<p>Examine the existing directories:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls
-</pre></div>
-</div>
-<p>The result should include:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project
-</pre></div>
-</div>
-<p>Clone the repository into a new directory named <code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code>:</p>
+<p>Verify that the <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> directory exists and that a directory named <code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code> does not already exist.</p>
+<p><strong>2. Clone the calibration project.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>calibration-project<span class="w"> </span>calibration-clone
 </pre></div>
 </div>
-<p>The first argument identifies the source repository.</p>
-<p>The second argument specifies the destination directory.</p>
-<p>A typical result might resemble:</p>
+<p>The first argument identifies the source repository, while the second specifies the destination directory.</p>
+<p>The terminal output should resemble:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cloning into &#39;calibration-clone&#39;...
 warning: You appear to have cloned an empty repository.
 done.
 </pre></div>
 </div>
-<p>The warning is expected because the source repository does not yet contain a recorded commit.</p>
-<p>Although the source working directory contains a README file, its contents have not been included in the recorded repository history.</p>
-<!--
-
-TODO IMAGE: A terminal showing a local clone of calibration-project into calibration-clone. Show the source directory containing .git and an untracked README.md, while the destination directory contains only its newly established .git directory.
-
-Caption: A local Git clone obtains repository information rather than indiscriminately copying every file present in the source working directory.
-
--->
-</section>
-<section id="comparing-the-source-and-cloned-directories">
-<h4>Comparing the Source and Cloned Directories<a class="headerlink" href="#comparing-the-source-and-cloned-directories" title="Link to this heading">#</a></h4>
-<p>After cloning, examine the contents of both directories.</p>
+<p><img alt="image.png" src="../../../_images/attachment-f7f2915cb98d486e.png" /></p>
+<p>The warning is expected because the source repository does not yet contain any commits.</p>
+<p><strong>3. Compare the contents of the two project directories.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a<span class="w"> </span>calibration-project
+ls<span class="w"> </span>-a<span class="w"> </span>calibration-clone
 </pre></div>
 </div>
-<p>Expected output:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.  ..  .git  README.md
-</pre></div>
-</div>
-<p>Then examine the clone:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a<span class="w"> </span>calibration-clone
-</pre></div>
-</div>
-<p>Expected output:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.  ..  .git
-</pre></div>
-</div>
-<p>Notice that <code class="docutils literal notranslate"><span class="pre">README.md</span></code> is absent from the cloned working directory.</p>
-<p>This is not an error.</p>
-<p>The file exists in the source working directory, but it has not been recorded in a commit.</p>
-<p>Cloning does not ordinarily transfer untracked files or reconstruct the source user’s unrecorded working state.</p>
-<p>Our practice project provides a simple demonstration of the distinction between working files and recorded repository information.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Source Repository</p></th>
-<th class="head"><p>Cloned Repository</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Working directory</p></td>
-<td><p>Present</p></td>
-<td><p>Present</p></td>
-</tr>
-<tr class="row-odd"><td><p>Internal <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory</p></td>
-<td><p>Present</p></td>
-<td><p>Present</p></td>
-</tr>
-<tr class="row-even"><td><p>Untracked <code class="docutils literal notranslate"><span class="pre">README.md</span></code></p></td>
-<td><p>Present</p></td>
-<td><p>Absent</p></td>
-</tr>
-<tr class="row-odd"><td><p>Recorded commits</p></td>
-<td><p>None</p></td>
-<td><p>None</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<!--
-
-TODO IMAGE: Two project directory diagrams connected by a Git clone operation. Show an untracked README.md remaining in the source working directory while the destination receives repository infrastructure but no recorded project files. Clearly distinguish the working directory from the repository.
-
-Caption: An untracked working file is not transferred merely because the directory containing it is associated with a Git repository.
-
--->
-<p>This example also illustrates why recording changes in a repository is important before expecting those changes to be available to collaborators.</p>
-</section>
-<section id="cloning-versus-copying-a-directory">
-<h4>Cloning Versus Copying a Directory<a class="headerlink" href="#cloning-versus-copying-a-directory" title="Link to this heading">#</a></h4>
-<p>The Linux <code class="docutils literal notranslate"><span class="pre">cp</span></code> command copies files and directories.</p>
-<p>For example, the following illustrative command recursively copies a project directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cp<span class="w"> </span>-r<span class="w"> </span>calibration-project<span class="w"> </span>calibration-project-copy
-</pre></div>
-</div>
-<p>If the source directory contains a conventional <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory, this form of recursive copying ordinarily includes that hidden directory and its contents.</p>
-<p>It also copies ordinary working files, including files that are not tracked by Git.</p>
-<p>The resulting copy may consequently contain:</p>
-<ul class="simple">
-<li><p>Working files.</p></li>
-<li><p>Untracked files.</p></li>
-<li><p>Uncommitted modifications.</p></li>
-<li><p>The staging area.</p></li>
-<li><p>Existing local configuration.</p></li>
-<li><p>Locally stored Git history.</p></li>
-<li><p>Other files and information present within the source directory.</p></li>
-</ul>
-<p>This is fundamentally different from the normal behavior of cloning.</p>
-<p>A clone establishes a new repository and constructs its working files from a recorded project state, rather than attempting to duplicate the complete current operational state of the source project directory.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
-<th class="head"><p>Recursive Directory Copy</p></th>
-<th class="head"><p>Conventional Git Clone</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Copies ordinary working files as they currently exist</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p>Includes untracked working files</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Preserves unstaged changes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p>Preserves the source staging area</p></td>
-<td><p>Generally yes, if <code class="docutils literal notranslate"><span class="pre">.git</span></code> is included</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Obtains recorded Git history</p></td>
-<td><p>Yes, if repository information is included</p></td>
-<td><p>Yes, according to available history and clone options</p></td>
-</tr>
-<tr class="row-odd"><td><p>Creates new repository configuration</p></td>
-<td><p>No; ordinarily copies existing configuration</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Establishes a named remote identifying the source</p></td>
-<td><p>Not automatically</p></td>
-<td><p>Normally yes</p></td>
-</tr>
-<tr class="row-odd"><td><p>Reconstructs working files from a recorded revision</p></td>
-<td><p>No</p></td>
-<td><p>Normally yes</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>These two operations serve different purposes.</p>
-<p>A recursive directory copy may be useful when making a filesystem-level duplicate of an existing project.</p>
-<p>Cloning is generally the appropriate approach when obtaining a repository for independent development and subsequent exchange of recorded project changes.</p>
-<p>Neither operation should automatically be regarded as a comprehensive or reliable backup strategy in all circumstances.</p>
-<p>For example, copying a repository while it is being actively modified may not produce a consistent copy of its internal information.</p>
-<!--
-
-TODO IMAGE: A two-panel comparison of Linux directory copying and Git cloning. The source project contains recorded files, modified working files, an untracked notebook, and repository history. Show the directory copy reproducing the source filesystem contents, while the Git clone establishes a new repository and reconstructs a recorded working state.
-
-Caption: Filesystem copying and repository cloning preserve different aspects of a digital project and are not interchangeable operations.
-
--->
-</section>
-<section id="examining-the-cloned-repository">
-<h4>Examining the Cloned Repository<a class="headerlink" href="#examining-the-cloned-repository" title="Link to this heading">#</a></h4>
-<p>Navigate into the newly created clone:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-clone
-</pre></div>
-</div>
-<p>Examine its status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-</pre></div>
-</div>
-<p>The output should indicate that no commits have yet been created.</p>
-<p>The exact initial branch name and status wording may depend on the Git version and source repository organization.</p>
-<p>Identify the top-level directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
-</pre></div>
-</div>
-<p>An illustrative result is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/home/student/projects/git-practice/calibration-clone
-</pre></div>
-</div>
-<p>Examine the configured remote repositories:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
-</pre></div>
-</div>
-<p>A possible result is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>origin  /home/student/projects/git-practice/calibration-project (fetch)
-origin  /home/student/projects/git-practice/calibration-project (push)
-</pre></div>
-</div>
-<p>Notice that the clone contains information identifying the source repository.</p>
-<p>The remote repository is located on the same computer as the clone.</p>
-<p>This illustrates that the term <em>remote repository</em> describes the relationship between repositories rather than necessarily indicating geographical separation or communication through the Internet.</p>
-<p>For the moment, we will not exchange changes between these repositories.</p>
-</section>
-<section id="understanding-the-remote-name-origin">
-<h4>Understanding the Remote Name origin<a class="headerlink" href="#understanding-the-remote-name-origin" title="Link to this heading">#</a></h4>
-<p>By default, Git normally assigns the name <code class="docutils literal notranslate"><span class="pre">origin</span></code> to the source repository when performing a conventional clone.</p>
-<p>The name <code class="docutils literal notranslate"><span class="pre">origin</span></code> is a local identifier for a particular remote repository.</p>
-<p>It is not:</p>
-<ul class="simple">
-<li><p>A GitHub username.</p></li>
-<li><p>A branch name.</p></li>
-<li><p>A special type of repository.</p></li>
-<li><p>An Internet address.</p></li>
-<li><p>An independent copy of the source working directory.</p></li>
-</ul>
-<p>For example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>origin → /home/student/projects/git-practice/calibration-project
-</pre></div>
-</div>
-<p>In another repository:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>origin → https://github.com/example/research-project.git
-</pre></div>
-</div>
-<p>Both are valid examples of a remote named <code class="docutils literal notranslate"><span class="pre">origin</span></code>, even though one identifies a local filesystem location and the other identifies a network-accessible repository.</p>
-<p>The name allows users to refer to the associated repository without repeatedly specifying its complete address.</p>
-<p>For example, the command:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>get-url<span class="w"> </span>origin
-</pre></div>
-</div>
-<p>retrieves the configured retrieval URL or path associated with the remote named <code class="docutils literal notranslate"><span class="pre">origin</span></code>.</p>
-<p>Git also supports assigning a different name during cloning:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--origin<span class="w"> </span><span class="nb">source</span><span class="w"> </span>calibration-project<span class="w"> </span>alternative-clone
-</pre></div>
-</div>
-<p>This example would create a clone whose source repository is identified by the remote name <code class="docutils literal notranslate"><span class="pre">source</span></code> rather than <code class="docutils literal notranslate"><span class="pre">origin</span></code>.</p>
-<p>The default remote name can also be influenced by configuration or specialized cloning options.</p>
-<p>For our introductory exercises, we will use the conventional name <code class="docutils literal notranslate"><span class="pre">origin</span></code>.</p>
-<!--
-
-TODO IMAGE: A cloned repository containing a local configuration entry named origin that references its source repository. Show two alternative examples: a path to another repository on the same computer and an HTTPS address identifying a GitHub repository.
-
-Caption: The name origin is a conventional local identifier for a repository from which a project has been cloned.
-
--->
-</section>
-<section id="git-practice-03-cloning-a-repo-on-github">
-<h4>Git Practice 03: Cloning a Repo on GitHub<a class="headerlink" href="#git-practice-03-cloning-a-repo-on-github" title="Link to this heading">#</a></h4>
-<p>Although GitHub is not required for cloning, GitHub provides access to many repositories containing scientific software, educational resources, and computational projects.</p>
-<p>For example, the Spring 2025 Py4Sci textbook was developed using a GitHub repository associated with the following project:</p>
-<p><a class="reference external" href="https://github.com/rebelford/py4scibook">Spring 2025 Py4Sci GitHub Repository</a></p>
-<p>The published textbook is available separately at:</p>
-<p><a class="reference external" href="https://rebelford.github.io/py4scibook/content/index.html">Spring 2025 Py4Sci Jupyter Book</a></p>
-<p>These addresses serve different purposes.</p>
-<p>The GitHub repository provides access to project source materials and repository information.</p>
-<p>The published textbook provides access to generated web pages intended for reading and instructional use.</p>
-<p>To clone the repository, first navigate to our practice project directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice
-</pre></div>
-</div>
-<p>Verify that the destination directory to be created is not already occupied by existing work.</p>
-<p>Then execute:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/rebelford/py4scibook.git<span class="w"> </span>py4sci2025-reference
-</pre></div>
-</div>
-<p>This command requests the creation of a local repository in a directory named <code class="docutils literal notranslate"><span class="pre">py4sci2025-reference</span></code>.</p>
-<p>An Internet connection is required for this network-based cloning operation.</p>
-<p>The operation may take time and require considerable disk space, depending on the size and recorded history of the source repository.</p>
-<p>A successful cloning operation may display progress information similar to:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Cloning into &#39;py4sci2025-reference&#39;...
-remote: Enumerating objects: ...
-remote: Counting objects: ...
-remote: Compressing objects: ...
-Receiving objects: ...
-Resolving deltas: ...
-</pre></div>
-</div>
-<p>The exact output varies according to repository contents, network conditions, Git version, and cloning options.</p>
-<p>The resulting project directory can be accessed using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>py4sci2025-reference
-</pre></div>
-</div>
-<p>The local repository can subsequently be examined without repeatedly retrieving its existing project history from GitHub.</p>
-<p>If access to this repository is unavailable or the download is impractically large, another accessible Git repository can be substituted for this exercise.</p>
-<!--
-
-TODO IMAGE: A browser displaying the Spring 2025 Py4Sci GitHub source repository and an adjacent Ubuntu terminal showing the git clone command. Below the terminal, show the newly created py4sci2025-reference directory with its working files and local .git directory.
-
-Caption: Cloning an existing educational repository establishes a local copy of its accessible version-controlled project information for computational exploration.
-
--->
-</section>
-<section id="obtaining-clone-information-from-github">
-<h4>Obtaining Clone Information from GitHub<a class="headerlink" href="#obtaining-clone-information-from-github" title="Link to this heading">#</a></h4>
-<p>GitHub provides a mechanism for obtaining repository addresses suitable for Git cloning operations.</p>
-<p>When viewing a GitHub repository through its web interface, the repository’s <strong>Code</strong> menu commonly provides access to addresses for different communication mechanisms, including HTTPS and SSH.</p>
-<p>For example:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>HTTPS:
-https://github.com/rebelford/py4scibook.git
-</pre></div>
-</div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SSH:
-git@github.com:rebelford/py4scibook.git
-</pre></div>
-</div>
-<p>Both addresses identify the same repository through different communication mechanisms.</p>
-<p>HTTPS is generally convenient for obtaining publicly accessible repositories without first establishing SSH authentication.</p>
-<p>SSH is frequently used when contributors communicate with repositories for which authenticated access is required.</p>
-<p>The appropriate mechanism depends on the project’s access requirements and the user’s authentication configuration.</p>
-<p>The organization of the GitHub website, account configuration, authentication mechanisms, and graphical cloning interfaces will be examined in Appendix 6B.</p>
-<!--
-
-TODO IMAGE: A screenshot of the Code menu for the Spring 2025 Py4Sci GitHub repository showing the HTTPS and SSH address options. Highlight the HTTPS address used in the cloning exercise.
-
-Caption: Repository hosting platforms provide clone addresses that identify the repository and the communication mechanism to be used by Git.
-
--->
-</section>
-<section id="selecting-a-name-for-the-cloned-directory">
-<h4>Selecting a Name for the Cloned Directory<a class="headerlink" href="#selecting-a-name-for-the-cloned-directory" title="Link to this heading">#</a></h4>
-<p>When a destination directory is not explicitly specified, Git normally derives a directory name from the source repository’s name.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/rebelford/py4scibook.git
-</pre></div>
-</div>
-<p>would ordinarily create:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>py4scibook/
-</pre></div>
-</div>
-<p>A user can instead specify a different destination name:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/rebelford/py4scibook.git<span class="w"> </span>py4sci2025-reference
-</pre></div>
-</div>
-<p>This creates:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>py4sci2025-reference/
-</pre></div>
-</div>
-<p>Selecting a different local directory name does not modify:</p>
-<ul class="simple">
-<li><p>The name of the original repository on GitHub.</p></li>
-<li><p>The names of branches within the repository.</p></li>
-<li><p>The recorded commit history.</p></li>
-<li><p>The source repository address.</p></li>
-<li><p>The contents of recorded project files.</p></li>
-</ul>
-<p>It simply controls the destination directory used by the cloning operation.</p>
-<p>This is useful when maintaining multiple versions of a project or when the original repository name does not adequately identify its purpose within a local collection of projects.</p>
-<p>For example:</p>
+<p>The resulting directory structure should resemble:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>git-practice/
-├── calibration-project/
-├── calibration-clone/
-└── py4sci2025-reference/
-</pre></div>
-</div>
-<p>Each directory represents a separate Git-managed project context.</p>
-</section>
-<section id="examining-an-established-cloned-repository">
-<h4>Examining an Established Cloned Repository<a class="headerlink" href="#examining-an-established-cloned-repository" title="Link to this heading">#</a></h4>
-<p>After cloning the Spring 2025 Py4Sci repository, examine the project directory:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
-</pre></div>
-</div>
-<p>The output should include the recorded source files and directories associated with the initially selected project state, together with the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory.</p>
-<p>Examine its status:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
-</pre></div>
-</div>
-<p>Identify the current branch:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>--show-current
-</pre></div>
-</div>
-<p>Examine the local and remote-tracking branches:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>branch<span class="w"> </span>-a
-</pre></div>
-</div>
-<p>Examine a small portion of the recorded history:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-5
-</pre></div>
-</div>
-<p>This requests an abbreviated representation of the five most recent commits reachable from the current checkout.</p>
-<p>Examine the configured remote repository:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
-</pre></div>
-</div>
-<p>The returned information should identify the GitHub repository used as the source of the clone.</p>
-<p>These commands are intended to illustrate the information immediately available from an established repository.</p>
-<p>Detailed examination of status information, references, branches, and commit history will be developed throughout the remaining sections.</p>
-<p>At this stage, the cloned textbook should be treated as a reference project. Do not push changes to its source repository.</p>
-<p>It is also unnecessary to install the project’s software dependencies or execute notebook code merely to examine its Git history.</p>
-<p>As with any externally obtained computational project, users should examine unfamiliar code and installation instructions before executing them.</p>
-</section>
-<section id="branches-in-a-cloned-repository">
-<h4>Branches in a Cloned Repository<a class="headerlink" href="#branches-in-a-cloned-repository" title="Link to this heading">#</a></h4>
-<p>A source repository may contain several lines of development represented by different branches.</p>
-<p>A conventional cloning operation normally creates an initial local branch associated with the branch selected by the source repository’s default checkout information.</p>
-<p>Other available source branches are generally represented through remote-tracking references.</p>
-<p>For example, a hypothetical repository might display:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>* main
-  remotes/origin/HEAD -&gt; origin/main
-  remotes/origin/main
-  remotes/origin/development
-  remotes/origin/documentation
-</pre></div>
-</div>
-<p>This does not necessarily mean that the clone contains separately checked-out working directories for all three branches.</p>
-<p>The working directory ordinarily represents one initially selected branch.</p>
-<p>The additional remote-tracking references record information about branch states obtained from the source repository.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Reference</p></th>
-<th class="head"><p>General Interpretation</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">main</span></code></p></td>
-<td><p>A local branch.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">origin/main</span></code></p></td>
-<td><p>A local remote-tracking reference associated with the source main branch.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">origin/development</span></code></p></td>
-<td><p>A local remote-tracking reference associated with the source development branch.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">origin/documentation</span></code></p></td>
-<td><p>A local remote-tracking reference associated with the source documentation branch.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The remote-tracking references exist within the local repository. They describe branch information last obtained from the associated remote rather than providing continuously updated views of the remote server.</p>
-<!--
-
-TODO IMAGE: An existing repository containing main, development, and documentation branches being cloned. Show the destination containing a checked-out local main branch and remote-tracking references corresponding to the three source branches.
-
-Caption: A conventional clone normally establishes one initially checked-out local branch together with remote-tracking references describing available source branches.
-
--->
-<p>The distinction between local branches, remote branches, and remote-tracking references will become important when we examine communication between repositories.</p>
-</section>
-<section id="selecting-a-branch-during-cloning">
-<h4>Selecting a Branch During Cloning<a class="headerlink" href="#selecting-a-branch-during-cloning" title="Link to this heading">#</a></h4>
-<p>Git permits a user to specify an initial branch during cloning.</p>
-<p>For example:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>development<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>https://github.com/example/research-project.git<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>research-development
-</pre></div>
-</div>
-<p>The repository address and branch name are illustrative.</p>
-<p>This command requests that the clone initially check out the branch named <code class="docutils literal notranslate"><span class="pre">development</span></code> rather than the branch normally selected from the source repository’s default checkout information.</p>
-<p>Selecting an initial branch does not necessarily restrict the clone to the history of that branch.</p>
-<p>By default, other available branches may still be represented in the cloned repository.</p>
-<p>If a user wishes to restrict cloning to the history associated with a particular branch, the <code class="docutils literal notranslate"><span class="pre">--single-branch</span></code> option can be supplied:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>development<span class="w"> </span>--single-branch<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>https://github.com/example/research-project.git<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>research-development
-</pre></div>
-</div>
-<p>The distinction is between:</p>
-<ul class="simple">
-<li><p>Selecting which branch is initially checked out.</p></li>
-<li><p>Restricting which branch histories are obtained during cloning.</p></li>
-</ul>
-<p>These are separate aspects of repository organization.</p>
-</section>
-<section id="specialized-cloning-options">
-<h4>Specialized Cloning Options<a class="headerlink" href="#specialized-cloning-options" title="Link to this heading">#</a></h4>
-<p>A conventional Git clone can provide extensive access to the available project history.</p>
-<p>However, scientific computing projects may contain large collections of files and substantial repository histories.</p>
-<p>Git provides alternative cloning mechanisms that can reduce data transfer, disk storage, or the number of files immediately present in the working directory.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Clone Option</p></th>
-<th class="head"><p>General Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--branch</span></code></p></td>
-<td><p>Select a branch or supported named revision for initial checkout.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--single-branch</span></code></p></td>
-<td><p>Restrict cloning to the history associated with one selected branch.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--depth</span></code></p></td>
-<td><p>Limit the commit history obtained through a shallow clone.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--filter</span></code></p></td>
-<td><p>Restrict initially transferred objects through partial cloning.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--sparse</span></code></p></td>
-<td><p>Initially populate a restricted portion of the working tree.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-checkout</span></code></p></td>
-<td><p>Create the repository without initially populating ordinary checked-out project files.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--recurse-submodules</span></code></p></td>
-<td><p>Initialize and clone associated Git submodules.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--bare</span></code></p></td>
-<td><p>Create a bare repository without an ordinary working tree.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mirror</span></code></p></td>
-<td><p>Create a specialized repository mirror including source references.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>For example, a shallow clone with a specified history depth can be requested using:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/example/research-project.git
-</pre></div>
-</div>
-<p>A shallow clone may be useful when a user primarily needs the most recent project state and does not require access to its extensive earlier history.</p>
-<p>However, restricting available project history can influence subsequent Git operations and the ability to investigate project development.</p>
-<p>A partial clone addresses a different issue by permitting selected Git objects to be omitted initially and obtained later when required, provided that the source supports this capability.</p>
-<p>Sparse checkout concerns the files initially accessible in the working tree rather than necessarily restricting the complete recorded history.</p>
-<p>These are distinct strategies.</p>
-<!--
-
-TODO IMAGE: A comparison of four repository acquisition strategies: conventional cloning with available history and working files, shallow cloning with restricted history, partial cloning with some objects obtained on demand, and sparse checkout with only selected project directories initially displayed.
-
-Caption: Git provides specialized cloning and checkout mechanisms that address different storage, network, and working-directory requirements.
-
--->
-<p>For the purposes of our introductory Git investigations, a conventional clone is generally preferable because we want to examine repository architecture and project history.</p>
-</section>
-<section id="cloning-a-repository-versus-downloading-a-zip-archive">
-<h4>Cloning a Repository Versus Downloading a ZIP Archive<a class="headerlink" href="#cloning-a-repository-versus-downloading-a-zip-archive" title="Link to this heading">#</a></h4>
-<p>GitHub and other repository hosting platforms may provide downloadable archives containing project files.</p>
-<p>For example, a user could obtain a ZIP archive of a repository’s selected project state instead of using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>.</p>
-<p>The two approaches serve different purposes.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
-<th class="head"><p>Downloaded ZIP Archive</p></th>
-<th class="head"><p>Conventional Git Clone</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Provides project files</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td><p>Contains the Git repository infrastructure</p></td>
-<td><p>Normally no</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Provides access to earlier recorded commits</p></td>
-<td><p>No</p></td>
-<td><p>Yes, for available cloned history</p></td>
-</tr>
-<tr class="row-odd"><td><p>Supports Git branching directly</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Configures a remote repository</p></td>
-<td><p>No</p></td>
-<td><p>Normally yes</p></td>
-</tr>
-<tr class="row-odd"><td><p>Allows later Git synchronization</p></td>
-<td><p>Not automatically</p></td>
-<td><p>Yes, with appropriate configuration and permissions</p></td>
-</tr>
-<tr class="row-even"><td><p>Suitable for obtaining files without version control</p></td>
-<td><p>Yes</p></td>
-<td><p>Although possible, cloning provides additional functionality</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>For example, a student may wish to obtain a single collection of instructional notebooks for use during an activity.</p>
-<p>Downloading a ZIP archive may be sufficient if access to the development history is unnecessary.</p>
-<p>Alternatively, a student who wishes to investigate how the notebooks evolved, retrieve later changes, or develop alternative versions may benefit from cloning the repository.</p>
-<!--
-
-TODO IMAGE: A GitHub repository with two acquisition pathways. The first produces an extracted ZIP archive containing project files but no .git directory. The second produces a cloned project containing working files, a .git directory, and available project history.
-
-Caption: Downloading a repository archive provides a particular collection of project files, whereas cloning establishes a version-controlled local project.
-
--->
-</section>
-<section id="what-is-not-necessarily-transferred-during-cloning">
-<h4>What Is Not Necessarily Transferred During Cloning?<a class="headerlink" href="#what-is-not-necessarily-transferred-during-cloning" title="Link to this heading">#</a></h4>
-<p>A Git clone establishes a repository based on recorded information obtained from a source repository.</p>
-<p>It does not necessarily reproduce every aspect of the source computing environment or the source user’s development activities.</p>
-<p>For example, cloning does not ordinarily reproduce:</p>
-<ul class="simple">
-<li><p>Untracked working files.</p></li>
-<li><p>Uncommitted working-directory modifications.</p></li>
-<li><p>The source user’s staging area.</p></li>
-<li><p>The source user’s global Git identity and preferences.</p></li>
-<li><p>Arbitrary repository-local configuration settings.</p></li>
-<li><p>Custom hooks installed only in the source repository.</p></li>
-<li><p>Installed Conda environments.</p></li>
-<li><p>Live Python kernel state.</p></li>
-<li><p>Running computational processes.</p></li>
-<li><p>External datasets not stored in the repository.</p></li>
-<li><p>GitHub issues, discussions, pull request conversations, or other platform-specific project records.</p></li>
-</ul>
-<p>Some projects also depend on Git submodules, Git Large File Storage, or externally managed resources. Such projects may require additional retrieval or initialization operations.</p>
-<p>For example, cloning a scientific computing repository containing an <code class="docutils literal notranslate"><span class="pre">environment.yml</span></code> file provides the recorded environment specification. It does not automatically create the corresponding Conda environment.</p>
-<p>Likewise, cloning a Jupyter notebook preserves the recorded notebook document, but does not recreate the live Python kernel state that existed when the author last executed it.</p>
-<p>A repository may provide instructions for reconstructing the computational environment and obtaining other required resources.</p>
-<p>These instructions should be examined before attempting to reproduce the project’s computational results.</p>
-</section>
-<section id="independent-development-after-cloning">
-<h4>Independent Development After Cloning<a class="headerlink" href="#independent-development-after-cloning" title="Link to this heading">#</a></h4>
-<p>After cloning, the source repository and the cloned repository represent separate contexts for development.</p>
-<p>For example, a user may modify and commit files within the local clone without immediately modifying the source repository.</p>
-<p>Similarly, additional changes made to the source repository do not automatically appear within the clone.</p>
-<p>Consider two repositories immediately after cloning:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Source:   A ── B ── C
-
-Clone:    A ── B ── C
-</pre></div>
-</div>
-<p>Both repositories have a common recorded history.</p>
-<p>The source repository might subsequently introduce a new commit D:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Source:   A ── B ── C ── D
-</pre></div>
-</div>
-<p>Meanwhile, the cloned repository could independently introduce a different commit E:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Clone:    A ── B ── C ── E
-</pre></div>
-</div>
-<p>The repositories now contain different developments originating from a common earlier history.</p>
-<p>Git provides mechanisms for exchanging and integrating these developments.</p>
-<p>However, such communication requires additional operations. Cloning does not establish continuous automatic synchronization between the working directories.</p>
-<!--
-
-TODO IMAGE: A source repository and its clone initially sharing commits A, B, and C. Show the source independently creating commit D and the clone independently creating commit E. Use a dashed communication arrow to indicate that future repository exchange operations are needed to share these developments.
-
-Caption: After cloning, repositories can develop independently while retaining relationships through their shared recorded history.
-
--->
-<p>We will examine the mechanisms used to exchange and integrate repository information later in this appendix.</p>
-</section>
-<section id="practicing-repository-inspection">
-<h4>Practicing Repository Inspection<a class="headerlink" href="#practicing-repository-inspection" title="Link to this heading">#</a></h4>
-<p>Our practice directory can now contain three distinct repository contexts:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>~/projects/git-practice/
 ├── calibration-project/
 │   ├── .git/
 │   └── README.md
-├── calibration-clone/
-│   └── .git/
-└── py4sci2025-reference/
-    ├── .git/
-    └── ...
+└── calibration-clone/
+    └── .git/
 </pre></div>
 </div>
-<p>These repositories represent three different starting conditions.</p>
+<p><img alt="image.png" src="../../../_images/attachment-b1ec47e714abc200.png" /></p>
+<p>Notice that although both directories contain Git repository infrastructure, only the original project contains <code class="docutils literal notranslate"><span class="pre">README.md</span></code>. The README file was not included in a commit and therefore was not reproduced in the cloned working tree.</p>
+<p><strong>4. Examine the status of the cloned repository.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>calibration-clone
+git<span class="w"> </span>status
+</pre></div>
+</div>
+<p>Verify that the cloned repository exists and does not contain any commits.</p>
+<p><strong>5. Identify the source repository.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>The output should identify the original <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> as the remote named <code class="docutils literal notranslate"><span class="pre">origin</span></code>.</p>
+<p><img alt="image.png" src="../../../_images/attachment-72be6ddd028a9267.png" /></p>
+<p><strong>6. Return to the original calibration project.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+<p>We will continue developing the original <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code> in subsequent practice activities and return to <code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code> later.</p>
+</section>
+<section id="understanding-the-remote-name-origin">
+<h4>Understanding the Remote Name origin<a class="headerlink" href="#understanding-the-remote-name-origin" title="Link to this heading">#</a></h4>
+<p>When Git clones a repository, it normally establishes a configuration entry identifying the source repository and assigns it the default remote name <code class="docutils literal notranslate"><span class="pre">origin</span></code>. The following command displays the names and locations of configured remotes.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>The remote name <code class="docutils literal notranslate"><span class="pre">origin</span></code> is a local identifier for another repository. It allows Git commands to refer to that repository without repeatedly specifying its complete path or URL.</p>
+<p><img alt="image.png" src="../../../_images/attachment-7348d39da365d0d3.png" /></p>
+<p><em>The remote name <code class="docutils literal notranslate"><span class="pre">origin</span></code> is a local identifier for a source repository, which may reside on the same computer or be accessible across a network. The dashed arrows represent configured repository references rather than the transfer of data.</em></p>
+<p>For example:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
-<tr class="row-odd"><th class="head"><p>Repository</p></th>
-<th class="head"><p>How It Was Created</p></th>
-<th class="head"><p>Initial Condition</p></th>
+<tr class="row-odd"><th class="head"><p>Remote Name</p></th>
+<th class="head"><p>Repository Location</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calibration-project</span></code></p></td>
-<td><p>Initialized using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code></p></td>
-<td><p>No commits and an untracked README file</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/home/bob/projects/git-practice/calibration-project</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code></p></td>
-<td><p>Cloned from <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code></p></td>
-<td><p>No commits and a configured remote</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">py4sci2025-reference</span></code></p></td>
-<td><p>Cloned from an established textbook repository</p></td>
-<td><p>Existing recorded project history and working files</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">origin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://github.com/example/calibration-project.git</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Navigate into each project directory and examine:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
-ls<span class="w"> </span>-la
+<p>These examples represent two different repositories, each having a remote named <code class="docutils literal notranslate"><span class="pre">origin</span></code>. The term <em>remote</em> describes the relationship between repositories rather than their physical locations. As demonstrated in Git Practice 03, a remote repository can reside on the same computer as the cloned repository.</p>
+</section>
+<section id="cloning-repositories-from-github">
+<h4>Cloning Repositories from GitHub<a class="headerlink" href="#cloning-repositories-from-github" title="Link to this heading">#</a></h4>
+<p>GitHub is a repository hosting platform that allows users to store, distribute, and collaboratively develop Git-managed projects. A repository hosted on GitHub can be cloned using its HTTPS or SSH address. For example, the general format of a GitHub HTTPS repository address is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>https://github.com/OWNER/REPOSITORY.git
+</pre></div>
+</div>
+<p>The corresponding cloning command is:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OWNER/REPOSITORY.git
+</pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">OWNER</span></code> identifies the GitHub user or organization that owns the repository, and <code class="docutils literal notranslate"><span class="pre">REPOSITORY</span></code> identifies the repository itself.</p>
+<p>GitHub provides cloning addresses through the <strong>Code</strong> button on a repository’s main page.
+<img alt="image.png" src="../../../_images/attachment-500d35b6ae54f865.png" /></p>
+<p>Public GitHub repositories can generally be cloned using HTTPS without signing in or possessing a GitHub account. Private repositories require appropriate authorization and authentication.</p>
+</section>
+<section id="git-practice-cloning-a-github-repository">
+<h4>▶ 04 Git Practice: Cloning a GitHub Repository<a class="headerlink" href="#git-practice-cloning-a-github-repository" title="Link to this heading">#</a></h4>
+<p>In this activity, we will clone an existing repository hosted on GitHub and examine the resulting local repository.</p>
+<div style="background-color: #eaf2f8; border-left: 4px solid #2980b9; padding: 12px 16px; margin: 15px 0; border-radius: 4px; color: #333333;">
+<p><strong>Activity Under Development:</strong> This activity will use the Py4Sci class repository. The repository address and associated instructions will be finalized when the class repository becomes available.</p>
+</div>
+<!--
+TODO: Insert the actual Py4Sci class repository URL and update the destination directory name and expected results after testing this activity.
+-->
+<p><strong>1. Navigate to the parent directory for Git practice activities.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice
+<span class="nb">pwd</span>
+ls
+</pre></div>
+</div>
+<p>We want the cloned repository to be independent of the calibration project and not nested within another Git repository.</p>
+<p><strong>2. Obtain the repository address from GitHub.</strong></p>
+<ul class="simple">
+<li><p>Navigate to the class repository on GitHub.</p></li>
+<li><p>Select the <strong>Code</strong> button.</p></li>
+<li><p>Select the HTTPS access method.</p></li>
+<li><p>Copy the repository address.</p></li>
+</ul>
+<p><img alt="image.png" src="../../../_images/attachment-dbb50dc53518707c.png" /></p>
+<p><strong>3. Clone the repository.</strong></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> command followed by the repository address copied from GitHub.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>&lt;repository-url&gt;
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;repository-url&gt;</span></code> with the actual repository address.</p>
+<p>Git will create a new project directory whose name is normally derived from the GitHub repository name.</p>
+<p><img alt="image.png" src="../../../_images/attachment-0f185f0420f4565f.png" /></p>
+<p>*Note that the second <code class="docutils literal notranslate"><span class="pre">ls</span></code> command returns the py4scibook, while the first does not.</p>
+<p><strong>4. Examine the contents of the cloned repository.</strong></p>
+<p>Navigate into the newly created project directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>&lt;cloned-directory&gt;
+</pre></div>
+</div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;cloned-directory&gt;</span></code> with the name of the directory created during cloning.</p>
+<p>Examine its contents and repository status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
 git<span class="w"> </span>status
-git<span class="w"> </span>remote<span class="w"> </span>-v
-git<span class="w"> </span>branch<span class="w"> </span>-a
 </pre></div>
 </div>
-<p>For the established textbook repository, also examine:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-5
+<p>Unlike the calibration repository cloned in Git Practice 03, this repository should contain working files reconstructed from an existing recorded project state.</p>
+<p><strong>5. Examine the repository history.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline
 </pre></div>
 </div>
-<p>Attempting to examine commit history in the empty practice repositories may produce an error because no commits have yet been recorded.</p>
-<p>This difference is expected.</p>
-<p>Consider the following questions:</p>
-<ol class="arabic simple">
-<li><p>What is the difference between initializing and cloning a repository?</p></li>
-<li><p>Why is the untracked README file absent from the empty clone?</p></li>
-<li><p>Why does the empty clone contain a remote configuration while the original initialized repository does not?</p></li>
-<li><p>What does the remote name <code class="docutils literal notranslate"><span class="pre">origin</span></code> represent?</p></li>
-<li><p>Does a remote repository have to exist on another computer?</p></li>
-<li><p>What aspects of a repository are not ordinarily transferred during cloning?</p></li>
-<li><p>Does cloning a repository install the software required to execute its notebooks?</p></li>
-<li><p>Does specifying a different local directory name modify the source repository?</p></li>
-<li><p>What is the difference between a downloaded ZIP archive and a Git clone?</p></li>
-<li><p>Do changes made in one repository automatically modify another repository?</p></li>
-<li><p>Why might a shallow clone be inappropriate when investigating the complete development history of a project?</p></li>
-<li><p>What is the difference between a local branch and a remote-tracking reference?</p></li>
-</ol>
-<p>Retain these repositories for subsequent activities.</p>
-<p>Do not yet stage or commit the README file within <code class="docutils literal notranslate"><span class="pre">calibration-project</span></code>, and do not push changes to the cloned textbook repository.</p>
+<p>This command provides a compact representation of the available commit history. We will investigate commit history in greater detail later in this appendix.</p>
+<p><strong>6. Examine the configured remote.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>remote<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>Compare the location of <code class="docutils literal notranslate"><span class="pre">origin</span></code> in this repository with its location in <code class="docutils literal notranslate"><span class="pre">calibration-clone</span></code>.</p>
+<p>One identifies a repository hosted on GitHub, while the other identifies a repository located on the local computer.</p>
+<p><strong>7. Return to the original calibration project.</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
+<span class="nb">pwd</span>
+</pre></div>
+</div>
+</section>
+<section id="branches-in-a-cloned-repository">
+<h4>Branches in a Cloned Repository<a class="headerlink" href="#branches-in-a-cloned-repository" title="Link to this heading">#</a></h4>
+<p>An existing repository may contain several branches representing different lines of project development. During a conventional cloning operation, Git normally creates an initial local branch and checks out the corresponding working files.</p>
+<p>Information about other available source branches is generally maintained through remote-tracking branches.</p>
+<p>The following commands can be used to investigate branches in a cloned repository.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span></code></p></td>
+<td><p>Lists local branches.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-r</span></code></p></td>
+<td><p>Lists remote-tracking branches.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-a</span></code></p></td>
+<td><p>Lists both local and remote-tracking branches.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cloning a repository does not automatically create a corresponding local branch for every branch in the source repository.</p>
+<p>We will investigate branches and their relationships in greater detail later in this appendix.</p>
+</section>
+<section id="common-cloning-options">
+<h4>▦ Common Cloning Options<a class="headerlink" href="#common-cloning-options" title="Link to this heading">#</a></h4>
+<p>Git provides several options that modify the behavior of the cloning operation.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span>&lt;repository&gt;<span class="w"> </span><span class="o">[</span>directory<span class="o">]</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option or Argument</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[directory]</span></code></p></td>
+<td><p>Specifies a destination directory instead of using the default name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">&lt;branch&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">--branch</span> <span class="pre">&lt;branch&gt;</span></code></p></td>
+<td><p>Selects a particular branch to check out when cloning.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--single-branch</span></code></p></td>
+<td><p>Restricts the commit history obtained to the selected branch.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--depth</span> <span class="pre">&lt;number&gt;</span></code></p></td>
+<td><p>Creates a shallow clone with limited commit history.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">&lt;name&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">--origin</span> <span class="pre">&lt;name&gt;</span></code></p></td>
+<td><p>Assigns an alternative name to the source remote.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Cloning a Specific Branch</strong></p>
+<p>The following illustrative command clones a repository, checks out its <code class="docutils literal notranslate"><span class="pre">development</span></code> branch, and names the destination directory <code class="docutils literal notranslate"><span class="pre">analysis-project</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>development<span class="w"> </span>https://github.com/example/research-project.git<span class="w"> </span>analysis-project
+</pre></div>
+</div>
+<p><strong>Shallow Clones</strong></p>
+<p>A <em>shallow clone</em> is a repository obtained by cloning only a limited portion of the source repository’s commit history.</p>
+<p>For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/example/research-project.git
+</pre></div>
+</div>
+<p>This command normally obtains the latest commit of the selected branch without obtaining its earlier commit history.</p>
+<p>A shallow clone can still contain all the working files associated with the selected commit. The limitation concerns the available project history rather than the contents of the selected project revision.</p>
+<p><img alt="image.png" src="../../../_images/attachment-04f1e659ed84f40e.png" /></p>
+<p><em>A conventional clone obtains the available commit history, whereas a shallow clone created using <code class="docutils literal notranslate"><span class="pre">--depth</span> <span class="pre">1</span></code> obtains only the latest commit of the selected branch. Both provide the working files associated with that commit.</em></p>
+<p>Shallow cloning can reduce download time and disk storage requirements, particularly for repositories with extensive development histories. However, it may be inappropriate when earlier project revisions are required for computational reproducibility.</p>
+<p>Although specialized cloning options can be useful when working with large software or scientific computing projects, a conventional clone is sufficient for most introductory Py4Sci activities.</p>
+</section>
+<section id="cloning-versus-downloading-a-zip-archive">
+<h4>Cloning Versus Downloading a ZIP Archive<a class="headerlink" href="#cloning-versus-downloading-a-zip-archive" title="Link to this heading">#</a></h4>
+<p>GitHub allows users to obtain project files either by cloning a repository or by downloading a ZIP archive. Although both approaches can provide access to project files, they serve different purposes.</p>
+<p><img alt="image.png" src="../../../_images/attachment-19380905f9a44e53.png" /></p>
+<p><em>Downloading and extracting a ZIP archive provides a snapshot of the project files, without Git repository infrastructure or commit history. A conventional Git clone provides the working files, recorded commit history, and a configured remote identifying the source repository.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Characteristic</p></th>
+<th class="head"><p>ZIP Download</p></th>
+<th class="head"><p>Git Clone</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Obtains project files from a selected revision</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Includes the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory</p></td>
+<td><p>No</p></td>
+<td><p>Yes, for a conventional clone</p></td>
+</tr>
+<tr class="row-even"><td><p>Obtains recorded commit history</p></td>
+<td><p>No</p></td>
+<td><p>Yes, according to cloning options</p></td>
+</tr>
+<tr class="row-odd"><td><p>Configures a remote repository</p></td>
+<td><p>No</p></td>
+<td><p>Normally yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Supports continued development using existing Git history</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Supports Git-based retrieval of subsequent changes</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!--
+
+TODO IMAGE: A side-by-side comparison showing a ZIP download producing ordinary project files and a Git clone producing project files together with a local repository and recorded history.
+
+Caption: Downloading a ZIP archive provides a snapshot of project files, whereas cloning establishes a local Git repository.
+
+-->
+<p>A ZIP archive may be sufficient when a user only needs a particular collection of project files. Cloning is generally more appropriate when participating in the continued development of a version-controlled project.</p>
 </section>
 <section id="id6">
 <h4>Summary<a class="headerlink" href="#id6" title="Link to this heading">#</a></h4>
-<p>Cloning provides a mechanism for establishing a local repository based on existing recorded repository information.</p>
-<p>Unlike conventional filesystem copying, cloning ordinarily reconstructs working files from recorded project states rather than duplicating the source user’s current working directory and unrecorded modifications.</p>
-<p>A conventional clone typically establishes:</p>
 <ul class="simple">
-<li><p>A new local repository.</p></li>
-<li><p>Accessible recorded project history.</p></li>
-<li><p>References associated with available source branches.</p></li>
-<li><p>An initial local branch and working tree.</p></li>
-<li><p>A named remote identifying the source repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code> establishes a new Git repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> establishes a local repository from an existing repository.</p></li>
+<li><p>Repositories can be cloned from local filesystem locations or across networks.</p></li>
+<li><p>Cloning is different from recursively copying a project directory or downloading a ZIP archive.</p></li>
+<li><p>Untracked files and uncommitted modifications are not reproduced in a conventional cloned working tree.</p></li>
+<li><p>Git normally assigns the remote name <code class="docutils literal notranslate"><span class="pre">origin</span></code> to the source repository.</p></li>
+<li><p>A cloned repository supports independent development.</p></li>
+<li><p>Recorded changes can subsequently be exchanged between repositories.</p></li>
 </ul>
-<p>The resulting repository can subsequently develop independently.</p>
-<p>Cloning does not automatically synchronize all future modifications, reconstruct the complete scientific computing environment, or transfer every resource associated with the source project.</p>
-<p>Having examined repository initialization and cloning, we can now investigate the internal and external components of the resulting repositories, beginning with the working directory.</p>
-<p>For additional technical information, see the official <a class="reference external" href="https://git-scm.com/docs/git-clone">Git Clone Documentation</a>.</p>
 </section>
 </section>
 <section id="the-git-working-tree">
 <h3>3.3 The Git Working Tree<a class="headerlink" href="#the-git-working-tree" title="Link to this heading">#</a></h3>
+<p><img alt="image.png" src="../../../_images/attachment-cdbe8d369198b146.png" /></p>
 <p>The Git working tree is the collection of working project files and directories with which users and computational applications interact. It represents the current editable state of a Git-managed project.</p>
 <p>For a scientific computing project, the working tree may contain Jupyter notebooks, Python programs, experimental datasets, configuration files, documentation, and generated computational results.</p>
 <p>These resources remain ordinary filesystem resources. Git does not replace the operating system or the applications used to create, modify, and organize them. Instead, it provides mechanisms for examining their version control status, comparing their contents, and incorporating selected contents into recorded project history.</p>
 <section id="the-working-tree-and-the-current-working-directory">
 <h4>The Working Tree and the Current Working Directory<a class="headerlink" href="#the-working-tree-and-the-current-working-directory" title="Link to this heading">#</a></h4>
-<p><img alt="image.png" src="../../../_images/attachment-8bee06fba9a63bbe.png" /></p>
 <p>It is important to distinguish the Git working tree from the current working directory of a running process. As discussed in Appendix 1.1, a Bash shell has a current working directory that changes as the user navigates the filesystem. Python processes, including Jupyter kernels, also have a current working directory.</p>
 <p>Consider the following hypothetical organization of our calibration project:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
@@ -5540,33 +5140,38 @@ git<span class="w"> </span>branch<span class="w"> </span>-a
 <p>If the three subdirectories are empty, they exist within the filesystem but are not independently recorded through ordinary Git staging and committing operations. <strong>Git normally represents directories through the files they contain.</strong> If a project requires a directory to be present when reconstructed from Git history, a file can be placed within that directory. Developers sometimes use a placeholder file named <strong><code class="docutils literal notranslate"><span class="pre">.gitkeep</span></code></strong> for this purpose. The filename <code class="docutils literal notranslate"><span class="pre">.gitkeep</span></code> has no special built-in meaning to Git.</p>
 <p>For scientific computing projects, a more informative approach may be to include a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file describing the purpose of the directory, the expected contents, or procedures for obtaining or generating the required files.</p>
 </section>
-<section id="git-practice-04-organizing-and-populating-the-working-tree">
-<h4>Git Practice 04: Organizing and Populating the Working Tree<a class="headerlink" href="#git-practice-04-organizing-and-populating-the-working-tree" title="Link to this heading">#</a></h4>
-<p>We will now organize and populate the working tree of our calibration project by creating subdirectories, adding an illustrative experimental dataset, and updating the project documentation. As we perform these operations, we will examine how Git reports changes to the working tree. At this stage, all project files will remain untracked. We will not stage or commit any files until the subsequent exercises.</p>
-<p><strong>Inspecting the existing project</strong></p>
-<p>Navigate to the original calibration repository.</p>
+<section id="git-practice-organizing-and-populating-the-working-tree">
+<h4>▶ 05 Git Practice: Organizing and Populating the Working Tree<a class="headerlink" href="#git-practice-organizing-and-populating-the-working-tree" title="Link to this heading">#</a></h4>
+<p>In this activity, we will organize and populate the working tree of our calibration project by creating subdirectories, adding a synthetic experimental dataset, and updating the project documentation. As we perform these operations, we will examine how Git reports changes to the working tree.</p>
+<p>At this stage, all project files will remain untracked. We will not stage or commit any files until subsequent practice activities.</p>
+<p><strong>1. Examine the existing project.</strong></p>
+<p>In Ubuntu or Jupyter Terminal navigate to the original calibration repository.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
 </pre></div>
 </div>
 <p>Verify the current working directory and the working tree root.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
-git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
 </pre></div>
 </div>
-<p>Examine the current Git status.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>
+<p>Show files and examine the current Git status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
+git<span class="w"> </span>status
 </pre></div>
 </div>
-<p><img alt="image.png" src="../../../_images/attachment-d957a5e83d7e39a2.png" /></p>
-<p>This shows the README.md file that was created in Git Practice 02 as an untracked file.</p>
-<p><strong>Organizing the working tree</strong></p>
+<p><img alt="image.png" src="../../../_images/attachment-86baa769431fcc5e.png" /></p>
+<p><em>Notice that the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file created in Git Practice 02 is the only file and it is untracked. The only directories are hidden directories.</em></p>
+<p><strong>2. Create and examine the project subdirectories.</strong></p>
 <p>Create subdirectories appropriate for a simple scientific computing project.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>data<span class="w"> </span>notebooks<span class="w"> </span>src<span class="w"> </span>figures
 </pre></div>
 </div>
-<p>Examine the resulting directory structure, note in the screenshot files are white and directories are blue.</p>
+<p>Examine the resulting directory contents, including hidden files and directories (You can click the up arrow <code class="docutils literal notranslate"><span class="pre">↑</span></code> three times and take advantage of Linux’s history).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-a
+</pre></div>
+</div>
 <p><img alt="image.png" src="../../../_images/attachment-1e292b90ed9750f2.png" /></p>
-<p>This has the structure:</p>
+<p><em>In this terminal display, ordinary files are white and directories are blue. The colors may vary depending on the terminal configuration.</em></p>
+<p>The project now has the following directory structure:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
 ├── .git/
 ├── README.md
@@ -5577,11 +5182,11 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
 </pre></div>
 </div>
 <p>Examine Git status again.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>The image has not changed since the last <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>.  Although we have changed the organization of the working tree, the newly created directories are empty and do not introduce additional file contents for Git to track.</p>
-<p><strong>Investigating the working tree from a subdirectory</strong></p>
+<p>Notice that the output has not changed. Although we have modified the organization of the project directory, the newly created subdirectories are empty. Git does not track empty directories.</p>
+<p><strong>3. Investigate the working tree from a subdirectory.</strong></p>
 <p>Navigate into the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>data
 </pre></div>
@@ -5593,15 +5198,20 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 </pre></div>
 </div>
 <p>Notice that the current working directory has changed, while the working tree root remains the same.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--show-prefix</span></code> command displays the path of the current working directory relative to the working tree root. In this case, the expected output is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
+</pre></div>
+</div>
 <p>Return to the working tree root.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>..
 </pre></div>
 </div>
-<p><strong>Adding an illustrative experimental dataset</strong></p>
-<p>Create a CSV file within the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory using Nano or the JupyterLab text editor (Click README.md in File browser/open with and choose text editor).</p>
+<p><strong>4. Create an illustrative experimental dataset.</strong></p>
+<p>Create a CSV file named <code class="docutils literal notranslate"><span class="pre">measurements.csv</span></code> within the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory using Nano.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>data/measurements.csv
 </pre></div>
 </div>
+<p>Alternatively, you can create the file using the JupyterLab text editor. If JupyterLab opens the CSV file in its tabular viewer, right-click the file in the file browser and select <strong>Open With → Editor</strong>.</p>
 <p>Enter the following contents:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
 0.0000,0.000
@@ -5617,17 +5227,19 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>data/measurements.csv
 </pre></div>
 </div>
-<p>Now examine Git status.</p>
+<p><strong>5. Examine the newly created untracked file.</strong></p>
+<p>Examine Git status using its short output format.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short
 </pre></div>
 </div>
-<p>The output may resemble:</p>
+<p>The expected output is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?? README.md
 ?? data/
 </pre></div>
 </div>
-<p>Git can summarize an entirely untracked directory rather than display each file individually.</p>
-<p>To examine individual untracked files, use:</p>
+<p>The two question marks (<code class="docutils literal notranslate"><span class="pre">??</span></code>) identify untracked content.</p>
+<p>Notice that Git reports the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory rather than individually listing the untracked file it contains.</p>
+<p>To examine individual untracked files, execute:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
@@ -5636,9 +5248,9 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>Notice that the remaining empty directories do not appear.</p>
-<p><strong>Updating the project documentation</strong></p>
-<p>Open the existing README file.</p>
+<p>Notice that the remaining empty directories do not appear in the output.</p>
+<p><strong>6. Update the project documentation.</strong></p>
+<p>Open the existing <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file using Nano or the JupyterLab text editor.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>README.md
 </pre></div>
 </div>
@@ -5657,9 +5269,9 @@ use rather than as a record of an actual experiment.
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>The README remains classified as an untracked file. Although we have modified it, we have not yet staged or committed any version of its contents.</p>
-<p><strong>The resulting project state</strong></p>
-<p>At the conclusion of this exercise, our calibration project should have the following structure:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file remains classified as untracked. Although we have modified its contents, we have not yet staged or committed any version of the file.</p>
+<p><strong>7. Verify the resulting project state.</strong></p>
+<p>At the conclusion of this activity, the calibration project should have the following directory structure:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
 ├── .git/
 ├── README.md
@@ -5670,9 +5282,21 @@ use rather than as a record of an actual experiment.
 └── src/
 </pre></div>
 </div>
-<p>The working tree contains two untracked files and three empty subdirectories.</p>
-<p>The internal Git repository has already been initialized, but we have not yet created a commit.</p>
-<p>Do not stage or commit these files at this time. They will provide the starting contents for our investigation of the Git staging area.</p>
+<p>Verify the current repository status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--untracked-files<span class="o">=</span>all
+</pre></div>
+</div>
+<p>At this point:</p>
+<ul class="simple">
+<li><p>The Git repository has been initialized.</p></li>
+<li><p>The working tree contains two untracked files.</p></li>
+<li><p>Three project subdirectories remain empty.</p></li>
+<li><p>No files have been staged.</p></li>
+<li><p>No commits have been created.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Do not stage or commit these files at this time.</strong> They will provide the starting contents for our investigation of the Git staging area in the next practice activity.</p>
+</div></blockquote>
 </section>
 </section>
 <section id="the-staging-area-index">
@@ -5759,8 +5383,8 @@ use rather than as a record of an actual experiment.
 <p>The command name can initially be misleading because <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> is not restricted to adding new files. It is more useful to think of it as a command that updates the proposed snapshot using selected working-tree information.</p>
 <p>Staging a file does not ordinarily remove or relocate its working copy. Nor does it create a commit or communicate with a remote repository.</p>
 </section>
-<section id="git-practice-05-staging-the-first-file">
-<h4>Git Practice 05: Staging the First File<a class="headerlink" href="#git-practice-05-staging-the-first-file" title="Link to this heading">#</a></h4>
+<section id="git-practice-06-staging-the-first-file">
+<h4>Git Practice 06: Staging the First File<a class="headerlink" href="#git-practice-06-staging-the-first-file" title="Link to this heading">#</a></h4>
 <p>In Section 3.3, we developed the following working directory for our calibration project.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
 ├── .git/
@@ -5948,8 +5572,8 @@ git<span class="w"> </span>ls-files
 <p>Our calibration repository does not yet contain a commit. Nevertheless, we can compare working contents with staged contents using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>, and examine the proposed additions for our first commit using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>.</p>
 <p>We will defer the use of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code> until our repository contains a commit.</p>
 </section>
-<section id="git-practice-06-modifying-comparing-and-restaging-a-file">
-<h4>Git Practice 06: Modifying, Comparing, and Restaging a File<a class="headerlink" href="#git-practice-06-modifying-comparing-and-restaging-a-file" title="Link to this heading">#</a></h4>
+<section id="git-practice-07-modifying-comparing-and-restaging-a-file">
+<h4>Git Practice 07: Modifying, Comparing, and Restaging a File<a class="headerlink" href="#git-practice-07-modifying-comparing-and-restaging-a-file" title="Link to this heading">#</a></h4>
 <p>We now have one staged file, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and one untracked file, <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code>.</p>
 <p>We will use the README to investigate what occurs when a working file is modified after its contents have been staged.</p>
 <p><strong>Examining the staged contents</strong></p>
@@ -6176,8 +5800,8 @@ git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span
 <p>Partial staging requires particular care with structured documents such as Jupyter notebooks because partially selected JSON modifications may not form a valid or logically consistent notebook.</p>
 <p>We will not execute the patch command in our current calibration project, which does not yet contain a Python script. More detailed selective staging workflows can be explored after the fundamental commit workflow has been established.</p>
 </section>
-<section id="git-practice-07-staging-and-unstaging-the-dataset">
-<h4>Git Practice 07: Staging and Unstaging the Dataset<a class="headerlink" href="#git-practice-07-staging-and-unstaging-the-dataset" title="Link to this heading">#</a></h4>
+<section id="git-practice-08-staging-and-unstaging-the-dataset">
+<h4>Git Practice 08: Staging and Unstaging the Dataset<a class="headerlink" href="#git-practice-08-staging-and-unstaging-the-dataset" title="Link to this heading">#</a></h4>
 <p>The process of removing selected changes from the proposed commit is called <em>unstaging</em>. Normally, we want to unstage changes without deleting the corresponding working file.</p>
 <p>The commands used to accomplish this depend on the current repository state.</p>
 <p><strong>Staging the dataset</strong></p>
@@ -24167,37 +23791,31 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#project-directories-and-git-repositories">Project Directories and Git Repositories</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-repo-location">Choosing a Repo Location</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#avoiding-nested-repos">Avoiding Nested Repos</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-repository-locations">▦ Investigating Repository Locations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-repo-locations">▦ Investigating Repo Locations</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-rev-parse-command">The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span></code> Command</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-local-repo">▶ 01: Creating a Local Repo</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repo-initialization-options">Repo Initialization Options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repo-initialization-options">▦ Repo Initialization Options</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-initial-repository-contents">Examining Initial Repository Contents</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-initial-repository-status">Examining Initial Repository Status</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-02-creating-the-readme-file">Git Practice 02: Creating the README File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-readme-file">▶ 02: Creating the README File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-exercise-examining-a-newly-initialized-repository">Practical Exercise: Examining a Newly Initialized Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Summary</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-an-existing-repository">3.2 Cloning an Existing Repository</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#initialization-versus-cloning">Initialization Versus Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-in-a-distributed-version-control-system">Cloning in a Distributed Version Control System</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-git-clone-command">The git clone Command</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-from-different-repository-locations">Cloning From Different Repository Locations</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository-on-the-same-computer">Cloning a Repository on the Same Computer</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-source-and-cloned-directories">Comparing the Source and Cloned Directories</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-clone-general-syntax">▦ Git Clone General Syntax</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-from-different-repository-locations">Cloning from Different Repository Locations</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-versus-copying-a-directory">Cloning Versus Copying a Directory</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-the-cloned-repository">Examining the Cloned Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-cloning-a-local-repository">▶ 03 Git Practice: Cloning a Local Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-the-remote-name-origin">Understanding the Remote Name origin</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-03-cloning-a-repo-on-github">Git Practice 03: Cloning a Repo on GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-clone-information-from-github">Obtaining Clone Information from GitHub</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-name-for-the-cloned-directory">Selecting a Name for the Cloned Directory</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-an-established-cloned-repository">Examining an Established Cloned Repository</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-repositories-from-github">Cloning Repositories from GitHub</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-cloning-a-github-repository">▶ 04 Git Practice: Cloning a GitHub Repository</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#branches-in-a-cloned-repository">Branches in a Cloned Repository</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selecting-a-branch-during-cloning">Selecting a Branch During Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#specialized-cloning-options">Specialized Cloning Options</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-a-repository-versus-downloading-a-zip-archive">Cloning a Repository Versus Downloading a ZIP Archive</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-not-necessarily-transferred-during-cloning">What Is Not Necessarily Transferred During Cloning?</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#independent-development-after-cloning">Independent Development After Cloning</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#practicing-repository-inspection">Practicing Repository Inspection</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#common-cloning-options">▦ Common Cloning Options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-versus-downloading-a-zip-archive">Cloning Versus Downloading a ZIP Archive</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Summary</a></li>
 </ul>
 </li>
@@ -24207,7 +23825,7 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-files-and-recorded-project-history">Working Files and Recorded Project History</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-computing-and-the-working-tree">Scientific Computing and the Working Tree</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#empty-directories-and-git">Empty Directories and Git</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-04-organizing-and-populating-the-working-tree">Git Practice 04: Organizing and Populating the Working Tree</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-organizing-and-populating-the-working-tree">▶ 05 Git Practice: Organizing and Populating the Working Tree</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-staging-area-index">3.4 The Staging Area (Index)</a><ul class="nav section-nav flex-column">
@@ -24215,13 +23833,13 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-05-staging-the-first-file">Git Practice 05: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-the-first-file">Git Practice 06: Staging the First File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-modifying-comparing-and-restaging-a-file">Git Practice 06: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-modifying-comparing-and-restaging-a-file">Git Practice 07: Modifying, Comparing, and Restaging a File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-staging-and-unstaging-the-dataset">Git Practice 07: Staging and Unstaging the Dataset</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-08-staging-and-unstaging-the-dataset">Git Practice 08: Staging and Unstaging the Dataset</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-jupyter-notebooks">Staging and Jupyter Notebooks</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-command-reference">Staging Command Reference</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Summary</a></li>
