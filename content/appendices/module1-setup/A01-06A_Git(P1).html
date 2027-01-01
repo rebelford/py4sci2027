@@ -631,10 +631,10 @@
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-the-first-file">Git Practice 06: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-staging-the-first-file">▶ 06 Git Practice: Staging the First File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-modifying-comparing-and-restaging-a-file">Git Practice 07: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-modifying-comparing-and-restaging-a-file">▶ 07 Git Practice: Modifying, Comparing, and Restaging a File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-08-staging-and-unstaging-the-dataset">Git Practice 08: Staging and Unstaging the Dataset</a></li>
@@ -1085,7 +1085,6 @@
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-long-format-output">git status Long-Format Output</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-short-format-status-codes">git status Short-Format Status Codes</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-additional-output-conventions">git status Additional Output Conventions</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">git status Additional Output Conventions</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-output-colors">git status Output Colors</a></li>
 </ul>
 </li>
@@ -1094,9 +1093,31 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-committing">Staging and Committing</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add">▦ git add</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add">▦ git add</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-syntax">git add Syntax</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-options-and-arguments">git add Options and Arguments</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-common-command-forms">git add Common Command Forms</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-output-interpretation">git add Output Interpretation</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-verifying-staged-changes">git add Verifying Staged Changes</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-operational-considerations">git add Operational Considerations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-documentation">git add Documentation</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-commit">▦ git commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff">▦ git diff</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff">▦ git diff</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-syntax">git diff Syntax</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-options-and-arguments">git diff Options and Arguments</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-comparison-relationships">git diff Comparison Relationships</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-patch-format-output">git diff Patch-Format Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-hunk-headers">git diff Hunk Headers</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-summary-output">git diff Summary Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-output-colors">git diff Output Colors</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-absence-of-output">git diff Absence of Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-exit-status">git diff Exit Status</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-operational-considerations">git diff Operational Considerations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-documentation">git diff Documentation</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -5190,6 +5211,11 @@ git<span class="w"> </span>status
 </div>
 <p><img alt="image.png" src="../../../_images/attachment-86baa769431fcc5e.png" /></p>
 <p><em>Notice that the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file created in Git Practice 02 is the only file and it is untracked. The only directories are hidden directories.</em></p>
+<p><strong>JupyterLab Checkpoint Files</strong></p>
+<p>If you created or edited the project files using JupyterLab rather than Nano, you may notice additional untracked files within hidden directories named <code class="docutils literal notranslate"><span class="pre">.ipynb_checkpoints</span></code>.</p>
+<p>These directories contain Jupyter-managed checkpoint files that support document recovery. Despite their name, checkpoint directories may contain copies of notebooks, Markdown documents, CSV files, and other editable files.</p>
+<p>Git does not automatically distinguish project files from application-generated checkpoint files. Unless instructed otherwise, Git identifies these checkpoint files as untracked content.</p>
+<p>We will subsequently investigate how Git can be configured to ignore automatically generated files that we do not wish to include in our recorded project history.</p>
 <p><strong>2. Create and examine the project subdirectories.</strong></p>
 <p>Create subdirectories appropriate for a simple scientific computing project.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>data<span class="w"> </span>notebooks<span class="w"> </span>src<span class="w"> </span>figures
@@ -5238,7 +5264,7 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>data/measurements.csv
 </pre></div>
 </div>
-<p>Alternatively, you can create the file using the [JupyterLab text editor]. Once you create the text file, using the editorconvert its suffix from *.txt to *.csv. It opens by default in the text mode, and clicking on it from within the file browser you can switch it to csv mode.</p>
+<p>Alternatively, you can create the csv file using the <strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-04%28P1%29_JupyterLab.html#creating-and-opening-csv-with-text-editor">JupyterLab text editor</a></strong>. Once you create the text file, using the editorconvert its suffix from *.txt to *.csv. It opens by default in the text mode, and clicking on it from within the file browser you can switch it to csv mode.</p>
 <p>Enter the following contents:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
 0.0000,0.000
@@ -5255,7 +5281,7 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 </pre></div>
 </div>
 <p><strong>5. Examine the newly created untracked file.</strong></p>
-<p>Examine Git status using its short output format.</p>
+<p>Examine Git status using its short output format (<strong><a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-06A_Git%28P1%29.html#git-status-short-format-status-codes">see reference table</a></strong>).</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short
 </pre></div>
 </div>
@@ -5342,7 +5368,7 @@ use rather than as a record of an actual experiment.
 <h4>The Index as a Proposed Project Snapshot<a class="headerlink" href="#the-index-as-a-proposed-project-snapshot" title="Link to this heading">#</a></h4>
 <p>Staging a file does more than mark its filename for inclusion in the next commit. It selects the file’s contents at the time of staging. Subsequent edits to the working file do not automatically update its staged representation.</p>
 <p><img alt="image.png" src="../../../_images/attachment-8cce0248719d5f37.png" /></p>
-<p>In this example, the researcher has staged version 2 of the calibration script and continued editing it to produce version 3. If a commit is created now, it will contain version 2, while version 3 remains in the working directory.</p>
+<p><em>In this example, the researcher has staged version 2 of the calibration script and continued editing it to produce version 3. If a commit is created now, it will contain version 2, while version 3 remains in the working directory.</em></p>
 <p>Notice that the index also represents unchanged tracked files. It therefore describes the complete proposed project snapshot, not simply a collection of modified files.</p>
 </section>
 <section id="the-physical-representation-of-the-index">
@@ -5410,9 +5436,9 @@ use rather than as a record of an actual experiment.
 <p>The command name can initially be misleading because <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> is not restricted to adding new files. It is more useful to think of it as a command that updates the proposed snapshot using selected working-tree information.</p>
 <p>Staging a file does not ordinarily remove or relocate its working copy. Nor does it create a commit or communicate with a remote repository.</p>
 </section>
-<section id="git-practice-06-staging-the-first-file">
-<h4>Git Practice 06: Staging the First File<a class="headerlink" href="#git-practice-06-staging-the-first-file" title="Link to this heading">#</a></h4>
-<p>In Section 3.3, we developed the following working directory for our calibration project.</p>
+<section id="git-practice-staging-the-first-file">
+<h4>▶ 06 Git Practice: Staging the First File<a class="headerlink" href="#git-practice-staging-the-first-file" title="Link to this heading">#</a></h4>
+<p>In Git Practice 05, we organized and populated the working tree of our calibration project.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calibration-project/
 ├── .git/
 ├── README.md
@@ -5424,68 +5450,87 @@ use rather than as a record of an actual experiment.
 </pre></div>
 </div>
 <p>Neither the README nor the experimental dataset should have been staged or committed.</p>
-<p><strong>Inspecting the current repository</strong></p>
+<p>In this activity, we will stage only the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file and investigate the resulting changes to the staging area and internal Git repository.</p>
+<p><strong>1. Examine the current repository status.</strong></p>
 <p>Navigate to the original practice repository.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
 </pre></div>
 </div>
-<p>Verify the repository root and examine Git status.</p>
+<p>Verify the working tree root and examine Git status.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
 git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>Expected status:</p>
+<p>The expected output is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>?? README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
+<p>If you used the JupyterLab text editor, additional untracked files may appear within <code class="docutils literal notranslate"><span class="pre">.ipynb_checkpoints</span></code> directories. We will not stage these checkpoint files.</p>
+<p><strong>2. Examine the staging area before staging any files.</strong></p>
 <p>Examine the contents of the hidden <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span>.git
 </pre></div>
 </div>
-<p>Notice that the <code class="docutils literal notranslate"><span class="pre">index</span></code> file does not yet exist.</p>
-<p>We can also ask Git to list the file paths represented in the index.</p>
+<p>If no staging operations have previously been performed, the <code class="docutils literal notranslate"><span class="pre">index</span></code> file should not yet exist. We can also ask Git to list the file paths represented in the index.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files
 </pre></div>
 </div>
-<p>No filenames should be returned because neither file has been staged.</p>
-<p><strong>Staging the README</strong></p>
-<p>Stage only the README and examine Git status.</p>
+<p>No filenames should be returned because no files have been staged.</p>
+<p><strong>3. Stage the README file.</strong></p>
+<p>Stage only the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> file.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
-git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>Git now identifies the README as a new file prepared for committing, while the experimental dataset remains untracked.</p>
-<p>Examine the abbreviated status.</p>
+<p>The command normally produces no terminal output when completed successfully.</p>
+<p>Examine the repository status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
+</pre></div>
+</div>
+<p>Git now identifies the README as a new file staged for committing, while the experimental dataset remains untracked.</p>
+<p>Examine the short-format status.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>Expected output:</p>
+<p>The expected output, excluding any Jupyter-generated checkpoint files, is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">A</span></code> indicates that the README has been added to the index.</p>
-<p>The repository still contains no commits.</p>
-<p><strong>Examining the working directory and staging area</strong></p>
-<p>Compare the information returned by the following commands.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">A</span></code> in the first position of the status code indicates that the README has been added to the index as a new file. The repository still contains no commits.</p>
+<p><strong>4. Compare the working tree and staging area.</strong></p>
+<p>Execute the following commands:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la
 git<span class="w"> </span>ls-files
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">ls</span></code> command examines the filesystem, whereas <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code> lists the file paths represented in the Git index.</p>
-<p>Notice that <code class="docutils literal notranslate"><span class="pre">README.md</span></code> remains in the working directory while also being represented in the index. Staging has not physically relocated the working file.</p>
-<p><strong>Investigating the newly created index</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Information Returned</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ls</span> <span class="pre">-la</span></code></p></td>
+<td><p>Contents of the current working directory, including hidden entries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code></p></td>
+<td><p>File paths represented in the Git index.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notice that <code class="docutils literal notranslate"><span class="pre">README.md</span></code> remains in the working tree while also being represented in the index. Staging does not physically relocate the working file.</p>
+<p><strong>5. Investigate the newly created index.</strong></p>
 <p>Examine the contents of the <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory again.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>-la<span class="w"> </span>.git
 </pre></div>
 </div>
-<p>Notice that the <code class="docutils literal notranslate"><span class="pre">index</span></code> file has now been created.</p>
-<p>Use the Linux <code class="docutils literal notranslate"><span class="pre">file</span></code> command to identify its file type.</p>
+<p>Notice that the <code class="docutils literal notranslate"><span class="pre">index</span></code> file has now been created. Use the Linux <code class="docutils literal notranslate"><span class="pre">file</span></code> command to identify its file type.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span>.git/index
 </pre></div>
 </div>
-<p>Git provides a human-readable representation of selected index information through:</p>
+<p>The Git index is a binary file. Rather than attempting to read its contents directly, we can use Git to obtain a human-readable representation of its entries.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>ls-files<span class="w"> </span>--stage
 </pre></div>
 </div>
@@ -5493,22 +5538,28 @@ git<span class="w"> </span>ls-files
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>100644 a3f7c921b84e65d0129f3c8a76b4e510d23f9a68 0    README.md
 </pre></div>
 </div>
-<p>The object identifier will depend on the actual file contents.</p>
-<p>As discussed in the preceding subsection, this identifier references a blob object representing the selected contents of <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
-<p>We have now staged our first file, created the index, and stored a Git object without creating a commit.</p>
-<p>Do not commit the staged contents yet. We will use this state to investigate what happens when a working file is modified after staging.</p>
+<p>The object identifier is illustrative and will depend on the actual file contents. As discussed in the preceding material, this identifier references a blob object representing the selected contents of <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
+<p>At the conclusion of this activity:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code> has been staged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code> remains untracked.</p></li>
+<li><p>The Git index contains one entry.</p></li>
+<li><p>Git has stored a blob object representing the staged README contents.</p></li>
+<li><p>No commits have been created.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Do not commit the staged contents yet.</strong> We will use this repository state to investigate what happens when a working file is modified after staging.</p>
+</div></blockquote>
 </section>
 <section id="examining-staged-contents-with-git-show">
 <h4>Examining Staged Contents with git show<a class="headerlink" href="#examining-staged-contents-with-git-show" title="Link to this heading">#</a></h4>
-<p>In Git Practice 04, we staged <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and examined the resulting index entry using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code>.</p>
-<p>That entry contains an object identifier referencing a blob representing the staged contents of the README. However, the index entry does not display those contents.</p>
-<p>Git provides the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> command for examining information represented by Git objects, including the contents of staged files.</p>
+<p>In Git Practice 06, we staged <code class="docutils literal notranslate"><span class="pre">README.md</span></code> and examined the resulting index entry using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code>.</p>
+<p>That entry contains an object identifier referencing a blob representing the staged contents of the README. However, the index entry does not display those contents. Git provides the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> command for examining information represented by Git objects, including the contents of staged files.</p>
 <p>To display the ordinary staged version of a file, we can use the following syntax:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:&lt;path&gt;
 </pre></div>
 </div>
-<p>The colon preceding the file path identifies the file’s representation in the index.</p>
-<p>For example, from the root of our calibration project:</p>
+<p>The colon preceding the file path identifies the file’s representation in the index. For example, from the root of our calibration project:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:README.md
 </pre></div>
 </div>
@@ -5533,13 +5584,12 @@ git<span class="w"> </span>ls-files
 </table>
 </div>
 <p>Although the working file and its staged representation may initially contain identical information, they are independent representations and may subsequently differ.</p>
-<p>We will investigate this relationship in Git Practice 05.</p>
 </section>
 <section id="comparing-project-states-with-git-diff">
 <h4>Comparing Project States with git diff<a class="headerlink" href="#comparing-project-states-with-git-diff" title="Link to this heading">#</a></h4>
-<p>While <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> allows us to examine particular recorded or staged contents, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> allows us to examine differences between project states.</p>
-<p>Of particular interest are the relationships among the working directory, the staging area, and the current commit.</p>
-<!-- INSERT IMAGE ILLUSTRATING GIT DIFF COMPARISONS HERE -->
+<p>While <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code> allows us to examine particular recorded or staged contents, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> allows us to examine differences between project states. Of particular interest are the relationships among the working directory, the staging area, and the current commit.</p>
+<p><img alt="image.png" src="../../../_images/attachment-f43df3bcd3c399df.png" /></p>
+<p><em>Git difference commands examine different relationships among project states. The ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> command identifies unstaged changes, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code> identifies staged changes, and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code> identifies net differences between the current commit and working tree.</em></p>
 <p>The following table summarizes common comparison operations.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -5593,17 +5643,19 @@ git<span class="w"> </span>ls-files
 </tbody>
 </table>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator distinguishes file and directory paths from other Git arguments.</p>
-<p>For ordinary text files, Git can display differences at the line level. Lines beginning with <code class="docutils literal notranslate"><span class="pre">+</span></code> indicate additions, while lines beginning with <code class="docutils literal notranslate"><span class="pre">-</span></code> indicate removals within the displayed changes.</p>
-<p>It is important to recognize that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> does not ordinarily display the contents of completely untracked files.</p>
-<p>Our calibration repository does not yet contain a commit. Nevertheless, we can compare working contents with staged contents using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>, and examine the proposed additions for our first commit using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator distinguishes file and directory paths from other Git arguments. For ordinary text files, Git can display differences at the line level. Lines beginning with <code class="docutils literal notranslate"><span class="pre">+</span></code> indicate additions, while lines beginning with <code class="docutils literal notranslate"><span class="pre">-</span></code> indicate removals within the displayed changes.</p>
+<p>It is important to recognize that <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> does not ordinarily display the contents of completely untracked files. Our calibration repository does not yet contain a commit. Nevertheless, we can compare working contents with staged contents using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>, and examine the proposed additions for our first commit using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>.</p>
 <p>We will defer the use of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code> until our repository contains a commit.</p>
 </section>
-<section id="git-practice-07-modifying-comparing-and-restaging-a-file">
-<h4>Git Practice 07: Modifying, Comparing, and Restaging a File<a class="headerlink" href="#git-practice-07-modifying-comparing-and-restaging-a-file" title="Link to this heading">#</a></h4>
-<p>We now have one staged file, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and one untracked file, <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code>.</p>
-<p>We will use the README to investigate what occurs when a working file is modified after its contents have been staged.</p>
-<p><strong>Examining the staged contents</strong></p>
+<section id="git-practice-modifying-comparing-and-restaging-a-file">
+<h4>▶ 07 Git Practice: Modifying, Comparing, and Restaging a File<a class="headerlink" href="#git-practice-modifying-comparing-and-restaging-a-file" title="Link to this heading">#</a></h4>
+<p>At the conclusion of Git Practice 06, we had one staged file, <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and one untracked experimental data file, <code class="docutils literal notranslate"><span class="pre">data/measurements.csv</span></code>.</p>
+<p>We will now investigate what happens when a working file is modified after its contents have been staged.</p>
+<p><strong>1. Compare the working and staged contents of the README file.</strong></p>
+<p>Navigate to the original calibration project.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/projects/git-practice/calibration-project
+</pre></div>
+</div>
 <p>Compare the contents of the working README with those represented in the index.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
 git<span class="w"> </span>show<span class="w"> </span>:README.md
@@ -5617,17 +5669,17 @@ git<span class="w"> </span>show<span class="w"> </span>:README.md
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">README.md</span></code></p></td>
-<td><p>The current working file.</p></td>
+<td><p>Current contents of the working file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code></p></td>
-<td><p>The version of the README represented in the index.</p></td>
+<td><p>Contents of the file represented in the index.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The colon notation in <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code> identifies the version of the file in the index. Immediately after staging, the displayed contents should be equivalent for our ordinary text file.</p>
-<p><strong>Modifying the working file</strong></p>
-<p>Open the README in a text editor:</p>
+<p>The colon notation in <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span> <span class="pre">:README.md</span></code> identifies the staged version of the file. Because we have not modified the README since staging it, the displayed contents should be equivalent.</p>
+<p><strong>2. Modify the working README file.</strong></p>
+<p>Open <code class="docutils literal notranslate"><span class="pre">README.md</span></code> using Nano or the JupyterLab text editor.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>README.md
 </pre></div>
 </div>
@@ -5636,22 +5688,22 @@ git<span class="w"> </span>show<span class="w"> </span>:README.md
 </pre></div>
 </div>
 <p>Save the file and exit the editor. If using Nano, press Ctrl+O, Enter, and then Ctrl+X.</p>
-<p>We have now changed the working file without updating its staged representation.</p>
-<p>Examine the project status:</p>
+<p>We have now modified the working file without updating its representation in the staging area.</p>
+<p><strong>3. Examine the status of the modified file.</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status
 </pre></div>
 </div>
-<p>The README should appear under both <em>Changes to be committed</em> and <em>Changes not staged for commit</em>.</p>
-<p>We can examine this relationship more concisely:</p>
+<p>Notice that the README appears under both <em>Changes to be committed</em> and <em>Changes not staged for commit</em>.</p>
+<p>Examine this relationship using the short-format status report.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
 </pre></div>
 </div>
-<p>Expected output:</p>
+<p>The expected output, excluding any JupyterLab checkpoint files, is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>AM README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The two characters preceding the README describe different relationships.</p>
+<p>The two characters preceding <code class="docutils literal notranslate"><span class="pre">README.md</span></code> describe different relationships.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Position</p></th>
@@ -5662,7 +5714,7 @@ git<span class="w"> </span>show<span class="w"> </span>:README.md
 <tbody>
 <tr class="row-even"><td><p>First</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
-<td><p>The README has been added to the index.</p></td>
+<td><p>The README has been added to the index as a new file.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Second</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
@@ -5671,22 +5723,16 @@ git<span class="w"> </span>show<span class="w"> </span>:README.md
 </tbody>
 </table>
 </div>
-<p>The same file can therefore simultaneously have staged and unstaged changes.</p>
-<!--
-
-TODO IMAGE: A staged README containing its original text and a working README containing the additional sentence. Show AM README.md with the two status positions separately annotated. The repository has no commits yet.
-
-Caption: The two status positions distinguish changes selected for committing from additional working-directory modifications.
-
--->
-<p><strong>Comparing working and staged contents</strong></p>
-<p>Repeat the two commands:</p>
+<p>A file can therefore simultaneously have staged and unstaged changes.</p>
+<p><img alt="image.png" src="../../../_images/attachment-2bf60fbcd48b04b3.png" /></p>
+<p><em>The two status positions distinguish changes selected for committing from additional working tree modifications.</em></p>
+<p><strong>4. Examine the unstaged differences.</strong></p>
+<p>Repeat the following commands:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>README.md
 git<span class="w"> </span>show<span class="w"> </span>:README.md
 </pre></div>
 </div>
-<p>The additional sentence should appear in the working file but not in the staged version.</p>
-<p>Git can calculate the difference between these two representations:</p>
+<p>The additional sentence should appear in the working file but not in the staged representation. Git can identify the differences between these two versions using:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
 </pre></div>
 </div>
@@ -5694,62 +5740,60 @@ git<span class="w"> </span>show<span class="w"> </span>:README.md
 <div class="highlight-diff notranslate"><div class="highlight"><pre><span></span><span class="gi">+The calibration dataset contains six concentration-absorbance pairs.</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator identifies the argument that follows as a file path rather than another revision or option.</p>
-<p>No previous commit is required to perform this comparison because the index already represents an earlier selected version of the file. Before the README was staged, an ordinary <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> did not display its untracked contents.</p>
-<p><strong>Examining staged changes</strong></p>
-<p>The following command examines the changes selected for the next commit:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">+</span></code> symbol indicates that the line is present in the working file but not in its staged representation.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> separator identifies the argument that follows as a path rather than a revision or command option.</p></li>
+</ul>
+<p>Notice that no previous commit is required to perform this comparison. The index already represents an earlier selected version of the file.</p>
+<p><strong>5. Examine the staged changes.</strong></p>
+<p>The following command displays the differences associated with the staged contents of <code class="docutils literal notranslate"><span class="pre">README.md</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w"> </span>--<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>This command should display the original staged README as a new file. It should not include the newly added sentence because that sentence has not been staged.</p>
-<p>The option <code class="docutils literal notranslate"><span class="pre">--cached</span></code> is an alternative to <code class="docutils literal notranslate"><span class="pre">--staged</span></code> for this comparison.</p>
-<p>These commands investigate different relationships.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Command</p></th>
-<th class="head"><p>Comparison</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
-<td><p>Working-tree contents relative to the index (unstaged changes to indexed paths).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
-<td><p>Index contents relative to the current commit (or an empty snapshot before the first commit).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code></p></td>
-<td><p>Applicable working-tree contents relative to the current commit, including staged and unstaged changes. Does not ordinarily include untracked files.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The last command requires an existing commit that <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> can identify. We will use it after creating our first commit.</p>
-<!--
-
-TODO IMAGE: Three columns labeled Current Commit, Staging Area (Index), and Working Directory. Label the comparison between the commit and index git diff --staged, the comparison between the index and working directory git diff, and the comparison spanning the commit and working directory git diff HEAD.
-
-Caption: Git comparison commands examine different relationships among the current commit, the index, and the working directory.
-
--->
-<p><strong>Updating the staged representation</strong></p>
-<p>To include the newly added sentence in the proposed first commit, stage the README again:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
-git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+<p>Because the repository does not yet contain a commit, Git compares the staged README with an empty initial state. The output should display the original staged README as a newly added file. It should not include the sentence added in Step 2 because that sentence has not yet been staged.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">--cached</span></code> option is equivalent to <code class="docutils literal notranslate"><span class="pre">--staged</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--cached<span class="w"> </span>--<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>Expected output:</p>
+<p>Compare the output of these commands with that obtained using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> in Step 4.</p>
+<p>Refer to the <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> entry in the Git Command Reference for additional information on interpreting difference output.</p>
+<p><strong>6. Restage the README and verify the resulting state.</strong></p>
+<p>To include the newly added sentence in the proposed first commit, stage the README again.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span>README.md
+</pre></div>
+</div>
+<p>Examine Git status.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>status<span class="w"> </span>--short<span class="w"> </span>--untracked-files<span class="o">=</span>all
+</pre></div>
+</div>
+<p>The expected output, excluding any JupyterLab checkpoint files, is:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>A  README.md
 ?? data/measurements.csv
 </pre></div>
 </div>
-<p>The unstaged modification indicator has disappeared.</p>
-<p>Verify the staged contents and any remaining unstaged differences:</p>
+<p>Notice that the unstaged modification indicator (<code class="docutils literal notranslate"><span class="pre">M</span></code>) has disappeared.</p>
+<p>Verify the staged contents.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>show<span class="w"> </span>:README.md
-git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
 </pre></div>
 </div>
-<p>The staged README should now contain the additional sentence, and the ordinary diff should return no output.</p>
-<p>This illustrates why the same file may be staged multiple times before a commit is created. Each ordinary staging operation updates its selected contents. Staging the file multiple times does not create multiple commits.</p>
+<p>The staged README should now contain the additional sentence.</p>
+<p>Finally, examine any remaining unstaged differences.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--<span class="w"> </span>README.md
+</pre></div>
+</div>
+<p>This command should produce no output because the working and staged versions of the README now contain equivalent contents.</p>
+<p>At the conclusion of this activity:</p>
+<ul class="simple">
+<li><p>The working and staged versions of <code class="docutils literal notranslate"><span class="pre">README.md</span></code> contain equivalent contents.</p></li>
+<li><p>The newly added sentence has been staged.</p></li>
+<li><p>The experimental dataset remains untracked.</p></li>
+<li><p>No commits have been created.</p></li>
+</ul>
+<p>This illustrates why a file may be staged multiple times before a commit is created. Each ordinary staging operation updates the contents represented in the index.</p>
+<p>Staging a file multiple times does not create multiple commits.</p>
+<blockquote>
+<div><p><strong>Do not commit the staged contents yet.</strong> We will investigate the creation of commits in a subsequent practice activity.</p>
+</div></blockquote>
 </section>
 <section id="staging-multiple-files-and-groups-of-changes">
 <h4>Staging Multiple Files and Groups of Changes<a class="headerlink" href="#staging-multiple-files-and-groups-of-changes" title="Link to this heading">#</a></h4>
@@ -23708,9 +23752,7 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 </table>
 </div>
 <p>For ordinary tracked files, a blank space indicates the absence of a change in the corresponding position.</p>
-</section>
-<section id="git-status-additional-output-conventions">
-<h5>git status Additional Output Conventions<a class="headerlink" href="#git-status-additional-output-conventions" title="Link to this heading">#</a></h5>
+<p><strong>git status Short-Format Status Codes</strong></p>
 <p>In the following table, <code class="docutils literal notranslate"><span class="pre">␠</span></code> represents a blank space. The symbol itself does not appear in the terminal output.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -23756,8 +23798,8 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 </table>
 </div>
 </section>
-<section id="id36">
-<h5>git status Additional Output Conventions<a class="headerlink" href="#id36" title="Link to this heading">#</a></h5>
+<section id="git-status-additional-output-conventions">
+<h5>git status Additional Output Conventions<a class="headerlink" href="#git-status-additional-output-conventions" title="Link to this heading">#</a></h5>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Output Feature</p></th>
@@ -23819,12 +23861,577 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <h3>Staging and Committing<a class="headerlink" href="#staging-and-committing" title="Link to this heading">#</a></h3>
 <section id="git-add">
 <h4>▦ git add<a class="headerlink" href="#git-add" title="Link to this heading">#</a></h4>
+<p>Updates the staging area (index) with selected working tree contents in preparation for the next commit.</p>
+<section id="git-add-syntax">
+<h5>git add Syntax<a class="headerlink" href="#git-add-syntax" title="Link to this heading">#</a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>add<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;pathspec&gt;...<span class="o">]</span>
+</pre></div>
+</div>
+</section>
+<section id="git-add-options-and-arguments">
+<h5>git add Options and Arguments<a class="headerlink" href="#git-add-options-and-arguments" title="Link to this heading">#</a></h5>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option or Argument</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Supporting Material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Stages the current contents of a specified file or records its deletion if previously tracked.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;directory&gt;</span></code></p></td>
+<td><p>Stages new files, modifications, and deletions within the specified directory and its descendants.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>Selects the current working directory and its descendants.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--all</span></code>, <code class="docutils literal notranslate"><span class="pre">-A</span></code></p></td>
+<td><p>Stages new files, modifications, and deletions throughout the working tree when no pathspec is specified.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--update</span></code>, <code class="docutils literal notranslate"><span class="pre">-u</span></code></p></td>
+<td><p>Stages modifications and deletions of previously tracked files without adding untracked files.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, <code class="docutils literal notranslate"><span class="pre">-n</span></code></p></td>
+<td><p>Reports what would be staged without modifying the staging area.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
+<td><p>Displays additional information about staging operations.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--patch</span></code>, <code class="docutils literal notranslate"><span class="pre">-p</span></code></p></td>
+<td><p>Interactively selects portions of file modifications to stage.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--interactive</span></code>, <code class="docutils literal notranslate"><span class="pre">-i</span></code></p></td>
+<td><p>Provides an interactive interface for selecting changes to stage.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--force</span></code>, <code class="docutils literal notranslate"><span class="pre">-f</span></code></p></td>
+<td><p>Permits the staging of otherwise ignored files.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--intent-to-add</span></code>, <code class="docutils literal notranslate"><span class="pre">-N</span></code></p></td>
+<td><p>Records the intention to add a file without staging its contents.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ignore-removal</span></code></p></td>
+<td><p>Stages new and modified files matching the specified pathspec without staging deletions.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--</span></code></p></td>
+<td><p>Separates command options from file and path arguments.</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <em>pathspec</em> identifies one or more files or groups of files to which a Git command applies. It may contain filenames, directory paths, or supported pattern expressions.</p>
+</section>
+<section id="git-add-common-command-forms">
+<h5>git add Common Command Forms<a class="headerlink" href="#git-add-common-command-forms" title="Link to this heading">#</a></h5>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Scope</p></th>
+<th class="head text-center"><p>New Files</p></th>
+<th class="head text-center"><p>Modifications</p></th>
+<th class="head text-center"><p>Deletions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;file&gt;</span></code></p></td>
+<td><p>Specified file</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;directory&gt;</span></code></p></td>
+<td><p>Specified directory and descendants</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code></p></td>
+<td><p>Current directory and descendants</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code></p></td>
+<td><p>Entire working tree</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-u</span></code></p></td>
+<td><p>Tracked files throughout the working tree</p></td>
+<td class="text-center"><p>No</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ignored, untracked files are normally excluded from these operations unless the <code class="docutils literal notranslate"><span class="pre">--force</span></code> option is used.</p>
+<p>When executed from the working tree root, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">.</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">-A</span></code> normally have the same effect. When executed from a subdirectory, their scope differs.</p>
+</section>
+<section id="git-add-output-interpretation">
+<h5>git add Output Interpretation<a class="headerlink" href="#git-add-output-interpretation" title="Link to this heading">#</a></h5>
+<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> command normally produces no terminal output when staging operations complete successfully.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output or Behavior</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No output</p></td>
+<td><p>Normally indicates successful completion without generating a terminal message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add</span> <span class="pre">'filename'</span></code></p></td>
+<td><p>Identifies a file being staged or selected for staging when verbose or dry-run output is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span> <span class="pre">'filename'</span></code></p></td>
+<td><p>Identifies a file deletion being staged or selected for staging.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Interactive prompt</p></td>
+<td><p>Requests user input when interactive or patch mode is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">warning:</span></code></p></td>
+<td><p>Reports a potential issue that does not necessarily prevent staging.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error:</span></code></p></td>
+<td><p>Reports a problem encountered during the staging operation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fatal:</span></code></p></td>
+<td><p>Reports an error that prevents normal completion of the command.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A successful command does not necessarily indicate that the staging area has changed. The selected file contents may already match those recorded in the index.</p>
+<p>Output wording and colors may vary depending on the Git version, configuration, terminal, and selected options.</p>
+</section>
+<section id="git-add-verifying-staged-changes">
+<h5>git add Verifying Staged Changes<a class="headerlink" href="#git-add-verifying-staged-changes" title="Link to this heading">#</a></h5>
+<p>The effects of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> can be investigated using the following commands.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Information Returned</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code></p></td>
+<td><p>Detailed report of staged, unstaged, and untracked contents.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span> <span class="pre">--short</span></code></p></td>
+<td><p>Compact representation of staged and unstaged file states.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
+<td><p>Differences between staged contents and the current commit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p>Differences between working tree contents and staged contents.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span></code></p></td>
+<td><p>Paths currently represented in Git’s index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">ls-files</span> <span class="pre">--stage</span></code></p></td>
+<td><p>Index entries, including file modes, object identifiers, and stage numbers.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="git-add-operational-considerations">
+<h5>git add Operational Considerations<a class="headerlink" href="#git-add-operational-considerations" title="Link to this heading">#</a></h5>
+<ul class="simple">
+<li><p>Staging does not create a commit.</p></li>
+<li><p>Staging records selected file contents as they exist when the command is executed.</p></li>
+<li><p>Subsequent modifications to a staged file are not automatically staged.</p></li>
+<li><p>Git does not stage empty directories.</p></li>
+<li><p>Untracked files excluded by ignore rules are not normally staged.</p></li>
+</ul>
+</section>
+<section id="git-add-documentation">
+<h5>git add Documentation<a class="headerlink" href="#git-add-documentation" title="Link to this heading">#</a></h5>
+<p><a class="reference external" href="https://git-scm.com/docs/git-add">Official Git documentation: git add</a></p>
+</section>
 </section>
 <section id="git-commit">
 <h4>▦ git commit<a class="headerlink" href="#git-commit" title="Link to this heading">#</a></h4>
 </section>
 <section id="git-diff">
 <h4>▦ git diff<a class="headerlink" href="#git-diff" title="Link to this heading">#</a></h4>
+<p>Displays differences between selected file versions or project states, allowing users to investigate changes before or after staging and committing.</p>
+<section id="git-diff-syntax">
+<h5>git diff Syntax<a class="headerlink" href="#git-diff-syntax" title="Link to this heading">#</a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;commit&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;commit&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>--<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;pathspec&gt;...<span class="o">]</span>
+</pre></div>
+</div>
+<p>The arguments and options determine which project states are compared and how their differences are displayed.</p>
+</section>
+<section id="git-diff-options-and-arguments">
+<h5>git diff Options and Arguments<a class="headerlink" href="#git-diff-options-and-arguments" title="Link to this heading">#</a></h5>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option or Argument</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Supporting Material</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--staged</span></code></p></td>
+<td><p>Compares staged contents with the current commit.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--cached</span></code></p></td>
+<td><p>Equivalent to <code class="docutils literal notranslate"><span class="pre">--staged</span></code>.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HEAD</span></code></p></td>
+<td><p>Identifies the current commit as a comparison reference.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;commit&gt;</span></code></p></td>
+<td><p>Identifies a particular commit or revision.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;pathspec&gt;</span></code></p></td>
+<td><p>Restricts the comparison to specified paths or files.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--</span></code></p></td>
+<td><p>Separates revision arguments and options from file and path arguments.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--patch</span></code></p></td>
+<td><p>Displays line-by-line differences in patch format (default).</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--stat</span></code></p></td>
+<td><p>Displays a statistical summary of file changes.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--shortstat</span></code></p></td>
+<td><p>Displays only the overall statistical summary.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--name-only</span></code></p></td>
+<td><p>Lists the names of files that differ.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--name-status</span></code></p></td>
+<td><p>Lists filenames together with their change classifications.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-U&lt;number&gt;</span></code></p></td>
+<td><p>Specifies the number of unchanged context lines displayed around each change.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-w</span></code>, <code class="docutils literal notranslate"><span class="pre">--ignore-all-space</span></code></p></td>
+<td><p>Ignores whitespace differences when comparing lines.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--word-diff</span></code></p></td>
+<td><p>Highlights changes at the word level.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--color</span></code></p></td>
+<td><p>Enables colored difference output.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-color</span></code></p></td>
+<td><p>Disables colored difference output.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-index</span></code></p></td>
+<td><p>Compares two filesystem paths independently of Git’s repository history.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--exit-code</span></code></p></td>
+<td><p>Returns an exit status indicating whether differences exist.</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></p></td>
+<td><p>Suppresses output and returns an exit status indicating whether differences exist.</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="git-diff-comparison-relationships">
+<h5>git diff Comparison Relationships<a class="headerlink" href="#git-diff-comparison-relationships" title="Link to this heading">#</a></h5>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>First State</p></th>
+<th class="head"><p>Second State</p></th>
+<th class="head"><p>Differences Displayed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code></p></td>
+<td><p>Staging area</p></td>
+<td><p>Working tree</p></td>
+<td><p>Unstaged changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code></p></td>
+<td><p>Current commit (<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>)</p></td>
+<td><p>Staging area</p></td>
+<td><p>Changes staged for the next commit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--cached</span></code></p></td>
+<td><p>Current commit (<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>)</p></td>
+<td><p>Staging area</p></td>
+<td><p>Changes staged for the next commit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code></p></td>
+<td><p>Current commit (<code class="docutils literal notranslate"><span class="pre">HEAD</span></code>)</p></td>
+<td><p>Working tree</p></td>
+<td><p>Combined staged and unstaged changes relative to the current commit.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">&lt;commit&gt;</span></code></p></td>
+<td><p>Specified commit</p></td>
+<td><p>Working tree</p></td>
+<td><p>Differences relative to the specified commit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">&lt;commit1&gt;</span> <span class="pre">&lt;commit2&gt;</span></code></p></td>
+<td><p>First commit</p></td>
+<td><p>Second commit</p></td>
+<td><p>Differences between two recorded project states.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--no-index</span> <span class="pre">&lt;path1&gt;</span> <span class="pre">&lt;path2&gt;</span></code></p></td>
+<td><p>First filesystem path</p></td>
+<td><p>Second filesystem path</p></td>
+<td><p>Differences between filesystem contents.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If no initial commit exists, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code> displays all staged changes.</p>
+<p>Commands that explicitly reference <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> require an existing commit.</p>
+<p>Untracked files are not normally included in Git’s repository-based difference comparisons.</p>
+</section>
+<section id="git-diff-patch-format-output">
+<h5>git diff Patch-Format Output<a class="headerlink" href="#git-diff-patch-format-output" title="Link to this heading">#</a></h5>
+<p>The default line-by-line output is commonly referred to as a <em>diff</em> or <em>patch</em>. It contains file information followed by groups of changed and surrounding unchanged lines.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Output Component</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">diff</span> <span class="pre">--git</span> <span class="pre">a/&lt;file&gt;</span> <span class="pre">b/&lt;file&gt;</span></code></p></td>
+<td><p>Identifies the file versions being compared.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">index</span> <span class="pre">&lt;object1&gt;..&lt;object2&gt;</span></code></p></td>
+<td><p>Identifies the compared content objects, generally using abbreviated object identifiers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">---</span> <span class="pre">a/&lt;file&gt;</span></code></p></td>
+<td><p>Identifies the first file version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">+++</span> <span class="pre">b/&lt;file&gt;</span></code></p></td>
+<td><p>Identifies the second file version.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">---</span> <span class="pre">/dev/null</span></code></p></td>
+<td><p>Indicates that the file did not exist in the first state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">+++</span> <span class="pre">/dev/null</span></code></p></td>
+<td><p>Indicates that the file does not exist in the second state.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;&#64;</span> <span class="pre">...</span> <span class="pre">&#64;&#64;</span></code></p></td>
+<td><p>Identifies the location and extent of a group of changes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Line beginning with <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p>A line present in the first state but absent from the second.</p></td>
+</tr>
+<tr class="row-even"><td><p>Line beginning with <code class="docutils literal notranslate"><span class="pre">+</span></code></p></td>
+<td><p>A line present in the second state but absent from the first.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Line beginning with a blank space</p></td>
+<td><p>An unchanged line provided as context.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\</span> <span class="pre">No</span> <span class="pre">newline</span> <span class="pre">at</span> <span class="pre">end</span> <span class="pre">of</span> <span class="pre">file</span></code></p></td>
+<td><p>Indicates that the preceding file content does not end with a newline character.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Binary</span> <span class="pre">files</span> <span class="pre">...</span> <span class="pre">differ</span></code></p></td>
+<td><p>Indicates a difference between binary files without displaying ordinary line-by-line changes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The prefixes <code class="docutils literal notranslate"><span class="pre">a/</span></code> and <code class="docutils literal notranslate"><span class="pre">b/</span></code> normally identify the first and second versions being compared. They do not necessarily represent actual directories in the working tree.</p>
+</section>
+<section id="git-diff-hunk-headers">
+<h5>git diff Hunk Headers<a class="headerlink" href="#git-diff-hunk-headers" title="Link to this heading">#</a></h5>
+<p>A group of related changes and surrounding context lines is called a <em>hunk</em>.</p>
+<p>Each hunk begins with a header having the general structure:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>@@ -&lt;start&gt;,&lt;count&gt; +&lt;start&gt;,&lt;count&gt; @@
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&#64;&#64;</span></code></p></td>
+<td><p>Identifies the beginning or end of the hunk header.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-&lt;start&gt;,&lt;count&gt;</span></code></p></td>
+<td><p>Starting line number and number of lines represented in the first version.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">+&lt;start&gt;,&lt;count&gt;</span></code></p></td>
+<td><p>Starting line number and number of lines represented in the second version.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Text following the second <code class="docutils literal notranslate"><span class="pre">&#64;&#64;</span></code></p></td>
+<td><p>Optional contextual information, such as a function or section name.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When the line count is omitted, it represents one line.</p>
+</section>
+<section id="git-diff-summary-output">
+<h5>git diff Summary Output<a class="headerlink" href="#git-diff-summary-output" title="Link to this heading">#</a></h5>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Information Returned</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--stat</span></code></p></td>
+<td><p>Per-file change statistics and an overall summary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--shortstat</span></code></p></td>
+<td><p>Total number of changed files, insertions, and deletions.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--name-only</span></code></p></td>
+<td><p>Filenames or paths of changed files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--name-status</span></code></p></td>
+<td><p>Filenames or paths accompanied by status codes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Common status codes returned by <code class="docutils literal notranslate"><span class="pre">--name-status</span></code> include:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Status Code</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<td><p>Added file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>Modified file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></td>
+<td><p>Deleted file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">R</span></code></p></td>
+<td><p>Renamed file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C</span></code></p></td>
+<td><p>Copied file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p>File type changed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Rename and copy indicators may include a numerical similarity score following the status character.</p>
+</section>
+<section id="git-diff-output-colors">
+<h5>git diff Output Colors<a class="headerlink" href="#git-diff-output-colors" title="Link to this heading">#</a></h5>
+<p>Git may use colors to distinguish different components of a difference report.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Typical Color</p></th>
+<th class="head"><p>Common Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Green</p></td>
+<td><p>Added lines.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Red</p></td>
+<td><p>Removed lines.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cyan</p></td>
+<td><p>Hunk headers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default terminal text color</p></td>
+<td><p>Unchanged context lines.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bold or highlighted text</p></td>
+<td><p>File information and comparison metadata.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Output colors depend on Git configuration, terminal settings, themes, and whether colored output is enabled.</p>
+<p>Use the textual symbols and output structure rather than relying exclusively on color.</p>
+</section>
+<section id="git-diff-absence-of-output">
+<h5>git diff Absence of Output<a class="headerlink" href="#git-diff-absence-of-output" title="Link to this heading">#</a></h5>
+<p>The absence of output normally indicates that no differences were detected within the selected comparison and path restrictions.</p>
+<p>However, different comparison commands may produce different results because they examine different project states.</p>
+<p>For example, the absence of output from <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> does not necessarily indicate that the staging area is empty or that no untracked files exist.</p>
+</section>
+<section id="git-diff-exit-status">
+<h5>git diff Exit Status<a class="headerlink" href="#git-diff-exit-status" title="Link to this heading">#</a></h5>
+<p>When <code class="docutils literal notranslate"><span class="pre">--exit-code</span></code> or <code class="docutils literal notranslate"><span class="pre">--quiet</span></code> is specified, the command distinguishes between comparisons with and without differences through its exit status.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Exit Status</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>No differences detected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Differences detected.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--no-index</span></code> option also enables this exit-status behavior.</p>
+<p>Without these options, a successful Git repository comparison normally returns an exit status of zero even when differences are detected.</p>
+</section>
+<section id="git-diff-operational-considerations">
+<h5>git diff Operational Considerations<a class="headerlink" href="#git-diff-operational-considerations" title="Link to this heading">#</a></h5>
+<ul class="simple">
+<li><p>The command examines differences without modifying the working tree or staging area.</p></li>
+<li><p>The comparison depends on the selected project states.</p></li>
+<li><p>Untracked files are not normally included in repository-based comparisons.</p></li>
+<li><p>The absence of differences between two project states does not necessarily indicate a clean working tree.</p></li>
+</ul>
+</section>
+<section id="git-diff-documentation">
+<h5>git diff Documentation<a class="headerlink" href="#git-diff-documentation" title="Link to this heading">#</a></h5>
+<p><a class="reference external" href="https://git-scm.com/docs/git-diff">Official Git documentation: git diff</a></p>
+</section>
 </section>
 </section>
 </section>
@@ -24106,10 +24713,10 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-index-as-a-proposed-project-snapshot">The Index as a Proposed Project Snapshot</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#the-physical-representation-of-the-index">The Physical Representation of the Index</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-file-contents-with-git-add">Staging File Contents with git add</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-06-staging-the-first-file">Git Practice 06: Staging the First File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-staging-the-first-file">▶ 06 Git Practice: Staging the First File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#examining-staged-contents-with-git-show">Examining Staged Contents with git show</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-project-states-with-git-diff">Comparing Project States with git diff</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-07-modifying-comparing-and-restaging-a-file">Git Practice 07: Modifying, Comparing, and Restaging a File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-modifying-comparing-and-restaging-a-file">▶ 07 Git Practice: Modifying, Comparing, and Restaging a File</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-multiple-files-and-groups-of-changes">Staging Multiple Files and Groups of Changes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#selective-staging-within-individual-files">Selective Staging Within Individual Files</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-practice-08-staging-and-unstaging-the-dataset">Git Practice 08: Staging and Unstaging the Dataset</a></li>
@@ -24560,7 +25167,6 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-long-format-output">git status Long-Format Output</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-short-format-status-codes">git status Short-Format Status Codes</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-additional-output-conventions">git status Additional Output Conventions</a></li>
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">git status Additional Output Conventions</a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-status-output-colors">git status Output Colors</a></li>
 </ul>
 </li>
@@ -24569,9 +25175,31 @@ git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> 
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#staging-and-committing">Staging and Committing</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add">▦ git add</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add">▦ git add</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-syntax">git add Syntax</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-options-and-arguments">git add Options and Arguments</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-common-command-forms">git add Common Command Forms</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-output-interpretation">git add Output Interpretation</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-verifying-staged-changes">git add Verifying Staged Changes</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-operational-considerations">git add Operational Considerations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-add-documentation">git add Documentation</a></li>
+</ul>
+</li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-commit">▦ git commit</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff">▦ git diff</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff">▦ git diff</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-syntax">git diff Syntax</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-options-and-arguments">git diff Options and Arguments</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-comparison-relationships">git diff Comparison Relationships</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-patch-format-output">git diff Patch-Format Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-hunk-headers">git diff Hunk Headers</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-summary-output">git diff Summary Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-output-colors">git diff Output Colors</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-absence-of-output">git diff Absence of Output</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-exit-status">git diff Exit Status</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-operational-considerations">git diff Operational Considerations</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#git-diff-documentation">git diff Documentation</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
