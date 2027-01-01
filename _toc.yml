@@ -27,6 +27,7 @@ chapters:
           - file: "content/appendices/module1-setup/A01-04(P2)_JupyterLab"
           - file: "content/appendices/module1-setup/A01-05(P1)_Jupyter_Notebooks"
           - file: "content/appendices/module1-setup/A01-05(P2)_Jupyter_Notebooks"
+          - file: "content/appendices/module1-setup/A01-06B_GitHub"
           - file: "content/appendices/module1-setup/A01-06A_Git(P1)"
 
   - file: "content/assignments/README"
