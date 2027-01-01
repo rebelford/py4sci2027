@@ -5191,17 +5191,14 @@ git<span class="w"> </span>status
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>data
 </pre></div>
 </div>
-<p>Execute the following commands:</p>
+<p>Execute the following commands,their syntax structure can be found in <a class="reference external" href="https://rebelford.github.io/py4sci2027/content/appendices/module1-setup/A01-06A_Git%28P1%29.html#the-git-rev-parse-command">appendix 1.6.3.1</a>.  The 1git rev-parse –show-toplevel<code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">displays</span> <span class="pre">the</span> <span class="pre">absolute</span> <span class="pre">path</span> <span class="pre">to</span> <span class="pre">the</span> <span class="pre">root</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">working</span> <span class="pre">tree,</span> <span class="pre">while</span></code>git rev-parse –show-prefix` displays the path of the current working directory relative to the working tree root.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">pwd</span>
 git<span class="w"> </span>rev-parse<span class="w"> </span>--show-toplevel
 git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 </pre></div>
 </div>
-<p>Notice that the current working directory has changed, while the working tree root remains the same.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">--show-prefix</span></code> command displays the path of the current working directory relative to the working tree root. In this case, the expected output is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
-</pre></div>
-</div>
+<p><img alt="image.png" src="../../../_images/attachment-798effb1996fde51.png" /></p>
+<p><em>Notice that the current working directory has changed, while the working tree root remains the same.</em></p>
 <p>Return to the working tree root.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>..
 </pre></div>
@@ -5211,7 +5208,7 @@ git<span class="w"> </span>rev-parse<span class="w"> </span>--show-prefix
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nano<span class="w"> </span>data/measurements.csv
 </pre></div>
 </div>
-<p>Alternatively, you can create the file using the JupyterLab text editor. If JupyterLab opens the CSV file in its tabular viewer, right-click the file in the file browser and select <strong>Open With → Editor</strong>.</p>
+<p>Alternatively, you can create the file using the [JupyterLab text editor]. Once you create the text file, using the editorconvert its suffix from *.txt to *.csv. It opens by default in the text mode, and clicking on it from within the file browser you can switch it to csv mode.</p>
 <p>Enter the following contents:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>concentration_mol_L,absorbance
 0.0000,0.000
