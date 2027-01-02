@@ -33,9 +33,9 @@ bibtex_bibfiles:
 
 # Information about where the book exists on the web
 repository:
-  url: https://github.com/rebelford/py4sci2027  # Online location of your book
-  #path_to_book: repo root  # Optional path to your book, relative to the repository root
-  branch: main  # Which branch of the repository should be used when creating links (optional)
+  url: https://github.com/rebelford/py4sci2027
+  #path_to_book: repo root
+  branch: main
 
 # Add GitHub buttons to your book
 # See https://jupyterbook.org/customize/config.html#add-a-link-to-your-repository
@@ -60,7 +60,13 @@ html:
       is identified accordingly.
     </p>
 
-
+    <p style="font-size: 0.85em;">
+      &copy; 2026&ndash;2027 Robert Belford.
+      CC 4.0; see individual notebooks for licensing information.
+      |
+      Author's Homepage:
+      <a href="https://rebelford.github.io/">rebelford.github.io</a>
+    </p>
 
 launch_buttons:
   jupyterhub_url: https://nanohub.org/tools/py4sci  # Optional
@@ -84,4 +90,6 @@ sphinx:
       - "**wip_*"
     html_theme_options:
       show_toc_level: 2
-copyright: "CC 4.0 2026 Robert Belford, additional info on each notebook"
+    html_show_copyright: false
+
+copyright: "CC 4.0 2026–2027 Robert Belford, additional info on each notebook"
